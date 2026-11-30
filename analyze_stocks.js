@@ -174,13 +174,13 @@ function calculateIndicators(history) {
  */
 async function getAIAnalysis(symbol, indicators) {
     if (!GEMINI_API_KEY) {
-        return `進場觀察區間: ${indicators.price.toFixed(2)} 附近 | 停損防守價: ${indicators.sma20.toFixed(2)} | 短線動能理由: 均線多頭且帶量突破`;
+        return `建議觀察價位: ${indicators.price.toFixed(2)} 附近 | 跌破停損點: ${indicators.sma20.toFixed(2)} | 入選技術面理由: 均線多頭且帶量突破`;
     }
 
     const prompt = {
         contents: [{
             parts: [{
-                text: `你是一位專業的台股操盤手。請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，綜合評分 ${indicators.score} 分(${indicators.typeDesc})。請嚴格根據這些技術面數據，給出具體的交易計畫，必須包含以下三點（請用純文字，不要用Markdown符號，直接條列）：1. 進場觀察區間：(給出具體價格區間) 2. 停損防守價：(給出具體跌破撤退價格) 3. 短線動能理由：(20字內簡述)。`
+                text: `你是一位專業的台股操盤手。請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，綜合評分 ${indicators.score} 分(${indicators.typeDesc})。請嚴格根據這些技術面數據，給出具體的交易計畫，必須包含以下三點（請用純文字，不要用Markdown符號，直接條列）：1. 建議觀察價位：(給出具體價格區間) 2. 跌破停損點：(給出具體跌破撤退價格) 3. 入選技術面理由：(20字內簡述)。`
             }]
         }]
     };
@@ -215,6 +215,69 @@ async function getAIAnalysis(symbol, indicators) {
     });
 }
 
+// --- Multi-Source Fetching ---
+async function fetchDailyOfficial() {
+    const info = {};
+    try {
+        const twse = await new Promise((resolve) => {
+            https.get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL', res => {
+                let data = ''; res.on('data', c => data+=c);
+                res.on('end', () => {
+                    try { resolve(JSON.parse(data)); } catch(e) { resolve(null); }
+                });
+            }).on('error', () => resolve(null));
+        });
+        if (twse && Array.isArray(twse)) {
+            for (const row of twse) {
+                let p = parseFloat(row.ClosingPrice);
+                if (isNaN(p)) p = null;
+                info[row.Code] = { price: p, name: row.Name, type: 'tse' };
+            }
+        }
+    } catch(e) {}
+    try {
+        const tpex = await new Promise((resolve) => {
+            https.get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes', res => {
+                let data = ''; res.on('data', c => data+=c);
+                res.on('end', () => {
+                    try { resolve(JSON.parse(data)); } catch(e) { resolve(null); }
+                });
+            }).on('error', () => resolve(null));
+        });
+        if (tpex && Array.isArray(tpex)) {
+            for (const row of tpex) {
+                let p = parseFloat(row.Close);
+                if (isNaN(p)) p = null;
+                info[row.SecuritiesCompanyCode] = { price: p, name: row.CompanyName, type: 'otc' };
+            }
+        }
+    } catch(e) {}
+    return info;
+}
+
+async function fetchMIS(symbol) {
+    return new Promise((resolve) => {
+        const tseUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_${symbol}.tw|otc_${symbol}.tw&json=1`;
+        https.get(tseUrl, res => {
+            let data = ''; res.on('data', c => data+=c);
+            res.on('end', () => {
+                try {
+                    const j = JSON.parse(data);
+                    if (j.msgArray && j.msgArray.length > 0) {
+                        const s = j.msgArray[0];
+                        let p = parseFloat(s.z);
+                        if (isNaN(p) || p === 0 || s.z === '-') p = parseFloat(s.y);
+                        if (isNaN(p)) p = null;
+                        resolve({ price: p, name: s.n, ex: s.ex });
+                    } else {
+                        resolve({ price: null, name: null, ex: null });
+                    }
+                } catch(e) { resolve({ price: null, name: null, ex: null }); }
+            });
+        }).on('error', () => resolve({ price: null, name: null, ex: null }));
+    });
+}
+
 /**
  * Main Runner
  */
@@ -223,29 +286,104 @@ async function run() {
     const allSignals = [];
     const quotes = {};
     
+    console.log('Fetching official daily quotes...');
+    const dailyOfficial = await fetchDailyOfficial();
+    
     for (const sym of WATCH_SYMBOLS) {
         try {
             console.log(`Processing ${sym}...`);
-            const data = await fetchHistory(sym);
             
-            if (!data) {
-                console.log(`Skipping ${sym} due to fetch error.`);
-            } else {
-                const len = data.history.length;
-                if (len >= 2) {
-                    quotes[sym] = {
-                        current: data.history[len - 1].close,
-                        prevClose: data.history[len - 2].close
-                    };
-                }
-                const indicators = calculateIndicators(data.history);
-                
-                if (indicators.isBullish) {
-                    allSignals.push({ sym, indicators });
+            // Source 3: Yahoo History
+            const data = await fetchHistory(sym);
+            let yahooPrice = null;
+            let prevClose = null;
+            if (data && data.history.length >= 1) {
+                yahooPrice = data.history[data.history.length - 1].close;
+                if (data.history.length >= 2) {
+                    prevClose = data.history[data.history.length - 2].close;
                 }
             }
             
-            // Random delay between 0.5s and 1.0s to avoid rate limiting
+            // Source 1: Official
+            const offInfo = dailyOfficial[sym] || {};
+            const officialPrice = offInfo.price || null;
+            
+            // Source 2: MIS
+            const misInfo = await fetchMIS(sym);
+            const misPrice = misInfo.price || null;
+            
+            const sources = [
+                { name: 'Official', price: officialPrice },
+                { name: 'MIS', price: misPrice },
+                { name: 'Yahoo', price: yahooPrice }
+            ].filter(s => s.price !== null && !isNaN(s.price) && s.price > 0);
+            
+            let finalPrice = null;
+            let confidence = 'NONE';
+            
+            if (sources.length === 0) {
+                console.log(`Skipping ${sym}: All sources failed to fetch valid price.`);
+                continue;
+            } else if (sources.length === 1) {
+                finalPrice = sources[0].price;
+                confidence = 'MEDIUM (單一官方源)';
+            } else {
+                const prices = sources.map(s => s.price).sort((a,b) => a-b);
+                const median = prices[Math.floor(prices.length/2)];
+                const validSources = sources.filter(s => Math.abs(s.price - median)/median <= 0.1);
+                
+                if (validSources.length === 0) {
+                    finalPrice = median;
+                    confidence = 'LOW (來源差異過大)';
+                } else if (validSources.length === 1) {
+                    finalPrice = validSources[0].price;
+                    confidence = 'MEDIUM (單一官方源)';
+                } else {
+                    const validPrices = validSources.map(s => s.price);
+                    const minP = Math.min(...validPrices);
+                    const maxP = Math.max(...validPrices);
+                    if ((maxP - minP) / minP <= 0.05) {
+                        const off = validSources.find(s => s.name === 'Official' || s.name === 'MIS');
+                        finalPrice = off ? off.price : median;
+                        confidence = 'HIGH (多源驗證)';
+                    } else {
+                        finalPrice = validPrices[Math.floor(validPrices.length/2)];
+                        confidence = 'MEDIUM (多源中位數)';
+                    }
+                }
+            }
+            
+            let stockName = offInfo.name || misInfo.name || (data ? data.name : sym);
+            // Fallback for prevClose if yahoo failed
+            if (prevClose === null) {
+                prevClose = finalPrice; 
+            }
+            
+            quotes[sym] = {
+                current: finalPrice,
+                prevClose: prevClose,
+                name: stockName,
+                confidence: confidence,
+                type: offInfo.type || (misInfo.ex === 'otc' ? 'otc' : 'tse') || 'tse'
+            };
+            
+            if (sym === '2330' || sym === '0050') {
+                console.log(`[Validation ${sym}] Official: ${officialPrice}, MIS: ${misPrice}, Yahoo: ${yahooPrice} -> Final: ${finalPrice} (${confidence})`);
+            }
+            
+            if (data && data.history.length >= 25) {
+                const len = data.history.length;
+                const indicators = calculateIndicators(data.history);
+                // Patch the price for indicator score calculation using our validated price
+                const historyClone = [...data.history];
+                historyClone[len - 1].close = finalPrice;
+                const validatedIndicators = calculateIndicators(historyClone);
+                
+                if (validatedIndicators.isBullish) {
+                    allSignals.push({ sym, indicators: validatedIndicators, name: stockName });
+                }
+            }
+            
             await sleep(500 + Math.random() * 500);
         } catch (e) {
             console.error(`Error processing ${sym}:`, e);
@@ -256,11 +394,10 @@ async function run() {
     const catKeys = Object.keys(WATCH_CATEGORIES);
     
     for (const cat of catKeys) {
-        // Filter and sort by score descending
         const catSignals = allSignals
             .filter(s => symbolToCategory[s.sym] === cat)
             .sort((a, b) => b.indicators.score - a.indicators.score)
-            .slice(0, 3); // Top 3
+            .slice(0, 3);
             
         if (catSignals.length === 0) {
             finalSignals.push({
@@ -278,7 +415,7 @@ async function run() {
                 finalSignals.push({
                     category: cat,
                     symbol: s.sym,
-                    name: s.sym, 
+                    name: s.name, 
                     type: s.indicators.typeDesc,
                     analysis: analysis,
                     timestamp: new Date().toISOString()
@@ -293,7 +430,6 @@ async function run() {
         quotes: quotes
     };
 
-    // Ensure docs directory exists
     const docsDir = path.join(__dirname, 'docs');
     if (!fs.existsSync(docsDir)) {
         fs.mkdirSync(docsDir);
