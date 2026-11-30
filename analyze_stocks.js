@@ -208,6 +208,7 @@ async function getAIAnalysis(symbol, indicators) {
 async function run() {
     console.log('--- STARTING STRICT STOCK ANALYSIS ---');
     const allSignals = [];
+    const quotes = {};
     
     for (const sym of WATCH_SYMBOLS) {
         try {
@@ -217,6 +218,13 @@ async function run() {
             if (!data) {
                 console.log(`Skipping ${sym} due to fetch error.`);
             } else {
+                const len = data.history.length;
+                if (len >= 2) {
+                    quotes[sym] = {
+                        current: data.history[len - 1].close,
+                        prevClose: data.history[len - 2].close
+                    };
+                }
                 const indicators = calculateIndicators(data.history);
                 
                 if (indicators.isBullish) {
@@ -268,7 +276,8 @@ async function run() {
 
     const output = {
         timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
-        signals: finalSignals
+        signals: finalSignals,
+        quotes: quotes
     };
 
     // Ensure docs directory exists

@@ -580,26 +580,44 @@
 
         // --- Stock Price Logic ---
         async function fetchPrice(symbol) {
-            try {
-                const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`);
-                const data = await res.json();
-                const result = data.chart.result[0];
-                const meta = result.meta;
+            const urls = [
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`)}`,
+                `https://corsproxy.io/?${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`)}`,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TWO?interval=1d&range=2d`)}`,
+                `https://corsproxy.io/?${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TWO?interval=1d&range=2d`)}`
+            ];
+            
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (!data.chart || !data.chart.result) continue;
+                    const result = data.chart.result[0];
+                    const meta = result.meta;
+                    if (!meta.regularMarketPrice) continue;
+                    return {
+                        current: meta.regularMarketPrice,
+                        prevClose: meta.chartPreviousClose,
+                        high: meta.regularMarketDayHigh,
+                        low: meta.regularMarketDayLow
+                    };
+                } catch (e) {
+                    console.warn(`Fetch failed for url: ${url}`);
+                }
+            }
+            
+            console.warn(`All proxies failed for ${symbol}, using signals.json fallback.`);
+            const fallback = window.cachedQuotes && window.cachedQuotes[symbol];
+            if (fallback) {
                 return {
-                    current: meta.regularMarketPrice,
-                    prevClose: meta.chartPreviousClose,
-                    high: meta.regularMarketDayHigh,
-                    low: meta.regularMarketDayLow
-                };
-            } catch (e) {
-                console.warn(`Fetch failed for ${symbol}, using simulation.`);
-                const last = state.prices[symbol]?.prevClose || state.prices[symbol]?.current || 100;
-                return {
-                    current: last,
-                    prevClose: last,
+                    current: fallback.current,
+                    prevClose: fallback.prevClose,
                     simulated: true
                 };
             }
+            
+            return null;
         }
 
         async function fetchCurrentPriceForModal() {
@@ -649,16 +667,27 @@
             const t = dict[state.lang];
             
             state.holdings.forEach((h, index) => {
-                const price = state.prices[h.symbol] || { current: 0, prevClose: 0 };
-                const diff = price.current - h.buyPrice;
-                const pl = diff * h.shares;
-                const plPercent = ((diff / h.buyPrice) * 100).toFixed(2);
-                const dayDiff = price.current - price.prevClose;
-                const dayPercent = ((dayDiff / price.prevClose) * 100).toFixed(2);
+                const price = state.prices[h.symbol] || null;
+                const isLoaded = price !== null && price.current !== undefined;
                 
-                const limitDown = calculateLimitDown(price.prevClose);
-                const buffer = (((price.current - limitDown) / (price.prevClose - limitDown)) * 100);
-                const isWarning = (dayPercent <= -6);
+                const currentPrice = isLoaded ? price.current : 0;
+                const prevClose = isLoaded ? price.prevClose : 0;
+                
+                const diff = isLoaded ? currentPrice - h.buyPrice : 0;
+                const pl = diff * h.shares;
+                const plPercent = isLoaded ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
+                const dayDiff = isLoaded ? currentPrice - prevClose : 0;
+                const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
+                
+                const limitDown = isLoaded ? calculateLimitDown(prevClose) : 0;
+                let buffer = 0;
+                if (isLoaded && (prevClose - limitDown) > 0) {
+                    buffer = (((currentPrice - limitDown) / (prevClose - limitDown)) * 100);
+                }
+                const isWarning = isLoaded && (dayPercent <= -6);
+                
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '讀取中...';
+                const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
@@ -670,7 +699,7 @@
                     <div class="stock-row">
                         <div>
                             <div class="label">${t['lbl_price']}</div>
-                            <div class="value">${price.current.toFixed(2)} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${dayDiff >= 0 ? '▲' : '▼'}${Math.abs(dayPercent)}%</span></div>
+                            <div class="value">${displayPrice} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span></div>
                         </div>
                         <div>
                             <div class="label">${t['lbl_avg_cost']}</div>
@@ -684,10 +713,10 @@
                     <div class="stock-row">
                         <div>
                             <div class="label">${t['lbl_unrealized_pl']}</div>
-                            <div class="value ${pl >= 0 ? 'up' : 'down'}">${pl >= 0 ? '+' : ''}${pl.toFixed(0)} (${plPercent}%)</div>
+                            <div class="value ${pl >= 0 ? 'up' : 'down'}">${isLoaded ? (pl >= 0 ? '+' : '') + pl.toFixed(0) + ' (' + plPercent + '%)' : 'N/A'}</div>
                         </div>
                         <div style="grid-column: span 2;">
-                            <div class="label">${t['lbl_limit_down_buffer']} [${limitDown.toFixed(2)}]</div>
+                            <div class="label">${t['lbl_limit_down_buffer']} [${isLoaded ? limitDown.toFixed(2) : 'N/A'}]</div>
                             <div class="progress-container">
                                 <div class="progress-bar" style="width: ${Math.max(0, Math.min(100, buffer))}%"></div>
                             </div>
@@ -705,8 +734,10 @@
         function updateTotalPL() {
             let total = 0;
             state.holdings.forEach(h => {
-                const price = state.prices[h.symbol]?.current || 0;
-                total += (price - h.buyPrice) * h.shares;
+                const price = state.prices[h.symbol]?.current;
+                if (price !== undefined && price !== null) {
+                    total += (price - h.buyPrice) * h.shares;
+                }
             });
             const el = document.getElementById('total-pl');
             el.innerText = `$ ${total.toLocaleString(undefined, { minimumFractionDigits: 0 })}`;
@@ -743,6 +774,7 @@
                 const data = await res.json();
                 document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
                 latestSignalsData = data.signals || [];
+                window.cachedQuotes = data.quotes || {};
                 isSignalsMock = false;
                 renderSignalContent(latestSignalsData, false);
             } catch (e) {
@@ -753,10 +785,12 @@
                         signals: [
                             { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: '1. 進場觀察區間: 910-920 附近\n2. 停損防守價: 890 (跌破月線)\n3. 短線動能理由: 月線上揚且帶量突破，AI伺服器需求強勁。' },
                             { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: '1. 進場觀察區間: 175-180 附近\n2. 停損防守價: 170\n3. 短線動能理由: 均線黃金交叉，外資連買，具補漲行情。' }
-                        ]
+                        ],
+                        quotes: {}
                     };
                     document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
+                    window.cachedQuotes = mockData.quotes || {};
                     isSignalsMock = true;
                     renderSignalContent(latestSignalsData, true);
                 } else {
