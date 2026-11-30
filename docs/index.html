@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StokeManager | Neo-Brutalism Stock Monitor</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#F4F4F2">
+    <style>
+        :root {
+            --bg-color: #F4F4F2;
+            --grid-color: #e0e0de;
+            --main-color: #0D0D0D;
+            --accent-color: #FFFFFF;
+            --up-color: #FF3B30;
+            --down-color: #34C759;
+            --warning-color: #FFCC00;
+            --shadow: 4px 4px 0px #0D0D0D;
+            --border: 2px solid #0D0D0D;
+            --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1A1A1A;
+            --grid-color: #2D2D2D;
+            --main-color: #F4F4F2;
+            --accent-color: #0D0D0D;
+            --shadow: 4px 4px 0px #F4F4F2;
+            --border: 2px solid #F4F4F2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--main-color);
+            font-family: var(--font-mono);
+            min-height: 100vh;
+            padding-top: 70px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Glassmorphism Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(244, 244, 242, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .nav-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: var(--border);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 5px 10px;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .nav-btn:active {
+            box-shadow: 0px 0px 0px var(--main-color);
+            transform: translate(2px, 2px);
+        }
+
+        /* Container */
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            display: inline-block;
+            background: var(--main-color);
+            color: var(--bg-color);
+            padding: 5px 15px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            transform: rotate(-1deg);
+        }
+
+        /* Neo-Brutalism Cards */
+        .card {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .stock-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            border-bottom: 1px dashed var(--main-color);
+            padding: 10px 0;
+        }
+
+        .stock-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .value {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .up { color: var(--up-color); }
+        .down { color: var(--down-color); }
+
+        .progress-container {
+            height: 10px;
+            background: #DDD;
+            border: 1px solid var(--main-color);
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--main-color);
+            width: 0%;
+            transition: width 0.5s ease-out;
+        }
+
+        .warning-highlight {
+            background: var(--warning-color) !important;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.7; }
+        }
+
+        /* Terminal Style AI Cards */
+        .ai-terminal {
+            background: #000;
+            color: #0F0;
+            padding: 15px;
+            font-size: 0.85rem;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            line-height: 1.4;
+        }
+
+        .terminal-header {
+            border-bottom: 1px solid #0F0;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Lock Screen */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lock-box {
+            background: var(--accent-color);
+            border: 3px solid var(--main-color);
+            box-shadow: 10px 10px 0px var(--main-color);
+            padding: 30px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        input[type="password"], input[type="text"], input[type="number"] {
+            border: var(--border);
+            padding: 10px;
+            font-family: var(--font-mono);
+            width: 100%;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            background: #FFFFEE;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--main-color);
+            color: var(--bg-color);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--accent-color), 6px 6px 0px var(--main-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 500;
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: 20px 20px 0px var(--main-color);
+            padding: 30px;
+            z-index: 1500;
+            width: 350px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1400;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">STOCKMANAGER [V1.0]</div>
+        <div>
+            <button class="nav-btn" onclick="toggleTheme()" id="btn-theme">B/W</button>
+            <button class="nav-btn" onclick="toggleLang()" id="btn-lang">EN</button>
+            <button class="nav-btn" onclick="exportData()" id="btn-export">EXPORT</button>
+            <button class="nav-btn" onclick="showImport()" id="btn-import">IMPORT</button>
+        </div>
+    </header>
+
+    <div id="lock-screen" class="hidden">
+        <div class="lock-box">
+            <h3 id="lock-title">INITIALIZE_SECURITY</h3>
+            <p style="margin-bottom: 15px; font-size: 0.8rem;" id="lock-desc">SET MASTER PASSWORD TO START</p>
+            <input type="password" id="pass-input" placeholder="ENTER_PASS_PHRASE">
+            <button class="nav-btn" style="width: 100%; padding: 10px;" onclick="handleAuth()">UNLOCK_SYSTEM</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Holdings Section -->
+        <section id="holdings-section">
+            <h2 id="title-holdings">MY_HOLDINGS</h2>
+            <div id="holdings-list">
+                <!-- Stock Cards will be injected here -->
+            </div>
+            <div class="card" style="text-align: center; border-style: dashed;">
+                <div style="font-size: 0.8rem; margin-bottom: 10px;" id="title-total-pl">TOTAL_UNREALIZED_P/L</div>
+                <div id="total-pl" style="font-size: 1.5rem; font-weight: 900;">$ 0.00</div>
+            </div>
+        </section>
+
+        <!-- Watchlist Section -->
+        <section id="watchlist-section">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <h2 id="title-watchlist">WATCHLIST_RADAR</h2>
+                <div style="font-size: 0.7rem; margin-bottom: 15px;">
+                    <span id="auto-refresh-label">AUTO_60S: OFF</span>
+                    <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.6rem;" id="btn-toggle">TOGGLE</button>
+                    <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.6rem;" id="btn-sync">SYNC_NOW</button>
+                </div>
+            </div>
+            <div id="watchlist-grid">
+                <!-- Watchlist items -->
+            </div>
+        </section>
+
+        <!-- AI Signals Section -->
+        <section id="ai-section">
+            <h2 id="title-ai">AI_MOMENTUM_SIGNALS</h2>
+            <div id="ai-tabs" style="margin-bottom: 15px; display: flex; gap: 5px; flex-wrap: wrap;">
+                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
+                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1">TECH_AI</button>
+                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2">HEAVY_ELEC_SHIP</button>
+                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3">HOT_ETF</button>
+                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4">SEMI_EQUIP</button>
+            </div>
+            <div id="ai-signals-container">
+                <div class="ai-terminal">
+                    <div class="terminal-header">
+                        <span id="system-status">SYSTEM_STATUS: OK</span>
+                        <span id="signal-time">LAST_UPDATE: ---</span>
+                    </div>
+                    <div id="ai-content">LOADING_DATA_STREAM...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="fab" onclick="showAddModal()">+</div>
+
+    <!-- Modals -->
+    <div id="add-modal" class="modal hidden">
+        <h3 style="margin-bottom: 15px;" id="modal-add-title">ADD_NEW_ASSET</h3>
+        <input type="text" id="add-symbol" placeholder="SYMBOL (e.g. 2330)">
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <input type="number" id="add-price" placeholder="BUY_PRICE" style="flex: 2; margin-bottom: 0;">
+            <button class="nav-btn" style="flex: 1; padding: 0 5px;" onclick="fetchCurrentPriceForModal()" id="btn-fetch-price">FETCH</button>
+        </div>
+        <input type="number" id="add-shares" placeholder="SHARES">
+        <div style="display: flex; gap: 10px;">
+            <button class="nav-btn" style="flex: 1;" onclick="addStock()" id="btn-add-confirm">CONFIRM</button>
+            <button class="nav-btn" style="flex: 1;" onclick="hideModal('add-modal')" id="btn-add-cancel">CANCEL</button>
+        </div>
+    </div>
+
+    <div id="import-modal" class="modal hidden">
+        <h3 style="margin-bottom: 15px;" id="modal-import-title">IMPORT_DATA</h3>
+        <textarea id="import-json" style="width: 100%; height: 100px; margin-bottom: 10px; font-family: var(--font-mono); border: var(--border);"></textarea>
+        <div style="display: flex; gap: 10px;">
+            <button class="nav-btn" style="flex: 1;" onclick="doImport()" id="btn-import-confirm">LOAD</button>
+            <button class="nav-btn" style="flex: 1;" onclick="hideModal('import-modal')" id="btn-import-cancel">CANCEL</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay hidden" onclick="hideAllModals()"></div>
+
+    <script>
+        // --- Core State ---
+        let state = {
+            holdings: [],
+            watchlist: [],
+            prices: {},
+            lastPrices: {},
+            theme: 'light',
+            password: '',
+            autoRefresh: false,
+            refreshInterval: null,
+            lang: 'zh'
+        };
+
+        const dict = {
+            'zh': {
+                'my_holdings': '我的庫存',
+                'total_pl': '帳面總損益（未實現）',
+                'watchlist_radar': '觀察雷達',
+                'ai_signals': 'AI 動能訊號',
+                'system_status': '系統狀態：正常',
+                'last_update': '最後更新：',
+                'loading': '載入數據流中...',
+                'no_signals': '目前無符合嚴格條件之訊號',
+                'offline_warning': '【提示】目前為本機離線預覽模式，部署至 GitHub Pages 後將自動同步雲端即時訊號',
+                'bw': '黑/白切換',
+                'export': '匯出',
+                'import': '匯入',
+                'lang_btn': 'EN',
+                'toggle': '自動重整',
+                'sync': '立即同步',
+                'add_asset': '新增持股',
+                'import_data': '匯入資料',
+                'confirm': '確認',
+                'cancel': '取消',
+                'load': '載入',
+                'lbl_price': '現價',
+                'lbl_avg_cost': '買進均價',
+                'lbl_shares': '持有股數（1張=1000股）',
+                'lbl_unrealized_pl': '個股帳面損益',
+                'lbl_limit_down_buffer': '距離今日跌停緩衝',
+                'ph_symbol': '股票代號（如 0050、2330）',
+                'ph_price': '買進均價（填寫券商成交均價）',
+                'ph_shares': '持有股數（1張請填 1000）',
+                'fetch_price': '帶入現價',
+                'tab_all': '全部',
+                'tab_cat1': '權值與AI',
+                'tab_cat2': '重電傳產',
+                'tab_cat3': '熱門ETF',
+                'tab_cat4': '設備強勢',
+                'owned': '已持有'
+            },
+            'en': {
+                'my_holdings': 'MY_HOLDINGS',
+                'total_pl': 'TOTAL_UNREALIZED_P/L',
+                'watchlist_radar': 'WATCHLIST_RADAR',
+                'ai_signals': 'AI_MOMENTUM_SIGNALS',
+                'system_status': 'SYSTEM_STATUS: OK',
+                'last_update': 'LAST_UPDATE: ',
+                'loading': 'LOADING_DATA_STREAM...',
+                'no_signals': 'NO_SIGNALS_DETECTED_IN_STREAM',
+                'offline_warning': '[INFO] Currently in local offline preview mode. Will sync cloud real-time signals automatically after deployment to GitHub Pages.',
+                'bw': 'B/W',
+                'export': 'EXPORT',
+                'import': 'IMPORT',
+                'lang_btn': '中文',
+                'toggle': 'TOGGLE',
+                'sync': 'SYNC_NOW',
+                'add_asset': 'ADD_NEW_ASSET',
+                'import_data': 'IMPORT_DATA',
+                'confirm': 'CONFIRM',
+                'cancel': 'CANCEL',
+                'load': 'LOAD',
+                'lbl_price': 'PRICE',
+                'lbl_avg_cost': 'AVG_COST',
+                'lbl_shares': 'SHARES',
+                'lbl_unrealized_pl': 'UNREALIZED_P/L',
+                'lbl_limit_down_buffer': 'LIMIT_DOWN_BUFFER',
+                'ph_symbol': 'SYMBOL (e.g. 2330)',
+                'ph_price': 'BUY_PRICE',
+                'ph_shares': 'SHARES',
+                'fetch_price': 'FETCH',
+                'tab_all': 'ALL',
+                'tab_cat1': 'TECH_AI',
+                'tab_cat2': 'HEAVY_ELEC_SHIP',
+                'tab_cat3': 'HOT_ETF',
+                'tab_cat4': 'SEMI_EQUIP',
+                'owned': 'OWNED'
+            }
+        };
+
+        const SHA256 = async (text) => {
+            const msgUint8 = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        };
+
+        // --- Translation Logic ---
+        function renderLanguage() {
+            const t = dict[state.lang];
+            document.getElementById('title-holdings').innerText = t['my_holdings'];
+            document.getElementById('title-total-pl').innerText = t['total_pl'];
+            document.getElementById('title-watchlist').innerText = t['watchlist_radar'];
+            document.getElementById('title-ai').innerText = t['ai_signals'];
+            document.getElementById('system-status').innerText = t['system_status'];
+            document.getElementById('btn-lang').innerText = t['lang_btn'];
+            document.getElementById('btn-theme').innerText = t['bw'];
+            document.getElementById('btn-export').innerText = t['export'];
+            document.getElementById('btn-import').innerText = t['import'];
+            document.getElementById('btn-toggle').innerText = t['toggle'];
+            document.getElementById('btn-sync').innerText = t['sync'];
+            
+            document.getElementById('modal-add-title').innerText = t['add_asset'];
+            document.getElementById('btn-add-confirm').innerText = t['confirm'];
+            document.getElementById('btn-add-cancel').innerText = t['cancel'];
+            document.getElementById('add-symbol').placeholder = t['ph_symbol'];
+            document.getElementById('add-price').placeholder = t['ph_price'];
+            document.getElementById('add-shares').placeholder = t['ph_shares'];
+            document.getElementById('btn-fetch-price').innerText = t['fetch_price'];
+
+            document.getElementById('tab-all').innerText = t['tab_all'];
+            document.getElementById('tab-cat1').innerText = t['tab_cat1'];
+            document.getElementById('tab-cat2').innerText = t['tab_cat2'];
+            document.getElementById('tab-cat3').innerText = t['tab_cat3'];
+            document.getElementById('tab-cat4').innerText = t['tab_cat4'];
+            
+            document.getElementById('modal-import-title').innerText = t['import_data'];
+            document.getElementById('btn-import-confirm').innerText = t['load'];
+            document.getElementById('btn-import-cancel').innerText = t['cancel'];
+
+            // Update content placeholder if it's currently showing loading
+            const aiContent = document.getElementById('ai-content').innerText;
+            if (aiContent === dict['zh']['loading'] || aiContent === dict['en']['loading']) {
+                document.getElementById('ai-content').innerText = t['loading'];
+            }
+
+            renderHoldings(); // re-render holding labels
+        }
+
+        function toggleLang() {
+            state.lang = state.lang === 'zh' ? 'en' : 'zh';
+            renderLanguage();
+            saveState();
+            // Re-render signals if loaded to translate static texts
+            loadSignals();
+        }
+
+        // --- Auth Logic ---
+        async function initAuth() {
+            const savedHash = localStorage.getItem('sm_pass');
+            if (!savedHash) {
+                document.getElementById('lock-screen').classList.remove('hidden');
+                document.getElementById('lock-title').innerText = 'INITIALIZE_SECURITY';
+            } else {
+                document.getElementById('lock-screen').classList.remove('hidden');
+                document.getElementById('lock-title').innerText = 'SYSTEM_LOCKED';
+                document.getElementById('lock-desc').innerText = 'VERIFY_IDENTITY_TO_PROCEED';
+            }
+        }
+
+        async function handleAuth() {
+            const input = document.getElementById('pass-input').value;
+            if (!input) return;
+            const hash = await SHA256(input);
+            const savedHash = localStorage.getItem('sm_pass');
+
+            if (!savedHash) {
+                localStorage.setItem('sm_pass', hash);
+                state.password = hash;
+                document.getElementById('lock-screen').classList.add('hidden');
+                initApp();
+            } else if (hash === savedHash) {
+                state.password = hash;
+                document.getElementById('lock-screen').classList.add('hidden');
+                initApp();
+            } else {
+                alert('ACCESS_DENIED: INCORRECT_PHRASE');
+            }
+        }
+
+        // --- Data Logic ---
+        function saveState() {
+            localStorage.setItem('sm_data', JSON.stringify({
+                holdings: state.holdings,
+                watchlist: state.watchlist,
+                theme: state.theme,
+                lang: state.lang
+            }));
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('sm_data');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state.holdings = parsed.holdings || [];
+                state.watchlist = parsed.watchlist || [];
+                state.theme = parsed.theme || 'light';
+                state.lang = parsed.lang || 'zh';
+                applyTheme();
+                renderLanguage();
+            } else {
+                renderLanguage();
+            }
+        }
+
+        // --- Stock Price Logic ---
+        async function fetchPrice(symbol) {
+            try {
+                const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`);
+                const data = await res.json();
+                const result = data.chart.result[0];
+                const meta = result.meta;
+                return {
+                    current: meta.regularMarketPrice,
+                    prevClose: meta.chartPreviousClose,
+                    high: meta.regularMarketDayHigh,
+                    low: meta.regularMarketDayLow
+                };
+            } catch (e) {
+                console.warn(`Fetch failed for ${symbol}, using simulation.`);
+                const last = state.prices[symbol]?.prevClose || state.prices[symbol]?.current || 100;
+                return {
+                    current: last,
+                    prevClose: last,
+                    simulated: true
+                };
+            }
+        }
+
+        async function fetchCurrentPriceForModal() {
+            const symbol = document.getElementById('add-symbol').value.trim();
+            if (!symbol) return;
+            document.getElementById('btn-fetch-price').innerText = '...';
+            try {
+                const price = await fetchPrice(symbol);
+                if (price && price.current) {
+                    document.getElementById('add-price').value = price.current;
+                }
+            } catch(e) {
+                console.warn(e);
+            }
+            document.getElementById('btn-fetch-price').innerText = dict[state.lang]['fetch_price'];
+        }
+
+        function getTickSize(price) {
+            if (price < 10) return 0.01;
+            if (price < 50) return 0.05;
+            if (price < 100) return 0.1;
+            if (price < 500) return 0.5;
+            if (price < 1000) return 1;
+            return 5;
+        }
+
+        function calculateLimitDown(prevClose) {
+            let limitDown = prevClose * 0.9;
+            const tick = getTickSize(limitDown);
+            return Math.floor(limitDown / tick) * tick;
+        }
+
+        // --- UI Rendering ---
+        async function refreshAll() {
+            const symbols = [...new Set([...state.holdings.map(h => h.symbol), ...state.watchlist])];
+            for (const sym of symbols) {
+                state.prices[sym] = await fetchPrice(sym);
+            }
+            renderHoldings();
+            renderWatchlist();
+            updateTotalPL();
+        }
+
+        function renderHoldings() {
+            const container = document.getElementById('holdings-list');
+            container.innerHTML = '';
+            const t = dict[state.lang];
+            
+            state.holdings.forEach((h, index) => {
+                const price = state.prices[h.symbol] || { current: 0, prevClose: 0 };
+                const diff = price.current - h.buyPrice;
+                const pl = diff * h.shares;
+                const plPercent = ((diff / h.buyPrice) * 100).toFixed(2);
+                const dayDiff = price.current - price.prevClose;
+                const dayPercent = ((dayDiff / price.prevClose) * 100).toFixed(2);
+                
+                const limitDown = calculateLimitDown(price.prevClose);
+                const buffer = (((price.current - limitDown) / (price.prevClose - limitDown)) * 100);
+                const isWarning = (dayPercent <= -6);
+
+                const card = document.createElement('div');
+                card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <span style="font-weight:900; font-size:1.2rem;">${h.symbol}</span>
+                        <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer;">[X]</button>
+                    </div>
+                    <div class="stock-row">
+                        <div>
+                            <div class="label">${t['lbl_price']}</div>
+                            <div class="value">${price.current.toFixed(2)} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${dayDiff >= 0 ? '▲' : '▼'}${Math.abs(dayPercent)}%</span></div>
+                        </div>
+                        <div>
+                            <div class="label">${t['lbl_avg_cost']}</div>
+                            <div class="value">${h.buyPrice.toFixed(2)}</div>
+                        </div>
+                        <div>
+                            <div class="label">${t['lbl_shares']}</div>
+                            <div class="value">${h.shares}</div>
+                        </div>
+                    </div>
+                    <div class="stock-row">
+                        <div>
+                            <div class="label">${t['lbl_unrealized_pl']}</div>
+                            <div class="value ${pl >= 0 ? 'up' : 'down'}">${pl >= 0 ? '+' : ''}${pl.toFixed(0)} (${plPercent}%)</div>
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <div class="label">${t['lbl_limit_down_buffer']} [${limitDown.toFixed(2)}]</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: ${Math.max(0, Math.min(100, buffer))}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderWatchlist() {
+            // Implementation for watchlist grid
+        }
+
+        function updateTotalPL() {
+            let total = 0;
+            state.holdings.forEach(h => {
+                const price = state.prices[h.symbol]?.current || 0;
+                total += (price - h.buyPrice) * h.shares;
+            });
+            const el = document.getElementById('total-pl');
+            el.innerText = `$ ${total.toLocaleString(undefined, { minimumFractionDigits: 0 })}`;
+            el.className = total >= 0 ? 'up' : 'down';
+        }
+
+        let activeAiTab = '全部';
+        let latestSignalsData = [];
+        let isSignalsMock = false;
+
+        function setAiTab(tab) {
+            activeAiTab = tab;
+            // Update tab styles
+            const tabs = ['全部', '權值與AI', '重電傳產', '熱門ETF', '設備強勢'];
+            const tabIds = ['tab-all', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4'];
+            tabs.forEach((t, i) => {
+                const el = document.getElementById(tabIds[i]);
+                if (t === tab) {
+                    el.style.background = 'var(--main-color)';
+                    el.style.color = 'var(--bg-color)';
+                } else {
+                    el.style.background = 'var(--accent-color)';
+                    el.style.color = 'var(--main-color)';
+                }
+            });
+            renderSignalContent(latestSignalsData, isSignalsMock);
+        }
+
+        async function loadSignals() {
+            const t = dict[state.lang];
+            try {
+                const res = await fetch('signals.json?t=' + Date.now());
+                if (!res.ok) throw new Error('Fetch failed with status ' + res.status);
+                const data = await res.json();
+                document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
+                latestSignalsData = data.signals || [];
+                isSignalsMock = false;
+                renderSignalContent(latestSignalsData, false);
+            } catch (e) {
+                const isLocalFile = window.location.protocol === 'file:' || e.message.includes('Fetch') || e.message.includes('fetch');
+                if (isLocalFile) {
+                    const mockData = {
+                        timestamp: new Date().toLocaleString(),
+                        signals: [
+                            { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: '1. 進場觀察區間: 910-920 附近\n2. 停損防守價: 890 (跌破月線)\n3. 短線動能理由: 月線上揚且帶量突破，AI伺服器需求強勁。' },
+                            { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: '1. 進場觀察區間: 175-180 附近\n2. 停損防守價: 170\n3. 短線動能理由: 均線黃金交叉，外資連買，具補漲行情。' }
+                        ]
+                    };
+                    document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
+                    latestSignalsData = mockData.signals;
+                    isSignalsMock = true;
+                    renderSignalContent(latestSignalsData, true);
+                } else {
+                    document.getElementById('ai-content').innerText = 'ERROR_LOADING_SIGNALS_DATA';
+                }
+            }
+        }
+
+        function renderSignalContent(signals, isMock) {
+            const t = dict[state.lang];
+            const content = document.getElementById('ai-content');
+            content.innerHTML = '';
+            
+            if (isMock) {
+                const warning = document.createElement('div');
+                warning.style.color = '#000';
+                warning.style.background = 'var(--warning-color)';
+                warning.style.padding = '5px 10px';
+                warning.style.marginBottom = '15px';
+                warning.style.fontWeight = 'bold';
+                warning.style.fontSize = '0.8rem';
+                warning.innerText = t['offline_warning'];
+                content.appendChild(warning);
+            }
+
+            let filteredSignals = signals;
+            if (activeAiTab !== '全部') {
+                filteredSignals = signals.filter(s => s.category === activeAiTab);
+            }
+
+            if (filteredSignals && filteredSignals.length > 0) {
+                filteredSignals.forEach(s => {
+                    const isOwned = state.holdings.some(h => h.symbol === s.symbol);
+                    const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
+                    
+                    const div = document.createElement('div');
+                    div.style.marginBottom = '15px';
+                    div.innerHTML = `
+                        <div style="color: #FFF; font-weight: bold;">> ${s.symbol ? '[' + s.symbol + '] ' : ''}${s.name || ''} ${ownedTag}</div>
+                        <div style="padding-left: 15px; margin-top: 5px;">
+                            <span style="background:#0F0; color:#000; padding:0 3px; font-weight:bold;">${s.type}</span> 
+                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 3px; margin-left:5px;">' + s.category + '</span>' : ''}
+                        </div>
+                        <div style="padding-left: 15px; opacity:0.9; margin-top: 5px; line-height: 1.5; color: #FFF;">
+                            ${s.analysis.replace(/\n/g, '<br>')}
+                        </div>
+                    `;
+                    content.appendChild(div);
+                });
+            } else {
+                content.innerText = t['no_signals'];
+            }
+        }
+
+        // --- UI Actions ---
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            applyTheme();
+            saveState();
+        }
+
+        function applyTheme() {
+            document.body.setAttribute('data-theme', state.theme);
+        }
+
+        function showAddModal() {
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+        }
+
+        function hideModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById('overlay').classList.add('hidden');
+        }
+
+        function hideAllModals() {
+            hideModal('add-modal');
+            hideModal('import-modal');
+        }
+
+        function addStock() {
+            const symbol = document.getElementById('add-symbol').value.trim();
+            const price = parseFloat(document.getElementById('add-price').value);
+            const shares = parseInt(document.getElementById('add-shares').value);
+
+            if (symbol && price && shares) {
+                state.holdings.push({ symbol, buyPrice: price, shares });
+                saveState();
+                hideModal('add-modal');
+                refreshAll();
+            }
+        }
+
+        function removeHolding(index) {
+            if (confirm('CONFIRM_DELETE_ASSET?')) {
+                state.holdings.splice(index, 1);
+                saveState();
+                renderHoldings();
+                updateTotalPL();
+            }
+        }
+
+        function toggleAutoRefresh() {
+            state.autoRefresh = !state.autoRefresh;
+            document.getElementById('auto-refresh-label').innerText = `AUTO_60S: ${state.autoRefresh ? 'ON' : 'OFF'}`;
+            if (state.autoRefresh) {
+                state.refreshInterval = setInterval(refreshAll, 60000);
+            } else {
+                clearInterval(state.refreshInterval);
+            }
+        }
+
+        function exportData() {
+            const data = JSON.stringify({ holdings: state.holdings, watchlist: state.watchlist, theme: state.theme, lang: state.lang });
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `stokemanager_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+        }
+
+        function showImport() {
+            document.getElementById('import-modal').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+        }
+
+        function doImport() {
+            try {
+                const json = document.getElementById('import-json').value;
+                const parsed = JSON.parse(json);
+                state.holdings = parsed.holdings || [];
+                state.watchlist = parsed.watchlist || [];
+                saveState();
+                hideModal('import-modal');
+                refreshAll();
+            } catch (e) {
+                alert('INVALID_JSON_FORMAT');
+            }
+        }
+
+        // --- Init ---
+        function initApp() {
+            loadState();
+            refreshAll();
+            loadSignals();
+        }
+
+        window.onload = initAuth;
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

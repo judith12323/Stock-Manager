@@ -1,0 +1,21 @@
+{
+  "name": "StokeManager",
+  "short_name": "StokeMgr",
+  "description": "Neo-Brutalism Stock Monitor & AI Analysis",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#F4F4F2",
+  "theme_color": "#F4F4F2",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/0D0D0D/FFFFFF?text=SM",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/0D0D0D/FFFFFF?text=SM",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
