@@ -314,6 +314,7 @@
                 <div style="font-size: 0.7rem; margin-bottom: 15px;">
                     <span id="auto-refresh-label">AUTO_60S: OFF</span>
                     <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.6rem;" id="btn-toggle">TOGGLE</button>
+                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.6rem;" id="btn-add-watch">[+ 新增觀察]</button>
                     <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.6rem;" id="btn-sync">SYNC_NOW</button>
                 </div>
             </div>
@@ -422,7 +423,8 @@
                 'tab_cat2': '重電傳產',
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
-                'owned': '已持有'
+                'owned': '已持有',
+                'add_watch': '[+ 新增觀察]'
             },
             'en': {
                 'my_holdings': 'MY_HOLDINGS',
@@ -459,7 +461,8 @@
                 'tab_cat2': 'HEAVY_ELEC_SHIP',
                 'tab_cat3': 'HOT_ETF',
                 'tab_cat4': 'SEMI_EQUIP',
-                'owned': 'OWNED'
+                'owned': 'OWNED',
+                'add_watch': '[+ ADD_WATCH]'
             }
         };
 
@@ -568,12 +571,13 @@
             if (saved) {
                 const parsed = JSON.parse(saved);
                 state.holdings = parsed.holdings || [];
-                state.watchlist = parsed.watchlist || [];
+                state.watchlist = parsed.watchlist && parsed.watchlist.length > 0 ? parsed.watchlist : ['2330', '0050', '00878'];
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
                 applyTheme();
                 renderLanguage();
             } else {
+                state.watchlist = ['2330', '0050', '00878'];
                 renderLanguage();
             }
         }
@@ -728,7 +732,61 @@
         }
 
         function renderWatchlist() {
-            // Implementation for watchlist grid
+            const container = document.getElementById('watchlist-grid');
+            container.innerHTML = '';
+            const t = dict[state.lang];
+            
+            if (!state.watchlist || state.watchlist.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 20px; font-size: 0.8rem; border: 1px dashed var(--main-color);">WATCHLIST_EMPTY</div>`;
+                return;
+            }
+
+            state.watchlist.forEach((sym) => {
+                const price = state.prices[sym] || null;
+                const isLoaded = price !== null && price.current !== undefined;
+                
+                const currentPrice = isLoaded ? price.current : 0;
+                const prevClose = isLoaded ? price.prevClose : 0;
+                
+                const dayDiff = isLoaded ? currentPrice - prevClose : 0;
+                const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
+                
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : (t['loading'] || '...');
+                const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
+
+                const card = document.createElement('div');
+                card.className = `card`;
+                card.style.marginBottom = '10px';
+                card.style.padding = '10px 15px';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:bold; font-size:1.1rem;">${sym}</span>
+                        <div style="text-align:right;">
+                            <span class="value" style="margin-right:10px;">${displayPrice}</span>
+                            <span class="label ${dayDiff >= 0 ? 'up' : 'down'}" style="margin-right:10px;">${displayDayDiff}</span>
+                            <button onclick="removeWatchlist('${sym}')" style="background:none; border:none; cursor:pointer; font-weight:bold; color:var(--main-color);">[X]</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showAddWatchlist() {
+            const sym = prompt(dict[state.lang]['add_watch'] + " " + dict[state.lang]['ph_symbol']);
+            if (sym && sym.trim()) {
+                if (!state.watchlist.includes(sym.trim())) {
+                    state.watchlist.push(sym.trim());
+                    saveState();
+                    refreshAll();
+                }
+            }
+        }
+
+        function removeWatchlist(sym) {
+            state.watchlist = state.watchlist.filter(s => s !== sym);
+            saveState();
+            renderWatchlist();
         }
 
         function updateTotalPL() {
@@ -933,10 +991,24 @@
         }
 
         // --- Init ---
-        function initApp() {
+        async function initApp() {
             loadState();
+            await loadSignals();
+            
+            const symbols = [...new Set([...state.holdings.map(h => h.symbol), ...state.watchlist])];
+            for (const sym of symbols) {
+                if (window.cachedQuotes && window.cachedQuotes[sym]) {
+                    state.prices[sym] = {
+                        current: window.cachedQuotes[sym].current,
+                        prevClose: window.cachedQuotes[sym].prevClose
+                    };
+                }
+            }
+            renderHoldings();
+            renderWatchlist();
+            updateTotalPL();
+
             refreshAll();
-            loadSignals();
         }
 
         window.onload = initAuth;

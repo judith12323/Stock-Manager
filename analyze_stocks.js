@@ -133,17 +133,28 @@ function calculateIndicators(history) {
 
     const price = closes[len - 1];
 
-    // --- Strict Conditions ---
-    // 1. 站穩 20 日月線且月線上揚
-    const cond1 = price > sma20 && sma20 > prevSma20;
-    // 2. 5 日線大於 10 日線
-    const cond2 = sma5 > sma10;
-    // 3. 當日成交量放大至 5 日均量的 1.2 倍以上（帶量突破）
-    const cond3 = lastVol > (1.2 * prev5VolAvg);
-    // 4. 14 日 RSI 介於 52～78 之間（避開過熱追高）
-    const cond4 = rsi >= 52 && rsi <= 78;
+    // --- Scoring System ---
+    let score = 0;
+    let reason = [];
+    if (price > sma20) {
+        score += 35;
+        reason.push('站穩月線');
+    }
+    if (sma5 > sma10 || price > sma5) {
+        score += 25;
+        reason.push('短均強勢');
+    }
+    if (lastVol > (0.85 * prev5VolAvg)) {
+        score += 20;
+        reason.push('量能健康');
+    }
+    if (rsi >= 45 && rsi <= 80) {
+        score += 20;
+        reason.push('RSI適中');
+    }
 
-    const isBullish = cond1 && cond2 && cond3 && cond4;
+    const isBullish = score >= 60;
+    let typeDesc = score >= 80 ? '趨勢多頭' : '回測支撐觀察';
 
     return {
         price,
@@ -152,6 +163,8 @@ function calculateIndicators(history) {
         sma20,
         rsi,
         volMultiplier: lastVol / prev5VolAvg,
+        score,
+        typeDesc,
         isBullish
     };
 }
@@ -167,7 +180,7 @@ async function getAIAnalysis(symbol, indicators) {
     const prompt = {
         contents: [{
             parts: [{
-                text: `你是一位專業的台股操盤手。請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，滿足強勢多頭條件(站上且月線上揚、5MA>10MA、帶量突破、RSI ${indicators.rsi.toFixed(1)} 穩健)。請嚴格根據這些技術面數據，給出具體的交易計畫，必須包含以下三點（請用純文字，不要用Markdown符號，直接條列）：1. 進場觀察區間：(給出具體價格區間) 2. 停損防守價：(給出具體跌破撤退價格) 3. 短線動能理由：(20字內簡述)。`
+                text: `你是一位專業的台股操盤手。請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，綜合評分 ${indicators.score} 分(${indicators.typeDesc})。請嚴格根據這些技術面數據，給出具體的交易計畫，必須包含以下三點（請用純文字，不要用Markdown符號，直接條列）：1. 進場觀察區間：(給出具體價格區間) 2. 停損防守價：(給出具體跌破撤退價格) 3. 短線動能理由：(20字內簡述)。`
             }]
         }]
     };
@@ -243,10 +256,10 @@ async function run() {
     const catKeys = Object.keys(WATCH_CATEGORIES);
     
     for (const cat of catKeys) {
-        // Filter and sort by RSI descending
+        // Filter and sort by score descending
         const catSignals = allSignals
             .filter(s => symbolToCategory[s.sym] === cat)
-            .sort((a, b) => b.indicators.rsi - a.indicators.rsi)
+            .sort((a, b) => b.indicators.score - a.indicators.score)
             .slice(0, 3); // Top 3
             
         if (catSignals.length === 0) {
@@ -255,18 +268,18 @@ async function run() {
                 symbol: '',
                 name: '',
                 type: '無符合標的',
-                analysis: '今日無符合強勢條件標的，建議觀望',
+                analysis: '該分類所有標的均低於 60 分（跌破月線等），建議觀望',
                 timestamp: new Date().toISOString()
             });
         } else {
             for (const s of catSignals) {
-                console.log(`[!] Bullish setup found for ${s.sym}! Fetching AI analysis...`);
+                console.log(`[!] Setup found for ${s.sym}! Score: ${s.indicators.score}. Fetching AI analysis...`);
                 const analysis = await getAIAnalysis(s.sym, s.indicators);
                 finalSignals.push({
                     category: cat,
                     symbol: s.sym,
                     name: s.sym, 
-                    type: '實戰多頭',
+                    type: s.indicators.typeDesc,
                     analysis: analysis,
                     timestamp: new Date().toISOString()
                 });
@@ -288,6 +301,7 @@ async function run() {
 
     fs.writeFileSync(SIGNALS_FILE, JSON.stringify(output, null, 2));
     console.log(`--- ANALYSIS COMPLETE. ${finalSignals.length} SIGNALS FOUND. SAVED TO ${SIGNALS_FILE} ---`);
+    process.exit(0);
 }
 
 run();
