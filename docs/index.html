@@ -855,12 +855,12 @@
                 const isLocalFile = window.location.protocol === 'file:' || e.message.includes('Fetch') || e.message.includes('fetch');
                 if (isLocalFile) {
                     const mockData = {
-                        timestamp: new Date().toLocaleString(),
-                        signals: [
-                            { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: '1. 建議觀察價位: 910-920 附近\n2. 跌破停損點: 890 (跌破月線)\n3. 入選技術面理由: 月線上揚且帶量突破，AI伺服器需求強勁。' },
-                            { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: '1. 建議觀察價位: 175-180 附近\n2. 跌破停損點: 170\n3. 入選技術面理由: 均線黃金交叉，外資連買，具補漲行情。' }
-                        ],
-                        quotes: {}
+                    timestamp: new Date().toLocaleString(),
+                    signals: [
+                        { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: { reason: '月線上揚且帶量突破，技術面維持強勢', entry_zone: '910-920 附近', stop_loss: '890', risk_warning: '乖離率偏大，切忌追高' } },
+                        { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: { reason: '均線黃金交叉，具備量能支撐', entry_zone: '175-180 附近', stop_loss: '170', risk_warning: '量能尚未放大，須防假突破' } }
+                    ],
+                    quotes: {}
                     };
                     document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
@@ -916,8 +916,11 @@
                             <span style="background:#0F0; color:#000; padding:0 3px; font-weight:bold;">${s.type}</span> 
                             ${s.category ? '<span style="background:#444; color:#FFF; padding:0 3px; margin-left:5px;">' + s.category + '</span>' : ''}
                         </div>
-                        <div style="padding-left: 15px; opacity:0.9; margin-top: 5px; line-height: 1.5; color: #FFF;">
-                            ${s.analysis.replace(/\n/g, '<br>')}
+                        <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
+                            <div style="margin-bottom: 3px;"><span style="color:#AAA;">建議觀察價位:</span> ${s.analysis.entry_zone || (typeof s.analysis === 'string' ? s.analysis : '')}</div>
+                            <div style="margin-bottom: 3px;"><span style="color:#AAA;">跌破停損點:</span> ${s.analysis.stop_loss || ''}</div>
+                            <div style="margin-bottom: 5px;"><span style="color:#AAA;">入選技術面理由:</span> ${s.analysis.reason || ''}</div>
+                            ${s.analysis.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ 風險警示：${s.analysis.risk_warning}</div>` : ''}
                         </div>
                     `;
                     content.appendChild(div);

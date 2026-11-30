@@ -174,18 +174,38 @@ function calculateIndicators(history) {
  */
 async function getAIAnalysis(symbol, indicators) {
     if (!GEMINI_API_KEY) {
-        return `建議觀察價位: ${indicators.price.toFixed(2)} 附近 | 跌破停損點: ${indicators.sma20.toFixed(2)} | 入選技術面理由: 均線多頭且帶量突破`;
+        return {
+            reason: "均線多頭且帶量突破",
+            entry_zone: `${indicators.price.toFixed(2)} 附近`,
+            stop_loss: `${indicators.sma20.toFixed(2)}`,
+            risk_warning: "預設警語：請注意追高風險"
+        };
     }
 
     const prompt = {
         contents: [{
             parts: [{
-                text: `你是一位專業的台股操盤手。請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，綜合評分 ${indicators.score} 分(${indicators.typeDesc})。請嚴格根據這些技術面數據，給出具體的交易計畫，必須包含以下三點（請用純文字，不要用Markdown符號，直接條列）：1. 建議觀察價位：(給出具體價格區間) 2. 跌破停損點：(給出具體跌破撤退價格) 3. 入選技術面理由：(20字內簡述)。`
+                text: `你是一位在台股管理資金的冷血量化交易風控官。你的首要任務是保住本金、降低最大回撤（Max Drawdown），絕不為了湊數而硬推股票。寧可空手觀望，也絕不推薦籌碼凌亂、量能萎縮或跌破關鍵支撐的標的。
+
+請分析 ${symbol}：目前價格 ${indicators.price.toFixed(2)}，綜合評分 ${indicators.score} 分(${indicators.typeDesc})。請嚴格根據這些技術面數據，以客觀、冷靜的繁體中文，給出具體的交易計畫。必須回傳純 JSON 格式（不要加上 \`\`\`json 等 Markdown 標記，直接輸出 JSON 物件）：
+{
+  "reason": "直接點出均線多頭排列與量能支撐依據，禁止使用情緒化或過度樂觀的煽動字眼。",
+  "entry_zone": "給予貼近 5 日線或 10 日線的合理回測觀察區間，禁止建議追高。",
+  "stop_loss": "給出明確的防守價格（例如跌破 20 日月線或近期關鍵支撐即嚴格停損）。",
+  "risk_warning": "一句話點出該檔目前最大的潛在風險（例如「乖離率偏大，切忌追高」或「量能尚未放大，須防假突破」）。"
+}`
             }]
         }]
     };
 
     return new Promise((resolve) => {
+        const defaultFallback = {
+            reason: "分析結果解析失敗",
+            entry_zone: "N/A",
+            stop_loss: "N/A",
+            risk_warning: "N/A"
+        };
+
         const options = {
             hostname: 'generativelanguage.googleapis.com',
             path: `/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
@@ -200,16 +220,23 @@ async function getAIAnalysis(symbol, indicators) {
                 try {
                     const json = JSON.parse(data);
                     if (json.candidates && json.candidates[0]) {
-                        resolve(json.candidates[0].content.parts[0].text.trim());
+                        const text = json.candidates[0].content.parts[0].text.trim();
+                        const cleanText = text.replace(/```json/g, '').replace(/```/g, '').trim();
+                        try {
+                            const parsed = JSON.parse(cleanText);
+                            resolve(parsed);
+                        } catch(e) {
+                            resolve(defaultFallback);
+                        }
                     } else {
-                        resolve('分析結果解析失敗。');
+                        resolve(defaultFallback);
                     }
                 } catch (e) {
-                    resolve('分析獲取失敗。');
+                    resolve(defaultFallback);
                 }
             });
         });
-        req.on('error', () => resolve('API 連線失敗。'));
+        req.on('error', () => resolve(defaultFallback));
         req.write(JSON.stringify(prompt));
         req.end();
     });
