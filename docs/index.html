@@ -392,7 +392,7 @@
                 'my_holdings': '我的庫存',
                 'total_pl': '帳面總損益（未實現）',
                 'watchlist_radar': '觀察雷達',
-                'ai_signals': 'AI 動能訊號',
+                'ai_signals': 'AI 趨勢選股',
                 'system_status': '系統狀態：正常',
                 'last_update': '最後更新：',
                 'loading': '載入數據流中...',
@@ -424,7 +424,7 @@
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
                 'owned': '已持有',
-                'add_watch': '[+ 新增觀察]'
+                'add_watch': '[新增觀察]'
             },
             'en': {
                 'my_holdings': 'MY_HOLDINGS',
@@ -462,7 +462,7 @@
                 'tab_cat3': 'HOT_ETF',
                 'tab_cat4': 'SEMI_EQUIP',
                 'owned': 'OWNED',
-                'add_watch': '[+ ADD_WATCH]'
+                'add_watch': '[ADD_WATCH]'
             }
         };
 
@@ -487,6 +487,7 @@
             document.getElementById('btn-import').innerText = t['import'];
             document.getElementById('btn-toggle').innerText = t['toggle'];
             document.getElementById('btn-sync').innerText = t['sync'];
+            document.getElementById('btn-add-watch').innerText = t['add_watch'];
             
             document.getElementById('modal-add-title').innerText = t['add_asset'];
             document.getElementById('btn-add-confirm').innerText = t['confirm'];
@@ -584,44 +585,37 @@
 
         // --- Stock Price Logic ---
         async function fetchPrice(symbol) {
-            const urls = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`)}`,
-                `https://corsproxy.io/?${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TW?interval=1d&range=2d`)}`,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TWO?interval=1d&range=2d`)}`,
-                `https://corsproxy.io/?${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.TWO?interval=1d&range=2d`)}`
-            ];
-            
-            for (const url of urls) {
-                try {
-                    const res = await fetch(url);
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    if (!data.chart || !data.chart.result) continue;
-                    const result = data.chart.result[0];
-                    const meta = result.meta;
-                    if (!meta.regularMarketPrice) continue;
-                    return {
-                        current: meta.regularMarketPrice,
-                        prevClose: meta.chartPreviousClose,
-                        high: meta.regularMarketDayHigh,
-                        low: meta.regularMarketDayLow
-                    };
-                } catch (e) {
-                    console.warn(`Fetch failed for url: ${url}`);
-                }
-            }
-            
-            console.warn(`All proxies failed for ${symbol}, using signals.json fallback.`);
             const fallback = window.cachedQuotes && window.cachedQuotes[symbol];
-            if (fallback) {
-                return {
-                    current: fallback.current,
-                    prevClose: fallback.prevClose,
-                    simulated: true
-                };
+            let result = {
+                current: fallback ? fallback.current : null,
+                prevClose: fallback ? fallback.prevClose : null,
+                name: fallback ? fallback.name : symbol,
+                type: fallback ? fallback.type : 'tse',
+                confidence: fallback ? fallback.confidence : 'NONE'
+            };
+            
+            try {
+                const tseUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_${symbol}.tw|otc_${symbol}.tw&json=1`;
+                const res = await fetch(tseUrl);
+                if (res.ok) {
+                    const j = await res.json();
+                    if (j.msgArray && j.msgArray.length > 0) {
+                        const s = j.msgArray[0];
+                        let p = parseFloat(s.z);
+                        if (isNaN(p) || p === 0 || s.z === '-') p = parseFloat(s.y);
+                        if (!isNaN(p)) {
+                            result.current = p;
+                            result.confidence = '即時 MIS';
+                            result.name = s.n;
+                            result.type = s.ex === 'otc' ? 'otc' : 'tse';
+                        }
+                    }
+                }
+            } catch(e) {
+                // Ignore MIS errors
             }
             
-            return null;
+            return result;
         }
 
         async function fetchCurrentPriceForModal() {
@@ -672,11 +666,16 @@
             
             state.holdings.forEach((h, index) => {
                 const price = state.prices[h.symbol] || null;
-                const isLoaded = price !== null && price.current !== undefined;
+                const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 
                 const currentPrice = isLoaded ? price.current : 0;
                 const prevClose = isLoaded ? price.prevClose : 0;
                 
+                const stockName = price && price.name ? price.name : h.symbol;
+                const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
+                const confidence = isLoaded && price.confidence ? `<span style="font-size:0.65rem; color:#888; font-weight:normal; margin-left:5px;">(${price.confidence})</span>` : '';
+                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
                 const pl = diff * h.shares;
                 const plPercent = isLoaded ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
@@ -697,13 +696,17 @@
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                        <span style="font-weight:900; font-size:1.2rem;">${h.symbol}</span>
+                        <span style="font-weight:900; font-size:1.2rem;">
+                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${h.symbol} ${stockName}</a>
+                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
+                        </span>
                         <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer;">[X]</button>
                     </div>
                     <div class="stock-row">
                         <div>
                             <div class="label">${t['lbl_price']}</div>
-                            <div class="value">${displayPrice} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span></div>
+                            <div class="value">${displayPrice} ${confidence} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span></div>
+                            ${timeLabel}
                         </div>
                         <div>
                             <div class="label">${t['lbl_avg_cost']}</div>
@@ -743,8 +746,13 @@
 
             state.watchlist.forEach((sym) => {
                 const price = state.prices[sym] || null;
-                const isLoaded = price !== null && price.current !== undefined;
+                const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 
+                const stockName = price && price.name ? price.name : sym;
+                const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
+                const confidence = isLoaded && price.confidence ? `<div style="font-size:0.65rem; color:#888; font-weight:normal; margin-top:2px;">${price.confidence}</div>` : '';
+                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+
                 const currentPrice = isLoaded ? price.current : 0;
                 const prevClose = isLoaded ? price.prevClose : 0;
                 
@@ -760,10 +768,17 @@
                 card.style.padding = '10px 15px';
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:bold; font-size:1.1rem;">${sym}</span>
+                        <span style="font-weight:bold; font-size:1.1rem;">
+                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${stockName}</a>
+                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
+                        </span>
                         <div style="text-align:right;">
                             <span class="value" style="margin-right:10px;">${displayPrice}</span>
                             <span class="label ${dayDiff >= 0 ? 'up' : 'down'}" style="margin-right:10px;">${displayDayDiff}</span>
+                            ${confidence}
+                            ${timeLabel}
+                        </div>
+                        <div>
                             <button onclick="removeWatchlist('${sym}')" style="background:none; border:none; cursor:pointer; font-weight:bold; color:var(--main-color);">[X]</button>
                         </div>
                     </div>
@@ -833,6 +848,7 @@
                 document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
                 latestSignalsData = data.signals || [];
                 window.cachedQuotes = data.quotes || {};
+                window.cachedTimestamp = data.timestamp || null;
                 isSignalsMock = false;
                 renderSignalContent(latestSignalsData, false);
             } catch (e) {
@@ -841,14 +857,15 @@
                     const mockData = {
                         timestamp: new Date().toLocaleString(),
                         signals: [
-                            { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: '1. 進場觀察區間: 910-920 附近\n2. 停損防守價: 890 (跌破月線)\n3. 短線動能理由: 月線上揚且帶量突破，AI伺服器需求強勁。' },
-                            { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: '1. 進場觀察區間: 175-180 附近\n2. 停損防守價: 170\n3. 短線動能理由: 均線黃金交叉，外資連買，具補漲行情。' }
+                            { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: '1. 建議觀察價位: 910-920 附近\n2. 跌破停損點: 890 (跌破月線)\n3. 入選技術面理由: 月線上揚且帶量突破，AI伺服器需求強勁。' },
+                            { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: '1. 建議觀察價位: 175-180 附近\n2. 跌破停損點: 170\n3. 入選技術面理由: 均線黃金交叉，外資連買，具補漲行情。' }
                         ],
                         quotes: {}
                     };
                     document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
                     window.cachedQuotes = mockData.quotes || {};
+                    window.cachedTimestamp = mockData.timestamp || null;
                     isSignalsMock = true;
                     renderSignalContent(latestSignalsData, true);
                 } else {
@@ -884,10 +901,17 @@
                     const isOwned = state.holdings.some(h => h.symbol === s.symbol);
                     const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
                     
+                    const quoteInfo = window.cachedQuotes && window.cachedQuotes[s.symbol];
+                    const stockType = quoteInfo && quoteInfo.type === 'otc' ? 'TPEX' : 'TPE';
+
                     const div = document.createElement('div');
                     div.style.marginBottom = '15px';
                     div.innerHTML = `
-                        <div style="color: #FFF; font-weight: bold;">> ${s.symbol ? '[' + s.symbol + '] ' : ''}${s.name || ''} ${ownedTag}</div>
+                        <div style="color: #FFF; font-weight: bold;">> 
+                            <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${s.symbol ? '[' + s.symbol + '] ' : ''}${s.name || ''}</a>
+                            <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:#444; color:#FFF; padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid #FFF;">[Google財經 ↗]</a>
+                            ${ownedTag}
+                        </div>
                         <div style="padding-left: 15px; margin-top: 5px;">
                             <span style="background:#0F0; color:#000; padding:0 3px; font-weight:bold;">${s.type}</span> 
                             ${s.category ? '<span style="background:#444; color:#FFF; padding:0 3px; margin-left:5px;">' + s.category + '</span>' : ''}
