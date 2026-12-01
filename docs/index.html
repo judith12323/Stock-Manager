@@ -2044,6 +2044,9 @@
         const CLOUD_SYNC_URL = 'https://stockmanager-quote-proxy.judy-stockmanager.workers.dev/api/sync';
         let cloudSyncTimer = null;
         let isApplyingCloudData = false;
+        let cloudMutationVersion = 0;
+        let pushedMutationVersion = 0;
+        let inFlightCloudPush = null;
 
         function getSavedInviteCode() {
             return (localStorage.getItem('sm_invite_code') || '').trim();
@@ -2089,36 +2092,69 @@
         async function pushToCloud(inviteCodeOverride = null) {
             const code = String(inviteCodeOverride || getSavedInviteCode()).trim();
             if (!code) return false;
-            try {
-                const payload = {
-                    holdings: state.holdings,
-                    watchlist: state.watchlist,
-                    realizedLogs: state.realizedLogs,
-                    theme: state.theme,
-                    lang: state.lang,
-                    username: state.username || localStorage.getItem('sm_user') || ''
-                };
-                const res = await fetch(CLOUD_SYNC_URL, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Invite-Code': code
-                    },
-                    body: JSON.stringify(payload)
-                });
-                return res.ok;
-            } catch (err) {
-                console.warn('Cloud push skipped:', err.message);
-                return false;
+            const runPush = async () => {
+                const targetVersion = cloudMutationVersion;
+                try {
+                    const payload = {
+                        holdings: state.holdings,
+                        watchlist: state.watchlist,
+                        realizedLogs: state.realizedLogs,
+                        theme: state.theme,
+                        lang: state.lang,
+                        username: state.username || localStorage.getItem('sm_user') || ''
+                    };
+                    const res = await fetch(CLOUD_SYNC_URL, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Invite-Code': code
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        pushedMutationVersion = Math.max(pushedMutationVersion, targetVersion);
+                    }
+                    return res.ok;
+                } catch (err) {
+                    console.warn('Cloud push skipped:', err.message);
+                    return false;
+                }
+            };
+
+            if (inFlightCloudPush) {
+                try { await inFlightCloudPush; } catch (e) {}
             }
+            const p = runPush();
+            inFlightCloudPush = p;
+            const ok = await p;
+            if (inFlightCloudPush === p) inFlightCloudPush = null;
+            if (ok && cloudMutationVersion > pushedMutationVersion) {
+                return pushToCloud(code);
+            }
+            return ok;
         }
 
         function scheduleCloudPush() {
             if (isApplyingCloudData || !getSavedInviteCode()) return;
+            cloudMutationVersion++;
             clearTimeout(cloudSyncTimer);
             cloudSyncTimer = setTimeout(() => {
+                cloudSyncTimer = null;
                 pushToCloud();
-            }, 600);
+            }, 350);
+        }
+
+        async function flushPendingCloudPush() {
+            if (cloudSyncTimer) {
+                clearTimeout(cloudSyncTimer);
+                cloudSyncTimer = null;
+            }
+            if (inFlightCloudPush) {
+                try { await inFlightCloudPush; } catch (e) {}
+            }
+            if (cloudMutationVersion > pushedMutationVersion && getSavedInviteCode()) {
+                await pushToCloud();
+            }
         }
 
         function applyCloudDataToState(cloudData, keepLocalUsername = false) {
@@ -2163,8 +2199,18 @@
         async function pullCloudState() {
             const code = getSavedInviteCode();
             if (!code) return false;
+            await flushPendingCloudPush();
+            if (cloudMutationVersion > pushedMutationVersion) {
+                // Local changes failed to push (e.g. offline); never overwrite local edits with stale cloud data
+                return false;
+            }
+            const versionBeforePull = cloudMutationVersion;
             const res = await verifyAndPullCloud(code);
             if (!res.ok) return false;
+            if (cloudMutationVersion !== versionBeforePull) {
+                // User made a new local edit while pull was in flight; keep local edit and let push sync it
+                return false;
+            }
             if (res.data) {
                 applyCloudDataToState(res.data, Boolean(state.username));
                 return true;
@@ -3118,10 +3164,17 @@
         function showAddWatchlist() {
             const sym = prompt(dict[state.lang]['add_watch_prompt'] + " " + dict[state.lang]['ph_symbol']);
             if (sym && sym.trim()) {
-                if (!state.watchlist.includes(sym.trim())) {
-                    state.watchlist.push(sym.trim());
+                const cleanSym = sym.trim().toUpperCase();
+                if (!state.watchlist.includes(cleanSym)) {
+                    state.watchlist.push(cleanSym);
                     saveState();
-                    refreshAll();
+                    renderWatchlist();
+                    renderTagFilterMatches();
+                    renderDarkHorseSection();
+                    if (latestSignalsData.length > 0 || isSignalsMock) {
+                        renderSignalContent(latestSignalsData, isSignalsMock);
+                    }
+                    refreshAll(true);
                 }
             }
         }
@@ -3354,15 +3407,17 @@
         }
 
         function quickAddWatchlist(sym) {
-            if (!state.watchlist.includes(sym)) {
-                state.watchlist.push(sym);
+            const cleanSym = String(sym || '').trim().toUpperCase();
+            if (cleanSym && !state.watchlist.includes(cleanSym)) {
+                state.watchlist.push(cleanSym);
                 saveState();
-                refreshAll();
+                renderWatchlist();
                 renderTagFilterMatches();
                 renderDarkHorseSection();
                 if (latestSignalsData.length > 0 || isSignalsMock) {
                     renderSignalContent(latestSignalsData, isSignalsMock);
                 }
+                refreshAll(true);
             }
         }
 
@@ -3988,25 +4043,33 @@
             const sharesInput = document.getElementById('add-shares');
             const symbol = symInput.value.trim().toUpperCase();
             const price = parseFloat(priceInput.value);
-            const shares = parseInt(sharesInput.value);
+            const shares = parseInt(sharesInput.value, 10);
 
-            if (symbol && price > 0 && shares > 0) {
-                const existing = state.holdings.find(h => h.symbol.toUpperCase() === symbol);
-                if (existing) {
-                    const totalShares = existing.shares + shares;
-                    const weightedAvg = ((existing.buyPrice * existing.shares) + (price * shares)) / totalShares;
-                    existing.shares = totalShares;
-                    existing.buyPrice = Number(weightedAvg.toFixed(2));
-                } else {
-                    state.holdings.push({ symbol, buyPrice: Number(price.toFixed(2)), shares });
-                }
-                saveState();
-                symInput.value = '';
-                priceInput.value = '';
-                sharesInput.value = '';
-                hideModal('add-modal');
-                refreshAll();
+            if (!symbol) { symInput.focus(); return; }
+            if (!(price > 0)) { priceInput.focus(); return; }
+            if (!(shares > 0)) { sharesInput.focus(); return; }
+
+            const existing = state.holdings.find(h => h.symbol.toUpperCase() === symbol);
+            if (existing) {
+                const totalShares = existing.shares + shares;
+                const weightedAvg = ((existing.buyPrice * existing.shares) + (price * shares)) / totalShares;
+                existing.shares = totalShares;
+                existing.buyPrice = Number(weightedAvg.toFixed(2));
+            } else {
+                state.holdings.push({ symbol, buyPrice: Number(price.toFixed(2)), shares });
             }
+            saveState();
+            symInput.value = '';
+            priceInput.value = '';
+            sharesInput.value = '';
+            hideModal('add-modal');
+            renderHoldings();
+            updateTotalPL();
+            renderDarkHorseSection();
+            if (latestSignalsData.length > 0 || isSignalsMock) {
+                renderSignalContent(latestSignalsData, isSignalsMock);
+            }
+            refreshAll(true);
         }
 
         function removeHolding(index) {
@@ -4060,7 +4123,11 @@
                 }
                 saveState();
                 hideModal('import-modal');
-                refreshAll();
+                renderHoldings();
+                renderWatchlist();
+                renderRealizedSection();
+                updateTotalPL();
+                refreshAll(true);
             } catch (e) {
                 alert('INVALID JSON FORMAT');
             }
