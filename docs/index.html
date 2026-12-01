@@ -64,11 +64,76 @@
             z-index: 1000;
         }
 
+        [data-theme="dark"] header {
+            background: rgba(26, 26, 26, 0.72);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
         .logo {
             font-weight: 900;
             font-size: 1.2rem;
             text-transform: uppercase;
             letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--main-color);
+            background: rgba(165, 184, 196, 0.28);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid var(--main-color);
+            border-radius: 999px;
+            cursor: pointer;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: opacity 0.15s ease;
+        }
+
+        .user-badge:hover {
+            opacity: 0.8;
+        }
+
+        .gf-link {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--main-color);
+            color: var(--bg-color);
+            padding: 3px 8px;
+            text-decoration: none;
+            margin-left: 10px;
+            vertical-align: middle;
+            border: 1px solid var(--main-color);
+            border-radius: 7px;
+            transition: opacity 0.15s ease;
+        }
+
+        .gf-link:hover {
+            opacity: 0.82;
+        }
+
+        .ai-terminal .gf-link {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFF;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 7px;
         }
 
         .nav-btn {
@@ -273,7 +338,7 @@
             z-index: 1400;
         }
 
-        /* Plain-Text Rule Tags & Filter Bar (StockDigger style) */
+        /* Plain-Text Rule Tags & Filter Bar (Frosted Morandi Glass) */
         .tag-list {
             display: flex;
             flex-wrap: wrap;
@@ -284,34 +349,91 @@
         .tag-badge {
             display: inline-flex;
             align-items: center;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            padding: 2px 7px;
-            border: 1.5px solid #0D0D0D;
-            box-shadow: 1.5px 1.5px 0px #0D0D0D;
-            color: #0D0D0D;
-            background: #EAEAEA;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(120, 116, 110, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(13, 13, 13, 0.08);
+            backdrop-filter: blur(10px) saturate(115%);
+            -webkit-backdrop-filter: blur(10px) saturate(115%);
+            color: #3A3835;
+            background: rgba(210, 206, 198, 0.46);
             line-height: 1.3;
             letter-spacing: 0.2px;
         }
 
-        .tag-badge.tag-fund { background: #FFE066; }
-        .tag-badge.tag-insti { background: #72EFDD; }
-        .tag-badge.tag-tech { background: #B5F26E; }
-        .tag-badge.tag-eps { background: #FFB5A7; }
-        .tag-badge.tag-etf { background: #BDB2FF; }
+        .tag-badge.tag-fund {
+            background: rgba(208, 193, 165, 0.44);
+            border-color: rgba(164, 146, 118, 0.45);
+            color: #4A4134;
+        }
+        .tag-badge.tag-insti {
+            background: rgba(165, 184, 196, 0.42);
+            border-color: rgba(118, 142, 158, 0.45);
+            color: #2E3E4A;
+        }
+        .tag-badge.tag-tech {
+            background: rgba(173, 188, 174, 0.44);
+            border-color: rgba(122, 142, 124, 0.45);
+            color: #314033;
+        }
+        .tag-badge.tag-eps {
+            background: rgba(204, 176, 173, 0.44);
+            border-color: rgba(163, 128, 124, 0.45);
+            color: #4D3634;
+        }
+        .tag-badge.tag-etf {
+            background: rgba(184, 178, 196, 0.44);
+            border-color: rgba(138, 130, 156, 0.45);
+            color: #3C3747;
+        }
 
+        [data-theme="dark"] .tag-badge,
         .ai-terminal .tag-badge {
-            border-color: #FFF;
-            box-shadow: 1.5px 1.5px 0px rgba(255,255,255,0.4);
+            color: #EAE7E1;
+            background: rgba(185, 181, 173, 0.20);
+            border-color: rgba(220, 216, 208, 0.30);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.28);
+        }
+
+        [data-theme="dark"] .tag-badge.tag-fund,
+        .ai-terminal .tag-badge.tag-fund {
+            background: rgba(196, 178, 148, 0.24);
+            border-color: rgba(212, 196, 168, 0.38);
+            color: #EFE6D5;
+        }
+        [data-theme="dark"] .tag-badge.tag-insti,
+        .ai-terminal .tag-badge.tag-insti {
+            background: rgba(145, 170, 186, 0.24);
+            border-color: rgba(172, 195, 210, 0.38);
+            color: #DCE8F0;
+        }
+        [data-theme="dark"] .tag-badge.tag-tech,
+        .ai-terminal .tag-badge.tag-tech {
+            background: rgba(154, 175, 156, 0.24);
+            border-color: rgba(178, 198, 180, 0.38);
+            color: #E0ECE1;
+        }
+        [data-theme="dark"] .tag-badge.tag-eps,
+        .ai-terminal .tag-badge.tag-eps {
+            background: rgba(192, 158, 154, 0.24);
+            border-color: rgba(210, 180, 176, 0.38);
+            color: #F2E2E0;
+        }
+        [data-theme="dark"] .tag-badge.tag-etf,
+        .ai-terminal .tag-badge.tag-etf {
+            background: rgba(168, 160, 186, 0.24);
+            border-color: rgba(192, 186, 208, 0.38);
+            color: #E7E3F0;
         }
 
         .filter-panel {
             background: var(--accent-color);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 14px 15px;
+            margin-bottom: 16px;
         }
 
         .filter-header {
@@ -339,11 +461,12 @@
             background: var(--accent-color);
             color: var(--main-color);
             border: 1.5px solid var(--main-color);
+            border-radius: 999px;
             box-shadow: 2px 2px 0px var(--main-color);
-            padding: 4px 10px;
+            padding: 4px 12px;
             font-family: var(--font-mono);
             font-size: 0.75rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             transition: transform 0.08s;
         }
@@ -389,11 +512,82 @@
             background: rgba(255,255,255,0.06);
             border-left: 3px solid #0F0;
         }
+
+        /* Dedicated Low-Base High-ROE Watchlist Card (dark_horse_watchlist) */
+        .dark-horse-panel {
+            background: var(--accent-color);
+            border: 3px solid var(--main-color);
+            box-shadow: 6px 6px 0px var(--main-color);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .dark-horse-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px solid var(--main-color);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .dark-horse-badge {
+            background: var(--warning-color);
+            color: #0D0D0D;
+            border: 1.5px solid #0D0D0D;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 2px 8px;
+        }
+
+        .dark-horse-card {
+            background: var(--bg-color);
+            border: 2px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .dark-horse-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .buffett-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+            gap: 8px;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1.5px dashed var(--main-color);
+            background: var(--accent-color);
+        }
+
+        .buffett-cell .label {
+            font-size: 0.65rem;
+        }
+
+        .buffett-cell .value {
+            font-size: 0.9rem;
+        }
+
+        .dark-horse-empty {
+            padding: 16px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            border: 2px dashed var(--main-color);
+            background: var(--bg-color);
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">STOCKMANAGER [V1.0]</div>
+        <div class="header-left">
+            <div class="logo">STOCKMANAGER [V1.0]</div>
+            <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
+        </div>
         <div>
             <button class="nav-btn" onclick="toggleTheme()" id="btn-theme">B/W</button>
             <button class="nav-btn" onclick="toggleLang()" id="btn-lang">EN</button>
@@ -404,35 +598,38 @@
 
     <div id="lock-screen" class="hidden">
         <div class="lock-box">
-            <h3 id="lock-title">INITIALIZE_SECURITY</h3>
+            <h3 id="lock-title">INITIALIZE SECURITY</h3>
             <p style="margin-bottom: 15px; font-size: 0.8rem;" id="lock-desc">SET MASTER PASSWORD TO START</p>
-            <input type="password" id="pass-input" placeholder="ENTER_PASS_PHRASE">
-            <button class="nav-btn" style="width: 100%; padding: 10px;" onclick="handleAuth()">UNLOCK_SYSTEM</button>
+            <form id="auth-form" onsubmit="event.preventDefault(); handleAuth();">
+                <input type="text" id="user-input" placeholder="ENTER USERNAME" autocomplete="username">
+                <input type="password" id="pass-input" placeholder="ENTER PASS PHRASE" autocomplete="current-password">
+                <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">UNLOCK SYSTEM</button>
+            </form>
         </div>
     </div>
 
     <main>
         <!-- Holdings Section -->
         <section id="holdings-section">
-            <h2 id="title-holdings">MY_HOLDINGS</h2>
+            <h2 id="title-holdings">MY HOLDINGS</h2>
             <div id="holdings-list">
                 <!-- Stock Cards will be injected here -->
             </div>
             <div class="card" style="text-align: center; border-style: dashed;">
-                <div style="font-size: 0.8rem; margin-bottom: 10px;" id="title-total-pl">TOTAL_UNREALIZED_P/L</div>
+                <div style="font-size: 0.8rem; margin-bottom: 10px;" id="title-total-pl">TOTAL UNREALIZED P/L</div>
                 <div id="total-pl" style="font-size: 1.5rem; font-weight: 900;">$ 0.00</div>
             </div>
         </section>
 
         <!-- Watchlist Section -->
         <section id="watchlist-section">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                <h2 id="title-watchlist">WATCHLIST_RADAR</h2>
-                <div style="font-size: 0.7rem; margin-bottom: 15px;">
-                    <span id="auto-refresh-label">AUTO_60S: OFF</span>
-                    <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.6rem;" id="btn-toggle">TOGGLE</button>
-                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.6rem;" id="btn-add-watch">[+ 新增觀察]</button>
-                    <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.6rem;" id="btn-sync">SYNC_NOW</button>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;">
+                <h2 id="title-watchlist">WATCHLIST RADAR</h2>
+                <div style="font-size: 0.7rem; margin-bottom: 15px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                    <span id="auto-refresh-label">AUTO 60S: OFF</span>
+                    <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.65rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
+                    <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.65rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
+                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.85rem; line-height: 1; padding: 4px 10px; margin-left: 0;" id="btn-add-watch" title="新增觀察">+</button>
                 </div>
             </div>
             <div id="watchlist-grid">
@@ -440,38 +637,43 @@
             </div>
         </section>
 
-        <!-- Plain-Text Tag Filter Bar (above AI Signals) -->
-        <section id="tag-filter-section" style="margin-bottom: 20px;">
-            <div class="filter-panel">
+        <!-- AI Signals Section -->
+        <section id="ai-section">
+            <h2 id="title-ai">AI MOMENTUM SIGNALS</h2>
+            <!-- Plain-Text Rule Tag Filter Bar (top of AI Signals section) -->
+            <div class="filter-panel" id="tag-filter-section">
                 <div class="filter-header">
-                    <span class="filter-title" id="title-tag-filter">白話條件一鍵篩選（可複選）</span>
-                    <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">清除篩選</button>
+                    <span class="filter-title" id="title-tag-filter">白話條件一鍵篩選（點擊立即過濾）</span>
+                    <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">全部顯示</button>
                 </div>
                 <div id="tag-filter-bar" class="tag-filter-bar">
                     <!-- Clickable tag filter buttons injected here -->
                 </div>
                 <div id="tag-filter-matches" class="filter-matches-box hidden"></div>
             </div>
-        </section>
-
-        <!-- AI Signals Section -->
-        <section id="ai-section">
-            <h2 id="title-ai">AI_MOMENTUM_SIGNALS</h2>
             <div id="ai-tabs" style="margin-bottom: 15px; display: flex; gap: 5px; flex-wrap: wrap;">
                 <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color); margin-left: 0;">ALL</button>
-                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5" style="margin-left: 0;">LOW_BASE_WATCH</button>
-                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1" style="margin-left: 0;">TECH_AI</button>
-                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2" style="margin-left: 0;">HEAVY_ELEC_SHIP</button>
-                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3" style="margin-left: 0;">HOT_ETF</button>
-                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4" style="margin-left: 0;">SEMI_EQUIP</button>
+                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5" style="margin-left: 0;">LOW BASE ROE</button>
+                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1" style="margin-left: 0;">TECH AI</button>
+                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2" style="margin-left: 0;">HEAVY ELEC SHIP</button>
+                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3" style="margin-left: 0;">HOT ETF</button>
+                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4" style="margin-left: 0;">SEMI EQUIP</button>
+            </div>
+            <!-- Dedicated Low-Base High-ROE Watchlist Section Card -->
+            <div id="dark-horse-panel" class="dark-horse-panel">
+                <div class="dark-horse-header">
+                    <span style="font-weight: 900; font-size: 0.95rem;" id="title-dark-horse">低基期潛力股觀察</span>
+                    <span class="dark-horse-badge" id="dark-horse-rules-badge">ROE &gt; 12% · P/E &lt; 22 · 月線乖離 0~6% · 量比 1.1~2.0x</span>
+                </div>
+                <div id="dark-horse-content"></div>
             </div>
             <div id="ai-signals-container">
                 <div class="ai-terminal">
                     <div class="terminal-header">
-                        <span id="system-status">SYSTEM_STATUS: OK</span>
-                        <span id="signal-time">LAST_UPDATE: ---</span>
+                        <span id="system-status">SYSTEM STATUS: OK</span>
+                        <span id="signal-time">LAST UPDATE: ---</span>
                     </div>
-                    <div id="ai-content">LOADING_DATA_STREAM...</div>
+                    <div id="ai-content">LOADING DATA STREAM...</div>
                 </div>
             </div>
         </section>
@@ -481,10 +683,10 @@
 
     <!-- Modals -->
     <div id="add-modal" class="modal hidden">
-        <h3 style="margin-bottom: 15px;" id="modal-add-title">ADD_NEW_ASSET</h3>
+        <h3 style="margin-bottom: 15px;" id="modal-add-title">ADD NEW ASSET</h3>
         <input type="text" id="add-symbol" placeholder="SYMBOL (e.g. 2330)">
         <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-            <input type="number" id="add-price" placeholder="BUY_PRICE" style="flex: 2; margin-bottom: 0;">
+            <input type="number" id="add-price" placeholder="BUY PRICE" style="flex: 2; margin-bottom: 0;">
             <button class="nav-btn" style="flex: 1; padding: 0 5px;" onclick="fetchCurrentPriceForModal()" id="btn-fetch-price">FETCH</button>
         </div>
         <input type="number" id="add-shares" placeholder="SHARES">
@@ -495,7 +697,7 @@
     </div>
 
     <div id="import-modal" class="modal hidden">
-        <h3 style="margin-bottom: 15px;" id="modal-import-title">IMPORT_DATA</h3>
+        <h3 style="margin-bottom: 15px;" id="modal-import-title">IMPORT DATA</h3>
         <textarea id="import-json" style="width: 100%; height: 100px; margin-bottom: 10px; font-family: var(--font-mono); border: var(--border);"></textarea>
         <div style="display: flex; gap: 10px;">
             <button class="nav-btn" style="flex: 1;" onclick="doImport()" id="btn-import-confirm">LOAD</button>
@@ -514,10 +716,64 @@
             lastPrices: {},
             theme: 'light',
             password: '',
+            username: '',
             autoRefresh: false,
             refreshInterval: null,
             lang: 'zh'
         };
+
+        const TAG_EN_MAP = {
+            '長期現金分紅': '5Y Cash Dividends',
+            '外資最近常常買': 'Foreign Buying',
+            '投信近期布局': 'Trust Buying',
+            '高獲利護城河': 'High Profit Moat',
+            '短中期均線多頭': 'Bullish MA Alignment',
+            '低基期帶量轉強': 'Low-Base Vol Breakout',
+            '近一季由虧轉盈': 'Recent Turnaround',
+            '穩健配息標竿': 'Steady Dividend ETF',
+            '多頭趨勢中': 'Uptrend',
+            '殖利率逾 6%': 'Yield > 6%'
+        };
+
+        const CATEGORY_EN_MAP = {
+            '權值與AI': 'TECH AI',
+            '重電傳產': 'HEAVY ELEC SHIP',
+            '熱門ETF': 'HOT ETF',
+            '設備強勢': 'SEMI EQUIP',
+            '低基期潛力股觀察': 'LOW BASE ROE',
+            '潛力候選池': 'CANDIDATE POOL',
+            '系統通知': 'SYSTEM NOTICE'
+        };
+
+        const SIGNAL_TYPE_EN_MAP = {
+            '趨勢多頭': 'Bullish Trend',
+            '回測支撐觀察': 'Pullback Support Watch',
+            '無符合標的': 'No Qualifying Signals',
+            '低基期高ROE轉強': 'Low-Base High-ROE Breakout',
+            '實戰多頭': 'Active Bullish',
+            '建議觀望': 'Stay Neutral'
+        };
+
+        function translateTag(tag) {
+            if (state.lang === 'en') {
+                return TAG_EN_MAP[tag] || tag;
+            }
+            return tag;
+        }
+
+        function translateCategory(cat) {
+            if (state.lang === 'en') {
+                return CATEGORY_EN_MAP[cat] || cat;
+            }
+            return cat;
+        }
+
+        function translateSignalType(type) {
+            if (state.lang === 'en') {
+                return SIGNAL_TYPE_EN_MAP[type] || type;
+            }
+            return type;
+        }
 
         const dict = {
             'zh': {
@@ -557,60 +813,114 @@
                 'tab_cat4': '設備強勢',
                 'tab_cat5': '低基期潛力股觀察',
                 'tag_filter_title': '白話條件一鍵篩選（可複選）',
-                'clear_tags': '清除篩選',
-                'all_tags': '全部條件',
+                'clear_tags': '清除條件',
+                'all_tags': '全部顯示',
                 'no_tag_matches': '目前無同時符合所選白話條件之標的',
                 'matched_stocks_title': '符合條件之追蹤標的',
                 'add_to_watch': '+觀察',
                 'in_watch': '已觀察',
                 'owned': '已持有',
-                'add_watch': '[新增觀察]'
+                'add_watch': '+',
+                'add_watch_prompt': '新增觀察',
+                'gf_label': 'Google財經',
+                'updated_label': '更新',
+                'pending_sync': '待排程更新',
+                'watchlist_empty': '目前無觀察標的',
+                'dark_horse_rules': 'ROE > 12% · P/E < 22 · 月線乖離 0~6% · 量比 1.1~2.0x',
+                'dark_horse_empty': '今日無符合低基期與 ROE 門檻之潛力標的，建議空手觀望',
+                'lbl_pe': '本益比 P/E',
+                'lbl_pe_short': '本益比',
+                'lbl_gross_margin': '毛利率',
+                'lbl_fcf': '自由現金流',
+                'lbl_bias20': '月線乖離率',
+                'lbl_bias20_short': '月線乖離',
+                'lbl_vol_ratio': '5日量比',
+                'lbl_vol_short': '量比',
+                'lbl_foreign_5d': '外資5日',
+                'lbl_trust_recent': '投信近日',
+                'unit_lots': '張',
+                'unit_billion': ' 億',
+                'lbl_entry_zone': '建議觀察價位',
+                'lbl_stop_loss': '跌破停損點',
+                'lbl_dual_reason': '技術與 ROE 雙重依據',
+                'lbl_analysis_reason': '分析理由',
+                'lbl_risk_warning': '風險警示',
+                'confirm_delete': '確定要刪除此筆持股嗎？',
+                'edit_user_title': '點擊修改用戶名',
+                'edit_user_prompt': '請輸入顯示用戶名：'
             },
             'en': {
-                'my_holdings': 'MY_HOLDINGS',
-                'total_pl': 'TOTAL_UNREALIZED_P/L',
-                'watchlist_radar': 'WATCHLIST_RADAR',
-                'ai_signals': 'AI_MOMENTUM_SIGNALS',
-                'system_status': 'SYSTEM_STATUS: OK',
-                'last_update': 'LAST_UPDATE: ',
-                'loading': 'LOADING_DATA_STREAM...',
-                'no_signals': 'NO_SIGNALS_DETECTED_IN_STREAM',
+                'my_holdings': 'MY HOLDINGS',
+                'total_pl': 'TOTAL UNREALIZED P/L',
+                'watchlist_radar': 'WATCHLIST RADAR',
+                'ai_signals': 'AI MOMENTUM SIGNALS',
+                'system_status': 'SYSTEM STATUS: OK',
+                'last_update': 'LAST UPDATE: ',
+                'loading': 'LOADING DATA STREAM...',
+                'no_signals': 'NO SIGNALS DETECTED IN STREAM',
                 'offline_warning': '[INFO] Currently in local offline preview mode. Will sync cloud real-time signals automatically after deployment to GitHub Pages.',
                 'bw': 'B/W',
                 'export': 'EXPORT',
                 'import': 'IMPORT',
                 'lang_btn': '中文',
                 'toggle': 'TOGGLE',
-                'sync': 'SYNC_NOW',
-                'add_asset': 'ADD_NEW_ASSET',
-                'import_data': 'IMPORT_DATA',
+                'sync': 'SYNC NOW',
+                'add_asset': 'ADD NEW ASSET',
+                'import_data': 'IMPORT DATA',
                 'confirm': 'CONFIRM',
                 'cancel': 'CANCEL',
                 'load': 'LOAD',
                 'lbl_price': 'PRICE',
-                'lbl_avg_cost': 'AVG_COST',
+                'lbl_avg_cost': 'AVG COST',
                 'lbl_shares': 'SHARES',
-                'lbl_unrealized_pl': 'UNREALIZED_P/L',
-                'lbl_limit_down_buffer': 'LIMIT_DOWN_BUFFER',
+                'lbl_unrealized_pl': 'UNREALIZED P/L',
+                'lbl_limit_down_buffer': 'LIMIT DOWN BUFFER',
                 'ph_symbol': 'SYMBOL (e.g. 2330)',
-                'ph_price': 'BUY_PRICE',
+                'ph_price': 'BUY PRICE',
                 'ph_shares': 'SHARES',
                 'fetch_price': 'FETCH',
                 'tab_all': 'ALL',
-                'tab_cat1': 'TECH_AI',
-                'tab_cat2': 'HEAVY_ELEC_SHIP',
-                'tab_cat3': 'HOT_ETF',
-                'tab_cat4': 'SEMI_EQUIP',
-                'tab_cat5': 'LOW_BASE_ROE',
-                'tag_filter_title': 'PLAIN_TEXT_TAG_FILTERS',
+                'tab_cat1': 'TECH AI',
+                'tab_cat2': 'HEAVY ELEC SHIP',
+                'tab_cat3': 'HOT ETF',
+                'tab_cat4': 'SEMI EQUIP',
+                'tab_cat5': 'LOW BASE ROE',
+                'tag_filter_title': 'PLAIN TEXT TAG FILTERS',
                 'clear_tags': 'CLEAR',
-                'all_tags': 'ALL_TAGS',
-                'no_tag_matches': 'NO_STOCKS_MATCH_SELECTED_TAGS',
-                'matched_stocks_title': 'MATCHED_TRACKED_STOCKS',
+                'all_tags': 'ALL TAGS',
+                'no_tag_matches': 'NO STOCKS MATCH SELECTED TAGS',
+                'matched_stocks_title': 'MATCHED TRACKED STOCKS',
                 'add_to_watch': '+WATCH',
                 'in_watch': 'WATCHED',
                 'owned': 'OWNED',
-                'add_watch': '[ADD_WATCH]'
+                'add_watch': '+',
+                'add_watch_prompt': 'ADD WATCH',
+                'gf_label': 'Google Finance',
+                'updated_label': 'Updated',
+                'pending_sync': 'Pending Sync',
+                'watchlist_empty': 'WATCHLIST EMPTY',
+                'dark_horse_rules': 'ROE > 12% · P/E < 22 · MA20 Bias 0~6% · Vol Ratio 1.1~2.0x',
+                'dark_horse_empty': 'No qualifying low-base & high-ROE candidates today. Stay on the sidelines.',
+                'lbl_pe': 'P/E Ratio',
+                'lbl_pe_short': 'P/E',
+                'lbl_gross_margin': 'Gross Margin',
+                'lbl_fcf': 'Free Cash Flow',
+                'lbl_bias20': 'MA20 Bias',
+                'lbl_bias20_short': 'MA20 Bias',
+                'lbl_vol_ratio': '5D Vol Ratio',
+                'lbl_vol_short': 'Vol',
+                'lbl_foreign_5d': 'Foreign 5D',
+                'lbl_trust_recent': 'Trust Net',
+                'unit_lots': ' lots',
+                'unit_billion': 'B',
+                'lbl_entry_zone': 'Watch Zone',
+                'lbl_stop_loss': 'Stop Loss',
+                'lbl_dual_reason': 'Technical & ROE Basis',
+                'lbl_analysis_reason': 'Analysis',
+                'lbl_risk_warning': 'Risk Warning',
+                'confirm_delete': 'CONFIRM DELETE ASSET?',
+                'edit_user_title': 'Click to edit username',
+                'edit_user_prompt': 'Enter display username:'
             }
         };
 
@@ -635,7 +945,11 @@
             document.getElementById('btn-import').innerText = t['import'];
             document.getElementById('btn-toggle').innerText = t['toggle'];
             document.getElementById('btn-sync').innerText = t['sync'];
-            document.getElementById('btn-add-watch').innerText = t['add_watch'];
+            const addWatchBtn = document.getElementById('btn-add-watch');
+            addWatchBtn.innerText = t['add_watch'];
+            addWatchBtn.title = t['add_watch_prompt'];
+            const userBadge = document.getElementById('current-user-badge');
+            if (userBadge) userBadge.title = t['edit_user_title'];
             
             document.getElementById('modal-add-title').innerText = t['add_asset'];
             document.getElementById('btn-add-confirm').innerText = t['confirm'];
@@ -651,6 +965,8 @@
             document.getElementById('tab-cat3').innerText = t['tab_cat3'];
             document.getElementById('tab-cat4').innerText = t['tab_cat4'];
             document.getElementById('tab-cat5').innerText = t['tab_cat5'];
+            document.getElementById('title-dark-horse').innerText = t['tab_cat5'];
+            document.getElementById('dark-horse-rules-badge').innerText = t['dark_horse_rules'];
             document.getElementById('title-tag-filter').innerText = t['tag_filter_title'];
             document.getElementById('btn-clear-tags').innerText = t['clear_tags'];
             
@@ -664,47 +980,108 @@
                 document.getElementById('ai-content').innerText = t['loading'];
             }
 
-            renderHoldings(); // re-render holding labels
+            if (window.cachedTimestamp) {
+                document.getElementById('signal-time').innerText = t['last_update'] + window.cachedTimestamp;
+            }
+
+            renderHoldings();
+            renderWatchlist();
+            renderTagFilterBar();
+            renderTagFilterMatches();
+            renderDarkHorseSection();
+            if (latestSignalsData.length > 0 || isSignalsMock) {
+                renderSignalContent(latestSignalsData, isSignalsMock);
+            }
         }
 
         function toggleLang() {
             state.lang = state.lang === 'zh' ? 'en' : 'zh';
             renderLanguage();
             saveState();
-            // Re-render signals if loaded to translate static texts
-            loadSignals();
         }
 
         // --- Auth Logic ---
-        async function initAuth() {
-            const savedHash = localStorage.getItem('sm_pass');
-            if (!savedHash) {
-                document.getElementById('lock-screen').classList.remove('hidden');
-                document.getElementById('lock-title').innerText = 'INITIALIZE_SECURITY';
+        function renderUserBadge() {
+            const badge = document.getElementById('current-user-badge');
+            if (!badge) return;
+            const displayUser = state.username || localStorage.getItem('sm_user') || '';
+            if (displayUser) {
+                badge.innerText = `@${displayUser}`;
+                badge.title = dict[state.lang]['edit_user_title'];
+                badge.classList.remove('hidden');
             } else {
-                document.getElementById('lock-screen').classList.remove('hidden');
-                document.getElementById('lock-title').innerText = 'SYSTEM_LOCKED';
-                document.getElementById('lock-desc').innerText = 'VERIFY_IDENTITY_TO_PROCEED';
+                badge.classList.add('hidden');
             }
         }
 
+        function editUsername() {
+            const current = state.username || localStorage.getItem('sm_user') || '';
+            const next = prompt(dict[state.lang]['edit_user_prompt'], current);
+            if (next !== null && next.trim()) {
+                state.username = next.trim();
+                localStorage.setItem('sm_user', state.username);
+                renderUserBadge();
+            }
+        }
+
+        async function initAuth() {
+            const savedHash = localStorage.getItem('sm_pass');
+            const savedUser = localStorage.getItem('sm_user') || '';
+            const userInput = document.getElementById('user-input');
+            const passInput = document.getElementById('pass-input');
+
+            if (userInput) userInput.value = savedUser;
+
+            if (!savedHash) {
+                document.getElementById('lock-screen').classList.remove('hidden');
+                document.getElementById('lock-title').innerText = 'INITIALIZE SECURITY';
+                document.getElementById('lock-desc').innerText = 'SET USERNAME & MASTER PASSWORD TO START';
+            } else {
+                document.getElementById('lock-screen').classList.remove('hidden');
+                document.getElementById('lock-title').innerText = 'SYSTEM LOCKED';
+                document.getElementById('lock-desc').innerText = 'VERIFY IDENTITY TO PROCEED';
+            }
+
+            setTimeout(() => {
+                if (savedUser && passInput) passInput.focus();
+                else if (userInput) userInput.focus();
+            }, 30);
+        }
+
         async function handleAuth() {
-            const input = document.getElementById('pass-input').value;
-            if (!input) return;
+            const userInputEl = document.getElementById('user-input');
+            const passInputEl = document.getElementById('pass-input');
+            const enteredUser = userInputEl ? userInputEl.value.trim() : '';
+            const input = passInputEl ? passInputEl.value : '';
+
+            if (!input) {
+                if (passInputEl) passInputEl.focus();
+                return;
+            }
             const hash = await SHA256(input);
             const savedHash = localStorage.getItem('sm_pass');
 
             if (!savedHash) {
                 localStorage.setItem('sm_pass', hash);
                 state.password = hash;
+                state.username = enteredUser || localStorage.getItem('sm_user') || 'USER';
+                localStorage.setItem('sm_user', state.username);
+                renderUserBadge();
                 document.getElementById('lock-screen').classList.add('hidden');
                 initApp();
             } else if (hash === savedHash) {
                 state.password = hash;
+                state.username = enteredUser || localStorage.getItem('sm_user') || 'USER';
+                localStorage.setItem('sm_user', state.username);
+                renderUserBadge();
                 document.getElementById('lock-screen').classList.add('hidden');
                 initApp();
             } else {
-                alert('ACCESS_DENIED: INCORRECT_PHRASE');
+                alert('ACCESS DENIED: INCORRECT PHRASE');
+                if (passInputEl) {
+                    passInputEl.select();
+                    passInputEl.focus();
+                }
             }
         }
 
@@ -800,26 +1177,24 @@
 
         // --- Plain-Text Rule Tags Helpers ---
         const DEFAULT_TAG_ORDER = [
-            '低基期帶量轉強',
-            '高獲利護城河',
+            '長期現金分紅',
             '外資最近常常買',
             '投信近期布局',
+            '高獲利護城河',
             '短中期均線多頭',
-            '長期現金分紅',
-            '高殖利率',
+            '低基期帶量轉強',
             '近一季由虧轉盈',
-            'EPS 獲利成長',
             '穩健配息標竿',
-            '高息現金流',
-            '多頭趨勢中'
+            '多頭趨勢中',
+            '殖利率逾 6%'
         ];
 
         function getTagClass(tag) {
-            if (['長期現金分紅', '高獲利護城河', '高殖利率'].includes(tag)) return 'tag-fund';
+            if (['長期現金分紅', '高獲利護城河'].includes(tag)) return 'tag-fund';
             if (['外資最近常常買', '投信近期布局'].includes(tag)) return 'tag-insti';
             if (['短中期均線多頭', '低基期帶量轉強', '多頭趨勢中'].includes(tag)) return 'tag-tech';
-            if (['近一季由虧轉盈', 'EPS 獲利成長'].includes(tag)) return 'tag-eps';
-            if (['穩健配息標竿', '高息現金流'].includes(tag)) return 'tag-etf';
+            if (['近一季由虧轉盈'].includes(tag)) return 'tag-eps';
+            if (['穩健配息標竿', '殖利率逾 6%'].includes(tag)) return 'tag-etf';
             return '';
         }
 
@@ -831,7 +1206,7 @@
 
         function renderTagBadges(tags) {
             if (!tags || tags.length === 0) return '';
-            return `<div class="tag-list">${tags.map(tag => `<span class="tag-badge ${getTagClass(tag)}">${tag}</span>`).join('')}</div>`;
+            return `<div class="tag-list">${tags.map(tag => `<span class="tag-badge ${getTagClass(tag)}">${translateTag(tag)}</span>`).join('')}</div>`;
         }
 
         function renderHoldings() {
@@ -849,7 +1224,7 @@
                 const stockName = price && price.name ? price.name : h.symbol;
                 const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
                 const confidence = isLoaded && price.confidence ? `<span style="font-size:0.65rem; color:#888; font-weight:normal; margin-left:5px;">(${price.confidence})</span>` : '';
-                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
@@ -865,7 +1240,7 @@
                 }
                 const isWarning = isLoaded && (dayPercent <= -6);
                 
-                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '待排程更新';
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const card = document.createElement('div');
@@ -874,7 +1249,7 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <span style="font-weight:900; font-size:1.2rem;">
                             <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${h.symbol} ${stockName}</a>
-                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
+                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
                         </span>
                         <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer; color:var(--main-color); font-weight:bold;">[X]</button>
                     </div>
@@ -917,7 +1292,7 @@
             const t = dict[state.lang];
             
             if (!state.watchlist || state.watchlist.length === 0) {
-                container.innerHTML = `<div style="text-align:center; padding: 20px; font-size: 0.8rem; border: 1px dashed var(--main-color);">WATCHLIST_EMPTY</div>`;
+                container.innerHTML = `<div style="text-align:center; padding: 20px; font-size: 0.8rem; border: 1px dashed var(--main-color);">${t['watchlist_empty']}</div>`;
                 return;
             }
 
@@ -928,7 +1303,7 @@
                 const stockName = price && price.name ? price.name : sym;
                 const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
                 const confidence = isLoaded && price.confidence ? `<div style="font-size:0.65rem; color:#888; font-weight:normal; margin-top:2px;">${price.confidence}</div>` : '';
-                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(sym));
 
                 const currentPrice = isLoaded ? price.current : 0;
@@ -937,7 +1312,7 @@
                 const dayDiff = isLoaded ? currentPrice - prevClose : 0;
                 const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
                 
-                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '待排程更新';
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const card = document.createElement('div');
@@ -948,7 +1323,7 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-weight:bold; font-size:1.1rem;">
                             <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${stockName}</a>
-                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
+                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
                         </span>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <div style="text-align:right;">
@@ -967,7 +1342,7 @@
         }
 
         function showAddWatchlist() {
-            const sym = prompt(dict[state.lang]['add_watch'] + " " + dict[state.lang]['ph_symbol']);
+            const sym = prompt(dict[state.lang]['add_watch_prompt'] + " " + dict[state.lang]['ph_symbol']);
             if (sym && sym.trim()) {
                 if (!state.watchlist.includes(sym.trim())) {
                     state.watchlist.push(sym.trim());
@@ -999,6 +1374,7 @@
         let activeAiTab = '全部';
         let activeTagFilters = [];
         let latestSignalsData = [];
+        let latestDarkHorseData = [];
         let availableTagsData = [];
         let isSignalsMock = false;
 
@@ -1018,6 +1394,7 @@
                     el.style.color = 'var(--main-color)';
                 }
             });
+            renderDarkHorseSection();
             renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
@@ -1029,6 +1406,7 @@
             }
             renderTagFilterBar();
             renderTagFilterMatches();
+            renderDarkHorseSection();
             renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
@@ -1036,7 +1414,88 @@
             activeTagFilters = [];
             renderTagFilterBar();
             renderTagFilterMatches();
+            renderDarkHorseSection();
             renderSignalContent(latestSignalsData, isSignalsMock);
+        }
+
+        function renderDarkHorseSection() {
+            const panel = document.getElementById('dark-horse-panel');
+            const content = document.getElementById('dark-horse-content');
+            const aiContainer = document.getElementById('ai-signals-container');
+            if (!panel || !content) return;
+
+            const showPanel = (activeAiTab === '全部' || activeAiTab === '低基期潛力股觀察');
+            panel.classList.toggle('hidden', !showPanel);
+            if (aiContainer) {
+                aiContainer.classList.toggle('hidden', activeAiTab === '低基期潛力股觀察');
+            }
+            if (!showPanel) return;
+
+            const t = dict[state.lang];
+            let items = Array.isArray(latestDarkHorseData) ? latestDarkHorseData : [];
+
+            if (activeTagFilters.length > 0) {
+                items = items.filter(item => {
+                    const iTags = getSymbolTags(item.symbol, item.tags);
+                    return activeTagFilters.every(f => iTags.includes(f));
+                });
+            }
+
+            if (items.length === 0) {
+                const emptyText = (latestDarkHorseData && latestDarkHorseData.length > 0 && activeTagFilters.length > 0)
+                    ? t['no_tag_matches']
+                    : t['dark_horse_empty'];
+                content.innerHTML = `<div class="dark-horse-empty">🛡️ ${emptyText}</div>`;
+                return;
+            }
+
+            content.innerHTML = items.map(item => {
+                const quoteInfo = window.cachedQuotes && window.cachedQuotes[item.symbol];
+                const stockType = (item.marketType === 'otc' || (quoteInfo && quoteInfo.type === 'otc')) ? 'TPEX' : 'TPE';
+                const isOwned = state.holdings.some(h => h.symbol === item.symbol);
+                const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:1px 5px; font-size:0.7rem; font-weight:900; border:1px solid #000; margin-left:6px;">[${t['owned']}]</span>` : '';
+                const sTags = getSymbolTags(item.symbol, item.tags);
+                const b = item.buffett || {};
+                const m = item.metrics || (quoteInfo && quoteInfo.metrics) || {};
+                const roeVal = (b.roe ?? m.roe);
+                const peVal = (b.pe ?? m.pe);
+                const gmVal = (b.grossMargin ?? m.grossMargin);
+                const fcfVal = (b.fcfBillion ?? m.fcfBillion);
+                const biasVal = m.bias20;
+                const volVal = m.volMultiplier;
+                const priceDisplay = (item.current !== null && item.current !== undefined)
+                    ? Number(item.current).toFixed(2)
+                    : (quoteInfo && quoteInfo.current ? Number(quoteInfo.current).toFixed(2) : 'N/A');
+                const a = item.analysis || {};
+
+                return `
+                    <div class="dark-horse-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <div style="font-weight:900; font-size:1.1rem;">
+                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">[${item.symbol}] ${item.name || ''}</a>
+                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
+                                ${ownedTag}
+                            </div>
+                            <div style="font-weight:900; font-size:1.05rem;">${t['lbl_price']} ${priceDisplay}</div>
+                        </div>
+                        ${renderTagBadges(sTags)}
+                        <div class="buffett-grid">
+                            <div class="buffett-cell"><div class="label">ROE</div><div class="value">${roeVal !== null && roeVal !== undefined ? roeVal + '%' : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${peVal !== null && peVal !== undefined ? peVal + 'x' : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${t['lbl_gross_margin']}</div><div class="value">${gmVal !== null && gmVal !== undefined ? gmVal + '%' : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${t['lbl_fcf']}</div><div class="value">${fcfVal !== null && fcfVal !== undefined ? fcfVal + t['unit_billion'] : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${t['lbl_bias20']}</div><div class="value">${biasVal !== null && biasVal !== undefined ? biasVal + '%' : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${t['lbl_vol_ratio']}</div><div class="value">${volVal !== null && volVal !== undefined ? volVal + 'x' : 'N/A'}</div></div>
+                        </div>
+                        <div style="font-size:0.83rem; line-height:1.6;">
+                            ${a.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${a.entry_zone}</div>` : ''}
+                            ${a.stop_loss ? `<div><strong>${t['lbl_stop_loss']}：</strong>${a.stop_loss}</div>` : ''}
+                            ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${a.reason}</div>` : ''}
+                            ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function quickAddWatchlist(sym) {
@@ -1087,7 +1546,7 @@
                 const btn = document.createElement('button');
                 const isActive = activeTagFilters.includes(tag);
                 btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
-                btn.innerText = `${tag} (${count})`;
+                btn.innerText = `${translateTag(tag)} (${count})`;
                 btn.onclick = () => toggleTagFilter(tag);
                 bar.appendChild(btn);
             });
@@ -1115,16 +1574,17 @@
                 return;
             }
 
-            let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${activeTagFilters.map(f => `[${f}]`).join(' + ')}</div>`;
+            let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${activeTagFilters.map(f => `[${translateTag(f)}]`).join(' + ')}</div>`;
             entries.forEach(([sym, q]) => {
                 const stockType = q.type === 'otc' ? 'TPEX' : 'TPE';
                 const inWatch = state.watchlist.includes(sym);
                 const m = q.metrics || {};
                 const metricParts = [];
                 if (m.roe !== null && m.roe !== undefined) metricParts.push(`ROE ${m.roe}%`);
+                if (m.grossMargin !== null && m.grossMargin !== undefined) metricParts.push(`${t['lbl_gross_margin']} ${m.grossMargin}%`);
                 if (m.pe !== null && m.pe !== undefined) metricParts.push(`PE ${m.pe}`);
-                if (m.bias20 !== null && m.bias20 !== undefined) metricParts.push(`月線乖離 ${m.bias20}%`);
-                if (m.volMultiplier !== null && m.volMultiplier !== undefined) metricParts.push(`量比 ${m.volMultiplier}x`);
+                if (m.bias20 !== null && m.bias20 !== undefined) metricParts.push(`${t['lbl_bias20_short']} ${m.bias20}%`);
+                if (m.volMultiplier !== null && m.volMultiplier !== undefined) metricParts.push(`${t['lbl_vol_short']} ${m.volMultiplier}x`);
                 const metricLine = metricParts.length > 0 ? `<div style="font-size:0.7rem; color:#666; margin-top:3px;">${metricParts.join(' | ')}</div>` : '';
 
                 html += `
@@ -1132,7 +1592,7 @@
                         <div style="flex:1; min-width:200px;">
                             <div style="font-weight:900; font-size:0.9rem;">
                                 <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${q.name || sym}</a>
-                                <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${q.category || ''}]</span>
+                                <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
                             ${metricLine}
                             ${renderTagBadges(q.tags || [])}
@@ -1155,38 +1615,42 @@
                 const data = await res.json();
                 document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
                 latestSignalsData = data.signals || [];
+                latestDarkHorseData = Array.isArray(data.dark_horse_watchlist) ? data.dark_horse_watchlist : [];
                 availableTagsData = data.availableTags || [];
                 window.cachedQuotes = data.quotes || {};
                 window.cachedTimestamp = data.timestamp || null;
                 isSignalsMock = false;
                 renderTagFilterBar();
                 renderTagFilterMatches();
+                renderDarkHorseSection();
                 renderSignalContent(latestSignalsData, false);
             } catch (e) {
                 const isLocalFile = window.location.protocol === 'file:' || e.message.includes('Fetch') || e.message.includes('fetch');
                 if (isLocalFile) {
                     const mockData = {
                     timestamp: new Date().toLocaleString(),
+                    dark_horse_watchlist: [],
                     signals: [
-                        { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 }, analysis: { reason: '月線上揚且帶量突破，技術面維持強勢', entry_zone: '910-920 附近', stop_loss: '890', risk_warning: '乖離率偏大，切忌追高' } },
-                        { category: '低基期潛力股觀察', symbol: '3231', name: '緯創', type: '低基期高ROE轉強', tags: ['長期現金分紅', '高獲利護城河', '低基期帶量轉強'], metrics: { roe: 19.2, pe: 11.2, bias20: 2.2, volMultiplier: 1.42 }, analysis: { reason: 'ROE 19.2%、本益比 11.2 倍，收盤站上月線且帶量溫和轉強', entry_zone: '163-166 附近', stop_loss: '160', risk_warning: '若量縮跌破月線則視為轉強失敗' } }
+                        { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, grossMargin: 66.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 }, analysis: { reason: '月線上揚且帶量突破，技術面維持強勢', entry_zone: '910-920 附近', stop_loss: '890', risk_warning: '乖離率偏大，切忌追高' } }
                     ],
                     quotes: {
-                        '2330': { current: 1050, prevClose: 1040, name: '台積電', category: '權值與AI', type: 'tse', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 } },
+                        '2330': { current: 1050, prevClose: 1040, name: '台積電', category: '權值與AI', type: 'tse', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, grossMargin: 66.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 } },
                         '0050': { current: 96.9, prevClose: 96.1, name: '元大台灣50', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '多頭趨勢中'], metrics: { bias20: 1.7, volMultiplier: 1.15 } },
-                        '00878': { current: 22.5, prevClose: 22.4, name: '國泰永續高股息', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '高息現金流'], metrics: { bias20: 0.9, volMultiplier: 1.05 } }
+                        '00878': { current: 22.5, prevClose: 22.4, name: '國泰永續高股息', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '殖利率逾 6%'], metrics: { bias20: 0.9, volMultiplier: 1.05 } }
                     }
                     };
                     document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
+                    latestDarkHorseData = mockData.dark_horse_watchlist || [];
                     window.cachedQuotes = mockData.quotes || {};
                     window.cachedTimestamp = mockData.timestamp || null;
                     isSignalsMock = true;
                     renderTagFilterBar();
                     renderTagFilterMatches();
+                    renderDarkHorseSection();
                     renderSignalContent(latestSignalsData, true);
                 } else {
-                    document.getElementById('ai-content').innerText = 'ERROR_LOADING_SIGNALS_DATA';
+                    document.getElementById('ai-content').innerText = 'ERROR LOADING SIGNALS DATA';
                 }
             }
         }
@@ -1236,11 +1700,12 @@
                     if (hasSymbol && m) {
                         const mItems = [];
                         if (m.roe !== null && m.roe !== undefined) mItems.push(`ROE: ${m.roe}%`);
-                        if (m.pe !== null && m.pe !== undefined) mItems.push(`本益比: ${m.pe}x`);
-                        if (m.bias20 !== null && m.bias20 !== undefined) mItems.push(`月線乖離: ${m.bias20}%`);
-                        if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`量比: ${m.volMultiplier}x`);
-                        if (m.foreignNet5d !== null && m.foreignNet5d !== undefined) mItems.push(`外資5日: ${m.foreignNet5d >= 0 ? '+' : ''}${m.foreignNet5d}張`);
-                        if (m.trustNet5d !== null && m.trustNet5d !== undefined) mItems.push(`投信5日: ${m.trustNet5d >= 0 ? '+' : ''}${m.trustNet5d}張`);
+                        if (m.grossMargin !== null && m.grossMargin !== undefined) mItems.push(`${t['lbl_gross_margin']}: ${m.grossMargin}%`);
+                        if (m.pe !== null && m.pe !== undefined) mItems.push(`${t['lbl_pe_short']}: ${m.pe}x`);
+                        if (m.bias20 !== null && m.bias20 !== undefined) mItems.push(`${t['lbl_bias20_short']}: ${m.bias20}%`);
+                        if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`${t['lbl_vol_short']}: ${m.volMultiplier}x`);
+                        if (m.foreignNet5d !== null && m.foreignNet5d !== undefined) mItems.push(`${t['lbl_foreign_5d']}: ${m.foreignNet5d >= 0 ? '+' : ''}${m.foreignNet5d}${t['unit_lots']}`);
+                        if (m.trustLatestNet !== null && m.trustLatestNet !== undefined) mItems.push(`${t['lbl_trust_recent']}: ${m.trustLatestNet >= 0 ? '+' : ''}${m.trustLatestNet}${t['unit_lots']}`);
                         if (mItems.length > 0) {
                             metricsHtml = `<div style="padding-left: 15px;"><div class="metrics-strip">${mItems.map(x => `<span>${x}</span>`).join('')}</div></div>`;
                         }
@@ -1252,9 +1717,9 @@
 
                     const titleHtml = hasSymbol
                         ? `<a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">[${s.symbol}] ${s.name || ''}</a>
-                           <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:#444; color:#FFF; padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid #FFF;">[Google財經 ↗]</a>
+                           <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
                            ${ownedTag}`
-                        : `<span>[${s.category || '系統通知'}] ${s.type || '建議觀望'}</span>`;
+                        : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
                     const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
 
@@ -1265,16 +1730,16 @@
                     div.innerHTML = `
                         <div style="color: #FFF; font-weight: bold;">> ${titleHtml}</div>
                         <div style="padding-left: 15px; margin-top: 5px;">
-                            <span style="${typeBg} padding:0 4px; font-weight:bold;">${s.type}</span> 
-                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + s.category + '</span>' : ''}
+                            <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
+                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + translateCategory(s.category) + '</span>' : ''}
                         </div>
                         ${tagsHtml}
                         ${metricsHtml}
                         <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
-                            ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">建議觀察價位:</span> ${analysisObj.entry_zone}</div>` : ''}
-                            ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">跌破停損點:</span> ${analysisObj.stop_loss}</div>` : ''}
-                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">風控官分析理由:</span> ${analysisObj.reason}</div>` : ''}
-                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ 風險警示：${analysisObj.risk_warning}</div>` : ''}
+                            ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_entry_zone']}:</span> ${analysisObj.entry_zone}</div>` : ''}
+                            ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_stop_loss']}:</span> ${analysisObj.stop_loss}</div>` : ''}
+                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${analysisObj.reason}</div>` : ''}
+                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
                         </div>
                     `;
                     content.appendChild(div);
@@ -1324,7 +1789,7 @@
         }
 
         function removeHolding(index) {
-            if (confirm('CONFIRM_DELETE_ASSET?')) {
+            if (confirm(dict[state.lang]['confirm_delete'])) {
                 state.holdings.splice(index, 1);
                 saveState();
                 renderHoldings();
@@ -1334,7 +1799,7 @@
 
         function toggleAutoRefresh() {
             state.autoRefresh = !state.autoRefresh;
-            document.getElementById('auto-refresh-label').innerText = `AUTO_60S: ${state.autoRefresh ? 'ON' : 'OFF'}`;
+            document.getElementById('auto-refresh-label').innerText = `AUTO 60S: ${state.autoRefresh ? 'ON' : 'OFF'}`;
             if (state.autoRefresh) {
                 state.refreshInterval = setInterval(refreshAll, 60000);
             } else {
@@ -1367,7 +1832,7 @@
                 hideModal('import-modal');
                 refreshAll();
             } catch (e) {
-                alert('INVALID_JSON_FORMAT');
+                alert('INVALID JSON FORMAT');
             }
         }
 

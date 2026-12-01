@@ -1,11 +1,12 @@
 /**
- * StockManager - AI Stock Analysis Script
+ * StockManager - AI Stock Analysis & Plain-Text Rule Tag Engine
  * Features:
  * - Multi-source price verification (Google Finance, TWSE/TPEX Official, Yahoo Finance)
  * - Official valuation (PE, PB, ROE, Dividend Yield) from TWSE/TPEX OpenAPI
- * - Institutional investor flow (三大法人買賣超) & Quarterly EPS from FinMind
- * - 5-year dividend payout history from Yahoo Finance
- * - Plain-text rule tags (白話文規則標籤) for every tracked stock/ETF
+ * - Institutional investors buy/sell (三大法人買賣超) from TWSE T86 + TPEX Official + FinMind 5-day history
+ * - Quarterly EPS & Gross Margin (毛利率) from FinMind Financial Statements
+ * - 5-year cash dividend history from Yahoo Finance
+ * - Plain-Text Rule Tags (白話文規則標籤, StockDigger style) for every tracked stock/ETF
  * - Strict "低基期潛力股觀察" watchlist (ROE > 12%, PE < 22, MA20 bias 0%~6%, Vol 1.1~2.0x)
  * - Zero external npm dependencies
  */
@@ -25,6 +26,9 @@ const WATCH_CATEGORIES = {
     '設備強勢': ['3131', '3583', '6187', '3443', '6643', '2360', '6805', '5443', '3551', '3680']
 };
 
+// 中小型與高獲利成長型潛力股候選池（供「低基期潛力股觀察」嚴格篩選）
+const DARK_HORSE_POOL = ['2383', '3017', '3533', '6274', '8069', '3293', '2368', '3661', '5274', '6669'];
+
 const LOW_BASE_CATEGORY = '低基期潛力股觀察';
 
 const symbolToCategory = {};
@@ -33,12 +37,23 @@ for (const [cat, symbols] of Object.entries(WATCH_CATEGORIES)) {
         symbolToCategory[sym] = cat;
     }
 }
+for (const sym of DARK_HORSE_POOL) {
+    if (!symbolToCategory[sym]) {
+        symbolToCategory[sym] = '潛力候選池';
+    }
+}
 const WATCH_SYMBOLS = Object.keys(symbolToCategory);
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 function isEtfSymbol(symbol) {
     return symbolToCategory[symbol] === '熱門ETF' || symbol.startsWith('00');
+}
+
+function parseIntComma(val) {
+    if (val === null || val === undefined) return 0;
+    const n = parseInt(String(val).replace(/,/g, '').trim(), 10);
+    return isNaN(n) ? 0 : n;
 }
 
 /**
@@ -76,6 +91,80 @@ function httpsGetJson(url, headers = {}, timeoutMs = 12000) {
 
         req.on('error', () => resolve({ statusCode: 0, data: null }));
     });
+}
+
+/**
+ * Fetch latest official Institutional Investors Buy/Sell (三大法人買賣超)
+ * Sources:
+ * - TWSE: https://www.twse.com.tw/rwd/zh/fund/T86?response=json&selectType=ALLBUT0999
+ * - TPEX: https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=YYYY/MM/DD&response=json
+ */
+async function fetchOfficialInstitutionalDaily() {
+    const map = {};
+
+    // 1. TWSE T86 (Listed stocks & ETFs)
+    const twseRes = await httpsGetJson(
+        'https://www.twse.com.tw/rwd/zh/fund/T86?response=json&selectType=ALLBUT0999',
+        {},
+        8000
+    );
+    if (twseRes.data && twseRes.data.stat === 'OK' && Array.isArray(twseRes.data.data)) {
+        const fields = twseRes.data.fields || [];
+        const codeIdx = 0;
+        const foreignIdx = fields.findIndex(f => f.includes('外陸資買賣超股數') && !f.includes('外資自營商')) >= 0
+            ? fields.findIndex(f => f.includes('外陸資買賣超股數') && !f.includes('外資自營商'))
+            : 4;
+        const trustIdx = fields.findIndex(f => f.includes('投信買賣超股數')) >= 0
+            ? fields.findIndex(f => f.includes('投信買賣超股數'))
+            : 10;
+        const dealerIdx = fields.findIndex(f => f.includes('自營商買賣超股數') && !f.includes('自行') && !f.includes('避險')) >= 0
+            ? fields.findIndex(f => f.includes('自營商買賣超股數') && !f.includes('自行') && !f.includes('避險'))
+            : 11;
+
+        for (const row of twseRes.data.data) {
+            const code = String(row[codeIdx] || '').trim();
+            if (!code) continue;
+            map[code] = {
+                foreignLatestNet: Math.round(parseIntComma(row[foreignIdx]) / 1000),
+                trustLatestNet: Math.round(parseIntComma(row[trustIdx]) / 1000),
+                dealerLatestNet: Math.round(parseIntComma(row[dealerIdx]) / 1000),
+                source: 'TWSE_T86'
+            };
+        }
+        console.log(`Loaded TWSE T86 official institutional data (${Object.keys(map).length} symbols).`);
+    } else {
+        console.log('TWSE T86 unavailable from current network; will use FinMind institutional data for TSE symbols.');
+    }
+
+    // 2. TPEX Official Institutional Daily Trade (try last 5 calendar days to hit latest trading day)
+    let tpexLoaded = 0;
+    for (let offset = 0; offset < 5; offset++) {
+        const d = new Date(Date.now() - offset * 24 * 3600 * 1000);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const tpexUrl = `https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=${yyyy}/${mm}/${dd}&response=json`;
+        const tpexRes = await httpsGetJson(tpexUrl, {}, 8000);
+        const rows = tpexRes.data && tpexRes.data.tables && tpexRes.data.tables[0] && tpexRes.data.tables[0].data;
+        if (Array.isArray(rows) && rows.length > 0) {
+            for (const row of rows) {
+                const code = String(row[0] || '').trim();
+                if (!code) continue;
+                // TPEX columns: [10]=外資及陸資合計買賣超股數, [13]=投信買賣超股數, [22]=自營商合計買賣超股數
+                map[code] = {
+                    foreignLatestNet: Math.round(parseIntComma(row[10]) / 1000),
+                    trustLatestNet: Math.round(parseIntComma(row[13]) / 1000),
+                    dealerLatestNet: Math.round(parseIntComma(row[22]) / 1000),
+                    source: `TPEX_${yyyy}${mm}${dd}`
+                };
+                tpexLoaded++;
+            }
+            console.log(`Loaded TPEX official institutional data for ${yyyy}/${mm}/${dd} (${tpexLoaded} symbols).`);
+            break;
+        }
+    }
+
+    return map;
 }
 
 /**
@@ -123,7 +212,7 @@ async function fetchHistory(symbol, marketType = 'tse', retries = 1) {
 }
 
 /**
- * Fetch 5-year dividend history from Yahoo Finance chart events
+ * Fetch 5-year cash dividend history from Yahoo Finance chart events
  */
 async function fetchDividendHistory(symbol, suffix = 'TW') {
     const host = Math.random() > 0.5 ? 'query1.finance.yahoo.com' : 'query2.finance.yahoo.com';
@@ -159,9 +248,9 @@ async function fetchDividendHistory(symbol, suffix = 'TW') {
 }
 
 /**
- * Fetch recent institutional investors buy/sell (三大法人買賣超) via FinMind
+ * Fetch 5-day Institutional Investors Buy/Sell via FinMind and merge with official TWSE/TPEX latest day
  */
-async function fetchInstitutional(symbol) {
+async function fetchInstitutional(symbol, officialDaily = null) {
     const startDt = new Date(Date.now() - 21 * 24 * 3600 * 1000);
     const startDate = startDt.toISOString().split('T')[0];
     let url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=${symbol}&start_date=${startDate}`;
@@ -169,6 +258,19 @@ async function fetchInstitutional(symbol) {
 
     const res = await httpsGetJson(url);
     if (!res.data || res.data.status !== 200 || !Array.isArray(res.data.data) || res.data.data.length === 0) {
+        if (officialDaily) {
+            return {
+                daysCount: 1,
+                latestDate: null,
+                foreignBuyDays: officialDaily.foreignLatestNet > 0 ? 1 : 0,
+                foreignNet5d: officialDaily.foreignLatestNet,
+                foreignLatestNet: officialDaily.foreignLatestNet,
+                trustBuyDays: officialDaily.trustLatestNet > 0 ? 1 : 0,
+                trustNet5d: officialDaily.trustLatestNet,
+                trustLatestNet: officialDaily.trustLatestNet,
+                dealerNet5d: officialDaily.dealerLatestNet
+            };
+        }
         return null;
     }
 
@@ -205,23 +307,29 @@ async function fetchInstitutional(symbol) {
         dealerNet5d += d.dealer;
     }
 
+    const latestDay = byDate[recent5[recent5.length - 1]];
+    const fmForeignLatest = Math.round(latestDay.foreign / 1000);
+    const fmTrustLatest = Math.round(latestDay.trust / 1000);
+
     return {
         daysCount: recent5.length,
         latestDate: recent5[recent5.length - 1],
         foreignBuyDays,
-        foreignNet5d: Math.round(foreignNet5d / 1000), // 張 (lots)
+        foreignNet5d: Math.round(foreignNet5d / 1000),
+        foreignLatestNet: officialDaily ? officialDaily.foreignLatestNet : fmForeignLatest,
         trustBuyDays,
-        trustNet5d: Math.round(trustNet5d / 1000),     // 張 (lots)
-        dealerNet5d: Math.round(dealerNet5d / 1000)    // 張 (lots)
+        trustNet5d: Math.round(trustNet5d / 1000),
+        trustLatestNet: officialDaily ? officialDaily.trustLatestNet : fmTrustLatest,
+        dealerNet5d: Math.round(dealerNet5d / 1000)
     };
 }
 
 /**
- * Fetch quarterly EPS via FinMind for turnaround & earnings growth checks
+ * Fetch Quarterly Financial Statements (EPS + Gross Margin 毛利率) via FinMind
  */
-async function fetchQuarterlyEps(symbol) {
+async function fetchFinancialStatements(symbol) {
     if (isEtfSymbol(symbol)) return null;
-    const startDt = new Date(Date.now() - 550 * 24 * 3600 * 1000);
+    const startDt = new Date(Date.now() - 800 * 24 * 3600 * 1000); // ~8 quarters
     const startDate = startDt.toISOString().split('T')[0];
     let url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=${symbol}&start_date=${startDate}`;
     if (FINMIND_TOKEN) url += `&token=${FINMIND_TOKEN}`;
@@ -231,26 +339,102 @@ async function fetchQuarterlyEps(symbol) {
         return null;
     }
 
-    const epsRows = res.data.data
+    const rows = res.data.data;
+
+    // 1. Quarterly EPS
+    const epsRows = rows
         .filter(r => r.type === 'EPS' && r.value !== null && r.value !== undefined)
         .sort((a, b) => a.date.localeCompare(b.date));
 
-    if (epsRows.length === 0) return null;
+    let latestEps = null;
+    let prevEps = null;
+    let ttmEps = null;
+    let prevTtmEps = null;
+    let turnaround = false;
 
-    const latest = epsRows[epsRows.length - 1];
-    const prev = epsRows.length >= 2 ? epsRows[epsRows.length - 2] : null;
-    const last4 = epsRows.slice(-4);
-    const ttmEps = last4.length === 4
-        ? Number(last4.reduce((sum, r) => sum + Number(r.value), 0).toFixed(2))
-        : null;
+    if (epsRows.length > 0) {
+        latestEps = Number(epsRows[epsRows.length - 1].value);
+        if (epsRows.length >= 2) {
+            prevEps = Number(epsRows[epsRows.length - 2].value);
+        }
+        if (epsRows.length >= 4) {
+            ttmEps = Number(epsRows.slice(-4).reduce((s, r) => s + Number(r.value), 0).toFixed(2));
+        }
+        if (epsRows.length >= 8) {
+            prevTtmEps = Number(epsRows.slice(-8, -4).reduce((s, r) => s + Number(r.value), 0).toFixed(2));
+        }
+        // 最新一季單季 EPS > 0 且上一季 EPS <= 0，或近四季累計由虧轉正
+        turnaround = (prevEps !== null && latestEps > 0 && prevEps <= 0) ||
+            (prevTtmEps !== null && ttmEps !== null && prevTtmEps <= 0 && ttmEps > 0);
+    }
+
+    // 2. Latest Quarter Gross Margin (毛利率 = GrossProfit / Revenue * 100)
+    const revRows = rows.filter(r => r.type === 'Revenue' && r.value > 0);
+    const gpRows = rows.filter(r => r.type === 'GrossProfit' && r.value !== null && r.value !== undefined);
+    let grossMargin = null;
+    if (revRows.length > 0 && gpRows.length > 0) {
+        const gpByDate = {};
+        for (const r of gpRows) gpByDate[r.date] = Number(r.value);
+        const sortedRev = revRows.sort((a, b) => a.date.localeCompare(b.date));
+        for (let i = sortedRev.length - 1; i >= 0; i--) {
+            const dt = sortedRev[i].date;
+            if (gpByDate[dt] !== undefined) {
+                grossMargin = Number(((gpByDate[dt] / Number(sortedRev[i].value)) * 100).toFixed(2));
+                break;
+            }
+        }
+    }
 
     return {
-        latestDate: latest.date,
-        latestEps: Number(latest.value),
-        prevEps: prev ? Number(prev.value) : null,
+        latestDate: epsRows.length > 0 ? epsRows[epsRows.length - 1].date : null,
+        latestEps,
+        prevEps,
         ttmEps,
-        turnaround: prev ? (Number(prev.value) < 0 && Number(latest.value) > 0) : false
+        grossMargin,
+        turnaround
     };
+}
+
+/**
+ * Fetch Free Cash Flow (自由現金流 = 營業活動現金流 - 資本支出) via FinMind
+ */
+async function fetchCashFlow(symbol) {
+    if (isEtfSymbol(symbol)) return null;
+    const startDt = new Date(Date.now() - 400 * 24 * 3600 * 1000);
+    const startDate = startDt.toISOString().split('T')[0];
+    let url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCashFlowsStatement&data_id=${symbol}&start_date=${startDate}`;
+    if (FINMIND_TOKEN) url += `&token=${FINMIND_TOKEN}`;
+
+    const res = await httpsGetJson(url);
+    if (!res.data || res.data.status !== 200 || !Array.isArray(res.data.data) || res.data.data.length === 0) {
+        return null;
+    }
+
+    const rows = res.data.data;
+    const dates = [...new Set(rows.map(r => r.date))].sort();
+    for (let i = dates.length - 1; i >= 0; i--) {
+        const dt = dates[i];
+        const dayRows = rows.filter(r => r.date === dt);
+        const ocfRow = dayRows.find(r =>
+            r.type === 'CashFlowsFromOperatingActivities' ||
+            r.type === 'NetCashInflowFromOperatingActivities'
+        );
+        if (!ocfRow) continue;
+        const capexRow = dayRows.find(r =>
+            r.type === 'PropertyAndPlantAndEquipment' ||
+            (r.origin_name && r.origin_name.includes('取得不動產'))
+        );
+        const ocf = Number(ocfRow.value) || 0;
+        const capex = capexRow ? Math.abs(Number(capexRow.value) || 0) : 0;
+        const fcf = ocf - capex;
+        return {
+            date: dt,
+            ocfBillion: Number((ocf / 1e8).toFixed(2)),
+            capexBillion: Number((capex / 1e8).toFixed(2)),
+            fcfBillion: Number((fcf / 1e8).toFixed(2))
+        };
+    }
+    return null;
 }
 
 /**
@@ -302,13 +486,11 @@ function calculateIndicators(history) {
     const volumes = history.map(h => Number(h.volume) || 0);
     const len = closes.length;
 
-    // MAs
     const sma5 = closes.slice(-5).reduce((a, b) => a + b, 0) / 5;
     const sma10 = closes.slice(-10).reduce((a, b) => a + b, 0) / 10;
     const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
     const prevSma20 = closes.slice(-21, -1).reduce((a, b) => a + b, 0) / 20;
 
-    // Volume Analysis (Compare latest trading bar to avg of previous 5 days)
     let lastVol = volumes[len - 1];
     let prev5Slice = volumes.slice(-6, -1);
     if (lastVol === 0 && len >= 7 && volumes[len - 2] > 0) {
@@ -318,7 +500,6 @@ function calculateIndicators(history) {
     const prev5VolAvg = prev5Slice.reduce((a, b) => a + b, 0) / 5;
     const volMultiplier = prev5VolAvg > 0 ? lastVol / prev5VolAvg : 0;
 
-    // Simple RSI (14)
     let gains = 0, losses = 0;
     for (let i = len - 14; i < len; i++) {
         const diff = closes[i] - closes[i - 1];
@@ -330,25 +511,11 @@ function calculateIndicators(history) {
     const price = closes[len - 1];
     const bias20 = sma20 > 0 ? ((price - sma20) / sma20) * 100 : null;
 
-    // --- Scoring System ---
     let score = 0;
-    const reason = [];
-    if (price > sma20) {
-        score += 35;
-        reason.push('站穩月線');
-    }
-    if (sma5 > sma10 || price > sma5) {
-        score += 25;
-        reason.push('短均強勢');
-    }
-    if (lastVol > (0.85 * prev5VolAvg)) {
-        score += 20;
-        reason.push('量能健康');
-    }
-    if (rsi >= 45 && rsi <= 80) {
-        score += 20;
-        reason.push('RSI適中');
-    }
+    if (price > sma20) score += 35;
+    if (sma5 > sma10 || price > sma5) score += 25;
+    if (lastVol > (0.85 * prev5VolAvg)) score += 20;
+    if (rsi >= 45 && rsi <= 80) score += 20;
 
     const isBullish = score >= 60;
     const typeDesc = score >= 80 ? '趨勢多頭' : '回測支撐觀察';
@@ -369,68 +536,74 @@ function calculateIndicators(history) {
 }
 
 /**
- * Generate Plain-Text Rule Tags (白話文規則標籤，參考股票挖土機風格)
+ * Plain-Text Rule Translation Engine (白話文規則翻譯引擎，參考股票挖土機)
+ * Rules:
+ * [個股]
+ * - 長期現金分紅：近 5 年皆有配發現金股利 (divYears >= 5)
+ * - 近一季由虧轉盈：最新一季單季 EPS > 0 且上一季 EPS <= 0（或近四季獲利大幅成長轉正）
+ * - 高獲利護城河：ROE >= 15% 且毛利率 >= 30%
+ * - 外資最近常常買：近 5 日外資累積買超為正，或最近交易日外資大幅買超 (>= 500 張)
+ * - 投信近期布局：最近交易日投信呈現買超 (> 0)
+ * - 短中期均線多頭：收盤價 > 5日線 > 10日線 > 20日線
+ * - 低基期帶量轉強：剛站上 20 日月線（0% <= 乖離率 < 6%）且量比 > 1.1 倍
+ * [ETF]
+ * - 穩健配息標竿：連續穩定配息紀錄 (divYears >= 3 或配息次數 >= 4)
+ * - 殖利率逾 6%：近一年現金配息殖利率 >= 6%
+ * - 多頭趨勢中：收盤價站上月線且短均/月線呈多頭支撐
+ * - 同時套用三大法人與均線動能標籤（外資最近常常買、投信近期布局、短中期均線多頭、低基期帶量轉強）
  */
-function generatePlainTextTags(symbol, indicators, valuation, insti, epsInfo, divInfo) {
+function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, divInfo) {
     const tags = [];
     const etf = isEtfSymbol(symbol);
     const price = indicators ? indicators.price : null;
 
     if (etf) {
-        // ETF-specific tags
         const etfYield = (divInfo && divInfo.ttmDiv > 0 && price > 0)
             ? Number(((divInfo.ttmDiv / price) * 100).toFixed(2))
             : null;
 
-        if ((divInfo && (divInfo.divYears >= 3 || divInfo.divCount >= 4)) || (etfYield && etfYield >= 4)) {
+        if (divInfo && (divInfo.divYears >= 3 || divInfo.divCount >= 4)) {
             tags.push('穩健配息標竿');
         }
-        if (etfYield && etfYield >= 5.5) {
-            tags.push('高息現金流');
+        if (etfYield !== null && etfYield >= 6) {
+            tags.push('殖利率逾 6%');
         }
         if (indicators && indicators.price > indicators.sma20 && (indicators.sma5 >= indicators.sma10 || indicators.sma20 >= indicators.prevSma20)) {
             tags.push('多頭趨勢中');
         }
-        if (indicators && indicators.price > indicators.sma5 && indicators.sma5 > indicators.sma10 && indicators.sma10 > indicators.sma20) {
-            tags.push('短中期均線多頭');
-        }
-        if (insti && insti.foreignBuyDays >= 3 && insti.foreignNet5d > 0) {
-            tags.push('外資最近常常買');
-        }
-        if (insti && insti.trustBuyDays >= 2 && insti.trustNet5d > 0) {
-            tags.push('投信近期布局');
-        }
-        if (indicators && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 <= 6 && indicators.volMultiplier >= 1.1 && indicators.volMultiplier <= 2.0) {
-            tags.push('低基期帶量轉強');
-        }
     } else {
-        // Individual stock tags
-        if (divInfo && divInfo.divYears >= 4) {
+        // 1. 長期現金分紅：近 5 年皆有配發現金股利
+        if (divInfo && divInfo.divYears >= 5) {
             tags.push('長期現金分紅');
         }
-        if (valuation && valuation.yield !== null && valuation.yield >= 4.5) {
-            tags.push('高殖利率');
-        }
-        if (epsInfo && epsInfo.turnaround) {
+        // 2. 近一季由虧轉盈：最新一季 EPS > 0 且上一季 EPS <= 0（或近四季轉正）
+        if (finInfo && finInfo.turnaround) {
             tags.push('近一季由虧轉盈');
-        } else if (epsInfo && epsInfo.latestEps > 0 && epsInfo.prevEps !== null && epsInfo.prevEps > 0 && epsInfo.latestEps >= epsInfo.prevEps * 1.15) {
-            tags.push('EPS 獲利成長');
         }
-        if (valuation && valuation.roe !== null && valuation.roe >= 15) {
+        // 3. 高獲利護城河：ROE >= 15% 且毛利率 >= 30%
+        if (valuation && valuation.roe !== null && valuation.roe >= 15 && finInfo && finInfo.grossMargin !== null && finInfo.grossMargin >= 30) {
             tags.push('高獲利護城河');
         }
-        if (insti && insti.foreignBuyDays >= 3 && insti.foreignNet5d > 0) {
-            tags.push('外資最近常常買');
-        }
-        if (insti && insti.trustBuyDays >= 2 && insti.trustNet5d > 0) {
-            tags.push('投信近期布局');
-        }
-        if (indicators && indicators.price > indicators.sma5 && indicators.sma5 > indicators.sma10 && indicators.sma10 > indicators.sma20) {
-            tags.push('短中期均線多頭');
-        }
-        if (indicators && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 <= 6 && indicators.volMultiplier >= 1.1 && indicators.volMultiplier <= 2.0) {
-            tags.push('低基期帶量轉強');
-        }
+    }
+
+    // 4. 外資最近常常買：近 5 日外資累積買超為正，或最近交易日外資大幅買超 (>= 500 張)
+    if (insti && (insti.foreignNet5d > 0 || insti.foreignLatestNet >= 500)) {
+        tags.push('外資最近常常買');
+    }
+
+    // 5. 投信近期布局：最近交易日投信呈現買超
+    if (insti && insti.trustLatestNet > 0) {
+        tags.push('投信近期布局');
+    }
+
+    // 6. 短中期均線多頭：收盤價 > 5日線 > 10日線 > 20日線
+    if (indicators && indicators.price > indicators.sma5 && indicators.sma5 > indicators.sma10 && indicators.sma10 > indicators.sma20) {
+        tags.push('短中期均線多頭');
+    }
+
+    // 7. 低基期帶量轉強：剛站上 20 日月線（乖離率 < 6%）且量比 > 1.1 倍
+    if (indicators && indicators.price >= indicators.sma20 && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 < 6 && indicators.volMultiplier > 1.1) {
+        tags.push('低基期帶量轉強');
     }
 
     return [...new Set(tags)];
@@ -460,23 +633,30 @@ function checkLowBaseHighRoe(symbol, indicators, valuation) {
  * AI Analysis via Gemini (Cold-blooded Quantitative Risk Manager)
  */
 async function getAIAnalysis(symbol, indicators, context = {}) {
-    const { name = symbol, valuation = null, insti = null, tags = [], isLowBase = false } = context;
+    const { name = symbol, valuation = null, finInfo = null, cashFlowInfo = null, insti = null, tags = [], isLowBase = false } = context;
 
     const buildFallback = () => {
         const rawLow = Math.min(indicators.sma5, indicators.sma10);
         const rawHigh = Math.max(indicators.sma5, indicators.sma10);
         const entryLow = Math.max(indicators.sma20, rawLow);
         const entryHigh = Math.max(entryLow, rawHigh, Number(((indicators.sma20 + indicators.price) / 2).toFixed(2)));
+        const slLow = (indicators.sma20 * 0.97).toFixed(2);
+        const slHigh = (indicators.sma20 * 0.98).toFixed(2);
         const parts = [];
         if (isLowBase && valuation) {
-            parts.push(`符合低基期高獲利嚴格濾網：ROE ${valuation.roe}% (>12%)、本益比 ${valuation.pe} 倍 (<22倍)`);
+            const fcfText = (cashFlowInfo && cashFlowInfo.fcfBillion !== null) ? `、自由現金流 ${cashFlowInfo.fcfBillion} 億` : '';
+            const gmText = (finInfo && finInfo.grossMargin !== null) ? `、毛利率 ${finInfo.grossMargin}%` : '';
+            parts.push(`基本面與 ROE 依據：ROE ${valuation.roe}% (>12%)、本益比 ${valuation.pe} 倍 (<22倍)${gmText}${fcfText}`);
         }
-        parts.push(`收盤 ${indicators.price.toFixed(2)} 站上月線 ${indicators.sma20.toFixed(2)}（乖離 ${indicators.bias20}%），量比 ${indicators.volMultiplier} 倍`);
-        if (insti && (insti.foreignNet5d > 0 || insti.trustNet5d > 0)) {
-            parts.push(`近5日外資 ${insti.foreignNet5d >= 0 ? '+' : ''}${insti.foreignNet5d}張 / 投信 ${insti.trustNet5d >= 0 ? '+' : ''}${insti.trustNet5d}張`);
+        parts.push(`技術面依據：收盤 ${indicators.price.toFixed(2)} 站上月線 ${indicators.sma20.toFixed(2)}（乖離 ${indicators.bias20}%），成交量為 5 日均量 ${indicators.volMultiplier} 倍`);
+        if (!isLowBase && finInfo && finInfo.grossMargin !== null) {
+            parts.push(`最新季毛利率 ${finInfo.grossMargin}%`);
+        }
+        if (insti) {
+            parts.push(`近5日外資 ${insti.foreignNet5d >= 0 ? '+' : ''}${insti.foreignNet5d}張 / 近日投信 ${insti.trustLatestNet >= 0 ? '+' : ''}${insti.trustLatestNet}張`);
         }
         if (tags.length > 0) {
-            parts.push(`具備【${tags.slice(0, 3).join('、')}】特徵`);
+            parts.push(`具備【${tags.join('、')}】特徵`);
         }
 
         let riskMsg = '請嚴守月線防守紀律，切忌於乖離擴大時追高';
@@ -487,13 +667,15 @@ async function getAIAnalysis(symbol, indicators, context = {}) {
         } else if (indicators.rsi > 75) {
             riskMsg = `RSI 達 ${indicators.rsi} 進入短線過熱區，嚴禁重倉追價`;
         } else if (isLowBase) {
-            riskMsg = `雖處低基期帶量轉強區間，若跌破月線 ${indicators.sma20.toFixed(2)} 或量縮失守則視為轉強失敗，須果斷停損`;
+            riskMsg = `低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（${slLow}）或量能急縮，必須果斷執行停損`;
         }
 
         return {
             reason: parts.join('；') + '。',
-            entry_zone: `${entryLow.toFixed(2)} ~ ${entryHigh.toFixed(2)}（貼近 5/10 日線回測區間）`,
-            stop_loss: `${indicators.sma20.toFixed(2)}（跌破 20 日月線嚴格停損）`,
+            entry_zone: `${entryLow.toFixed(2)} ~ ${entryHigh.toFixed(2)}（貼近月線/短均回測觀察區間）`,
+            stop_loss: isLowBase
+                ? `${slLow} ~ ${slHigh}（嚴格設在 20 日月線 ${indicators.sma20.toFixed(2)} 下方 2%~3%）`
+                : `${indicators.sma20.toFixed(2)}（跌破 20 日月線嚴格停損）`,
             risk_warning: riskMsg
         };
     };
@@ -502,20 +684,23 @@ async function getAIAnalysis(symbol, indicators, context = {}) {
         return buildFallback();
     }
 
+    const fcfSummary = (cashFlowInfo && cashFlowInfo.fcfBillion !== null) ? `${cashFlowInfo.fcfBillion} 億元` : 'N/A';
     const fundSummary = valuation
-        ? `本益比(PE): ${valuation.pe ?? 'N/A'} 倍、股價淨值比(PB): ${valuation.pb ?? 'N/A'}、推估 ROE: ${valuation.roe ?? 'N/A'}%、殖利率: ${valuation.yield ?? 'N/A'}%`
+        ? `本益比(PE): ${valuation.pe ?? 'N/A'} 倍、股價淨值比(PB): ${valuation.pb ?? 'N/A'}、推估 ROE: ${valuation.roe ?? 'N/A'}%、毛利率: ${finInfo?.grossMargin ?? 'N/A'}%、自由現金流(FCF): ${fcfSummary}、殖利率: ${valuation.yield ?? 'N/A'}%`
         : 'ETF或無本益比資料';
     const instiSummary = insti
-        ? `近5日外資淨買賣超 ${insti.foreignNet5d} 張（買超 ${insti.foreignBuyDays} 天）、投信淨買賣超 ${insti.trustNet5d} 張（買超 ${insti.trustBuyDays} 天）`
+        ? `近5日外資累積 ${insti.foreignNet5d} 張（近日 ${insti.foreignLatestNet} 張）、近日投信 ${insti.trustLatestNet} 張`
         : '無近期法人資料';
+    const sl2 = (indicators.sma20 * 0.98).toFixed(2);
+    const sl3 = (indicators.sma20 * 0.97).toFixed(2);
     const specialNote = isLowBase
-        ? '【特別分類：低基期潛力股觀察】此標的通過「ROE > 12%、本益比 < 22 倍、站上月線乖離 0%~6%、量比 1.1~2.0 倍」嚴格量化初篩，請同時從估值安全邊際、量價結構與法人籌碼評估其風險報酬比。'
+        ? `【特別分類：低基期潛力股觀察】此標的嚴格通過「ROE > 12%、本益比 < 22 倍、站上月線乖離 0%~6%、成交量為 5 日均量 1.1~2.0 倍」四大防雷條件。你的 reason 必須同時給出「技術面與 ROE 基本面雙重依據」，且 stop_loss 必須嚴格設在月線（${indicators.sma20.toFixed(2)}）下方 2%~3%（約 ${sl3} ~ ${sl2}）。`
         : '';
 
     const prompt = {
         contents: [{
             parts: [{
-                text: `你是一位在台股管理資金的冷血量化交易風控官。你的首要任務是保住本金、降低最大回撤（Max Drawdown），絕不為了湊數而硬推股票。寧可空手觀望，也絕不推薦籌碼凌亂、量能萎縮或跌破關鍵支撐的標的。
+                text: `請以客觀嚴謹的量化風控原則分析台股標的。首要原則是保住本金、降低最大回撤（Max Drawdown），絕不為了湊數而硬推股票，也不需要在回覆中提及任何角色稱謂。寧可空手觀望，也絕不推薦籌碼凌亂、量能萎縮或跌破關鍵支撐的標的。
 ${specialNote}
 請分析 ${symbol} (${name})：
 - 目前價格：${indicators.price.toFixed(2)}
@@ -527,9 +712,9 @@ ${specialNote}
 
 請嚴格根據這些數據，以客觀、冷靜的繁體中文，給出具體的交易計畫。必須回傳純 JSON 格式（不要加上 \`\`\`json 等 Markdown 標記，直接輸出 JSON 物件）：
 {
-  "reason": "直接點出均線、量能、基本面或法人支撐依據，禁止使用情緒化或過度樂觀的煽動字眼。",
-  "entry_zone": "給予貼近 5 日線或 10 日線的合理回測觀察區間，禁止建議追高。",
-  "stop_loss": "給出明確的防守價格（例如跌破 20 日月線或近期關鍵支撐即嚴格停損）。",
+  "reason": "${isLowBase ? '同時給出技術面（月線乖離與放量結構）與 ROE / 基本面雙重依據，禁止情緒化煽動字眼。' : '直接點出均線、量能、基本面或法人支撐依據，禁止使用情緒化或過度樂觀的煽動字眼。'}",
+  "entry_zone": "給予貼近月線或 5/10 日線的合理回測觀察區間，禁止建議追高。",
+  "stop_loss": "${isLowBase ? `嚴格設在月線下方 2%~3%（${sl3} ~ ${sl2}）作為鐵血防守停損價。` : '給出明確的防守價格（例如跌破 20 日月線或近期關鍵支撐即嚴格停損）。'}",
   "risk_warning": "一句話點出該檔目前最大的潛在風險（例如「乖離率偏大，切忌追高」或「量能尚未放大，須防假突破」）。"
 }`
             }]
@@ -662,15 +847,16 @@ async function fetchGoogleFinance(symbol, preferredType = 'tse') {
  * Main Runner
  */
 async function run() {
-    console.log('--- STARTING STRICT STOCK ANALYSIS (V2: TAGS + LOW-BASE WATCHLIST) ---');
+    console.log('--- STARTING STOCK ANALYSIS & PLAIN-TEXT RULE TAG ENGINE ---');
     const allSignals = [];
     const lowBaseCandidates = [];
     const quotes = {};
 
-    console.log('Fetching official daily quotes & valuation (PE/PB/ROE/Yield)...');
-    const [dailyOfficial, officialValuation] = await Promise.all([
+    console.log('Fetching official quotes, valuation (PE/PB/ROE/Yield), and TWSE/TPEX institutional data...');
+    const [dailyOfficial, officialValuation, officialInstiMap] = await Promise.all([
         fetchDailyOfficial(),
-        fetchOfficialValuation()
+        fetchOfficialValuation(),
+        fetchOfficialInstitutionalDaily()
     ]);
 
     for (const sym of WATCH_SYMBOLS) {
@@ -678,13 +864,17 @@ async function run() {
             const offInfo = dailyOfficial[sym] || {};
             const valuation = officialValuation[sym] || null;
             const preferredType = offInfo.type || (valuation ? valuation.type : 'tse');
+            const officialInsti = officialInstiMap[sym] || null;
 
-            // Fetch Yahoo history, Google Finance quote, FinMind Institutional & EPS in parallel
-            const [data, gfData, insti, epsInfo] = await Promise.all([
+            const needCashFlow = DARK_HORSE_POOL.includes(sym) ||
+                (valuation && valuation.roe !== null && valuation.roe > 12 && valuation.pe !== null && valuation.pe > 0 && valuation.pe < 22);
+
+            const [data, gfData, insti, finInfo, cashFlowInfo] = await Promise.all([
                 fetchHistory(sym, preferredType),
                 fetchGoogleFinance(sym, preferredType),
-                fetchInstitutional(sym),
-                fetchQuarterlyEps(sym)
+                fetchInstitutional(sym, officialInsti),
+                fetchFinancialStatements(sym),
+                needCashFlow ? fetchCashFlow(sym) : Promise.resolve(null)
             ]);
 
             const suffix = data ? data.suffix : (preferredType === 'otc' ? 'TWO' : 'TW');
@@ -748,9 +938,8 @@ async function run() {
                 validatedIndicators = calculateIndicators(historyClone);
             }
 
-            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, epsInfo, divInfo);
+            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, finInfo, divInfo);
 
-            // Compute ETF trailing yield if available
             const etfYield = (isEtfSymbol(sym) && divInfo && divInfo.ttmDiv > 0 && finalPrice > 0)
                 ? Number(((divInfo.ttmDiv / finalPrice) * 100).toFixed(2))
                 : null;
@@ -759,11 +948,17 @@ async function run() {
                 pe: valuation ? valuation.pe : null,
                 pb: valuation ? valuation.pb : null,
                 roe: valuation ? valuation.roe : null,
+                grossMargin: finInfo ? finInfo.grossMargin : null,
+                fcfBillion: cashFlowInfo ? cashFlowInfo.fcfBillion : null,
+                fcfDate: cashFlowInfo ? cashFlowInfo.date : null,
                 yield: valuation ? valuation.yield : etfYield,
                 bias20: validatedIndicators ? validatedIndicators.bias20 : null,
                 volMultiplier: validatedIndicators ? validatedIndicators.volMultiplier : null,
-                latestEps: epsInfo ? epsInfo.latestEps : null,
+                latestEps: finInfo ? finInfo.latestEps : null,
+                prevEps: finInfo ? finInfo.prevEps : null,
                 foreignNet5d: insti ? insti.foreignNet5d : null,
+                foreignLatestNet: insti ? insti.foreignLatestNet : null,
+                trustLatestNet: insti ? insti.trustLatestNet : null,
                 trustNet5d: insti ? insti.trustNet5d : null,
                 divYears: divInfo ? divInfo.divYears : 0
             };
@@ -779,8 +974,9 @@ async function run() {
                 metrics: metrics
             };
 
+            const fcfLog = metrics.fcfBillion !== null ? ` FCF=${metrics.fcfBillion}億` : '';
             console.log(
-                `[${sym} ${stockName}] 價=${finalPrice} | PE=${metrics.pe ?? '-'} ROE=${metrics.roe ?? '-'}% 乖離=${metrics.bias20 ?? '-'}% 量比=${metrics.volMultiplier ?? '-'}x | 標籤: ${tags.length > 0 ? tags.join('、') : '(無)'}`
+                `[${sym} ${stockName}] 價=${finalPrice} | PE=${metrics.pe ?? '-'} ROE=${metrics.roe ?? '-'}% 毛利=${metrics.grossMargin ?? '-'}%${fcfLog} 乖離=${metrics.bias20 ?? '-'}% 量比=${metrics.volMultiplier ?? '-'}x | tags: ${tags.length > 0 ? tags.map(t => `[${t}]`).join(' ') : '(無)'}`
             );
 
             if (validatedIndicators && validatedIndicators.isBullish) {
@@ -789,6 +985,8 @@ async function run() {
                     indicators: validatedIndicators,
                     name: stockName,
                     valuation,
+                    finInfo,
+                    cashFlowInfo,
                     insti,
                     tags,
                     metrics
@@ -796,18 +994,30 @@ async function run() {
             }
 
             if (checkLowBaseHighRoe(sym, validatedIndicators, valuation)) {
+                const compositeStrength =
+                    validatedIndicators.score +
+                    (valuation.roe || 0) +
+                    (finInfo && finInfo.grossMargin >= 30 ? 15 : 0) +
+                    (cashFlowInfo && cashFlowInfo.fcfBillion > 0 ? 10 : 0) +
+                    (insti && insti.foreignNet5d > 0 ? 5 : 0) +
+                    (insti && insti.trustLatestNet > 0 ? 5 : 0);
                 lowBaseCandidates.push({
                     sym,
+                    price: finalPrice,
+                    stockType,
                     indicators: validatedIndicators,
                     name: stockName,
                     valuation,
+                    finInfo,
+                    cashFlowInfo,
                     insti,
                     tags,
-                    metrics
+                    metrics,
+                    compositeStrength
                 });
             }
 
-            await sleep(300 + Math.random() * 250);
+            await sleep(250 + Math.random() * 200);
         } catch (e) {
             console.error(`Error processing ${sym}:`, e.message);
         }
@@ -840,10 +1050,10 @@ async function run() {
             });
         } else {
             for (const s of catSignals) {
-                console.log(`[!] Setup found for ${s.sym} (${cat})! Score: ${s.indicators.score}. Fetching AI analysis...`);
                 const analysis = await getAIAnalysis(s.sym, s.indicators, {
                     name: s.name,
                     valuation: s.valuation,
+                    finInfo: s.finInfo,
                     insti: s.insti,
                     tags: s.tags,
                     isLowBase: false
@@ -862,52 +1072,43 @@ async function run() {
         }
     }
 
-    // 2. Strict "低基期潛力股觀察" Category (Top 2 max)
+    // 2. Strict "低基期潛力股觀察" (dark_horse_watchlist, max 2 stocks, strictly [] if none pass)
     const selectedLowBase = lowBaseCandidates
-        .sort((a, b) => (b.valuation.roe - a.valuation.roe) || (b.indicators.score - a.indicators.score))
+        .sort((a, b) => b.compositeStrength - a.compositeStrength)
         .slice(0, 2);
 
-    console.log(`\n=== [${LOW_BASE_CATEGORY}] 篩選結果: 共 ${lowBaseCandidates.length} 檔符合，精選前 ${selectedLowBase.length} 檔 ===`);
-    if (selectedLowBase.length === 0) {
-        console.log('  -> 無符合嚴格條件標的，建議觀望。');
-        finalSignals.push({
+    const darkHorseWatchlist = [];
+    for (const s of selectedLowBase) {
+        const analysis = await getAIAnalysis(s.sym, s.indicators, {
+            name: s.name,
+            valuation: s.valuation,
+            finInfo: s.finInfo,
+            cashFlowInfo: s.cashFlowInfo,
+            insti: s.insti,
+            tags: s.tags,
+            isLowBase: true
+        });
+        darkHorseWatchlist.push({
             category: LOW_BASE_CATEGORY,
-            symbol: '',
-            name: '',
-            type: '建議觀望',
-            tags: [],
-            analysis: {
-                reason: '目前無同時符合「ROE > 12%、本益比 < 22 倍、站上月線乖離 0%~6%、成交量為 5 日均量 1.1~2.0 倍」嚴格條件之個股，冷血量化風控官建議空手觀望。',
-                entry_zone: '建議觀望，等待符合條件之低基期轉強訊號',
-                stop_loss: 'N/A',
-                risk_warning: '寧可空手觀望，絕不為了湊數而硬推高乖離或低效率標的'
+            symbol: s.sym,
+            name: s.name,
+            current: s.price,
+            marketType: s.stockType,
+            type: '低基期高ROE轉強',
+            tags: s.tags,
+            buffett: {
+                roe: s.metrics.roe,
+                pe: s.metrics.pe,
+                grossMargin: s.metrics.grossMargin,
+                fcfBillion: s.metrics.fcfBillion,
+                fcfDate: s.metrics.fcfDate
             },
+            metrics: s.metrics,
+            analysis: analysis,
             timestamp: new Date().toISOString()
         });
-    } else {
-        for (const s of selectedLowBase) {
-            console.log(`  -> 入選: ${s.sym} ${s.name} | ROE=${s.valuation.roe}% PE=${s.valuation.pe} 乖離=${s.indicators.bias20}% 量比=${s.indicators.volMultiplier}x | 標籤: ${s.tags.join('、')}`);
-            const analysis = await getAIAnalysis(s.sym, s.indicators, {
-                name: s.name,
-                valuation: s.valuation,
-                insti: s.insti,
-                tags: s.tags,
-                isLowBase: true
-            });
-            finalSignals.push({
-                category: LOW_BASE_CATEGORY,
-                symbol: s.sym,
-                name: s.name,
-                type: '低基期高ROE轉強',
-                tags: s.tags,
-                metrics: s.metrics,
-                analysis: analysis,
-                timestamp: new Date().toISOString()
-            });
-        }
     }
 
-    // Collect all unique tags present across quotes & signals for frontend filter bar
     const tagCounts = {};
     for (const q of Object.values(quotes)) {
         for (const t of (q.tags || [])) {
@@ -920,6 +1121,7 @@ async function run() {
         availableTags: Object.entries(tagCounts)
             .sort((a, b) => b[1] - a[1])
             .map(([tag, count]) => ({ tag, count })),
+        dark_horse_watchlist: darkHorseWatchlist,
         signals: finalSignals,
         quotes: quotes
     };
@@ -930,7 +1132,50 @@ async function run() {
     }
 
     fs.writeFileSync(SIGNALS_FILE, JSON.stringify(output, null, 2));
-    console.log(`\n--- ANALYSIS COMPLETE. ${finalSignals.length} SIGNALS FOUND. SAVED TO ${SIGNALS_FILE} ---`);
+
+    // --- Verification Summary Output ---
+    console.log('\n================ 白話文標籤核對摘要 ================');
+    for (const checkSym of ['2330', '0050']) {
+        const q = quotes[checkSym];
+        if (q) {
+            console.log(`★ ${checkSym} ${q.name} (現價 ${q.current}): ${q.tags.length > 0 ? q.tags.map(t => `[${t}]`).join(' ') : '(無)'}`);
+            console.log(`   指標: ROE=${q.metrics.roe ?? '-'}% | 毛利率=${q.metrics.grossMargin ?? '-'}% | 殖利率=${q.metrics.yield ?? '-'}% | 配息年數=${q.metrics.divYears}年 | 乖離=${q.metrics.bias20 ?? '-'}% | 量比=${q.metrics.volMultiplier ?? '-'}x | 外資5日=${q.metrics.foreignNet5d ?? '-'}張 | 投信近日=${q.metrics.trustLatestNet ?? '-'}張`);
+        }
+    }
+
+    console.log('\n================ 低基期潛力股觀察 (dark_horse_watchlist) ================');
+    console.log('候選池巴菲特體檢與量價狀態：');
+    for (const sym of DARK_HORSE_POOL) {
+        const q = quotes[sym];
+        if (!q) continue;
+        const m = q.metrics;
+        const passRoe = m.roe !== null && m.roe > 12;
+        const passPe = m.pe !== null && m.pe > 0 && m.pe < 22;
+        const passBias = m.bias20 !== null && m.bias20 >= 0 && m.bias20 <= 6;
+        const passVol = m.volMultiplier !== null && m.volMultiplier >= 1.1 && m.volMultiplier <= 2.0;
+        const flag = (passRoe && passPe && passBias && passVol) ? '✅ PASS' : '❌ SKIP';
+        console.log(`  ${flag} [${sym} ${q.name}] 價=${q.current} | ROE=${m.roe ?? '-'}% PE=${m.pe ?? '-'} 毛利=${m.grossMargin ?? '-'}% FCF=${m.fcfBillion ?? '-'}億 | 乖離=${m.bias20 ?? '-'}% 量比=${m.volMultiplier ?? '-'}x | tags: ${q.tags.map(t => `[${t}]`).join(' ')}`);
+    }
+    if (darkHorseWatchlist.length === 0) {
+        console.log('=> 篩選結果：[] （今日無符合低基期與 ROE 門檻之潛力標的，建議空手觀望）');
+    } else {
+        console.log(`=> 篩選結果（共 ${darkHorseWatchlist.length} 檔入選）：`);
+        for (const dh of darkHorseWatchlist) {
+            console.log(`  ★ [${dh.symbol} ${dh.name}] 現價=${dh.current} | ROE=${dh.buffett.roe}% PE=${dh.buffett.pe} 毛利=${dh.buffett.grossMargin ?? '-'}% FCF=${dh.buffett.fcfBillion ?? '-'}億 | tags: ${dh.tags.map(t => `[${t}]`).join(' ')}`);
+            console.log(`     觀察區間: ${dh.analysis.entry_zone} | 嚴格停損: ${dh.analysis.stop_loss}`);
+            console.log(`     雙重依據: ${dh.analysis.reason}`);
+        }
+    }
+
+    console.log('\n★ AI 趨勢選股推薦清單白話文 tags：');
+    for (const sig of finalSignals) {
+        if (sig.symbol) {
+            console.log(`  - [${sig.category}] ${sig.symbol} ${sig.name} (${sig.type}): ${sig.tags.length > 0 ? sig.tags.map(t => `[${t}]`).join(' ') : '(無)'}`);
+        } else {
+            console.log(`  - [${sig.category}] ${sig.type}: ${sig.analysis.reason}`);
+        }
+    }
+    console.log(`\n--- ANALYSIS COMPLETE. ${finalSignals.length} SIGNALS & ${darkHorseWatchlist.length} DARK-HORSE FOUND. SAVED TO ${SIGNALS_FILE} ---`);
     process.exit(0);
 }
 
