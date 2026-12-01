@@ -635,6 +635,15 @@
             box-shadow: 4px 4px 0px var(--main-color);
             border-radius: 10px;
             white-space: nowrap;
+            min-width: 0;
+            flex-shrink: 1;
+        }
+
+        .sync-dock .nav-btn {
+            font-size: 0.7rem;
+            margin-left: 0;
+            padding: 5px 8px;
+            flex-shrink: 0;
         }
 
         .sync-meta {
@@ -642,12 +651,16 @@
             flex-direction: column;
             gap: 2px;
             line-height: 1.2;
+            min-width: 0;
+            overflow: hidden;
         }
 
         .dock-update-time {
             font-size: 0.62rem;
             font-weight: 600;
             opacity: 0.68;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         [data-theme="dark"] .sync-dock {
@@ -681,18 +694,29 @@
                 padding: 3px 7px;
             }
             .floating-dock {
-                bottom: 16px;
+                left: 12px;
                 right: 12px;
-                gap: 8px;
+                bottom: 14px;
+                justify-content: flex-end;
+                max-width: none;
+                gap: 6px;
             }
             .sync-dock {
-                padding: 6px 8px;
+                padding: 5px 8px;
                 gap: 5px;
-                font-size: 0.65rem;
+                font-size: 0.64rem;
+                max-width: calc(100% - 54px);
+            }
+            .sync-dock .nav-btn {
+                font-size: 0.64rem;
+                padding: 4px 7px;
+            }
+            .dock-update-time {
+                font-size: 0.58rem;
             }
             .fab {
-                width: 48px;
-                height: 48px;
+                width: 46px;
+                height: 46px;
                 font-size: 1.6rem;
             }
         }
@@ -1126,8 +1150,8 @@
                 <span id="auto-refresh-label">AUTO 60S: OFF</span>
                 <span id="dock-last-update" class="dock-update-time">---</span>
             </div>
-            <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
-            <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
+            <button class="nav-btn" onclick="toggleAutoRefresh()" id="btn-toggle">TOGGLE</button>
+            <button class="nav-btn" onclick="refreshAll()" id="btn-sync">SYNC NOW</button>
         </div>
         <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
     </div>
@@ -1514,6 +1538,24 @@
         };
 
         // --- Translation Logic ---
+        function formatShortTime(ts) {
+            const raw = String(ts || '').trim();
+            if (!raw) return '---';
+            const zhMatch = raw.match(/(上午|下午|凌晨|中午|晚上)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            if (zhMatch) {
+                const period = zhMatch[1] || '';
+                let h = parseInt(zhMatch[2], 10);
+                const m = zhMatch[3];
+                const s = zhMatch[4] || '00';
+                const hasPM = period === '下午' || period === '晚上' || /\bPM\b/i.test(raw);
+                const hasAM = period === '上午' || period === '凌晨' || /\bAM\b/i.test(raw);
+                if (hasPM && h < 12) h += 12;
+                else if (hasAM && h === 12) h = 0;
+                return `${String(h).padStart(2, '0')}:${m}:${s}`;
+            }
+            return raw;
+        }
+
         function updateGlobalSyncTime(timestamp = null, isLive = null) {
             if (timestamp !== null) window.cachedTimestamp = timestamp;
             if (isLive !== null) window.cachedIsLive = Boolean(isLive);
@@ -1522,12 +1564,14 @@
             const t = dict[state.lang];
             if (!window.cachedTimestamp) {
                 dockEl.innerText = '---';
+                dockEl.title = '';
                 return;
             }
             const liveSuffix = window.cachedIsLive
                 ? (state.lang === 'en' ? ' · LIVE' : ' · 即時')
                 : '';
-            dockEl.innerText = `${t['updated_label']}: ${window.cachedTimestamp}${liveSuffix}`;
+            dockEl.innerText = `${formatShortTime(window.cachedTimestamp)}${liveSuffix}`;
+            dockEl.title = `${t['updated_label']}: ${window.cachedTimestamp}${liveSuffix}`;
         }
 
         function renderLanguage() {
