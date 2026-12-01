@@ -38,6 +38,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
@@ -163,6 +167,7 @@
 
         section {
             margin-bottom: 40px;
+            scroll-margin-top: 76px;
         }
 
         h2 {
@@ -479,16 +484,66 @@
 
         .hidden { display: none !important; }
 
-        /* Floating Bottom-Right Dock (Sync Controls + FAB) */
-        .floating-dock {
+        /* Floating Bottom-Right Corner (Quick Index above Sync Dock + FAB) */
+        .floating-corner {
             position: fixed;
             bottom: 24px;
             right: 24px;
             display: flex;
-            align-items: center;
-            gap: 12px;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
             z-index: 500;
             max-width: calc(100vw - 24px);
+        }
+
+        .quick-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 6px;
+            background: rgba(244, 244, 242, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            box-shadow: 3px 3px 0px var(--main-color);
+            border-radius: 10px;
+        }
+
+        [data-theme="dark"] .quick-nav {
+            background: rgba(26, 26, 26, 0.86);
+        }
+
+        .quick-nav-btn {
+            background: transparent;
+            color: var(--main-color);
+            border: 1.5px solid transparent;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: right;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+        }
+
+        .quick-nav-btn:hover {
+            border-color: var(--main-color);
+            background: var(--accent-color);
+        }
+
+        .quick-nav-btn.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            border-color: var(--main-color);
+        }
+
+        .floating-dock {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .sync-dock {
@@ -527,9 +582,20 @@
         }
 
         @media (max-width: 600px) {
-            .floating-dock {
+            .floating-corner {
                 bottom: 16px;
                 right: 12px;
+                gap: 8px;
+            }
+            .quick-nav {
+                padding: 4px;
+                gap: 3px;
+            }
+            .quick-nav-btn {
+                font-size: 0.65rem;
+                padding: 3px 7px;
+            }
+            .floating-dock {
                 gap: 8px;
             }
             .sync-dock {
@@ -961,13 +1027,20 @@
         </footer>
     </main>
 
-    <div class="floating-dock">
-        <div class="sync-dock">
-            <span id="auto-refresh-label">AUTO 60S: OFF</span>
-            <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
-            <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
+    <div class="floating-corner">
+        <nav class="quick-nav" aria-label="Section Quick Index">
+            <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
+            <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
+            <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+        </nav>
+        <div class="floating-dock">
+            <div class="sync-dock">
+                <span id="auto-refresh-label">AUTO 60S: OFF</span>
+                <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
+                <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
+            </div>
+            <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
         </div>
-        <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
     </div>
 
     <!-- Modals -->
@@ -1361,6 +1434,12 @@
             document.getElementById('btn-import-cancel').innerText = t['cancel'];
             const disclaimerEl = document.getElementById('footer-disclaimer');
             if (disclaimerEl) disclaimerEl.innerText = t['footer_disclaimer'];
+            const qHoldings = document.getElementById('qnav-holdings');
+            const qWatchlist = document.getElementById('qnav-watchlist');
+            const qAi = document.getElementById('qnav-ai');
+            if (qHoldings) qHoldings.innerText = t['my_holdings'];
+            if (qWatchlist) qWatchlist.innerText = t['watchlist_radar'];
+            if (qAi) qAi.innerText = t['ai_signals'];
 
             // Update content placeholder if it's currently showing loading
             const aiContent = document.getElementById('ai-content').innerText;
@@ -2459,6 +2538,41 @@
                 content.innerText = hasFilter ? t['no_tag_matches'] : t['no_signals'];
             }
         }
+
+        // --- Quick Index Navigation ---
+        function jumpToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveQuickNav(sectionId);
+        }
+
+        function setActiveQuickNav(sectionId) {
+            const map = {
+                'holdings-section': 'qnav-holdings',
+                'watchlist-section': 'qnav-watchlist',
+                'ai-section': 'qnav-ai'
+            };
+            Object.entries(map).forEach(([secId, btnId]) => {
+                const btn = document.getElementById(btnId);
+                if (btn) btn.classList.toggle('active', secId === sectionId);
+            });
+        }
+
+        function updateQuickNavOnScroll() {
+            const sections = ['holdings-section', 'watchlist-section', 'ai-section'];
+            const offset = 120;
+            let current = sections[0];
+            for (const id of sections) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= offset) {
+                    current = id;
+                }
+            }
+            setActiveQuickNav(current);
+        }
+
+        window.addEventListener('scroll', updateQuickNavOnScroll, { passive: true });
 
         // --- UI Actions ---
         function toggleTheme() {
