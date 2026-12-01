@@ -957,7 +957,7 @@
                 <img src="favicon.svg" alt="StockManager Icon" class="logo-icon">
                 <span>STOCKMANAGER</span>
             </div>
-            <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
+            <button class="user-badge hidden" id="current-user-badge" onclick="showAccountModal()" title="帳號與雲端同步"></button>
         </div>
         <div class="header-actions">
             <button class="nav-btn" onclick="toggleTheme()" id="btn-theme">B/W</button>
@@ -968,13 +968,16 @@
     </header>
 
     <div id="lock-screen" class="hidden">
-        <div class="lock-box">
-            <h3 id="lock-title">WELCOME</h3>
-            <p style="margin-bottom: 15px; font-size: 0.8rem;" id="lock-desc">SET DISPLAY USERNAME TO START</p>
+        <div class="lock-box" style="width: 360px;">
+            <h3 id="lock-title" style="margin-bottom: 8px;">WELCOME TO STOCKMANAGER</h3>
+            <p style="margin-bottom: 15px; font-size: 0.78rem; line-height: 1.5; opacity: 0.85;" id="lock-desc">首次使用請輸入用戶名與邀請碼綁定雲端同步（同一裝置只需輸入一次）</p>
             <form id="auth-form" onsubmit="event.preventDefault(); handleAuth();">
-                <input type="text" id="user-input" placeholder="ENTER USERNAME" autocomplete="username">
-                <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">ENTER</button>
+                <input type="text" id="user-input" placeholder="輸入用戶名（如 shane.h）" autocomplete="username">
+                <input type="password" id="invite-input" placeholder="輸入邀請碼（跨裝置雲端同步）" autocomplete="current-password">
+                <div id="auth-error" class="hidden" style="color: var(--up-color); font-size: 0.75rem; font-weight: 800; margin-bottom: 12px;"></div>
+                <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">綁定並進入</button>
             </form>
+            <button type="button" onclick="enterLocalOnly()" style="margin-top: 12px; background: none; border: none; color: var(--main-color); opacity: 0.65; font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; text-decoration: underline;" id="btn-local-only">僅本機使用（不同步雲端）</button>
         </div>
     </div>
 
@@ -1115,6 +1118,23 @@
             <button class="nav-btn" style="flex: 1;" onclick="doImport()" id="btn-import-confirm">LOAD</button>
             <button class="nav-btn" style="flex: 1;" onclick="hideModal('import-modal')" id="btn-import-cancel">CANCEL</button>
         </div>
+    </div>
+
+    <div id="account-modal" class="modal hidden">
+        <h3 style="margin-bottom: 8px;" id="modal-account-title">帳號與雲端同步</h3>
+        <div id="acct-status" style="font-size: 0.75rem; font-weight: 800; margin-bottom: 14px; padding: 6px 10px; border: 1.5px dashed var(--main-color); background: var(--bg-color);"></div>
+        <form onsubmit="event.preventDefault(); saveAccountSettings();">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-acct-user">顯示用戶名</div>
+            <input type="text" id="acct-username" placeholder="shane.h" autocomplete="username">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-acct-invite">雲端同步邀請碼</div>
+            <input type="password" id="acct-invite" placeholder="輸入邀請碼啟用跨裝置同步" autocomplete="off">
+            <div id="acct-msg" class="hidden" style="font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 8px;">
+                <button type="submit" class="nav-btn" style="flex: 1; margin-left: 0;" id="btn-acct-save">儲存並同步</button>
+                <button type="button" class="nav-btn" style="flex: 1; margin-left: 0;" onclick="hideModal('account-modal')" id="btn-acct-close">關閉</button>
+            </div>
+        </form>
+        <button type="button" id="btn-acct-unbind" class="hidden" onclick="unbindCloudSync()" style="margin-top: 12px; width: 100%; background: none; border: 1px dashed var(--up-color); color: var(--up-color); padding: 6px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; cursor: pointer;">解除此裝置雲端綁定</button>
     </div>
 
     <div id="overlay" class="overlay hidden" onclick="hideAllModals()"></div>
@@ -1520,6 +1540,7 @@
                 document.getElementById('signal-time').innerText = t['last_update'] + window.cachedTimestamp;
             }
 
+            renderUserBadge();
             renderHoldings();
             renderWatchlist();
             renderScenarioButtons();
@@ -1537,34 +1558,251 @@
             saveState();
         }
 
-        // --- Auth Logic (Username Only, No Passphrase) ---
+        // --- Auth & Cloudflare KV Cloud Sync ---
+        const CLOUD_SYNC_URL = 'https://stockmanager-quote-proxy.judy-stockmanager.workers.dev/api/sync';
+        let cloudSyncTimer = null;
+        let isApplyingCloudData = false;
+
+        function getSavedInviteCode() {
+            return (localStorage.getItem('sm_invite_code') || '').trim();
+        }
+
         function renderUserBadge() {
             const badge = document.getElementById('current-user-badge');
             if (!badge) return;
             const displayUser = state.username || localStorage.getItem('sm_user') || '';
+            const isBound = Boolean(getSavedInviteCode());
             if (displayUser) {
-                badge.innerText = `@${displayUser}`;
-                badge.title = dict[state.lang]['edit_user_title'];
+                const statusTag = isBound
+                    ? ' · ☁️'
+                    : (state.lang === 'en' ? ' · LOCAL' : ' · 本機');
+                badge.innerText = `@${displayUser}${statusTag}`;
+                badge.title = isBound
+                    ? (state.lang === 'en' ? 'Cloud Sync Active (Click to manage)' : '雲端同步中（點擊管理帳號／邀請碼）')
+                    : (state.lang === 'en' ? 'Local Only (Click to bind Cloud Sync)' : '僅本機模式（點擊輸入邀請碼啟用雲端同步）');
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
             }
         }
 
-        function editUsername() {
-            const current = state.username || localStorage.getItem('sm_user') || '';
-            const next = prompt(dict[state.lang]['edit_user_prompt'], current);
-            if (next !== null && next.trim()) {
-                state.username = next.trim();
-                localStorage.setItem('sm_user', state.username);
-                renderUserBadge();
+        async function verifyAndPullCloud(inviteCode) {
+            const code = String(inviteCode || '').trim();
+            if (!code) return { ok: false, error: 'EMPTY_CODE' };
+            try {
+                const res = await fetch(`${CLOUD_SYNC_URL}?t=${Date.now()}`, {
+                    method: 'GET',
+                    headers: { 'X-Invite-Code': code },
+                    cache: 'no-store'
+                });
+                const json = await res.json().catch(() => ({}));
+                if (res.status === 401) return { ok: false, status: 401, error: 'INVALID_INVITE_CODE' };
+                if (!res.ok || !json.ok) return { ok: false, status: res.status, error: json.error || 'SYNC_ERROR' };
+                return { ok: true, userId: json.userId, data: json.data || null };
+            } catch (err) {
+                return { ok: false, error: 'NETWORK_ERROR', detail: err.message };
             }
+        }
+
+        async function pushToCloud(inviteCodeOverride = null) {
+            const code = String(inviteCodeOverride || getSavedInviteCode()).trim();
+            if (!code) return false;
+            try {
+                const payload = {
+                    holdings: state.holdings,
+                    watchlist: state.watchlist,
+                    theme: state.theme,
+                    lang: state.lang,
+                    username: state.username || localStorage.getItem('sm_user') || ''
+                };
+                const res = await fetch(CLOUD_SYNC_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Invite-Code': code
+                    },
+                    body: JSON.stringify(payload)
+                });
+                return res.ok;
+            } catch (err) {
+                console.warn('Cloud push skipped:', err.message);
+                return false;
+            }
+        }
+
+        function scheduleCloudPush() {
+            if (isApplyingCloudData || !getSavedInviteCode()) return;
+            clearTimeout(cloudSyncTimer);
+            cloudSyncTimer = setTimeout(() => {
+                pushToCloud();
+            }, 600);
+        }
+
+        function applyCloudDataToState(cloudData, keepLocalUsername = false) {
+            if (!cloudData || typeof cloudData !== 'object') return false;
+            isApplyingCloudData = true;
+            try {
+                if (Array.isArray(cloudData.holdings)) {
+                    state.holdings = mergeDuplicateHoldings(cloudData.holdings);
+                }
+                if (Array.isArray(cloudData.watchlist)) {
+                    state.watchlist = cloudData.watchlist;
+                }
+                if (cloudData.theme === 'dark' || cloudData.theme === 'light') {
+                    state.theme = cloudData.theme;
+                }
+                if (cloudData.lang === 'en' || cloudData.lang === 'zh') {
+                    state.lang = cloudData.lang;
+                }
+                if (!keepLocalUsername && cloudData.username) {
+                    state.username = cloudData.username;
+                    localStorage.setItem('sm_user', state.username);
+                }
+                localStorage.setItem('sm_data', JSON.stringify({
+                    holdings: state.holdings,
+                    watchlist: state.watchlist,
+                    theme: state.theme,
+                    lang: state.lang
+                }));
+                applyTheme();
+                renderLanguage();
+                renderUserBadge();
+                return true;
+            } finally {
+                isApplyingCloudData = false;
+            }
+        }
+
+        async function pullCloudState() {
+            const code = getSavedInviteCode();
+            if (!code) return false;
+            const res = await verifyAndPullCloud(code);
+            if (!res.ok) return false;
+            if (res.data) {
+                applyCloudDataToState(res.data, Boolean(state.username));
+                return true;
+            }
+            // Cloud is empty on first sync: push current local holdings/watchlist up
+            if (state.holdings.length > 0 || state.watchlist.length > 0) {
+                await pushToCloud(code);
+            }
+            return true;
+        }
+
+        function showAccountModal() {
+            const isEn = state.lang === 'en';
+            const isBound = Boolean(getSavedInviteCode());
+            const modal = document.getElementById('account-modal');
+            const statusEl = document.getElementById('acct-status');
+            const userEl = document.getElementById('acct-username');
+            const inviteEl = document.getElementById('acct-invite');
+            const msgEl = document.getElementById('acct-msg');
+            const unbindBtn = document.getElementById('btn-acct-unbind');
+
+            document.getElementById('modal-account-title').innerText = isEn ? 'ACCOUNT & CLOUD SYNC' : '帳號與雲端同步';
+            document.getElementById('lbl-acct-user').innerText = isEn ? 'DISPLAY USERNAME' : '顯示用戶名';
+            document.getElementById('lbl-acct-invite').innerText = isEn ? 'INVITE CODE' : '雲端同步邀請碼';
+            document.getElementById('btn-acct-save').innerText = isEn ? 'SAVE & SYNC' : '儲存並同步';
+            document.getElementById('btn-acct-close').innerText = isEn ? 'CLOSE' : '關閉';
+            unbindBtn.innerText = isEn ? 'UNBIND CLOUD ON THIS DEVICE' : '解除此裝置雲端綁定';
+
+            statusEl.innerText = isBound
+                ? (isEn ? '☁️ Cloud Sync Active (Auto-syncing across bound devices)' : '☁️ 已綁定雲端同步（此裝置變更會自動同步至其他裝置）')
+                : (isEn ? '💻 Local Only (Enter invite code below to sync PC & Mobile)' : '💻 僅本機模式（輸入邀請碼即可啟用電腦／手機雲端同步）');
+            userEl.value = state.username || localStorage.getItem('sm_user') || '';
+            inviteEl.value = '';
+            inviteEl.placeholder = isBound
+                ? (isEn ? 'Already bound (leave blank to keep)' : '已綁定（留空即維持目前邀請碼）')
+                : (isEn ? 'Enter invite code to enable Cloud Sync' : '輸入邀請碼啟用跨裝置雲端同步');
+            msgEl.classList.add('hidden');
+            msgEl.innerText = '';
+            unbindBtn.classList.toggle('hidden', !isBound);
+
+            modal.classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+            setTimeout(() => {
+                if (!isBound) inviteEl.focus();
+                else userEl.focus();
+            }, 30);
+        }
+
+        async function saveAccountSettings() {
+            const isEn = state.lang === 'en';
+            const userEl = document.getElementById('acct-username');
+            const inviteEl = document.getElementById('acct-invite');
+            const msgEl = document.getElementById('acct-msg');
+            const saveBtn = document.getElementById('btn-acct-save');
+
+            const nextUser = userEl.value.trim();
+            const enteredCode = inviteEl.value.trim();
+
+            if (nextUser) {
+                state.username = nextUser;
+                localStorage.setItem('sm_user', state.username);
+            }
+
+            if (enteredCode) {
+                saveBtn.disabled = true;
+                saveBtn.innerText = isEn ? 'VERIFYING...' : '驗證中...';
+                msgEl.classList.add('hidden');
+                const res = await verifyAndPullCloud(enteredCode);
+                saveBtn.disabled = false;
+                saveBtn.innerText = isEn ? 'SAVE & SYNC' : '儲存並同步';
+
+                if (!res.ok) {
+                    msgEl.style.color = 'var(--up-color)';
+                    msgEl.innerText = res.status === 401
+                        ? (isEn ? 'Invalid invite code. Please check and try again.' : '邀請碼無效，請確認後再試。')
+                        : (isEn ? 'Cloud connection failed. Please retry.' : '雲端連線失敗，請稍後再試。');
+                    msgEl.classList.remove('hidden');
+                    return;
+                }
+
+                localStorage.setItem('sm_invite_code', enteredCode);
+                if (res.data && ((res.data.holdings && res.data.holdings.length > 0) || (res.data.watchlist && res.data.watchlist.length > 0))) {
+                    // Merge local holdings if user had local entries before binding, otherwise adopt cloud
+                    if (state.holdings.length > 0) {
+                        state.holdings = mergeDuplicateHoldings([...res.data.holdings, ...state.holdings]);
+                        state.watchlist = [...new Set([...(res.data.watchlist || []), ...state.watchlist])];
+                        saveState();
+                        await pushToCloud(enteredCode);
+                    } else {
+                        applyCloudDataToState(res.data, Boolean(nextUser));
+                    }
+                } else {
+                    // First device binding: upload current PC/local state to cloud immediately
+                    await pushToCloud(enteredCode);
+                }
+
+                renderUserBadge();
+                hideModal('account-modal');
+                refreshAll(true);
+                return;
+            }
+
+            // Username-only update (keep existing cloud binding if any)
+            renderUserBadge();
+            if (getSavedInviteCode()) {
+                await pushToCloud();
+            }
+            hideModal('account-modal');
+        }
+
+        function unbindCloudSync() {
+            const msg = state.lang === 'en'
+                ? 'Unbind Cloud Sync on this device? (Your cloud data remains safe.)'
+                : '確定要解除此裝置的雲端綁定嗎？（雲端上的資料不會被刪除）';
+            if (!confirm(msg)) return;
+            localStorage.removeItem('sm_invite_code');
+            renderUserBadge();
+            hideModal('account-modal');
         }
 
         async function initAuth() {
             const savedUser = localStorage.getItem('sm_user') || '';
-            if (savedUser) {
-                state.username = savedUser;
+            const savedCode = getSavedInviteCode();
+            if (savedUser || savedCode) {
+                state.username = savedUser || 'USER';
                 renderUserBadge();
                 document.getElementById('lock-screen').classList.add('hidden');
                 initApp();
@@ -1573,14 +1811,70 @@
 
             const userInput = document.getElementById('user-input');
             document.getElementById('lock-screen').classList.remove('hidden');
-            document.getElementById('lock-title').innerText = 'WELCOME';
-            document.getElementById('lock-desc').innerText = 'ENTER USERNAME TO START';
             setTimeout(() => {
                 if (userInput) userInput.focus();
             }, 30);
         }
 
         async function handleAuth() {
+            const userInputEl = document.getElementById('user-input');
+            const inviteInputEl = document.getElementById('invite-input');
+            const errEl = document.getElementById('auth-error');
+            const btn = document.getElementById('btn-unlock');
+
+            const enteredUser = userInputEl ? userInputEl.value.trim() : '';
+            const enteredCode = inviteInputEl ? inviteInputEl.value.trim() : '';
+
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.innerText = '';
+            }
+
+            if (enteredCode) {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerText = '驗證邀請碼中...';
+                }
+                const res = await verifyAndPullCloud(enteredCode);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = '綁定並進入';
+                }
+                if (!res.ok) {
+                    if (errEl) {
+                        errEl.innerText = res.status === 401
+                            ? '邀請碼無效，請確認後重試（或點擊下方「僅本機使用」）'
+                            : '雲端連線暫時失敗，請稍後再試';
+                        errEl.classList.remove('hidden');
+                    }
+                    if (inviteInputEl) {
+                        inviteInputEl.select();
+                        inviteInputEl.focus();
+                    }
+                    return;
+                }
+
+                localStorage.setItem('sm_invite_code', enteredCode);
+                state.username = enteredUser || (res.data && res.data.username) || res.userId || 'USER';
+                localStorage.setItem('sm_user', state.username);
+                if (res.data) {
+                    applyCloudDataToState(res.data, Boolean(enteredUser));
+                }
+                renderUserBadge();
+                document.getElementById('lock-screen').classList.add('hidden');
+                initApp();
+                return;
+            }
+
+            // No invite code entered -> local-only mode
+            state.username = enteredUser || 'USER';
+            localStorage.setItem('sm_user', state.username);
+            renderUserBadge();
+            document.getElementById('lock-screen').classList.add('hidden');
+            initApp();
+        }
+
+        function enterLocalOnly() {
             const userInputEl = document.getElementById('user-input');
             const enteredUser = userInputEl ? userInputEl.value.trim() : '';
             state.username = enteredUser || 'USER';
@@ -1598,6 +1892,7 @@
                 theme: state.theme,
                 lang: state.lang
             }));
+            scheduleCloudPush();
         }
 
         function mergeDuplicateHoldings(list) {
@@ -1758,6 +2053,7 @@
             }
 
             if (!skipSignalsFetch) {
+                await pullCloudState();
                 await loadSignals();
             }
 
@@ -1773,6 +2069,7 @@
             for (const sym of symbols) {
                 state.prices[sym] = await fetchPrice(sym);
             }
+            renderUserBadge();
             renderHoldings();
             renderWatchlist();
             updateTotalPL();
@@ -2740,6 +3037,7 @@
         function hideAllModals() {
             hideModal('add-modal');
             hideModal('import-modal');
+            hideModal('account-modal');
         }
 
         function addStock() {
@@ -2820,6 +3118,7 @@
         // --- Init ---
         async function initApp() {
             loadState();
+            await pullCloudState();
             await loadSignals();
             await refreshAll(true);
         }
