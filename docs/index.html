@@ -82,6 +82,60 @@
             min-width: 0;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .header-actions .nav-btn {
+            margin-left: 0;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding-top: 108px;
+            }
+            section {
+                scroll-margin-top: 116px;
+            }
+            header {
+                height: auto;
+                min-height: 60px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 8px 12px;
+            }
+            .header-left {
+                justify-content: space-between;
+            }
+            .logo {
+                font-size: 1.05rem;
+            }
+            .logo-icon {
+                width: 26px;
+                height: 26px;
+            }
+            .header-actions {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                width: 100%;
+            }
+            .header-actions .nav-btn {
+                width: 100%;
+                padding: 6px 4px;
+                font-size: 0.72rem;
+                text-align: center;
+            }
+            .quick-nav {
+                top: 112px !important;
+            }
+        }
+
         .logo {
             display: inline-flex;
             align-items: center;
@@ -905,7 +959,7 @@
             </div>
             <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
         </div>
-        <div>
+        <div class="header-actions">
             <button class="nav-btn" onclick="toggleTheme()" id="btn-theme">B/W</button>
             <button class="nav-btn" onclick="toggleLang()" id="btn-lang">EN</button>
             <button class="nav-btn" onclick="exportData()" id="btn-export">EXPORT</button>
@@ -1190,11 +1244,28 @@
             return groupId;
         }
 
-        function getCanonicalFriendlyTags(rawTags) {
-            if (!Array.isArray(rawTags) || rawTags.length === 0) return [];
+        function sanitizeRawTags(rawTags, symbol = null, signalType = '') {
+            const list = Array.isArray(rawTags) ? [...rawTags] : [];
+            if (list.length === 0) return list;
+            let isBullishTrend = list.includes('短中期均線多頭')
+                || list.includes('多頭趨勢中')
+                || signalType === '趨勢多頭';
+            if (!isBullishTrend && symbol && Array.isArray(latestSignalsData)) {
+                const sig = latestSignalsData.find(s => s.symbol === symbol);
+                if (sig && sig.type === '趨勢多頭') isBullishTrend = true;
+            }
+            if (isBullishTrend) {
+                return list.filter(t => t !== '低基期帶量轉強');
+            }
+            return list;
+        }
+
+        function getCanonicalFriendlyTags(rawTags, symbol = null, signalType = '') {
+            const cleanRaw = sanitizeRawTags(rawTags, symbol, signalType);
+            if (cleanRaw.length === 0) return [];
             const seen = new Set();
             const result = [];
-            for (const raw of rawTags) {
+            for (const raw of cleanRaw) {
                 const g = findTagGroupByRaw(raw);
                 if (g) {
                     if (!seen.has(g.id)) {
@@ -1269,6 +1340,7 @@
                 'no_tag_matches': '目前無符合所選白話條件之標的',
                 'matched_stocks_title': '符合條件之追蹤標的',
                 'add_to_watch': '+觀察',
+                'add_to_holding': '+新增持股',
                 'in_watch': '已觀察',
                 'owned': '已持有',
                 'add_watch': '+',
@@ -1348,6 +1420,7 @@
                 'no_tag_matches': 'NO STOCKS MATCH SELECTED TAGS',
                 'matched_stocks_title': 'MATCHED TRACKED STOCKS',
                 'add_to_watch': '+WATCH',
+                'add_to_holding': '+HOLDING',
                 'in_watch': 'WATCHED',
                 'owned': 'OWNED',
                 'add_watch': '+',
@@ -1527,11 +1600,32 @@
             }));
         }
 
+        function mergeDuplicateHoldings(list) {
+            const map = new Map();
+            (Array.isArray(list) ? list : []).forEach(item => {
+                if (!item || !item.symbol) return;
+                const sym = String(item.symbol).trim().toUpperCase();
+                const shares = Number(item.shares) || 0;
+                const buyPrice = Number(item.buyPrice) || 0;
+                if (!sym || shares <= 0 || buyPrice <= 0) return;
+                if (map.has(sym)) {
+                    const prev = map.get(sym);
+                    const totalShares = prev.shares + shares;
+                    const weightedAvg = ((prev.buyPrice * prev.shares) + (buyPrice * shares)) / totalShares;
+                    prev.shares = totalShares;
+                    prev.buyPrice = Number(weightedAvg.toFixed(2));
+                } else {
+                    map.set(sym, { symbol: sym, buyPrice: Number(buyPrice.toFixed(2)), shares });
+                }
+            });
+            return Array.from(map.values());
+        }
+
         function loadState() {
             const saved = localStorage.getItem('sm_data');
             if (saved) {
                 const parsed = JSON.parse(saved);
-                state.holdings = parsed.holdings || [];
+                state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
                 state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : ['2330', '0050'];
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
@@ -1700,14 +1794,17 @@
         }
 
         // --- Plain-Text Rule Tags Helpers ---
-        function getSymbolTags(symbol, fallbackTags = []) {
-            if (Array.isArray(fallbackTags) && fallbackTags.length > 0) return fallbackTags;
-            const q = window.cachedQuotes && window.cachedQuotes[symbol];
-            return (q && Array.isArray(q.tags)) ? q.tags : [];
+        function getSymbolTags(symbol, fallbackTags = [], signalType = '') {
+            const raw = (Array.isArray(fallbackTags) && fallbackTags.length > 0)
+                ? fallbackTags
+                : ((window.cachedQuotes && window.cachedQuotes[symbol] && Array.isArray(window.cachedQuotes[symbol].tags))
+                    ? window.cachedQuotes[symbol].tags
+                    : []);
+            return sanitizeRawTags(raw, symbol, signalType);
         }
 
-        function renderTagBadges(tags) {
-            const friendly = getCanonicalFriendlyTags(tags);
+        function renderTagBadges(tags, symbol = null, signalType = '') {
+            const friendly = getCanonicalFriendlyTags(tags, symbol, signalType);
             if (friendly.length === 0) return '';
             return `<div class="tag-list">${friendly.map(item => `<span class="tag-badge ${item.cls}">${item.label}</span>`).join('')}</div>`;
         }
@@ -1729,24 +1826,39 @@
             return null;
         }
 
-        function rewriteLegacyTagsInText(text) {
+        function rewriteLegacyTagsInText(text, symbol = null, signalType = '') {
             if (!text || typeof text !== 'string') return text || '';
-            // Rewrite "具備【...】特徵" using deduplicated friendly tags
+            // 1. Rewrite "具備【...】特徵" with sanitized & deduplicated friendly tags (single pass)
+            const placeholders = [];
             let out = text.replace(/具備【([^】]+)】特徵/g, (_m, inner) => {
-                const rawList = inner.split(/[、,，]/).map(s => s.trim()).filter(Boolean);
-                const friendly = getCanonicalFriendlyTags(rawList);
-                if (friendly.length === 0) return _m;
-                return `具備【${friendly.map(f => f.label).join('・')}】特徵`;
+                const rawList = inner.split(/[、,，・]/).map(s => s.trim()).filter(Boolean);
+                const friendly = getCanonicalFriendlyTags(rawList, symbol, signalType);
+                const replaced = friendly.length > 0
+                    ? `具備【${friendly.map(f => f.label).join('・')}】特徵`
+                    : '';
+                const token = `__TAG_BLOCK_${placeholders.length}__`;
+                placeholders.push(replaced);
+                return token;
             });
-            // Also replace any remaining standalone legacy tag terms
+
+            // 2. Replace any remaining standalone legacy tag terms outside rewritten blocks in one single regex pass
+            const rawToLabel = {};
             for (const g of FRIENDLY_TAG_GROUPS) {
                 const targetLabel = state.lang === 'en' ? g.en : g.zh;
-                for (const raw of g.raw) {
-                    if (out.includes(raw)) {
-                        out = out.split(raw).join(targetLabel);
-                    }
-                }
+                for (const raw of g.raw) rawToLabel[raw] = targetLabel;
             }
+            const escapedKeys = Object.keys(rawToLabel)
+                .sort((a, b) => b.length - a.length)
+                .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            if (escapedKeys.length > 0) {
+                const singlePassRe = new RegExp(escapedKeys.join('|'), 'g');
+                out = out.replace(singlePassRe, (match) => rawToLabel[match] || match);
+            }
+
+            // 3. Restore rewritten tag blocks
+            placeholders.forEach((val, idx) => {
+                out = out.replace(`__TAG_BLOCK_${idx}__`, val);
+            });
             return out;
         }
 
@@ -1777,11 +1889,11 @@
             const upper = parseEntryZoneUpper(entryZone);
             if (upper === null || upper <= 0) return '';
             const t = dict[state.lang];
-            if (currentPrice <= upper) {
+            const overPct = ((currentPrice - upper) / upper) * 100;
+            if (overPct <= 3) {
                 return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
             }
-            const overPct = (((currentPrice - upper) / upper) * 100).toFixed(1);
-            return `<span class="price-light price-light-yellow">${t['light_high_prefix']}${overPct}${t['light_high_suffix']}</span>`;
+            return `<span class="price-light price-light-yellow">${t['light_high_prefix']}${overPct.toFixed(1)}${t['light_high_suffix']}</span>`;
         }
 
         function buildPlainConclusions(m) {
@@ -2086,8 +2198,8 @@
         let availableTagsData = [];
         let isSignalsMock = false;
 
-        function matchesActiveFilters(rawTags) {
-            const tags = Array.isArray(rawTags) ? rawTags : [];
+        function matchesActiveFilters(rawTags, symbol = null, signalType = '') {
+            const tags = sanitizeRawTags(rawTags, symbol, signalType);
             if (activeScenario && SCENARIO_PRESETS[activeScenario]) {
                 const presetRaw = SCENARIO_PRESETS[activeScenario].raw;
                 if (!presetRaw.some(r => tags.includes(r))) return false;
@@ -2109,8 +2221,8 @@
                 const btn = document.getElementById(`scenario-${key}`);
                 if (!btn) return;
                 btn.classList.toggle('active', activeScenario === key);
-                const count = quoteEntries.filter(([, q]) => {
-                    const qTags = q.tags || [];
+                const count = quoteEntries.filter(([sym, q]) => {
+                    const qTags = sanitizeRawTags(q.tags || [], sym);
                     return preset.raw.some(r => qTags.includes(r));
                 }).length;
                 const title = state.lang === 'en' ? preset.enTitle : preset.zhTitle;
@@ -2274,14 +2386,22 @@
 
             // Build deduplicated counts per friendly tag group
             const groupCountMap = {};
-            const sourceList = Object.values(window.cachedQuotes || {});
-            const items = sourceList.length > 0 ? sourceList : latestSignalsData;
-            items.forEach(item => {
-                const friendly = getCanonicalFriendlyTags(item.tags || []);
-                friendly.forEach(f => {
-                    groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
+            const quoteEntries = Object.entries(window.cachedQuotes || {});
+            if (quoteEntries.length > 0) {
+                quoteEntries.forEach(([sym, q]) => {
+                    const friendly = getCanonicalFriendlyTags(q.tags || [], sym);
+                    friendly.forEach(f => {
+                        groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
+                    });
                 });
-            });
+            } else {
+                latestSignalsData.forEach(s => {
+                    const friendly = getCanonicalFriendlyTags(s.tags || [], s.symbol, s.type);
+                    friendly.forEach(f => {
+                        groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
+                    });
+                });
+            }
 
             const orderedGroupIds = [
                 ...FRIENDLY_TAG_GROUPS.map(g => g.id),
@@ -2319,8 +2439,8 @@
                 return;
             }
 
-            const entries = Object.entries(window.cachedQuotes || {}).filter(([, q]) => {
-                return matchesActiveFilters(q.tags || []);
+            const entries = Object.entries(window.cachedQuotes || {}).filter(([sym, q]) => {
+                return matchesActiveFilters(q.tags || [], sym);
             });
 
             box.classList.remove('hidden');
@@ -2341,6 +2461,7 @@
                 const inWatch = state.watchlist.includes(sym);
                 const trafficLight = renderMatchTrafficLight(sym, q);
                 const lightRow = trafficLight ? `<div style="margin-top:5px;">${trafficLight}</div>` : '';
+                const numericCurrent = (q.current !== null && q.current !== undefined && !isNaN(q.current)) ? Number(q.current) : '';
 
                 html += `
                     <div class="filter-match-item">
@@ -2350,11 +2471,14 @@
                                 <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
                             ${lightRow}
-                            ${renderTagBadges(q.tags || [])}
+                            ${renderTagBadges(q.tags || [], sym)}
                         </div>
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-weight:bold;">${q.current !== null && q.current !== undefined ? Number(q.current).toFixed(2) : 'N/A'}</span>
-                            <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span style="font-weight:bold;">${numericCurrent !== '' ? numericCurrent.toFixed(2) : 'N/A'}</span>
+                            <div style="display:flex; flex-direction:column; gap:5px; min-width:74px;">
+                                <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                                <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" onclick="showAddModalForSymbol('${sym}', '${numericCurrent}')">${t['add_to_holding']}</button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -2450,8 +2574,8 @@
                     
                     const quoteInfo = hasSymbol && window.cachedQuotes && window.cachedQuotes[s.symbol];
                     const quoteUrl = hasSymbol ? getStockQuoteUrl(s.symbol, quoteInfo && quoteInfo.type) : '#';
-                    const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags) : [];
-                    const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags)}</div>` : '';
+                    const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags, s.type) : [];
+                    const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags, s.symbol, s.type)}</div>` : '';
 
                     const m = s.metrics || (quoteInfo && quoteInfo.metrics) || null;
                     let metricsHtml = '';
@@ -2524,7 +2648,7 @@
                         <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
                             ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_entry_zone']}:</span> ${analysisObj.entry_zone}</div>` : ''}
                             ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_stop_loss']}:</span> ${analysisObj.stop_loss}</div>` : ''}
-                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason)}</div>` : ''}
+                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type)}</div>` : ''}
                             ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
                         </div>
                     `;
@@ -2593,6 +2717,21 @@
             setTimeout(() => { if (symInput) symInput.focus(); }, 30);
         }
 
+        function showAddModalForSymbol(sym, currentPrice = '') {
+            const symInput = document.getElementById('add-symbol');
+            const priceInput = document.getElementById('add-price');
+            const sharesInput = document.getElementById('add-shares');
+            if (symInput) symInput.value = String(sym || '').trim().toUpperCase();
+            if (priceInput) priceInput.value = currentPrice !== '' && !isNaN(Number(currentPrice)) ? Number(currentPrice) : '';
+            if (sharesInput) sharesInput.value = '';
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+            setTimeout(() => {
+                if (priceInput && !priceInput.value) priceInput.focus();
+                else if (sharesInput) sharesInput.focus();
+            }, 30);
+        }
+
         function hideModal(id) {
             document.getElementById(id).classList.add('hidden');
             document.getElementById('overlay').classList.add('hidden');
@@ -2611,8 +2750,16 @@
             const price = parseFloat(priceInput.value);
             const shares = parseInt(sharesInput.value);
 
-            if (symbol && price && shares) {
-                state.holdings.push({ symbol, buyPrice: price, shares });
+            if (symbol && price > 0 && shares > 0) {
+                const existing = state.holdings.find(h => h.symbol.toUpperCase() === symbol);
+                if (existing) {
+                    const totalShares = existing.shares + shares;
+                    const weightedAvg = ((existing.buyPrice * existing.shares) + (price * shares)) / totalShares;
+                    existing.shares = totalShares;
+                    existing.buyPrice = Number(weightedAvg.toFixed(2));
+                } else {
+                    state.holdings.push({ symbol, buyPrice: Number(price.toFixed(2)), shares });
+                }
                 saveState();
                 symInput.value = '';
                 priceInput.value = '';
@@ -2660,7 +2807,7 @@
             try {
                 const json = document.getElementById('import-json').value;
                 const parsed = JSON.parse(json);
-                state.holdings = parsed.holdings || [];
+                state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
                 state.watchlist = parsed.watchlist || [];
                 saveState();
                 hideModal('import-modal');

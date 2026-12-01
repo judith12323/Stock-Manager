@@ -602,7 +602,11 @@ function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, di
     }
 
     // 7. 低基期帶量轉強：剛站上 20 日月線（乖離率 < 6%）且量比 > 1.1 倍
-    if (indicators && indicators.price >= indicators.sma20 && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 < 6 && indicators.volMultiplier > 1.1) {
+    // 若已處於多頭趨勢（短中期均線多頭 / 多頭趨勢中 / 趨勢多頭），不再同時標記跌深反彈避免語意衝突
+    const isBullishTrend = tags.includes('短中期均線多頭') ||
+        tags.includes('多頭趨勢中') ||
+        (indicators && indicators.typeDesc === '趨勢多頭');
+    if (!isBullishTrend && indicators && indicators.price >= indicators.sma20 && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 < 6 && indicators.volMultiplier > 1.1) {
         tags.push('低基期帶量轉強');
     }
 
