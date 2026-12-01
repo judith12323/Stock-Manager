@@ -625,7 +625,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 12px;
+            padding: 7px 12px;
             font-size: 0.72rem;
             font-weight: 700;
             background: rgba(244, 244, 242, 0.82);
@@ -635,6 +635,19 @@
             box-shadow: 4px 4px 0px var(--main-color);
             border-radius: 10px;
             white-space: nowrap;
+        }
+
+        .sync-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            line-height: 1.2;
+        }
+
+        .dock-update-time {
+            font-size: 0.62rem;
+            font-weight: 600;
+            opacity: 0.68;
         }
 
         [data-theme="dark"] .sync-dock {
@@ -1089,7 +1102,6 @@
                 <div class="ai-terminal">
                     <div class="terminal-header">
                         <span id="system-status">SYSTEM STATUS: OK</span>
-                        <span id="signal-time">LAST UPDATE: ---</span>
                     </div>
                     <div id="ai-content">LOADING DATA STREAM...</div>
                 </div>
@@ -1110,7 +1122,10 @@
 
     <div class="floating-dock">
         <div class="sync-dock">
-            <span id="auto-refresh-label">AUTO 60S: OFF</span>
+            <div class="sync-meta">
+                <span id="auto-refresh-label">AUTO 60S: OFF</span>
+                <span id="dock-last-update" class="dock-update-time">---</span>
+            </div>
             <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
             <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
         </div>
@@ -1377,7 +1392,7 @@
                 'tab_cat5': '低基期潛力股觀察',
                 'tag_filter_title': '白話條件進階微調（可複選）',
                 'clear_tags': '清除條件',
-                'all_tags': '全部顯示',
+                'all_tags': '不限條件',
                 'no_tag_matches': '目前無符合所選白話條件之標的',
                 'matched_stocks_title': '符合條件之追蹤標的',
                 'add_to_watch': '+觀察',
@@ -1457,7 +1472,7 @@
                 'tab_cat5': 'LOW BASE ROE',
                 'tag_filter_title': 'PLAIN TEXT TAG FILTERS',
                 'clear_tags': 'CLEAR',
-                'all_tags': 'ALL TAGS',
+                'all_tags': 'NO FILTER',
                 'no_tag_matches': 'NO STOCKS MATCH SELECTED TAGS',
                 'matched_stocks_title': 'MATCHED TRACKED STOCKS',
                 'add_to_watch': '+WATCH',
@@ -1499,6 +1514,22 @@
         };
 
         // --- Translation Logic ---
+        function updateGlobalSyncTime(timestamp = null, isLive = null) {
+            if (timestamp !== null) window.cachedTimestamp = timestamp;
+            if (isLive !== null) window.cachedIsLive = Boolean(isLive);
+            const dockEl = document.getElementById('dock-last-update');
+            if (!dockEl) return;
+            const t = dict[state.lang];
+            if (!window.cachedTimestamp) {
+                dockEl.innerText = '---';
+                return;
+            }
+            const liveSuffix = window.cachedIsLive
+                ? (state.lang === 'en' ? ' · LIVE' : ' · 即時')
+                : '';
+            dockEl.innerText = `${t['updated_label']}: ${window.cachedTimestamp}${liveSuffix}`;
+        }
+
         function renderLanguage() {
             const t = dict[state.lang];
             document.getElementById('title-holdings').innerText = t['my_holdings'];
@@ -1557,9 +1588,7 @@
                 document.getElementById('ai-content').innerText = t['loading'];
             }
 
-            if (window.cachedTimestamp) {
-                document.getElementById('signal-time').innerText = t['last_update'] + window.cachedTimestamp;
-            }
+            updateGlobalSyncTime();
 
             renderUserBadge();
             renderHoldings();
@@ -1998,10 +2027,7 @@
                 }
 
                 if (payload.timestamp) {
-                    window.cachedTimestamp = payload.timestamp;
-                    const t = dict[state.lang];
-                    const timeEl = document.getElementById('signal-time');
-                    if (timeEl) timeEl.innerText = t['last_update'] + payload.timestamp;
+                    updateGlobalSyncTime(payload.timestamp, true);
                 }
                 return true;
             } catch (e) {
@@ -2437,8 +2463,6 @@
                 
                 const stockName = price && price.name ? price.name : h.symbol;
                 const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
-                const confidence = isLoaded && price.confidence ? `<span style="font-size:0.65rem; color:#888; font-weight:normal; margin-left:5px;">(${price.confidence})</span>` : '';
-                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
                 const costBasis = h.buyPrice * h.shares;
@@ -2467,8 +2491,7 @@
                     <div class="stock-row">
                         <div>
                             <div class="label">${t['lbl_price']}</div>
-                            <div class="value">${displayPrice} ${confidence} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span></div>
-                            ${timeLabel}
+                            <div class="value">${displayPrice} <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span></div>
                         </div>
                         <div>
                             <div class="label">${t['lbl_avg_cost']}</div>
@@ -2514,8 +2537,6 @@
                 
                 const stockName = price && price.name ? price.name : sym;
                 const quoteUrl = getStockQuoteUrl(sym, price && price.type);
-                const confidence = isLoaded && price.confidence ? `<div style="font-size:0.65rem; color:#888; font-weight:normal; margin-top:2px;">${price.confidence}</div>` : '';
-                const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(sym));
 
                 const currentPrice = isLoaded ? price.current : 0;
@@ -2538,11 +2559,9 @@
                             <span class="stock-code-line">${sym}</span>
                             <span class="stock-name-line">${stockName}</span>
                         </a>
-                        <div style="text-align:right; flex-shrink:0;">
+                        <div style="text-align:right; flex-shrink:0; padding-top:2px;">
                             <span class="value" style="margin-right:8px;">${displayPrice}</span>
                             <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
-                            ${confidence}
-                            ${timeLabel}
                         </div>
                     </div>
                     ${tagsHtml}
@@ -2900,12 +2919,11 @@
                 const res = await fetch('signals.json?t=' + Date.now(), { cache: 'no-store' });
                 if (!res.ok) throw new Error('Fetch failed with status ' + res.status);
                 const data = await res.json();
-                document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
                 latestSignalsData = data.signals || [];
                 latestDarkHorseData = Array.isArray(data.dark_horse_watchlist) ? data.dark_horse_watchlist : [];
                 availableTagsData = data.availableTags || [];
                 window.cachedQuotes = data.quotes || {};
-                window.cachedTimestamp = data.timestamp || null;
+                updateGlobalSyncTime(data.timestamp || null, false);
                 isSignalsMock = false;
                 renderScenarioButtons();
                 renderTagFilterBar();
@@ -2927,11 +2945,10 @@
                         '00878': { current: 22.5, prevClose: 22.4, name: '國泰永續高股息', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '殖利率逾 6%'], metrics: { bias20: 0.9, volMultiplier: 1.05 } }
                     }
                     };
-                    document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
                     latestDarkHorseData = mockData.dark_horse_watchlist || [];
                     window.cachedQuotes = mockData.quotes || {};
-                    window.cachedTimestamp = mockData.timestamp || null;
+                    updateGlobalSyncTime(mockData.timestamp || null, false);
                     isSignalsMock = true;
                     renderScenarioButtons();
                     renderTagFilterBar();
