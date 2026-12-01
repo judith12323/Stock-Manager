@@ -282,27 +282,50 @@ async function fetchDailyOfficial() {
     return info;
 }
 
-async function fetchMIS(symbol) {
-    return new Promise((resolve) => {
-        const tseUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_${symbol}.tw|otc_${symbol}.tw&json=1`;
-        https.get(tseUrl, res => {
-            let data = ''; res.on('data', c => data+=c);
+async function fetchGoogleFinance(symbol) {
+    const fetchEx = (ex) => new Promise((resolve) => {
+        const url = `https://www.google.com/finance/quote/${symbol}:${ex}`;
+        const options = {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'
+            }
+        };
+        https.get(url, options, (res) => {
+            if (res.statusCode !== 200) {
+                resolve(null);
+                return;
+            }
+            let data = '';
+            res.on('data', c => data+=c);
             res.on('end', () => {
-                try {
-                    const j = JSON.parse(data);
-                    if (j.msgArray && j.msgArray.length > 0) {
-                        const s = j.msgArray[0];
-                        let p = parseFloat(s.z);
-                        if (isNaN(p) || p === 0 || s.z === '-') p = parseFloat(s.y);
-                        if (isNaN(p)) p = null;
-                        resolve({ price: p, name: s.n, ex: s.ex });
-                    } else {
-                        resolve({ price: null, name: null, ex: null });
+                let current = null;
+                let prevClose = null;
+                
+                const lastPriceMatch = data.match(/data-last-price="([^"]+)"/);
+                if (lastPriceMatch) current = parseFloat(lastPriceMatch[1].replace(/,/g, ''));
+                
+                const prevCloseMatch = data.match(/data-previous-close="([^"]+)"/);
+                if (prevCloseMatch) prevClose = parseFloat(prevCloseMatch[1].replace(/,/g, ''));
+                
+                // Fallback to JSON payload if data attributes are missing
+                if (current === null) {
+                    const jsonMatch = data.match(/([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+),[0-9]+,"[A-Z]{3}"/);
+                    if (jsonMatch) {
+                        current = parseFloat(jsonMatch[1]);
+                        prevClose = parseFloat(jsonMatch[2]);
                     }
-                } catch(e) { resolve({ price: null, name: null, ex: null }); }
+                }
+                
+                if (current !== null && !isNaN(current)) resolve({ current, prevClose, ex });
+                else resolve(null);
             });
-        }).on('error', () => resolve({ price: null, name: null, ex: null }));
+        }).on('error', () => resolve(null));
     });
+    
+    let res = await fetchEx('TPE');
+    if (!res) res = await fetchEx('TPEX');
+    return res;
 }
 
 /**
@@ -335,67 +358,60 @@ async function run() {
             const offInfo = dailyOfficial[sym] || {};
             const officialPrice = offInfo.price || null;
             
-            // Source 2: MIS
-            const misInfo = await fetchMIS(sym);
-            const misPrice = misInfo.price || null;
-            
-            const sources = [
-                { name: 'Official', price: officialPrice },
-                { name: 'MIS', price: misPrice },
-                { name: 'Yahoo', price: yahooPrice }
-            ].filter(s => s.price !== null && !isNaN(s.price) && s.price > 0);
+            // Source 4: Google Finance
+            const gfData = await fetchGoogleFinance(sym);
+            const gfPrice = gfData ? gfData.current : null;
+            const gfPrevClose = gfData ? gfData.prevClose : null;
             
             let finalPrice = null;
             let confidence = 'NONE';
+            let finalPrevClose = gfPrevClose !== null ? gfPrevClose : prevClose;
             
-            if (sources.length === 0) {
+            if (gfPrice !== null) {
+                if (officialPrice !== null) {
+                    const diff = Math.abs(gfPrice - officialPrice) / officialPrice;
+                    if (diff < 0.01) {
+                        finalPrice = gfPrice;
+                        confidence = 'HIGH (Google Finance 已驗證)';
+                    } else {
+                        finalPrice = gfPrice;
+                        confidence = 'MEDIUM (Google Finance 誤差較大)';
+                    }
+                } else {
+                    finalPrice = gfPrice;
+                    confidence = 'MEDIUM (單一 Google Finance)';
+                }
+            } else if (officialPrice !== null) {
+                finalPrice = officialPrice;
+                confidence = 'MEDIUM (單一官方源)';
+            } else if (yahooPrice !== null) {
+                finalPrice = yahooPrice;
+                confidence = 'LOW (單一 Yahoo)';
+            }
+
+            if (finalPrice === null) {
                 console.log(`Skipping ${sym}: All sources failed to fetch valid price.`);
                 continue;
-            } else if (sources.length === 1) {
-                finalPrice = sources[0].price;
-                confidence = 'MEDIUM (單一官方源)';
-            } else {
-                const prices = sources.map(s => s.price).sort((a,b) => a-b);
-                const median = prices[Math.floor(prices.length/2)];
-                const validSources = sources.filter(s => Math.abs(s.price - median)/median <= 0.1);
-                
-                if (validSources.length === 0) {
-                    finalPrice = median;
-                    confidence = 'LOW (來源差異過大)';
-                } else if (validSources.length === 1) {
-                    finalPrice = validSources[0].price;
-                    confidence = 'MEDIUM (單一官方源)';
-                } else {
-                    const validPrices = validSources.map(s => s.price);
-                    const minP = Math.min(...validPrices);
-                    const maxP = Math.max(...validPrices);
-                    if ((maxP - minP) / minP <= 0.05) {
-                        const off = validSources.find(s => s.name === 'Official' || s.name === 'MIS');
-                        finalPrice = off ? off.price : median;
-                        confidence = 'HIGH (多源驗證)';
-                    } else {
-                        finalPrice = validPrices[Math.floor(validPrices.length/2)];
-                        confidence = 'MEDIUM (多源中位數)';
-                    }
-                }
             }
             
-            let stockName = offInfo.name || misInfo.name || (data ? data.name : sym);
-            // Fallback for prevClose if yahoo failed
-            if (prevClose === null) {
-                prevClose = finalPrice; 
+            let stockName = offInfo.name || (data ? data.name : sym);
+            // Fallback for prevClose if yahoo failed and GF failed
+            if (finalPrevClose === null) {
+                finalPrevClose = finalPrice; 
             }
+            
+            let stockType = offInfo.type || (gfData && gfData.ex === 'TPEX' ? 'otc' : 'tse');
             
             quotes[sym] = {
                 current: finalPrice,
-                prevClose: prevClose,
+                prevClose: finalPrevClose,
                 name: stockName,
                 confidence: confidence,
-                type: offInfo.type || (misInfo.ex === 'otc' ? 'otc' : 'tse') || 'tse'
+                type: stockType
             };
             
             if (sym === '2330' || sym === '0050') {
-                console.log(`[Validation ${sym}] Official: ${officialPrice}, MIS: ${misPrice}, Yahoo: ${yahooPrice} -> Final: ${finalPrice} (${confidence})`);
+                console.log(`[Validation ${sym}] GF: ${gfPrice}, Official: ${officialPrice} -> Final: ${finalPrice} (${confidence})`);
             }
             
             if (data && data.history.length >= 25) {

@@ -586,36 +586,22 @@
         // --- Stock Price Logic ---
         async function fetchPrice(symbol) {
             const fallback = window.cachedQuotes && window.cachedQuotes[symbol];
-            let result = {
-                current: fallback ? fallback.current : null,
-                prevClose: fallback ? fallback.prevClose : null,
-                name: fallback ? fallback.name : symbol,
-                type: fallback ? fallback.type : 'tse',
-                confidence: fallback ? fallback.confidence : 'NONE'
-            };
-            
-            try {
-                const tseUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_${symbol}.tw|otc_${symbol}.tw&json=1`;
-                const res = await fetch(tseUrl);
-                if (res.ok) {
-                    const j = await res.json();
-                    if (j.msgArray && j.msgArray.length > 0) {
-                        const s = j.msgArray[0];
-                        let p = parseFloat(s.z);
-                        if (isNaN(p) || p === 0 || s.z === '-') p = parseFloat(s.y);
-                        if (!isNaN(p)) {
-                            result.current = p;
-                            result.confidence = '即時 MIS';
-                            result.name = s.n;
-                            result.type = s.ex === 'otc' ? 'otc' : 'tse';
-                        }
-                    }
-                }
-            } catch(e) {
-                // Ignore MIS errors
+            if (fallback && fallback.current !== null && fallback.current !== undefined) {
+                return {
+                    current: fallback.current,
+                    prevClose: fallback.prevClose,
+                    name: fallback.name,
+                    type: fallback.type || 'tse',
+                    confidence: fallback.confidence
+                };
             }
-            
-            return result;
+            return {
+                current: null,
+                prevClose: null,
+                name: symbol,
+                type: 'tse',
+                confidence: '待排程更新'
+            };
         }
 
         async function fetchCurrentPriceForModal() {
@@ -626,6 +612,8 @@
                 const price = await fetchPrice(symbol);
                 if (price && price.current) {
                     document.getElementById('add-price').value = price.current;
+                } else {
+                    alert('無最新快取報價，請手動輸入，稍後將由排程更新');
                 }
             } catch(e) {
                 console.warn(e);
@@ -689,7 +677,7 @@
                 }
                 const isWarning = isLoaded && (dayPercent <= -6);
                 
-                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '讀取中...';
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '待排程更新';
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const card = document.createElement('div');
@@ -759,7 +747,7 @@
                 const dayDiff = isLoaded ? currentPrice - prevClose : 0;
                 const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
                 
-                const displayPrice = isLoaded ? currentPrice.toFixed(2) : (t['loading'] || '...');
+                const displayPrice = isLoaded ? currentPrice.toFixed(2) : '待排程更新';
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const card = document.createElement('div');
