@@ -109,31 +109,16 @@
             opacity: 0.8;
         }
 
-        .gf-link {
-            display: inline-flex;
-            align-items: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            background: var(--main-color);
-            color: var(--bg-color);
-            padding: 3px 8px;
+        .stock-link {
+            color: inherit;
             text-decoration: none;
-            margin-left: 10px;
-            vertical-align: middle;
-            border: 1px solid var(--main-color);
-            border-radius: 7px;
             transition: opacity 0.15s ease;
         }
 
-        .gf-link:hover {
-            opacity: 0.82;
-        }
-
-        .ai-terminal .gf-link {
-            background: rgba(255, 255, 255, 0.14);
-            color: #FFF;
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            border-radius: 7px;
+        .stock-link:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            opacity: 0.85;
         }
 
         .nav-btn {
@@ -1357,8 +1342,7 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <span style="font-weight:900; font-size:1.2rem;">
-                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${h.symbol} ${stockName}</a>
-                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
+                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${h.symbol} ${stockName}</a>
                         </span>
                         <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer; color:var(--main-color); font-weight:bold;">[X]</button>
                     </div>
@@ -1431,8 +1415,7 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-weight:bold; font-size:1.1rem;">
-                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${stockName}</a>
-                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
+                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${stockName}</a>
                         </span>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <div style="text-align:right;">
@@ -1581,8 +1564,7 @@
                     <div class="dark-horse-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div style="font-weight:900; font-size:1.1rem;">
-                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">[${item.symbol}] ${item.name || ''}</a>
-                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
+                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${item.symbol}] ${item.name || ''}</a>
                                 ${ownedTag}
                             </div>
                             <div style="font-weight:900; font-size:1.05rem;">${t['lbl_price']} ${priceDisplay}</div>
@@ -1700,7 +1682,7 @@
                     <div class="filter-match-item">
                         <div style="flex:1; min-width:200px;">
                             <div style="font-weight:900; font-size:0.9rem;">
-                                <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${q.name || sym}</a>
+                                <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${q.name || sym}</a>
                                 <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
                             ${metricLine}
@@ -1825,8 +1807,7 @@
                         : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
 
                     const titleHtml = hasSymbol
-                        ? `<a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">[${s.symbol}] ${s.name || ''}</a>
-                           <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="gf-link">[${t['gf_label']} ↗]</a>
+                        ? `<a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${s.symbol}] ${s.name || ''}</a>
                            ${ownedTag}`
                         : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
