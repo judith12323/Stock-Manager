@@ -630,13 +630,12 @@
             }
         }
 
-        /* Hot Sector Capital Focus Banner */
+        /* Hot Sector Capital Focus Banner (nested inside Custom Filter Panel) */
         .sector-focus-banner {
-            background: var(--accent-color);
-            border: var(--border);
-            box-shadow: 4px 4px 0px var(--main-color);
-            padding: 11px 14px;
-            margin-bottom: 14px;
+            background: var(--bg-color);
+            border: 1.5px dashed var(--main-color);
+            padding: 9px 11px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
@@ -660,7 +659,7 @@
         }
 
         .sector-focus-pill {
-            background: var(--bg-color);
+            background: var(--accent-color);
             color: var(--main-color);
             border: 1.5px solid var(--main-color);
             box-shadow: 2px 2px 0px var(--main-color);
@@ -675,7 +674,7 @@
         }
 
         .sector-focus-pill:hover {
-            background: var(--accent-color);
+            background: var(--bg-color);
         }
 
         .sector-focus-pill:active {
@@ -1517,8 +1516,6 @@
         <!-- AI Signals Section -->
         <section id="ai-section">
             <h2 id="title-ai">AI MOMENTUM SIGNALS</h2>
-            <!-- Hot Sector Capital Focus Banner -->
-            <div class="sector-focus-banner hidden" id="sector-focus-banner"></div>
             <!-- 3 Scenario Quick-Preset Buttons -->
             <div class="scenario-grid" id="scenario-presets">
                 <button class="scenario-btn" id="scenario-dividend" onclick="toggleScenario('dividend')">
@@ -1540,6 +1537,8 @@
                     <span class="filter-title" id="title-tag-filter">自訂選股條件（可複選）</span>
                     <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">清除條件</button>
                 </div>
+                <!-- Hot Sector Capital Focus Banner -->
+                <div class="sector-focus-banner hidden" id="sector-focus-banner"></div>
                 <div id="tag-filter-bar" class="tag-filter-bar">
                     <!-- Clickable tag filter buttons injected here -->
                 </div>
