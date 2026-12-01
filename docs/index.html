@@ -272,6 +272,123 @@
             background: rgba(0,0,0,0.5);
             z-index: 1400;
         }
+
+        /* Plain-Text Rule Tags & Filter Bar (StockDigger style) */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border: 1.5px solid #0D0D0D;
+            box-shadow: 1.5px 1.5px 0px #0D0D0D;
+            color: #0D0D0D;
+            background: #EAEAEA;
+            line-height: 1.3;
+            letter-spacing: 0.2px;
+        }
+
+        .tag-badge.tag-fund { background: #FFE066; }
+        .tag-badge.tag-insti { background: #72EFDD; }
+        .tag-badge.tag-tech { background: #B5F26E; }
+        .tag-badge.tag-eps { background: #FFB5A7; }
+        .tag-badge.tag-etf { background: #BDB2FF; }
+
+        .ai-terminal .tag-badge {
+            border-color: #FFF;
+            box-shadow: 1.5px 1.5px 0px rgba(255,255,255,0.4);
+        }
+
+        .filter-panel {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-title {
+            font-weight: 900;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .tag-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tag-filter-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.08s;
+        }
+
+        .tag-filter-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        .tag-filter-btn.active {
+            background: var(--warning-color);
+            color: #0D0D0D;
+            border-color: #0D0D0D;
+            box-shadow: 2px 2px 0px #0D0D0D;
+        }
+
+        .filter-matches-box {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px dashed var(--main-color);
+        }
+
+        .filter-match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border: 1.5px solid var(--main-color);
+            background: var(--bg-color);
+        }
+
+        .metrics-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: #9EE493;
+            margin-top: 6px;
+            padding: 4px 8px;
+            background: rgba(255,255,255,0.06);
+            border-left: 3px solid #0F0;
+        }
     </style>
 </head>
 <body>
@@ -323,15 +440,30 @@
             </div>
         </section>
 
+        <!-- Plain-Text Tag Filter Bar (above AI Signals) -->
+        <section id="tag-filter-section" style="margin-bottom: 20px;">
+            <div class="filter-panel">
+                <div class="filter-header">
+                    <span class="filter-title" id="title-tag-filter">白話條件一鍵篩選（可複選）</span>
+                    <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">清除篩選</button>
+                </div>
+                <div id="tag-filter-bar" class="tag-filter-bar">
+                    <!-- Clickable tag filter buttons injected here -->
+                </div>
+                <div id="tag-filter-matches" class="filter-matches-box hidden"></div>
+            </div>
+        </section>
+
         <!-- AI Signals Section -->
         <section id="ai-section">
             <h2 id="title-ai">AI_MOMENTUM_SIGNALS</h2>
             <div id="ai-tabs" style="margin-bottom: 15px; display: flex; gap: 5px; flex-wrap: wrap;">
-                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
-                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1">TECH_AI</button>
-                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2">HEAVY_ELEC_SHIP</button>
-                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3">HOT_ETF</button>
-                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4">SEMI_EQUIP</button>
+                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color); margin-left: 0;">ALL</button>
+                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5" style="margin-left: 0;">LOW_BASE_WATCH</button>
+                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1" style="margin-left: 0;">TECH_AI</button>
+                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2" style="margin-left: 0;">HEAVY_ELEC_SHIP</button>
+                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3" style="margin-left: 0;">HOT_ETF</button>
+                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4" style="margin-left: 0;">SEMI_EQUIP</button>
             </div>
             <div id="ai-signals-container">
                 <div class="ai-terminal">
@@ -423,6 +555,14 @@
                 'tab_cat2': '重電傳產',
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
+                'tab_cat5': '低基期潛力股觀察',
+                'tag_filter_title': '白話條件一鍵篩選（可複選）',
+                'clear_tags': '清除篩選',
+                'all_tags': '全部條件',
+                'no_tag_matches': '目前無同時符合所選白話條件之標的',
+                'matched_stocks_title': '符合條件之追蹤標的',
+                'add_to_watch': '+觀察',
+                'in_watch': '已觀察',
                 'owned': '已持有',
                 'add_watch': '[新增觀察]'
             },
@@ -461,6 +601,14 @@
                 'tab_cat2': 'HEAVY_ELEC_SHIP',
                 'tab_cat3': 'HOT_ETF',
                 'tab_cat4': 'SEMI_EQUIP',
+                'tab_cat5': 'LOW_BASE_ROE',
+                'tag_filter_title': 'PLAIN_TEXT_TAG_FILTERS',
+                'clear_tags': 'CLEAR',
+                'all_tags': 'ALL_TAGS',
+                'no_tag_matches': 'NO_STOCKS_MATCH_SELECTED_TAGS',
+                'matched_stocks_title': 'MATCHED_TRACKED_STOCKS',
+                'add_to_watch': '+WATCH',
+                'in_watch': 'WATCHED',
                 'owned': 'OWNED',
                 'add_watch': '[ADD_WATCH]'
             }
@@ -502,6 +650,9 @@
             document.getElementById('tab-cat2').innerText = t['tab_cat2'];
             document.getElementById('tab-cat3').innerText = t['tab_cat3'];
             document.getElementById('tab-cat4').innerText = t['tab_cat4'];
+            document.getElementById('tab-cat5').innerText = t['tab_cat5'];
+            document.getElementById('title-tag-filter').innerText = t['tag_filter_title'];
+            document.getElementById('btn-clear-tags').innerText = t['clear_tags'];
             
             document.getElementById('modal-import-title').innerText = t['import_data'];
             document.getElementById('btn-import-confirm').innerText = t['load'];
@@ -647,6 +798,42 @@
             updateTotalPL();
         }
 
+        // --- Plain-Text Rule Tags Helpers ---
+        const DEFAULT_TAG_ORDER = [
+            '低基期帶量轉強',
+            '高獲利護城河',
+            '外資最近常常買',
+            '投信近期布局',
+            '短中期均線多頭',
+            '長期現金分紅',
+            '高殖利率',
+            '近一季由虧轉盈',
+            'EPS 獲利成長',
+            '穩健配息標竿',
+            '高息現金流',
+            '多頭趨勢中'
+        ];
+
+        function getTagClass(tag) {
+            if (['長期現金分紅', '高獲利護城河', '高殖利率'].includes(tag)) return 'tag-fund';
+            if (['外資最近常常買', '投信近期布局'].includes(tag)) return 'tag-insti';
+            if (['短中期均線多頭', '低基期帶量轉強', '多頭趨勢中'].includes(tag)) return 'tag-tech';
+            if (['近一季由虧轉盈', 'EPS 獲利成長'].includes(tag)) return 'tag-eps';
+            if (['穩健配息標竿', '高息現金流'].includes(tag)) return 'tag-etf';
+            return '';
+        }
+
+        function getSymbolTags(symbol, fallbackTags = []) {
+            if (Array.isArray(fallbackTags) && fallbackTags.length > 0) return fallbackTags;
+            const q = window.cachedQuotes && window.cachedQuotes[symbol];
+            return (q && Array.isArray(q.tags)) ? q.tags : [];
+        }
+
+        function renderTagBadges(tags) {
+            if (!tags || tags.length === 0) return '';
+            return `<div class="tag-list">${tags.map(tag => `<span class="tag-badge ${getTagClass(tag)}">${tag}</span>`).join('')}</div>`;
+        }
+
         function renderHoldings() {
             const container = document.getElementById('holdings-list');
             container.innerHTML = '';
@@ -663,6 +850,7 @@
                 const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
                 const confidence = isLoaded && price.confidence ? `<span style="font-size:0.65rem; color:#888; font-weight:normal; margin-left:5px;">(${price.confidence})</span>` : '';
                 const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+                const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
                 const pl = diff * h.shares;
@@ -683,13 +871,14 @@
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <span style="font-weight:900; font-size:1.2rem;">
                             <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${h.symbol} ${stockName}</a>
                             <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
                         </span>
-                        <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer;">[X]</button>
+                        <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer; color:var(--main-color); font-weight:bold;">[X]</button>
                     </div>
+                    ${tagsHtml ? `<div style="margin-bottom:10px;">${tagsHtml}</div>` : ''}
                     <div class="stock-row">
                         <div>
                             <div class="label">${t['lbl_price']}</div>
@@ -740,6 +929,7 @@
                 const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
                 const confidence = isLoaded && price.confidence ? `<div style="font-size:0.65rem; color:#888; font-weight:normal; margin-top:2px;">${price.confidence}</div>` : '';
                 const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">更新: ${window.cachedTimestamp}</div>` : '';
+                const tagsHtml = renderTagBadges(getSymbolTags(sym));
 
                 const currentPrice = isLoaded ? price.current : 0;
                 const prevClose = isLoaded ? price.prevClose : 0;
@@ -755,21 +945,22 @@
                 card.style.marginBottom = '10px';
                 card.style.padding = '10px 15px';
                 card.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-weight:bold; font-size:1.1rem;">
                             <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${stockName}</a>
                             <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:var(--main-color); color:var(--bg-color); padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid var(--main-color);">[Google財經 ↗]</a>
                         </span>
-                        <div style="text-align:right;">
-                            <span class="value" style="margin-right:10px;">${displayPrice}</span>
-                            <span class="label ${dayDiff >= 0 ? 'up' : 'down'}" style="margin-right:10px;">${displayDayDiff}</span>
-                            ${confidence}
-                            ${timeLabel}
-                        </div>
-                        <div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="text-align:right;">
+                                <span class="value" style="margin-right:10px;">${displayPrice}</span>
+                                <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
+                                ${confidence}
+                                ${timeLabel}
+                            </div>
                             <button onclick="removeWatchlist('${sym}')" style="background:none; border:none; cursor:pointer; font-weight:bold; color:var(--main-color);">[X]</button>
                         </div>
                     </div>
+                    ${tagsHtml}
                 `;
                 container.appendChild(card);
             });
@@ -806,16 +997,19 @@
         }
 
         let activeAiTab = '全部';
+        let activeTagFilters = [];
         let latestSignalsData = [];
+        let availableTagsData = [];
         let isSignalsMock = false;
 
         function setAiTab(tab) {
             activeAiTab = tab;
             // Update tab styles
-            const tabs = ['全部', '權值與AI', '重電傳產', '熱門ETF', '設備強勢'];
-            const tabIds = ['tab-all', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4'];
+            const tabs = ['全部', '低基期潛力股觀察', '權值與AI', '重電傳產', '熱門ETF', '設備強勢'];
+            const tabIds = ['tab-all', 'tab-cat5', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4'];
             tabs.forEach((t, i) => {
                 const el = document.getElementById(tabIds[i]);
+                if (!el) return;
                 if (t === tab) {
                     el.style.background = 'var(--main-color)';
                     el.style.color = 'var(--bg-color)';
@@ -827,6 +1021,132 @@
             renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
+        function toggleTagFilter(tag) {
+            if (activeTagFilters.includes(tag)) {
+                activeTagFilters = activeTagFilters.filter(t => t !== tag);
+            } else {
+                activeTagFilters.push(tag);
+            }
+            renderTagFilterBar();
+            renderTagFilterMatches();
+            renderSignalContent(latestSignalsData, isSignalsMock);
+        }
+
+        function clearTagFilters() {
+            activeTagFilters = [];
+            renderTagFilterBar();
+            renderTagFilterMatches();
+            renderSignalContent(latestSignalsData, isSignalsMock);
+        }
+
+        function quickAddWatchlist(sym) {
+            if (!state.watchlist.includes(sym)) {
+                state.watchlist.push(sym);
+                saveState();
+                refreshAll();
+                renderTagFilterMatches();
+            }
+        }
+
+        function renderTagFilterBar() {
+            const bar = document.getElementById('tag-filter-bar');
+            if (!bar) return;
+            const t = dict[state.lang];
+
+            // Build counts from cachedQuotes (fallback to signals if quotes empty)
+            const tagCountMap = {};
+            const quoteEntries = Object.entries(window.cachedQuotes || {});
+            if (quoteEntries.length > 0) {
+                quoteEntries.forEach(([, q]) => {
+                    (q.tags || []).forEach(tag => {
+                        tagCountMap[tag] = (tagCountMap[tag] || 0) + 1;
+                    });
+                });
+            } else {
+                latestSignalsData.forEach(s => {
+                    (s.tags || []).forEach(tag => {
+                        tagCountMap[tag] = (tagCountMap[tag] || 0) + 1;
+                    });
+                });
+            }
+
+            const orderedTags = [...new Set([...DEFAULT_TAG_ORDER, ...Object.keys(tagCountMap)])]
+                .filter(tag => (tagCountMap[tag] || 0) > 0 || activeTagFilters.includes(tag));
+
+            bar.innerHTML = '';
+
+            // "All" button
+            const allBtn = document.createElement('button');
+            allBtn.className = `tag-filter-btn ${activeTagFilters.length === 0 ? 'active' : ''}`;
+            allBtn.innerText = `${t['all_tags']}`;
+            allBtn.onclick = clearTagFilters;
+            bar.appendChild(allBtn);
+
+            orderedTags.forEach(tag => {
+                const count = tagCountMap[tag] || 0;
+                const btn = document.createElement('button');
+                const isActive = activeTagFilters.includes(tag);
+                btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
+                btn.innerText = `${tag} (${count})`;
+                btn.onclick = () => toggleTagFilter(tag);
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderTagFilterMatches() {
+            const box = document.getElementById('tag-filter-matches');
+            if (!box) return;
+            const t = dict[state.lang];
+
+            if (activeTagFilters.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+
+            const entries = Object.entries(window.cachedQuotes || {}).filter(([, q]) => {
+                const qTags = q.tags || [];
+                return activeTagFilters.every(f => qTags.includes(f));
+            });
+
+            box.classList.remove('hidden');
+            if (entries.length === 0) {
+                box.innerHTML = `<div style="font-size:0.8rem; opacity:0.8;">${t['no_tag_matches']}</div>`;
+                return;
+            }
+
+            let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${activeTagFilters.map(f => `[${f}]`).join(' + ')}</div>`;
+            entries.forEach(([sym, q]) => {
+                const stockType = q.type === 'otc' ? 'TPEX' : 'TPE';
+                const inWatch = state.watchlist.includes(sym);
+                const m = q.metrics || {};
+                const metricParts = [];
+                if (m.roe !== null && m.roe !== undefined) metricParts.push(`ROE ${m.roe}%`);
+                if (m.pe !== null && m.pe !== undefined) metricParts.push(`PE ${m.pe}`);
+                if (m.bias20 !== null && m.bias20 !== undefined) metricParts.push(`月線乖離 ${m.bias20}%`);
+                if (m.volMultiplier !== null && m.volMultiplier !== undefined) metricParts.push(`量比 ${m.volMultiplier}x`);
+                const metricLine = metricParts.length > 0 ? `<div style="font-size:0.7rem; color:#666; margin-top:3px;">${metricParts.join(' | ')}</div>` : '';
+
+                html += `
+                    <div class="filter-match-item">
+                        <div style="flex:1; min-width:200px;">
+                            <div style="font-weight:900; font-size:0.9rem;">
+                                <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${sym} ${q.name || sym}</a>
+                                <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${q.category || ''}]</span>
+                            </div>
+                            ${metricLine}
+                            ${renderTagBadges(q.tags || [])}
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="font-weight:bold;">${q.current !== null && q.current !== undefined ? Number(q.current).toFixed(2) : 'N/A'}</span>
+                            <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                        </div>
+                    </div>
+                `;
+            });
+            box.innerHTML = html;
+        }
+
         async function loadSignals() {
             const t = dict[state.lang];
             try {
@@ -835,9 +1155,12 @@
                 const data = await res.json();
                 document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
                 latestSignalsData = data.signals || [];
+                availableTagsData = data.availableTags || [];
                 window.cachedQuotes = data.quotes || {};
                 window.cachedTimestamp = data.timestamp || null;
                 isSignalsMock = false;
+                renderTagFilterBar();
+                renderTagFilterMatches();
                 renderSignalContent(latestSignalsData, false);
             } catch (e) {
                 const isLocalFile = window.location.protocol === 'file:' || e.message.includes('Fetch') || e.message.includes('fetch');
@@ -845,16 +1168,22 @@
                     const mockData = {
                     timestamp: new Date().toLocaleString(),
                     signals: [
-                        { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', analysis: { reason: '月線上揚且帶量突破，技術面維持強勢', entry_zone: '910-920 附近', stop_loss: '890', risk_warning: '乖離率偏大，切忌追高' } },
-                        { category: '權值與AI', symbol: '2317', name: '鴻海', type: '實戰多頭', analysis: { reason: '均線黃金交叉，具備量能支撐', entry_zone: '175-180 附近', stop_loss: '170', risk_warning: '量能尚未放大，須防假突破' } }
+                        { category: '權值與AI', symbol: '2330', name: '台積電', type: '實戰多頭', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 }, analysis: { reason: '月線上揚且帶量突破，技術面維持強勢', entry_zone: '910-920 附近', stop_loss: '890', risk_warning: '乖離率偏大，切忌追高' } },
+                        { category: '低基期潛力股觀察', symbol: '3231', name: '緯創', type: '低基期高ROE轉強', tags: ['長期現金分紅', '高獲利護城河', '低基期帶量轉強'], metrics: { roe: 19.2, pe: 11.2, bias20: 2.2, volMultiplier: 1.42 }, analysis: { reason: 'ROE 19.2%、本益比 11.2 倍，收盤站上月線且帶量溫和轉強', entry_zone: '163-166 附近', stop_loss: '160', risk_warning: '若量縮跌破月線則視為轉強失敗' } }
                     ],
-                    quotes: {}
+                    quotes: {
+                        '2330': { current: 1050, prevClose: 1040, name: '台積電', category: '權值與AI', type: 'tse', tags: ['長期現金分紅', '高獲利護城河', '外資最近常常買', '短中期均線多頭'], metrics: { roe: 36.4, pe: 23.2, bias20: 2.8, volMultiplier: 1.35 } },
+                        '0050': { current: 96.9, prevClose: 96.1, name: '元大台灣50', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '多頭趨勢中'], metrics: { bias20: 1.7, volMultiplier: 1.15 } },
+                        '00878': { current: 22.5, prevClose: 22.4, name: '國泰永續高股息', category: '熱門ETF', type: 'tse', tags: ['穩健配息標竿', '高息現金流'], metrics: { bias20: 0.9, volMultiplier: 1.05 } }
+                    }
                     };
                     document.getElementById('signal-time').innerText = t['last_update'] + mockData.timestamp;
                     latestSignalsData = mockData.signals;
                     window.cachedQuotes = mockData.quotes || {};
                     window.cachedTimestamp = mockData.timestamp || null;
                     isSignalsMock = true;
+                    renderTagFilterBar();
+                    renderTagFilterMatches();
                     renderSignalContent(latestSignalsData, true);
                 } else {
                     document.getElementById('ai-content').innerText = 'ERROR_LOADING_SIGNALS_DATA';
@@ -881,40 +1210,77 @@
 
             let filteredSignals = signals;
             if (activeAiTab !== '全部') {
-                filteredSignals = signals.filter(s => s.category === activeAiTab);
+                filteredSignals = filteredSignals.filter(s => s.category === activeAiTab);
+            }
+            if (activeTagFilters.length > 0) {
+                filteredSignals = filteredSignals.filter(s => {
+                    if (!s.symbol) return false;
+                    const sTags = getSymbolTags(s.symbol, s.tags);
+                    return activeTagFilters.every(f => sTags.includes(f));
+                });
             }
 
             if (filteredSignals && filteredSignals.length > 0) {
                 filteredSignals.forEach(s => {
-                    const isOwned = state.holdings.some(h => h.symbol === s.symbol);
+                    const hasSymbol = Boolean(s.symbol && s.symbol.trim());
+                    const isOwned = hasSymbol && state.holdings.some(h => h.symbol === s.symbol);
                     const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
                     
-                    const quoteInfo = window.cachedQuotes && window.cachedQuotes[s.symbol];
+                    const quoteInfo = hasSymbol && window.cachedQuotes && window.cachedQuotes[s.symbol];
                     const stockType = quoteInfo && quoteInfo.type === 'otc' ? 'TPEX' : 'TPE';
+                    const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags) : [];
+                    const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags)}</div>` : '';
+
+                    const m = s.metrics || (quoteInfo && quoteInfo.metrics) || null;
+                    let metricsHtml = '';
+                    if (hasSymbol && m) {
+                        const mItems = [];
+                        if (m.roe !== null && m.roe !== undefined) mItems.push(`ROE: ${m.roe}%`);
+                        if (m.pe !== null && m.pe !== undefined) mItems.push(`本益比: ${m.pe}x`);
+                        if (m.bias20 !== null && m.bias20 !== undefined) mItems.push(`月線乖離: ${m.bias20}%`);
+                        if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`量比: ${m.volMultiplier}x`);
+                        if (m.foreignNet5d !== null && m.foreignNet5d !== undefined) mItems.push(`外資5日: ${m.foreignNet5d >= 0 ? '+' : ''}${m.foreignNet5d}張`);
+                        if (m.trustNet5d !== null && m.trustNet5d !== undefined) mItems.push(`投信5日: ${m.trustNet5d >= 0 ? '+' : ''}${m.trustNet5d}張`);
+                        if (mItems.length > 0) {
+                            metricsHtml = `<div style="padding-left: 15px;"><div class="metrics-strip">${mItems.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+                        }
+                    }
+
+                    const analysisObj = (s.analysis && typeof s.analysis === 'object')
+                        ? s.analysis
+                        : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
+
+                    const titleHtml = hasSymbol
+                        ? `<a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">[${s.symbol}] ${s.name || ''}</a>
+                           <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:#444; color:#FFF; padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid #FFF;">[Google財經 ↗]</a>
+                           ${ownedTag}`
+                        : `<span>[${s.category || '系統通知'}] ${s.type || '建議觀望'}</span>`;
+
+                    const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
 
                     const div = document.createElement('div');
-                    div.style.marginBottom = '15px';
+                    div.style.marginBottom = '18px';
+                    div.style.paddingBottom = '12px';
+                    div.style.borderBottom = '1px dashed rgba(0,255,0,0.25)';
                     div.innerHTML = `
-                        <div style="color: #FFF; font-weight: bold;">> 
-                            <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${s.symbol ? '[' + s.symbol + '] ' : ''}${s.name || ''}</a>
-                            <a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; background:#444; color:#FFF; padding:2px 5px; text-decoration:none; margin-left:10px; vertical-align:middle; border:1px solid #FFF;">[Google財經 ↗]</a>
-                            ${ownedTag}
-                        </div>
+                        <div style="color: #FFF; font-weight: bold;">> ${titleHtml}</div>
                         <div style="padding-left: 15px; margin-top: 5px;">
-                            <span style="background:#0F0; color:#000; padding:0 3px; font-weight:bold;">${s.type}</span> 
-                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 3px; margin-left:5px;">' + s.category + '</span>' : ''}
+                            <span style="${typeBg} padding:0 4px; font-weight:bold;">${s.type}</span> 
+                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + s.category + '</span>' : ''}
                         </div>
+                        ${tagsHtml}
+                        ${metricsHtml}
                         <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
-                            <div style="margin-bottom: 3px;"><span style="color:#AAA;">建議觀察價位:</span> ${s.analysis.entry_zone || (typeof s.analysis === 'string' ? s.analysis : '')}</div>
-                            <div style="margin-bottom: 3px;"><span style="color:#AAA;">跌破停損點:</span> ${s.analysis.stop_loss || ''}</div>
-                            <div style="margin-bottom: 5px;"><span style="color:#AAA;">入選技術面理由:</span> ${s.analysis.reason || ''}</div>
-                            ${s.analysis.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ 風險警示：${s.analysis.risk_warning}</div>` : ''}
+                            ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">建議觀察價位:</span> ${analysisObj.entry_zone}</div>` : ''}
+                            ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">跌破停損點:</span> ${analysisObj.stop_loss}</div>` : ''}
+                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">風控官分析理由:</span> ${analysisObj.reason}</div>` : ''}
+                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ 風險警示：${analysisObj.risk_warning}</div>` : ''}
                         </div>
                     `;
                     content.appendChild(div);
                 });
             } else {
-                content.innerText = t['no_signals'];
+                content.innerText = activeTagFilters.length > 0 ? t['no_tag_matches'] : t['no_signals'];
             }
         }
 
