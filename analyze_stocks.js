@@ -844,6 +844,51 @@ async function fetchGoogleFinance(symbol, preferredType = 'tse') {
 }
 
 /**
+ * Fetch real-time intraday quotes directly from TWSE/TPEX official MIS API
+ */
+async function fetchTwseMisQuotes(symbols) {
+    const map = {};
+    const parseValid = (...vals) => {
+        for (const v of vals) {
+            if (v === null || v === undefined) continue;
+            const s = String(v).trim();
+            if (!s || s === '-') continue;
+            const n = parseFloat(s.split('_')[0]);
+            if (!isNaN(n) && n > 0) return n;
+        }
+        return null;
+    };
+
+    const chunkSize = 25;
+    for (let i = 0; i < symbols.length; i += chunkSize) {
+        const chunk = symbols.slice(i, i + chunkSize);
+        const exCh = chunk.flatMap(sym => [`tse_${sym}.tw`, `otc_${sym}.tw`]).join('|');
+        const url = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${encodeURIComponent(exCh)}&json=1&delay=0&_=${Date.now()}`;
+        const res = await httpsGetJson(url, {
+            'Referer': 'https://mis.twse.com.tw/stock/fibest.jsp'
+        }, 10000);
+        const rows = res.data && Array.isArray(res.data.msgArray) ? res.data.msgArray : [];
+        for (const item of rows) {
+            const sym = String(item.c || '').trim();
+            if (!sym) continue;
+            const current = parseValid(item.z, item.trade && item.trade.z, item.pz, item.b, item.a, item.y);
+            const prevClose = parseValid(item.y);
+            if (current !== null) {
+                map[sym] = {
+                    current,
+                    prevClose: prevClose !== null ? prevClose : current,
+                    name: item.n || sym,
+                    type: item.ex === 'otc' ? 'otc' : 'tse'
+                };
+            }
+        }
+        await sleep(300);
+    }
+    console.log(`Loaded TWSE/TPEX MIS real-time intraday quotes (${Object.keys(map).length} symbols).`);
+    return map;
+}
+
+/**
  * Main Runner
  */
 async function run() {
@@ -852,8 +897,9 @@ async function run() {
     const lowBaseCandidates = [];
     const quotes = {};
 
-    console.log('Fetching official quotes, valuation (PE/PB/ROE/Yield), and TWSE/TPEX institutional data...');
-    const [dailyOfficial, officialValuation, officialInstiMap] = await Promise.all([
+    console.log('Fetching live MIS quotes, official quotes, valuation (PE/PB/ROE/Yield), and TWSE/TPEX institutional data...');
+    const [misQuotes, dailyOfficial, officialValuation, officialInstiMap] = await Promise.all([
+        fetchTwseMisQuotes(WATCH_SYMBOLS),
         fetchDailyOfficial(),
         fetchOfficialValuation(),
         fetchOfficialInstitutionalDaily()
@@ -861,9 +907,10 @@ async function run() {
 
     for (const sym of WATCH_SYMBOLS) {
         try {
+            const misInfo = misQuotes[sym] || null;
             const offInfo = dailyOfficial[sym] || {};
             const valuation = officialValuation[sym] || null;
-            const preferredType = offInfo.type || (valuation ? valuation.type : 'tse');
+            const preferredType = (misInfo && misInfo.type) || offInfo.type || (valuation ? valuation.type : 'tse');
             const officialInsti = officialInstiMap[sym] || null;
 
             const needCashFlow = DARK_HORSE_POOL.includes(sym) ||
@@ -895,9 +942,14 @@ async function run() {
 
             let finalPrice = null;
             let confidence = 'NONE';
-            let finalPrevClose = gfPrevClose !== null ? gfPrevClose : prevClose;
+            let finalPrevClose = (misInfo && misInfo.prevClose !== null)
+                ? misInfo.prevClose
+                : (gfPrevClose !== null ? gfPrevClose : prevClose);
 
-            if (gfPrice !== null) {
+            if (misInfo && misInfo.current !== null) {
+                finalPrice = misInfo.current;
+                confidence = 'HIGH (TWSE/TPEX 官方即時)';
+            } else if (gfPrice !== null) {
                 if (officialPrice !== null) {
                     const diff = Math.abs(gfPrice - officialPrice) / officialPrice;
                     if (diff < 0.01) {
@@ -924,12 +976,12 @@ async function run() {
                 continue;
             }
 
-            const stockName = offInfo.name || (data ? data.name : sym);
+            const stockName = (misInfo && misInfo.name) || offInfo.name || (data ? data.name : sym);
             if (finalPrevClose === null) {
                 finalPrevClose = finalPrice;
             }
 
-            const stockType = offInfo.type || (gfData && gfData.ex === 'TPEX' ? 'otc' : 'tse');
+            const stockType = (misInfo && misInfo.type) || offInfo.type || (gfData && gfData.ex === 'TPEX' ? 'otc' : 'tse');
 
             let validatedIndicators = null;
             if (data && data.history.length >= 25) {

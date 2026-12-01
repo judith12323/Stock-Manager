@@ -159,7 +159,7 @@
         main {
             max-width: 800px;
             margin: 20px auto;
-            padding: 0 15px;
+            padding: 0 15px 100px;
         }
 
         section {
@@ -296,13 +296,42 @@
 
         .hidden { display: none !important; }
 
-        /* Floating Action Button */
-        .fab {
+        /* Floating Bottom-Right Dock (Sync Controls + FAB) */
+        .floating-dock {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 500;
+            max-width: calc(100vw - 24px);
+        }
+
+        .sync-dock {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(244, 244, 242, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--main-color);
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .sync-dock {
+            background: rgba(26, 26, 26, 0.84);
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
             background: var(--main-color);
             color: var(--bg-color);
             border: var(--border);
@@ -312,7 +341,24 @@
             justify-content: center;
             font-size: 2rem;
             cursor: pointer;
-            z-index: 500;
+        }
+
+        @media (max-width: 600px) {
+            .floating-dock {
+                bottom: 16px;
+                right: 12px;
+                gap: 8px;
+            }
+            .sync-dock {
+                padding: 6px 8px;
+                gap: 5px;
+                font-size: 0.65rem;
+            }
+            .fab {
+                width: 48px;
+                height: 48px;
+                font-size: 1.6rem;
+            }
         }
 
         .modal {
@@ -585,7 +631,7 @@
 <body>
     <header>
         <div class="header-left">
-            <div class="logo">STOCKMANAGER [V1.0]</div>
+            <div class="logo">STOCKMANAGER</div>
             <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
         </div>
         <div>
@@ -598,12 +644,11 @@
 
     <div id="lock-screen" class="hidden">
         <div class="lock-box">
-            <h3 id="lock-title">INITIALIZE SECURITY</h3>
-            <p style="margin-bottom: 15px; font-size: 0.8rem;" id="lock-desc">SET MASTER PASSWORD TO START</p>
+            <h3 id="lock-title">WELCOME</h3>
+            <p style="margin-bottom: 15px; font-size: 0.8rem;" id="lock-desc">SET DISPLAY USERNAME TO START</p>
             <form id="auth-form" onsubmit="event.preventDefault(); handleAuth();">
                 <input type="text" id="user-input" placeholder="ENTER USERNAME" autocomplete="username">
-                <input type="password" id="pass-input" placeholder="ENTER PASS PHRASE" autocomplete="current-password">
-                <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">UNLOCK SYSTEM</button>
+                <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">ENTER</button>
             </form>
         </div>
     </div>
@@ -625,11 +670,8 @@
         <section id="watchlist-section">
             <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;">
                 <h2 id="title-watchlist">WATCHLIST RADAR</h2>
-                <div style="font-size: 0.7rem; margin-bottom: 15px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-                    <span id="auto-refresh-label">AUTO 60S: OFF</span>
-                    <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.65rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
-                    <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.65rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
-                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.85rem; line-height: 1; padding: 4px 10px; margin-left: 0;" id="btn-add-watch" title="新增觀察">+</button>
+                <div style="margin-bottom: 15px;">
+                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.9rem; line-height: 1; padding: 5px 11px; margin-left: 0;" id="btn-add-watch" title="新增觀察">+</button>
                 </div>
             </div>
             <div id="watchlist-grid">
@@ -679,7 +721,14 @@
         </section>
     </main>
 
-    <div class="fab" onclick="showAddModal()">+</div>
+    <div class="floating-dock">
+        <div class="sync-dock">
+            <span id="auto-refresh-label">AUTO 60S: OFF</span>
+            <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
+            <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
+        </div>
+        <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
+    </div>
 
     <!-- Modals -->
     <div id="add-modal" class="modal hidden">
@@ -1000,7 +1049,7 @@
             saveState();
         }
 
-        // --- Auth Logic ---
+        // --- Auth Logic (Username Only, No Passphrase) ---
         function renderUserBadge() {
             const badge = document.getElementById('current-user-badge');
             if (!badge) return;
@@ -1025,64 +1074,32 @@
         }
 
         async function initAuth() {
-            const savedHash = localStorage.getItem('sm_pass');
             const savedUser = localStorage.getItem('sm_user') || '';
-            const userInput = document.getElementById('user-input');
-            const passInput = document.getElementById('pass-input');
-
-            if (userInput) userInput.value = savedUser;
-
-            if (!savedHash) {
-                document.getElementById('lock-screen').classList.remove('hidden');
-                document.getElementById('lock-title').innerText = 'INITIALIZE SECURITY';
-                document.getElementById('lock-desc').innerText = 'SET USERNAME & MASTER PASSWORD TO START';
-            } else {
-                document.getElementById('lock-screen').classList.remove('hidden');
-                document.getElementById('lock-title').innerText = 'SYSTEM LOCKED';
-                document.getElementById('lock-desc').innerText = 'VERIFY IDENTITY TO PROCEED';
+            if (savedUser) {
+                state.username = savedUser;
+                renderUserBadge();
+                document.getElementById('lock-screen').classList.add('hidden');
+                initApp();
+                return;
             }
 
+            const userInput = document.getElementById('user-input');
+            document.getElementById('lock-screen').classList.remove('hidden');
+            document.getElementById('lock-title').innerText = 'WELCOME';
+            document.getElementById('lock-desc').innerText = 'ENTER USERNAME TO START';
             setTimeout(() => {
-                if (savedUser && passInput) passInput.focus();
-                else if (userInput) userInput.focus();
+                if (userInput) userInput.focus();
             }, 30);
         }
 
         async function handleAuth() {
             const userInputEl = document.getElementById('user-input');
-            const passInputEl = document.getElementById('pass-input');
             const enteredUser = userInputEl ? userInputEl.value.trim() : '';
-            const input = passInputEl ? passInputEl.value : '';
-
-            if (!input) {
-                if (passInputEl) passInputEl.focus();
-                return;
-            }
-            const hash = await SHA256(input);
-            const savedHash = localStorage.getItem('sm_pass');
-
-            if (!savedHash) {
-                localStorage.setItem('sm_pass', hash);
-                state.password = hash;
-                state.username = enteredUser || localStorage.getItem('sm_user') || 'USER';
-                localStorage.setItem('sm_user', state.username);
-                renderUserBadge();
-                document.getElementById('lock-screen').classList.add('hidden');
-                initApp();
-            } else if (hash === savedHash) {
-                state.password = hash;
-                state.username = enteredUser || localStorage.getItem('sm_user') || 'USER';
-                localStorage.setItem('sm_user', state.username);
-                renderUserBadge();
-                document.getElementById('lock-screen').classList.add('hidden');
-                initApp();
-            } else {
-                alert('ACCESS DENIED: INCORRECT PHRASE');
-                if (passInputEl) {
-                    passInputEl.select();
-                    passInputEl.focus();
-                }
-            }
+            state.username = enteredUser || 'USER';
+            localStorage.setItem('sm_user', state.username);
+            renderUserBadge();
+            document.getElementById('lock-screen').classList.add('hidden');
+            initApp();
         }
 
         // --- Data Logic ---
@@ -1100,14 +1117,71 @@
             if (saved) {
                 const parsed = JSON.parse(saved);
                 state.holdings = parsed.holdings || [];
-                state.watchlist = parsed.watchlist && parsed.watchlist.length > 0 ? parsed.watchlist : ['2330', '0050', '00878'];
+                state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : ['2330', '0050'];
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
                 applyTheme();
                 renderLanguage();
             } else {
-                state.watchlist = ['2330', '0050', '00878'];
+                state.watchlist = ['2330', '0050'];
                 renderLanguage();
+            }
+        }
+
+        // --- Live Quote Proxy Config ---
+        // Local dev preview uses '/api/live-quotes'; GitHub Pages uses the deployed Cloudflare Worker.
+        const LIVE_QUOTE_PROXY_URL = 'https://stockmanager-quote-proxy.judy-stockmanager.workers.dev';
+
+        function getLiveQuoteEndpoint() {
+            const custom = localStorage.getItem('sm_quote_proxy');
+            if (custom) return custom;
+            const host = window.location.hostname;
+            if (host === '127.0.0.1' || host === 'localhost') {
+                return '/api/live-quotes';
+            }
+            return LIVE_QUOTE_PROXY_URL;
+        }
+
+        async function fetchLiveQuotes(symbols) {
+            const endpoint = getLiveQuoteEndpoint();
+            if (!endpoint || !Array.isArray(symbols) || symbols.length === 0) return false;
+            const uniqueSyms = [...new Set(symbols.map(s => String(s || '').trim().toUpperCase()).filter(Boolean))];
+            if (uniqueSyms.length === 0) return false;
+
+            try {
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const url = `${endpoint}${sep}symbols=${encodeURIComponent(uniqueSyms.join(','))}&t=${Date.now()}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) return false;
+                const payload = await res.json();
+                const liveQuotes = payload && payload.quotes ? payload.quotes : {};
+                const keys = Object.keys(liveQuotes);
+                if (keys.length === 0) return false;
+
+                window.cachedQuotes = window.cachedQuotes || {};
+                for (const sym of keys) {
+                    const live = liveQuotes[sym];
+                    const existing = window.cachedQuotes[sym] || {};
+                    window.cachedQuotes[sym] = {
+                        ...existing,
+                        current: live.current,
+                        prevClose: live.prevClose ?? existing.prevClose,
+                        name: existing.name || live.name || sym,
+                        type: live.type || existing.type || 'tse',
+                        confidence: live.confidence || 'LIVE (TWSE 即時)'
+                    };
+                }
+
+                if (payload.timestamp) {
+                    window.cachedTimestamp = payload.timestamp;
+                    const t = dict[state.lang];
+                    const timeEl = document.getElementById('signal-time');
+                    if (timeEl) timeEl.innerText = t['last_update'] + payload.timestamp;
+                }
+                return true;
+            } catch (e) {
+                console.warn('Live quotes fetch skipped:', e.message);
+                return false;
             }
         }
 
@@ -1128,7 +1202,7 @@
                 prevClose: null,
                 name: symbol,
                 type: 'tse',
-                confidence: '待排程更新'
+                confidence: dict[state.lang]['pending_sync']
             };
         }
 
@@ -1137,6 +1211,7 @@
             if (!symbol) return;
             document.getElementById('btn-fetch-price').innerText = '...';
             try {
+                await fetchLiveQuotes([symbol]);
                 const price = await fetchPrice(symbol);
                 if (price && price.current) {
                     document.getElementById('add-price').value = price.current;
@@ -1165,14 +1240,48 @@
         }
 
         // --- UI Rendering ---
-        async function refreshAll() {
-            const symbols = [...new Set([...state.holdings.map(h => h.symbol), ...state.watchlist])];
+        async function refreshAll(skipSignalsFetch = false) {
+            const syncBtn = document.getElementById('btn-sync');
+            const showBtnFeedback = !skipSignalsFetch && Boolean(syncBtn);
+            if (showBtnFeedback) {
+                syncBtn.innerText = state.lang === 'zh' ? '同步中...' : 'SYNCING...';
+                syncBtn.disabled = true;
+            }
+
+            if (!skipSignalsFetch) {
+                await loadSignals();
+            }
+
+            const symbols = [...new Set([
+                ...state.holdings.map(h => h.symbol),
+                ...state.watchlist,
+                ...(latestDarkHorseData || []).map(d => d.symbol).filter(Boolean),
+                ...(latestSignalsData || []).map(s => s.symbol).filter(Boolean)
+            ])];
+
+            const liveUpdated = await fetchLiveQuotes(symbols);
+
             for (const sym of symbols) {
                 state.prices[sym] = await fetchPrice(sym);
             }
             renderHoldings();
             renderWatchlist();
             updateTotalPL();
+            if (liveUpdated) {
+                renderDarkHorseSection();
+                renderTagFilterMatches();
+                renderSignalContent(latestSignalsData, isSignalsMock);
+            }
+
+            if (showBtnFeedback) {
+                syncBtn.innerText = liveUpdated
+                    ? (state.lang === 'zh' ? '✓ 已即時同步' : '✓ LIVE')
+                    : (state.lang === 'zh' ? '✓ 已更新' : '✓ SYNCED');
+                setTimeout(() => {
+                    syncBtn.innerText = dict[state.lang]['sync'];
+                    syncBtn.disabled = false;
+                }, 1200);
+            }
         }
 
         // --- Plain-Text Rule Tags Helpers ---
@@ -1610,7 +1719,7 @@
         async function loadSignals() {
             const t = dict[state.lang];
             try {
-                const res = await fetch('signals.json?t=' + Date.now());
+                const res = await fetch('signals.json?t=' + Date.now(), { cache: 'no-store' });
                 if (!res.ok) throw new Error('Fetch failed with status ' + res.status);
                 const data = await res.json();
                 document.getElementById('signal-time').innerText = t['last_update'] + (data.timestamp || 'N/A');
@@ -1721,6 +1830,18 @@
                            ${ownedTag}`
                         : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
+                    let priceBadgeHtml = '';
+                    if (hasSymbol && quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined) {
+                        const curr = Number(quoteInfo.current);
+                        const prev = quoteInfo.prevClose !== null && quoteInfo.prevClose !== undefined ? Number(quoteInfo.prevClose) : null;
+                        const diff = prev !== null ? curr - prev : null;
+                        const pct = (diff !== null && prev) ? ((diff / prev) * 100).toFixed(2) : null;
+                        const changeHtml = pct !== null
+                            ? `<span class="${diff >= 0 ? 'up' : 'down'}" style="font-size:0.8rem; margin-left:6px;">${diff >= 0 ? '▲' : '▼'}${Math.abs(pct)}%</span>`
+                            : '';
+                        priceBadgeHtml = `<span style="font-weight:900; font-size:0.95rem; color:#FFF; white-space:nowrap;">${t['lbl_price']} ${curr.toFixed(2)}${changeHtml}</span>`;
+                    }
+
                     const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
 
                     const div = document.createElement('div');
@@ -1728,7 +1849,10 @@
                     div.style.paddingBottom = '12px';
                     div.style.borderBottom = '1px dashed rgba(0,255,0,0.25)';
                     div.innerHTML = `
-                        <div style="color: #FFF; font-weight: bold;">> ${titleHtml}</div>
+                        <div style="color: #FFF; font-weight: bold; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <span>> ${titleHtml}</span>
+                            ${priceBadgeHtml}
+                        </div>
                         <div style="padding-left: 15px; margin-top: 5px;">
                             <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
                             ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + translateCategory(s.category) + '</span>' : ''}
@@ -1801,7 +1925,7 @@
             state.autoRefresh = !state.autoRefresh;
             document.getElementById('auto-refresh-label').innerText = `AUTO 60S: ${state.autoRefresh ? 'ON' : 'OFF'}`;
             if (state.autoRefresh) {
-                state.refreshInterval = setInterval(refreshAll, 60000);
+                state.refreshInterval = setInterval(() => refreshAll(), 60000);
             } else {
                 clearInterval(state.refreshInterval);
             }
@@ -1840,21 +1964,7 @@
         async function initApp() {
             loadState();
             await loadSignals();
-            
-            const symbols = [...new Set([...state.holdings.map(h => h.symbol), ...state.watchlist])];
-            for (const sym of symbols) {
-                if (window.cachedQuotes && window.cachedQuotes[sym]) {
-                    state.prices[sym] = {
-                        current: window.cachedQuotes[sym].current,
-                        prevClose: window.cachedQuotes[sym].prevClose
-                    };
-                }
-            }
-            renderHoldings();
-            renderWatchlist();
-            updateTotalPL();
-
-            refreshAll();
+            await refreshAll(true);
         }
 
         window.onload = initAuth;
