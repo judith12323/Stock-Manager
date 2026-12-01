@@ -65,6 +65,52 @@ function sanitizeSyncPayload(body) {
       .filter(Boolean)
   )];
 
+  const rawRealized = Array.isArray(body?.realizedLogs) ? body.realizedLogs : [];
+  const realizedLogs = [];
+  const seenLogIds = new Set();
+  for (const item of rawRealized.slice(0, 500)) {
+    const symbol = String(item?.symbol || '').trim().toUpperCase().slice(0, 12);
+    const shares = Math.floor(Number(item?.shares));
+    const buyPrice = Number(item?.buyPrice);
+    const sellPrice = Number(item?.sellPrice);
+    if (!symbol || !Number.isFinite(shares) || shares <= 0 || !Number.isFinite(buyPrice) || buyPrice <= 0 || !Number.isFinite(sellPrice) || sellPrice <= 0) {
+      continue;
+    }
+    const id = String(item?.id || `${symbol}-${shares}-${sellPrice}-${realizedLogs.length}`).trim().slice(0, 64);
+    if (seenLogIds.has(id)) continue;
+    seenLogIds.add(id);
+    const date = String(item?.date || '').trim().slice(0, 20);
+    const name = String(item?.name || symbol).trim().slice(0, 40);
+    const taxRate = item?.taxRate === 0.001 ? 0.001 : 0.003;
+    const gross = sellPrice * shares;
+    const fee = Number.isFinite(Number(item?.fee)) && Number(item?.fee) >= 0
+      ? Math.round(Number(item.fee))
+      : Math.max(1, Math.floor(gross * 0.001425 * 0.3));
+    const tax = Number.isFinite(Number(item?.tax)) && Number(item?.tax) >= 0
+      ? Math.round(Number(item.tax))
+      : Math.floor(gross * taxRate);
+    const netProceeds = Number.isFinite(Number(item?.netProceeds))
+      ? Number(Number(item.netProceeds).toFixed(2))
+      : Number((gross - fee - tax).toFixed(2));
+    const realizedPL = Number.isFinite(Number(item?.realizedPL))
+      ? Number(Number(item.realizedPL).toFixed(2))
+      : Number((netProceeds - (buyPrice * shares)).toFixed(2));
+    realizedLogs.push({
+      id,
+      date,
+      symbol,
+      name,
+      shares,
+      buyPrice: Number(buyPrice.toFixed(2)),
+      sellPrice: Number(sellPrice.toFixed(2)),
+      fee,
+      tax,
+      taxRate,
+      netProceeds,
+      realizedPL,
+    });
+  }
+
   const theme = body?.theme === 'dark' ? 'dark' : 'light';
   const lang = body?.lang === 'en' ? 'en' : 'zh';
   const username = String(body?.username || '').trim().slice(0, 40);
@@ -72,6 +118,7 @@ function sanitizeSyncPayload(body) {
   return {
     holdings,
     watchlist,
+    realizedLogs,
     theme,
     lang,
     username,
@@ -113,7 +160,7 @@ async function handleSync(request, env, corsHeaders) {
 
   if (request.method === 'PUT') {
     const text = await request.text();
-    if (text.length > 65536) {
+    if (text.length > 262144) {
       return new Response(JSON.stringify({ ok: false, error: 'PAYLOAD_TOO_LARGE' }), {
         status: 413,
         headers: corsHeaders,
@@ -136,6 +183,7 @@ async function handleSync(request, env, corsHeaders) {
       userId,
       holdingsCount: sanitized.holdings.length,
       watchlistCount: sanitized.watchlist.length,
+      realizedLogsCount: sanitized.realizedLogs.length,
     }));
     return new Response(JSON.stringify({ ok: true, userId, updatedAt: sanitized.updatedAt }), {
       status: 200,

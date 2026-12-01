@@ -288,6 +288,231 @@
             color: var(--main-color);
         }
 
+        .card-top-actions {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-top-actions .card-close-btn {
+            position: static;
+        }
+
+        .card-sell-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            cursor: pointer;
+            line-height: 1.3;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .card-sell-btn:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .card-sell-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        /* Collapsible Realized P/L & Sell History Panel */
+        .realized-panel {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--main-color);
+            margin-bottom: 20px;
+        }
+
+        .realized-toggle-btn {
+            width: 100%;
+            background: transparent;
+            color: var(--main-color);
+            border: none;
+            padding: 13px 16px;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .realized-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+
+        .realized-count-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border: 1.5px solid var(--main-color);
+            background: var(--bg-color);
+        }
+
+        .realized-toggle-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 900;
+        }
+
+        .realized-arrow {
+            font-size: 0.72rem;
+            opacity: 0.75;
+        }
+
+        .realized-body {
+            border-top: 2px dashed var(--main-color);
+            padding: 12px 16px 14px;
+            background: var(--bg-color);
+        }
+
+        .realized-empty {
+            text-align: center;
+            padding: 14px 10px;
+            font-size: 0.78rem;
+            opacity: 0.7;
+            border: 1px dashed var(--main-color);
+            background: var(--accent-color);
+        }
+
+        .realized-item {
+            background: var(--accent-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+
+        .realized-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .realized-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .realized-item-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-weight: 900;
+            font-size: 0.88rem;
+        }
+
+        .realized-date {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border: 1px solid var(--main-color);
+            background: var(--bg-color);
+        }
+
+        .realized-item-pl-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .realized-item-pl {
+            font-weight: 900;
+            font-size: 0.92rem;
+            text-align: right;
+        }
+
+        .realized-del-btn {
+            background: none;
+            border: none;
+            color: #B5B5B5;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0 2px;
+            line-height: 1;
+        }
+
+        .realized-del-btn:hover {
+            color: var(--main-color);
+        }
+
+        .realized-item-meta {
+            font-size: 0.72rem;
+            line-height: 1.55;
+            opacity: 0.82;
+            border-top: 1px dashed rgba(128, 128, 128, 0.4);
+            padding-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+        }
+
+        /* Sell Modal Preview */
+        .sell-info-strip {
+            font-size: 0.76rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            padding: 7px 10px;
+            border: 1.5px dashed var(--main-color);
+            background: var(--bg-color);
+            line-height: 1.45;
+        }
+
+        .sell-preview-box {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--main-color);
+            background: var(--bg-color);
+            font-size: 0.74rem;
+            line-height: 1.6;
+        }
+
+        .sell-preview-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sell-preview-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1.5px dashed var(--main-color);
+            font-weight: 900;
+            font-size: 0.84rem;
+        }
+
+        .sell-action-note {
+            margin-top: 6px;
+            font-size: 0.68rem;
+            opacity: 0.75;
+        }
+
         .stock-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -729,9 +954,12 @@
             background: var(--accent-color);
             border: var(--border);
             box-shadow: 20px 20px 0px var(--main-color);
-            padding: 30px;
+            padding: 26px;
             z-index: 1500;
-            width: 350px;
+            width: 370px;
+            max-width: calc(100vw - 32px);
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
         }
 
         .overlay {
@@ -1062,6 +1290,22 @@
                     </div>
                 </div>
             </div>
+            <!-- Collapsible Realized P/L & Sell History -->
+            <div class="realized-panel" id="realized-panel">
+                <button type="button" class="realized-toggle-btn" id="btn-realized-toggle" onclick="toggleRealizedPanel()" aria-expanded="false">
+                    <span class="realized-toggle-left">
+                        <span id="title-realized">[已實現總損益 &amp; 賣出歷史紀錄]</span>
+                        <span class="realized-count-badge" id="realized-count">0 筆</span>
+                    </span>
+                    <span class="realized-toggle-right">
+                        <span id="realized-total-pl">$ 0</span>
+                        <span class="realized-arrow" id="realized-arrow">▼</span>
+                    </span>
+                </button>
+                <div id="realized-body" class="realized-body hidden">
+                    <div id="realized-list"></div>
+                </div>
+            </div>
         </section>
 
         <!-- Watchlist Section -->
@@ -1171,6 +1415,23 @@
         </div>
     </div>
 
+    <div id="sell-modal" class="modal hidden">
+        <h3 style="margin-bottom: 10px;" id="modal-sell-title">賣出持股</h3>
+        <div id="sell-holding-info" class="sell-info-strip"></div>
+        <form onsubmit="event.preventDefault(); confirmSell();">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-sell-shares">賣出股數</div>
+            <input type="number" id="sell-shares" min="1" step="1" placeholder="賣出股數" oninput="updateSellPreview()">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-sell-price">賣出成交價</div>
+            <input type="number" id="sell-price" min="0.01" step="0.01" placeholder="賣出成交價" oninput="updateSellPreview()">
+            <div id="sell-preview" class="sell-preview-box"></div>
+            <div id="sell-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="nav-btn" style="flex: 1; margin-left: 0;" id="btn-sell-confirm">確認賣出</button>
+                <button type="button" class="nav-btn" style="flex: 1; margin-left: 0;" onclick="hideModal('sell-modal')" id="btn-sell-cancel">取消</button>
+            </div>
+        </form>
+    </div>
+
     <div id="import-modal" class="modal hidden">
         <h3 style="margin-bottom: 15px;" id="modal-import-title">IMPORT DATA</h3>
         <textarea id="import-json" style="width: 100%; height: 100px; margin-bottom: 10px; font-family: var(--font-mono); border: var(--border);"></textarea>
@@ -1204,6 +1465,8 @@
         let state = {
             holdings: [],
             watchlist: [],
+            realizedLogs: [],
+            realizedExpanded: false,
             prices: {},
             lastPrices: {},
             theme: 'light',
@@ -1213,6 +1476,7 @@
             refreshInterval: null,
             lang: 'zh'
         };
+        let activeSellIndex = -1;
 
         // Friendly plain-language tag groups (deduplicates overlapping raw tags)
         const FRIENDLY_TAG_GROUPS = [
@@ -1446,6 +1710,26 @@
                 'lbl_analysis_reason': '分析理由',
                 'lbl_risk_warning': '風險警示',
                 'confirm_delete': '確定要刪除此筆持股嗎？',
+                'btn_sell': '賣出',
+                'sell_modal_title': '賣出持股',
+                'lbl_sell_shares': '賣出股數',
+                'lbl_sell_price': '賣出成交價',
+                'btn_sell_confirm': '確認賣出',
+                'sell_gross': '賣出總金額',
+                'sell_fee': '賣出手續費（0.1425% × 3折）',
+                'sell_tax_etf': '證交稅（ETF 0.1%）',
+                'sell_tax_stock': '證交稅（個股 0.3%）',
+                'sell_net': '賣出淨收入',
+                'sell_est_pl': '本次已實現損益',
+                'sell_note_full': '全部賣出：確認後將從「我的庫存」移除此卡片',
+                'sell_note_partial_pre': '部分減碼：剩餘 ',
+                'sell_note_partial_mid': ' 股，買進均價維持 ',
+                'sell_err_shares': '請輸入有效賣出股數（1 ～ 持有股數）',
+                'sell_err_price': '請輸入大於 0 的賣出成交價',
+                'realized_title': '[已實現總損益 & 賣出歷史紀錄]',
+                'realized_empty': '尚無已實現賣出紀錄（點擊庫存卡片右上角「賣出」即可記錄）',
+                'realized_count_unit': '筆',
+                'confirm_delete_realized': '確定要刪除此筆已實現賣出紀錄嗎？',
                 'edit_user_title': '點擊修改用戶名',
                 'edit_user_prompt': '請輸入顯示用戶名：',
                 'show_raw_metrics': '[查看原始指標]',
@@ -1526,6 +1810,26 @@
                 'lbl_analysis_reason': 'Analysis',
                 'lbl_risk_warning': 'Risk Warning',
                 'confirm_delete': 'CONFIRM DELETE ASSET?',
+                'btn_sell': 'SELL',
+                'sell_modal_title': 'SELL ASSET',
+                'lbl_sell_shares': 'SELL SHARES',
+                'lbl_sell_price': 'SELL PRICE',
+                'btn_sell_confirm': 'CONFIRM SELL',
+                'sell_gross': 'Gross Proceeds',
+                'sell_fee': 'Broker Fee (0.1425% × 0.3)',
+                'sell_tax_etf': 'Securities Tax (ETF 0.1%)',
+                'sell_tax_stock': 'Securities Tax (Stock 0.3%)',
+                'sell_net': 'Net Proceeds',
+                'sell_est_pl': 'Realized P/L',
+                'sell_note_full': 'Full exit: card will be removed from My Holdings',
+                'sell_note_partial_pre': 'Partial sell: ',
+                'sell_note_partial_mid': ' shares left, avg cost stays ',
+                'sell_err_shares': 'Enter valid shares (1 to held shares)',
+                'sell_err_price': 'Enter a sell price greater than 0',
+                'realized_title': '[REALIZED P/L & SELL HISTORY]',
+                'realized_empty': 'No realized sell records yet (click SELL on any holding card)',
+                'realized_count_unit': 'trades',
+                'confirm_delete_realized': 'Delete this realized sell record?',
                 'edit_user_title': 'Click to edit username',
                 'edit_user_prompt': 'Enter display username:',
                 'show_raw_metrics': '[Show Raw Metrics]',
@@ -1603,6 +1907,23 @@
             document.getElementById('add-shares').placeholder = t['ph_shares'];
             document.getElementById('btn-fetch-price').innerText = t['fetch_price'];
 
+            const sellTitleEl = document.getElementById('modal-sell-title');
+            if (sellTitleEl) sellTitleEl.innerText = t['sell_modal_title'];
+            const lblSellShares = document.getElementById('lbl-sell-shares');
+            if (lblSellShares) lblSellShares.innerText = t['lbl_sell_shares'];
+            const lblSellPrice = document.getElementById('lbl-sell-price');
+            if (lblSellPrice) lblSellPrice.innerText = t['lbl_sell_price'];
+            const sellSharesInput = document.getElementById('sell-shares');
+            if (sellSharesInput) sellSharesInput.placeholder = t['lbl_sell_shares'];
+            const sellPriceInput = document.getElementById('sell-price');
+            if (sellPriceInput) sellPriceInput.placeholder = t['lbl_sell_price'];
+            const btnSellConfirm = document.getElementById('btn-sell-confirm');
+            if (btnSellConfirm) btnSellConfirm.innerText = t['btn_sell_confirm'];
+            const btnSellCancel = document.getElementById('btn-sell-cancel');
+            if (btnSellCancel) btnSellCancel.innerText = t['cancel'];
+            const titleRealized = document.getElementById('title-realized');
+            if (titleRealized) titleRealized.innerText = t['realized_title'];
+
             document.getElementById('tab-all').innerText = t['tab_all'];
             document.getElementById('tab-cat1').innerText = t['tab_cat1'];
             document.getElementById('tab-cat2').innerText = t['tab_cat2'];
@@ -1636,6 +1957,7 @@
 
             renderUserBadge();
             renderHoldings();
+            renderRealizedSection();
             renderWatchlist();
             renderScenarioButtons();
             renderTagFilterBar();
@@ -1705,6 +2027,7 @@
                 const payload = {
                     holdings: state.holdings,
                     watchlist: state.watchlist,
+                    realizedLogs: state.realizedLogs,
                     theme: state.theme,
                     lang: state.lang,
                     username: state.username || localStorage.getItem('sm_user') || ''
@@ -1742,6 +2065,9 @@
                 if (Array.isArray(cloudData.watchlist)) {
                     state.watchlist = cloudData.watchlist;
                 }
+                if (Array.isArray(cloudData.realizedLogs)) {
+                    state.realizedLogs = sanitizeRealizedLogs(cloudData.realizedLogs);
+                }
                 if (cloudData.theme === 'dark' || cloudData.theme === 'light') {
                     state.theme = cloudData.theme;
                 }
@@ -1755,6 +2081,7 @@
                 localStorage.setItem('sm_data', JSON.stringify({
                     holdings: state.holdings,
                     watchlist: state.watchlist,
+                    realizedLogs: state.realizedLogs,
                     theme: state.theme,
                     lang: state.lang
                 }));
@@ -1776,8 +2103,8 @@
                 applyCloudDataToState(res.data, Boolean(state.username));
                 return true;
             }
-            // Cloud is empty on first sync: push current local holdings/watchlist up
-            if (state.holdings.length > 0 || state.watchlist.length > 0) {
+            // Cloud is empty on first sync: push current local holdings/watchlist/realizedLogs up
+            if (state.holdings.length > 0 || state.watchlist.length > 0 || state.realizedLogs.length > 0) {
                 await pushToCloud(code);
             }
             return true;
@@ -1853,11 +2180,12 @@
                 }
 
                 localStorage.setItem('sm_invite_code', enteredCode);
-                if (res.data && ((res.data.holdings && res.data.holdings.length > 0) || (res.data.watchlist && res.data.watchlist.length > 0))) {
+                if (res.data && ((res.data.holdings && res.data.holdings.length > 0) || (res.data.watchlist && res.data.watchlist.length > 0) || (res.data.realizedLogs && res.data.realizedLogs.length > 0))) {
                     // Merge local holdings if user had local entries before binding, otherwise adopt cloud
-                    if (state.holdings.length > 0) {
-                        state.holdings = mergeDuplicateHoldings([...res.data.holdings, ...state.holdings]);
+                    if (state.holdings.length > 0 || state.realizedLogs.length > 0) {
+                        state.holdings = mergeDuplicateHoldings([...(res.data.holdings || []), ...state.holdings]);
                         state.watchlist = [...new Set([...(res.data.watchlist || []), ...state.watchlist])];
+                        state.realizedLogs = mergeRealizedLogs(res.data.realizedLogs || [], state.realizedLogs);
                         saveState();
                         await pushToCloud(enteredCode);
                     } else {
@@ -1979,10 +2307,111 @@
         }
 
         // --- Data Logic ---
+        function sanitizeRealizedLogs(list) {
+            if (!Array.isArray(list)) return [];
+            const out = [];
+            const seen = new Set();
+            for (const item of list.slice(0, 500)) {
+                if (!item || typeof item !== 'object') continue;
+                const symbol = String(item.symbol || '').trim().toUpperCase().slice(0, 12);
+                const shares = Math.floor(Number(item.shares));
+                const buyPrice = Number(item.buyPrice);
+                const sellPrice = Number(item.sellPrice);
+                if (!symbol || !Number.isFinite(shares) || shares <= 0 || !Number.isFinite(buyPrice) || buyPrice <= 0 || !Number.isFinite(sellPrice) || sellPrice <= 0) {
+                    continue;
+                }
+                const name = String(item.name || symbol).trim().slice(0, 40);
+                const date = String(item.date || '').trim().slice(0, 20) || getTodayTaipeiDate();
+                const isEtf = isTaiwanEtf(symbol, name);
+                const taxRate = (item.taxRate === 0.001 || item.taxRate === 0.003) ? item.taxRate : (isEtf ? 0.001 : 0.003);
+                const gross = sellPrice * shares;
+                const fee = Number.isFinite(Number(item.fee)) && Number(item.fee) >= 0
+                    ? Math.round(Number(item.fee))
+                    : Math.max(1, Math.floor(gross * 0.001425 * 0.3));
+                const tax = Number.isFinite(Number(item.tax)) && Number(item.tax) >= 0
+                    ? Math.round(Number(item.tax))
+                    : Math.floor(gross * taxRate);
+                const netProceeds = Number.isFinite(Number(item.netProceeds))
+                    ? Number(Number(item.netProceeds).toFixed(2))
+                    : Number((gross - fee - tax).toFixed(2));
+                const realizedPL = Number.isFinite(Number(item.realizedPL))
+                    ? Number(Number(item.realizedPL).toFixed(2))
+                    : Number((netProceeds - (buyPrice * shares)).toFixed(2));
+                const id = String(item.id || `${date}-${symbol}-${shares}-${sellPrice}-${out.length}`).slice(0, 64);
+                if (seen.has(id)) continue;
+                seen.add(id);
+                out.push({
+                    id,
+                    date,
+                    symbol,
+                    name,
+                    shares,
+                    buyPrice: Number(buyPrice.toFixed(2)),
+                    sellPrice: Number(sellPrice.toFixed(2)),
+                    fee,
+                    tax,
+                    taxRate,
+                    netProceeds,
+                    realizedPL
+                });
+            }
+            return out;
+        }
+
+        function mergeRealizedLogs(listA, listB) {
+            return sanitizeRealizedLogs([...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])]);
+        }
+
+        function getTodayTaipeiDate() {
+            try {
+                const parts = new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Asia/Taipei',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                }).format(new Date());
+                if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+            } catch (e) {}
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function isTaiwanEtf(symbol, name = '') {
+            const sym = String(symbol || '').trim().toUpperCase();
+            if (/^00\d{2,4}[A-Z]?$/i.test(sym)) return true;
+            if (String(name || '').toUpperCase().includes('ETF')) return true;
+            const q = window.cachedQuotes && window.cachedQuotes[sym];
+            if (q && (q.category === '熱門ETF' || String(q.name || '').toUpperCase().includes('ETF'))) return true;
+            return false;
+        }
+
+        function calculateSellBreakdown(symbol, name, buyPrice, sellPrice, sellShares) {
+            const grossProceeds = sellPrice * sellShares;
+            const isEtf = isTaiwanEtf(symbol, name);
+            const taxRate = isEtf ? 0.001 : 0.003;
+            const fee = grossProceeds > 0 ? Math.max(1, Math.floor(grossProceeds * 0.001425 * 0.3)) : 0;
+            const tax = grossProceeds > 0 ? Math.floor(grossProceeds * taxRate) : 0;
+            const netProceeds = grossProceeds - fee - tax;
+            const costBasis = buyPrice * sellShares;
+            const realizedPL = netProceeds - costBasis;
+            const roiPercent = costBasis > 0 ? (realizedPL / costBasis) * 100 : 0;
+            return {
+                isEtf,
+                taxRate,
+                grossProceeds,
+                fee,
+                tax,
+                netProceeds,
+                costBasis,
+                realizedPL,
+                roiPercent
+            };
+        }
+
         function saveState() {
             localStorage.setItem('sm_data', JSON.stringify({
                 holdings: state.holdings,
                 watchlist: state.watchlist,
+                realizedLogs: state.realizedLogs,
                 theme: state.theme,
                 lang: state.lang
             }));
@@ -2016,12 +2445,14 @@
                 const parsed = JSON.parse(saved);
                 state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
                 state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : ['2330', '0050'];
+                state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs || []);
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
                 applyTheme();
                 renderLanguage();
             } else {
                 state.watchlist = ['2330', '0050'];
+                state.realizedLogs = [];
                 renderLanguage();
             }
         }
@@ -2162,6 +2593,7 @@
             }
             renderUserBadge();
             renderHoldings();
+            renderRealizedSection();
             renderWatchlist();
             updateTotalPL();
             if (liveUpdated) {
@@ -2524,8 +2956,11 @@
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
-                    <button class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:24px;">
+                    <div class="card-top-actions">
+                        <button type="button" class="card-sell-btn" onclick="showSellModal(${index})">${t['btn_sell']}</button>
+                        <button type="button" class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:86px;">
                         <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
                             <span class="stock-code-line">${h.symbol}</span>
                             <span class="stock-name-line">${stockName}</span>
@@ -3213,8 +3648,245 @@
 
         function hideAllModals() {
             hideModal('add-modal');
+            hideModal('sell-modal');
             hideModal('import-modal');
             hideModal('account-modal');
+        }
+
+        function showSellModal(index) {
+            const h = state.holdings[index];
+            if (!h) return;
+            activeSellIndex = index;
+            const t = dict[state.lang];
+            const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
+            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const livePrice = (priceObj && priceObj.current !== null && priceObj.current !== undefined && Number(priceObj.current) > 0)
+                ? Number(priceObj.current)
+                : h.buyPrice;
+
+            const infoEl = document.getElementById('sell-holding-info');
+            const sharesEl = document.getElementById('sell-shares');
+            const priceEl = document.getElementById('sell-price');
+            const errEl = document.getElementById('sell-error');
+
+            if (infoEl) {
+                const isEn = state.lang === 'en';
+                infoEl.innerText = isEn
+                    ? `${h.symbol} ${stockName} · Held ${h.shares.toLocaleString()} sh · Avg ${h.buyPrice.toFixed(2)}`
+                    : `${h.symbol} ${stockName} · 持有 ${h.shares.toLocaleString()} 股 · 均價 ${h.buyPrice.toFixed(2)}`;
+            }
+            if (sharesEl) {
+                sharesEl.max = h.shares;
+                sharesEl.value = h.shares;
+            }
+            if (priceEl) {
+                priceEl.value = Number(livePrice).toFixed(2);
+            }
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.innerText = '';
+            }
+
+            updateSellPreview();
+            document.getElementById('sell-modal').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+            setTimeout(() => { if (priceEl) priceEl.focus(); }, 30);
+        }
+
+        function updateSellPreview() {
+            const previewEl = document.getElementById('sell-preview');
+            const errEl = document.getElementById('sell-error');
+            if (!previewEl) return;
+            const h = state.holdings[activeSellIndex];
+            if (!h) {
+                previewEl.innerHTML = '';
+                return;
+            }
+            const t = dict[state.lang];
+            const shares = Math.floor(Number(document.getElementById('sell-shares').value));
+            const sellPrice = parseFloat(document.getElementById('sell-price').value);
+            const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
+            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.innerText = '';
+            }
+
+            if (!Number.isFinite(shares) || shares <= 0 || shares > h.shares || !Number.isFinite(sellPrice) || sellPrice <= 0) {
+                const msg = (!Number.isFinite(shares) || shares <= 0 || shares > h.shares)
+                    ? t['sell_err_shares']
+                    : t['sell_err_price'];
+                previewEl.innerHTML = `<div style="opacity:0.75;">${msg}</div>`;
+                return;
+            }
+
+            const calc = calculateSellBreakdown(h.symbol, stockName, h.buyPrice, sellPrice, shares);
+            const taxLabel = calc.isEtf ? t['sell_tax_etf'] : t['sell_tax_stock'];
+            const plSign = calc.realizedPL > 0 ? '+' : '';
+            const roiStr = `${calc.roiPercent > 0 ? '+' : ''}${calc.roiPercent.toFixed(2)}%`;
+            const plCls = calc.realizedPL >= 0 ? 'up' : 'down';
+            const remainShares = h.shares - shares;
+            const actionNote = remainShares === 0
+                ? t['sell_note_full']
+                : `${t['sell_note_partial_pre']}${remainShares.toLocaleString()}${t['sell_note_partial_mid']}${h.buyPrice.toFixed(2)}`;
+
+            previewEl.innerHTML = `
+                <div class="sell-preview-row"><span>${t['sell_gross']}</span><span>$ ${Math.round(calc.grossProceeds).toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${t['sell_fee']}</span><span>-$ ${calc.fee.toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${taxLabel}</span><span>-$ ${calc.tax.toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${t['sell_net']}</span><span>$ ${Math.round(calc.netProceeds).toLocaleString()}</span></div>
+                <div class="sell-preview-total">
+                    <span>${t['sell_est_pl']}</span>
+                    <span class="${plCls}">${plSign}$ ${Math.round(calc.realizedPL).toLocaleString()} (${roiStr})</span>
+                </div>
+                <div class="sell-action-note">${actionNote}</div>
+            `;
+        }
+
+        function confirmSell() {
+            const h = state.holdings[activeSellIndex];
+            if (!h) return;
+            const t = dict[state.lang];
+            const shares = Math.floor(Number(document.getElementById('sell-shares').value));
+            const sellPrice = parseFloat(document.getElementById('sell-price').value);
+            const errEl = document.getElementById('sell-error');
+
+            if (!Number.isFinite(shares) || shares <= 0 || shares > h.shares) {
+                if (errEl) {
+                    errEl.innerText = t['sell_err_shares'];
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!Number.isFinite(sellPrice) || sellPrice <= 0) {
+                if (errEl) {
+                    errEl.innerText = t['sell_err_price'];
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
+            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const calc = calculateSellBreakdown(h.symbol, stockName, h.buyPrice, sellPrice, shares);
+
+            const entry = {
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                date: getTodayTaipeiDate(),
+                symbol: h.symbol,
+                name: stockName,
+                shares,
+                buyPrice: Number(h.buyPrice.toFixed(2)),
+                sellPrice: Number(sellPrice.toFixed(2)),
+                fee: calc.fee,
+                tax: calc.tax,
+                taxRate: calc.taxRate,
+                netProceeds: Number(calc.netProceeds.toFixed(2)),
+                realizedPL: Number(calc.realizedPL.toFixed(2))
+            };
+
+            state.realizedLogs = [entry, ...(Array.isArray(state.realizedLogs) ? state.realizedLogs : [])];
+
+            const isFullSell = shares === h.shares;
+            if (isFullSell) {
+                state.holdings.splice(activeSellIndex, 1);
+            } else {
+                h.shares = h.shares - shares;
+            }
+
+            activeSellIndex = -1;
+            state.realizedExpanded = true;
+            saveState();
+            hideModal('sell-modal');
+            renderHoldings();
+            updateTotalPL();
+            renderRealizedSection();
+            if (isFullSell) {
+                renderDarkHorseSection();
+                if (latestSignalsData.length > 0 || isSignalsMock) {
+                    renderSignalContent(latestSignalsData, isSignalsMock);
+                }
+            }
+        }
+
+        function toggleRealizedPanel() {
+            state.realizedExpanded = !state.realizedExpanded;
+            renderRealizedSection();
+        }
+
+        function deleteRealizedLog(id) {
+            if (!confirm(dict[state.lang]['confirm_delete_realized'])) return;
+            state.realizedLogs = (state.realizedLogs || []).filter(item => item.id !== id);
+            saveState();
+            renderRealizedSection();
+        }
+
+        function renderRealizedSection() {
+            const t = dict[state.lang];
+            const isEn = state.lang === 'en';
+            const logs = Array.isArray(state.realizedLogs) ? state.realizedLogs : [];
+            const totalPL = logs.reduce((acc, item) => acc + (Number(item.realizedPL) || 0), 0);
+
+            const titleEl = document.getElementById('title-realized');
+            const countEl = document.getElementById('realized-count');
+            const totalEl = document.getElementById('realized-total-pl');
+            const arrowEl = document.getElementById('realized-arrow');
+            const toggleBtn = document.getElementById('btn-realized-toggle');
+            const bodyEl = document.getElementById('realized-body');
+            const listEl = document.getElementById('realized-list');
+
+            if (titleEl) titleEl.innerText = t['realized_title'];
+            if (countEl) countEl.innerText = `${logs.length} ${t['realized_count_unit']}`;
+            if (totalEl) {
+                const sign = totalPL > 0 ? '+' : '';
+                totalEl.innerText = `${sign}$ ${Math.round(totalPL).toLocaleString()}`;
+                totalEl.className = totalPL === 0 ? '' : (totalPL > 0 ? 'up' : 'down');
+            }
+            if (arrowEl) arrowEl.innerText = state.realizedExpanded ? '▲' : '▼';
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', state.realizedExpanded ? 'true' : 'false');
+            if (bodyEl) bodyEl.classList.toggle('hidden', !state.realizedExpanded);
+
+            if (!listEl) return;
+            if (logs.length === 0) {
+                listEl.innerHTML = `<div class="realized-empty">${t['realized_empty']}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = logs.map(item => {
+                const pl = Number(item.realizedPL) || 0;
+                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
+                const plSign = pl > 0 ? '+' : '';
+                const roiSign = Number(roi) > 0 ? '+' : '';
+                const plCls = pl >= 0 ? 'up' : 'down';
+                const quoteUrl = getStockQuoteUrl(item.symbol);
+                const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
+                const safeId = String(item.id).replace(/'/g, '');
+                const metaHtml = isEn
+                    ? `<span>Sold ${Number(item.shares).toLocaleString()} sh @ ${Number(item.sellPrice).toFixed(2)} (Avg ${Number(item.buyPrice).toFixed(2)})</span>
+                       <span>Net $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
+                       <span>Fee $ ${Math.round(Number(item.fee) || 0).toLocaleString()} · Tax $ ${Math.round(Number(item.tax) || 0).toLocaleString()} (${taxPct})</span>`
+                    : `<span>賣出 ${Number(item.shares).toLocaleString()} 股 @ ${Number(item.sellPrice).toFixed(2)}（均價 ${Number(item.buyPrice).toFixed(2)}）</span>
+                       <span>淨收入 $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
+                       <span>手續費 $ ${Math.round(Number(item.fee) || 0).toLocaleString()} · 證交稅 $ ${Math.round(Number(item.tax) || 0).toLocaleString()} (${taxPct})</span>`;
+
+                return `
+                    <div class="realized-item">
+                        <div class="realized-item-top">
+                            <div class="realized-item-title">
+                                <span class="realized-date">${item.date}</span>
+                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || item.symbol}</a>
+                            </div>
+                            <div class="realized-item-pl-wrap">
+                                <span class="realized-item-pl ${plCls}">${plSign}$ ${Math.round(pl).toLocaleString()} (${roiSign}${roi}%)</span>
+                                <button type="button" class="realized-del-btn" onclick="deleteRealizedLog('${safeId}')" aria-label="Delete record">×</button>
+                            </div>
+                        </div>
+                        <div class="realized-item-meta">${metaHtml}</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function addStock() {
@@ -3264,7 +3936,13 @@
         }
 
         function exportData() {
-            const data = JSON.stringify({ holdings: state.holdings, watchlist: state.watchlist, theme: state.theme, lang: state.lang });
+            const data = JSON.stringify({
+                holdings: state.holdings,
+                watchlist: state.watchlist,
+                realizedLogs: state.realizedLogs,
+                theme: state.theme,
+                lang: state.lang
+            });
             const blob = new Blob([data], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -3283,7 +3961,10 @@
                 const json = document.getElementById('import-json').value;
                 const parsed = JSON.parse(json);
                 state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
-                state.watchlist = parsed.watchlist || [];
+                state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : [];
+                if (Array.isArray(parsed.realizedLogs)) {
+                    state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs);
+                }
                 saveState();
                 hideModal('import-modal');
                 refreshAll();
