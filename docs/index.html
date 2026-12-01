@@ -484,20 +484,12 @@
 
         .hidden { display: none !important; }
 
-        /* Floating Bottom-Right Corner (Quick Index above Sync Dock + FAB) */
-        .floating-corner {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            z-index: 500;
-            max-width: calc(100vw - 24px);
-        }
-
+        /* Top-Right Floating Quick Index */
         .quick-nav {
+            position: fixed;
+            top: 76px;
+            right: 24px;
+            z-index: 500;
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -540,10 +532,16 @@
             border-color: var(--main-color);
         }
 
+        /* Floating Bottom-Right Dock (Sync Controls + FAB) */
         .floating-dock {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 500;
             display: flex;
             align-items: center;
             gap: 12px;
+            max-width: calc(100vw - 24px);
         }
 
         .sync-dock {
@@ -582,12 +580,9 @@
         }
 
         @media (max-width: 600px) {
-            .floating-corner {
-                bottom: 16px;
-                right: 12px;
-                gap: 8px;
-            }
             .quick-nav {
+                top: 68px;
+                right: 12px;
                 padding: 4px;
                 gap: 3px;
             }
@@ -596,6 +591,8 @@
                 padding: 3px 7px;
             }
             .floating-dock {
+                bottom: 16px;
+                right: 12px;
                 gap: 8px;
             }
             .sync-dock {
@@ -1027,20 +1024,19 @@
         </footer>
     </main>
 
-    <div class="floating-corner">
-        <nav class="quick-nav" aria-label="Section Quick Index">
-            <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
-            <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
-            <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
-        </nav>
-        <div class="floating-dock">
-            <div class="sync-dock">
-                <span id="auto-refresh-label">AUTO 60S: OFF</span>
-                <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
-                <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
-            </div>
-            <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
+    <nav class="quick-nav" aria-label="Section Quick Index">
+        <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
+        <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
+        <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+    </nav>
+
+    <div class="floating-dock">
+        <div class="sync-dock">
+            <span id="auto-refresh-label">AUTO 60S: OFF</span>
+            <button class="nav-btn" onclick="toggleAutoRefresh()" style="font-size: 0.7rem; margin-left: 0;" id="btn-toggle">TOGGLE</button>
+            <button class="nav-btn" onclick="refreshAll()" style="font-size: 0.7rem; margin-left: 0;" id="btn-sync">SYNC NOW</button>
         </div>
+        <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
     </div>
 
     <!-- Modals -->
