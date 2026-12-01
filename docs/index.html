@@ -199,19 +199,179 @@
         .up { color: var(--up-color); }
         .down { color: var(--down-color); }
 
-        .progress-container {
-            height: 10px;
-            background: #DDD;
-            border: 1px solid var(--main-color);
-            margin-top: 10px;
-            position: relative;
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            text-align: center;
         }
 
-        .progress-bar {
-            height: 100%;
+        .summary-cell {
+            padding: 6px 8px;
+        }
+
+        .summary-cell:not(:last-child) {
+            border-right: 1px dashed var(--main-color);
+        }
+
+        .summary-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            opacity: 0.75;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .summary-value {
+            font-size: 1.25rem;
+            font-weight: 900;
+            word-break: break-word;
+        }
+
+        @media (max-width: 600px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .summary-cell:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px dashed var(--main-color);
+                padding-bottom: 10px;
+            }
+        }
+
+        /* Scenario Quick-Preset Pack */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .scenario-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--main-color);
+            padding: 12px 10px;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+        }
+
+        .scenario-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--main-color);
+        }
+
+        .scenario-btn.active {
             background: var(--main-color);
-            width: 0%;
-            transition: width 0.5s ease-out;
+            color: var(--bg-color);
+            box-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px var(--main-color);
+        }
+
+        .scenario-btn-title {
+            font-size: 0.9rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .scenario-btn-desc {
+            font-size: 0.68rem;
+            opacity: 0.78;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 650px) {
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Plain-Language Conclusions & Collapsible Raw Metrics in Terminal */
+        .plain-summary-box {
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border-left: 3px solid #9EE493;
+            color: #F2F2EE;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .plain-summary-line {
+            margin-bottom: 3px;
+        }
+
+        .plain-summary-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .raw-metrics-toggle {
+            margin-top: 6px;
+            background: transparent;
+            color: #9EE493;
+            border: 1px solid rgba(158, 228, 147, 0.45);
+            border-radius: 5px;
+            padding: 2px 8px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .raw-metrics-toggle:hover {
+            background: rgba(158, 228, 147, 0.14);
+        }
+
+        /* Entry Price Traffic Light */
+        .price-light {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            line-height: 1.35;
+            white-space: normal;
+        }
+
+        .price-light-green {
+            background: rgba(52, 199, 89, 0.22);
+            color: #A7F3BD;
+            border: 1px solid rgba(52, 199, 89, 0.6);
+        }
+
+        .price-light-yellow {
+            background: rgba(255, 204, 0, 0.22);
+            color: #FFE580;
+            border: 1px solid rgba(255, 204, 0, 0.65);
+        }
+
+        .dark-horse-card .price-light-green {
+            background: rgba(52, 199, 89, 0.18);
+            color: #166534;
+            border: 1.5px solid #166534;
+        }
+
+        .dark-horse-card .price-light-yellow {
+            background: rgba(255, 204, 0, 0.30);
+            color: #5C4400;
+            border: 1.5px solid #8A6700;
+        }
+
+        [data-theme="dark"] .dark-horse-card .price-light-green {
+            color: #A7F3BD;
+            border-color: rgba(52, 199, 89, 0.65);
+        }
+
+        [data-theme="dark"] .dark-horse-card .price-light-yellow {
+            color: #FFE580;
+            border-color: rgba(255, 204, 0, 0.65);
         }
 
         .warning-highlight {
@@ -645,9 +805,21 @@
             <div id="holdings-list">
                 <!-- Stock Cards will be injected here -->
             </div>
-            <div class="card" style="text-align: center; border-style: dashed;">
-                <div style="font-size: 0.8rem; margin-bottom: 10px;" id="title-total-pl">TOTAL UNREALIZED P/L</div>
-                <div id="total-pl" style="font-size: 1.5rem; font-weight: 900;">$ 0.00</div>
+            <div class="card" style="border-style: dashed;">
+                <div class="summary-grid">
+                    <div class="summary-cell">
+                        <div class="summary-label" id="title-total-cost">總投入成本</div>
+                        <div id="total-cost" class="summary-value">$ 0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-label" id="title-total-value">目前總市值</div>
+                        <div id="total-value" class="summary-value">$ 0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-label" id="title-total-pl">帳面總損益（含總報酬率）</div>
+                        <div id="total-pl" class="summary-value">$ 0 (0.00%)</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -667,6 +839,21 @@
         <!-- AI Signals Section -->
         <section id="ai-section">
             <h2 id="title-ai">AI MOMENTUM SIGNALS</h2>
+            <!-- 3 Scenario Quick-Preset Buttons -->
+            <div class="scenario-grid" id="scenario-presets">
+                <button class="scenario-btn" id="scenario-dividend" onclick="toggleScenario('dividend')">
+                    <span class="scenario-btn-title">[我要穩領股息]</span>
+                    <span class="scenario-btn-desc">穩定配息、適合當包租公或高殖利率標的</span>
+                </button>
+                <button class="scenario-btn" id="scenario-bargain" onclick="toggleScenario('bargain')">
+                    <span class="scenario-btn-title">[我要找跌深便宜貨]</span>
+                    <span class="scenario-btn-desc">跌深開始有人買或剛由虧轉盈的反彈股</span>
+                </button>
+                <button class="scenario-btn" id="scenario-momentum" onclick="toggleScenario('momentum')">
+                    <span class="scenario-btn-title">[我要跟大戶買強勢股]</span>
+                    <span class="scenario-btn-desc">大戶／基金最近在買、股價正在往上爬</span>
+                </button>
+            </div>
             <!-- Plain-Text Rule Tag Filter Bar (top of AI Signals section) -->
             <div class="filter-panel" id="tag-filter-section">
                 <div class="filter-header">
@@ -756,17 +943,81 @@
             lang: 'zh'
         };
 
-        const TAG_EN_MAP = {
-            '長期現金分紅': '5Y Cash Dividends',
-            '外資最近常常買': 'Foreign Buying',
-            '投信近期布局': 'Trust Buying',
-            '高獲利護城河': 'High Profit Moat',
-            '短中期均線多頭': 'Bullish MA Alignment',
-            '低基期帶量轉強': 'Low-Base Vol Breakout',
-            '近一季由虧轉盈': 'Recent Turnaround',
-            '穩健配息標竿': 'Steady Dividend ETF',
-            '多頭趨勢中': 'Uptrend',
-            '殖利率逾 6%': 'Yield > 6%'
+        // Friendly plain-language tag groups (deduplicates overlapping raw tags)
+        const FRIENDLY_TAG_GROUPS = [
+            {
+                id: 'dividend_landlord',
+                raw: ['長期現金分紅', '穩健配息標竿'],
+                zh: '適合當包租公領股息',
+                en: 'Steady Dividend Payer',
+                cls: 'tag-fund'
+            },
+            {
+                id: 'profit_moat',
+                raw: ['高獲利護城河'],
+                zh: '公司很會賺錢、競爭力強',
+                en: 'Strong Profit Moat',
+                cls: 'tag-fund'
+            },
+            {
+                id: 'insti_buying',
+                raw: ['外資最近常常買', '投信近期布局'],
+                zh: '大戶／基金最近在買',
+                en: 'Institutions Buying',
+                cls: 'tag-insti'
+            },
+            {
+                id: 'climbing_up',
+                raw: ['短中期均線多頭', '多頭趨勢中'],
+                zh: '最近股價正在往上爬',
+                en: 'Price Climbing Up',
+                cls: 'tag-tech'
+            },
+            {
+                id: 'rebound_vol',
+                raw: ['低基期帶量轉強'],
+                zh: '跌深後開始有人買、準備反彈',
+                en: 'Rebounding on Volume',
+                cls: 'tag-tech'
+            },
+            {
+                id: 'turnaround',
+                raw: ['近一季由虧轉盈'],
+                zh: '業績剛從虧損轉賺錢',
+                en: 'Just Turned Profitable',
+                cls: 'tag-eps'
+            },
+            {
+                id: 'high_yield',
+                raw: ['殖利率逾 6%'],
+                zh: '高配息（殖利率逾 6%）',
+                en: 'High Yield > 6%',
+                cls: 'tag-etf'
+            }
+        ];
+
+        const SCENARIO_PRESETS = {
+            dividend: {
+                raw: ['長期現金分紅', '穩健配息標竿', '殖利率逾 6%'],
+                zhTitle: '[我要穩領股息]',
+                zhDesc: '穩定配息、適合當包租公或高殖利率標的',
+                enTitle: '[Steady Dividends]',
+                enDesc: 'Reliable dividend payers & yield > 6%'
+            },
+            bargain: {
+                raw: ['低基期帶量轉強', '近一季由虧轉盈'],
+                zhTitle: '[我要找跌深便宜貨]',
+                zhDesc: '跌深開始有人買或剛由虧轉盈的反彈股',
+                enTitle: '[Find Oversold Bargains]',
+                enDesc: 'Rebounding from low base or recent turnaround'
+            },
+            momentum: {
+                raw: ['外資最近常常買', '投信近期布局', '多頭趨勢中', '短中期均線多頭'],
+                zhTitle: '[我要跟大戶買強勢股]',
+                zhDesc: '大戶／基金最近在買、股價正在往上爬',
+                enTitle: '[Follow Big Money]',
+                enDesc: 'Institutions buying & price climbing up'
+            }
         };
 
         const CATEGORY_EN_MAP = {
@@ -788,11 +1039,37 @@
             '建議觀望': 'Stay Neutral'
         };
 
-        function translateTag(tag) {
-            if (state.lang === 'en') {
-                return TAG_EN_MAP[tag] || tag;
+        function findTagGroupById(groupId) {
+            return FRIENDLY_TAG_GROUPS.find(g => g.id === groupId) || null;
+        }
+
+        function findTagGroupByRaw(rawTag) {
+            return FRIENDLY_TAG_GROUPS.find(g => g.raw.includes(rawTag)) || null;
+        }
+
+        function translateTagGroup(groupId) {
+            const g = findTagGroupById(groupId);
+            if (g) return state.lang === 'en' ? g.en : g.zh;
+            return groupId;
+        }
+
+        function getCanonicalFriendlyTags(rawTags) {
+            if (!Array.isArray(rawTags) || rawTags.length === 0) return [];
+            const seen = new Set();
+            const result = [];
+            for (const raw of rawTags) {
+                const g = findTagGroupByRaw(raw);
+                if (g) {
+                    if (!seen.has(g.id)) {
+                        seen.add(g.id);
+                        result.push({ id: g.id, label: state.lang === 'en' ? g.en : g.zh, cls: g.cls });
+                    }
+                } else if (!seen.has(raw)) {
+                    seen.add(raw);
+                    result.push({ id: raw, label: raw, cls: '' });
+                }
             }
-            return tag;
+            return result;
         }
 
         function translateCategory(cat) {
@@ -812,7 +1089,9 @@
         const dict = {
             'zh': {
                 'my_holdings': '我的庫存',
-                'total_pl': '帳面總損益（未實現）',
+                'total_cost': '總投入成本',
+                'total_value': '目前總市值',
+                'total_pl': '帳面總損益（含總報酬率）',
                 'watchlist_radar': '觀察雷達',
                 'ai_signals': 'AI 趨勢選股',
                 'system_status': '系統狀態：正常',
@@ -834,8 +1113,9 @@
                 'lbl_price': '現價',
                 'lbl_avg_cost': '買進均價',
                 'lbl_shares': '持有股數（1張=1000股）',
+                'lbl_cost_basis': '投入成本',
+                'lbl_market_value': '目前市值',
                 'lbl_unrealized_pl': '個股帳面損益',
-                'lbl_limit_down_buffer': '距離今日跌停緩衝',
                 'ph_symbol': '股票代號（如 0050、2330）',
                 'ph_price': '買進均價（填寫券商成交均價）',
                 'ph_shares': '持有股數（1張請填 1000）',
@@ -846,10 +1126,10 @@
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
                 'tab_cat5': '低基期潛力股觀察',
-                'tag_filter_title': '白話條件一鍵篩選（可複選）',
+                'tag_filter_title': '白話條件進階微調（可複選）',
                 'clear_tags': '清除條件',
                 'all_tags': '全部顯示',
-                'no_tag_matches': '目前無同時符合所選白話條件之標的',
+                'no_tag_matches': '目前無符合所選白話條件之標的',
                 'matched_stocks_title': '符合條件之追蹤標的',
                 'add_to_watch': '+觀察',
                 'in_watch': '已觀察',
@@ -870,9 +1150,6 @@
                 'lbl_bias20_short': '月線乖離',
                 'lbl_vol_ratio': '5日量比',
                 'lbl_vol_short': '量比',
-                'lbl_foreign_5d': '外資5日',
-                'lbl_trust_recent': '投信近日',
-                'unit_lots': '張',
                 'unit_billion': ' 億',
                 'lbl_entry_zone': '建議觀察價位',
                 'lbl_stop_loss': '跌破停損點',
@@ -881,11 +1158,18 @@
                 'lbl_risk_warning': '風險警示',
                 'confirm_delete': '確定要刪除此筆持股嗎？',
                 'edit_user_title': '點擊修改用戶名',
-                'edit_user_prompt': '請輸入顯示用戶名：'
+                'edit_user_prompt': '請輸入顯示用戶名：',
+                'show_raw_metrics': '[查看原始指標]',
+                'hide_raw_metrics': '[收合原始指標]',
+                'light_fair': '[🟢 價格合理，可分批留意]',
+                'light_high_prefix': '[🟡 目前偏貴（高出觀察區間 ',
+                'light_high_suffix': '%），建議先放觀察名單等回檔]'
             },
             'en': {
                 'my_holdings': 'MY HOLDINGS',
-                'total_pl': 'TOTAL UNREALIZED P/L',
+                'total_cost': 'TOTAL COST',
+                'total_value': 'MARKET VALUE',
+                'total_pl': 'UNREALIZED P/L (ROI)',
                 'watchlist_radar': 'WATCHLIST RADAR',
                 'ai_signals': 'AI MOMENTUM SIGNALS',
                 'system_status': 'SYSTEM STATUS: OK',
@@ -907,8 +1191,9 @@
                 'lbl_price': 'PRICE',
                 'lbl_avg_cost': 'AVG COST',
                 'lbl_shares': 'SHARES',
+                'lbl_cost_basis': 'COST BASIS',
+                'lbl_market_value': 'MARKET VALUE',
                 'lbl_unrealized_pl': 'UNREALIZED P/L',
-                'lbl_limit_down_buffer': 'LIMIT DOWN BUFFER',
                 'ph_symbol': 'SYMBOL (e.g. 2330)',
                 'ph_price': 'BUY PRICE',
                 'ph_shares': 'SHARES',
@@ -943,9 +1228,6 @@
                 'lbl_bias20_short': 'MA20 Bias',
                 'lbl_vol_ratio': '5D Vol Ratio',
                 'lbl_vol_short': 'Vol',
-                'lbl_foreign_5d': 'Foreign 5D',
-                'lbl_trust_recent': 'Trust Net',
-                'unit_lots': ' lots',
                 'unit_billion': 'B',
                 'lbl_entry_zone': 'Watch Zone',
                 'lbl_stop_loss': 'Stop Loss',
@@ -954,21 +1236,21 @@
                 'lbl_risk_warning': 'Risk Warning',
                 'confirm_delete': 'CONFIRM DELETE ASSET?',
                 'edit_user_title': 'Click to edit username',
-                'edit_user_prompt': 'Enter display username:'
+                'edit_user_prompt': 'Enter display username:',
+                'show_raw_metrics': '[Show Raw Metrics]',
+                'hide_raw_metrics': '[Hide Raw Metrics]',
+                'light_fair': '[🟢 Fair Price — Watch for Staged Entry]',
+                'light_high_prefix': '[🟡 Slightly High (+',
+                'light_high_suffix': '% above watch zone) — Wait for Pullback]'
             }
-        };
-
-        const SHA256 = async (text) => {
-            const msgUint8 = new TextEncoder().encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         };
 
         // --- Translation Logic ---
         function renderLanguage() {
             const t = dict[state.lang];
             document.getElementById('title-holdings').innerText = t['my_holdings'];
+            document.getElementById('title-total-cost').innerText = t['total_cost'];
+            document.getElementById('title-total-value').innerText = t['total_value'];
             document.getElementById('title-total-pl').innerText = t['total_pl'];
             document.getElementById('title-watchlist').innerText = t['watchlist_radar'];
             document.getElementById('title-ai').innerText = t['ai_signals'];
@@ -1020,6 +1302,7 @@
 
             renderHoldings();
             renderWatchlist();
+            renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
             renderDarkHorseSection();
@@ -1270,28 +1553,6 @@
         }
 
         // --- Plain-Text Rule Tags Helpers ---
-        const DEFAULT_TAG_ORDER = [
-            '長期現金分紅',
-            '外資最近常常買',
-            '投信近期布局',
-            '高獲利護城河',
-            '短中期均線多頭',
-            '低基期帶量轉強',
-            '近一季由虧轉盈',
-            '穩健配息標竿',
-            '多頭趨勢中',
-            '殖利率逾 6%'
-        ];
-
-        function getTagClass(tag) {
-            if (['長期現金分紅', '高獲利護城河'].includes(tag)) return 'tag-fund';
-            if (['外資最近常常買', '投信近期布局'].includes(tag)) return 'tag-insti';
-            if (['短中期均線多頭', '低基期帶量轉強', '多頭趨勢中'].includes(tag)) return 'tag-tech';
-            if (['近一季由虧轉盈'].includes(tag)) return 'tag-eps';
-            if (['穩健配息標竿', '殖利率逾 6%'].includes(tag)) return 'tag-etf';
-            return '';
-        }
-
         function getSymbolTags(symbol, fallbackTags = []) {
             if (Array.isArray(fallbackTags) && fallbackTags.length > 0) return fallbackTags;
             const q = window.cachedQuotes && window.cachedQuotes[symbol];
@@ -1299,8 +1560,151 @@
         }
 
         function renderTagBadges(tags) {
-            if (!tags || tags.length === 0) return '';
-            return `<div class="tag-list">${tags.map(tag => `<span class="tag-badge ${getTagClass(tag)}">${translateTag(tag)}</span>`).join('')}</div>`;
+            const friendly = getCanonicalFriendlyTags(tags);
+            if (friendly.length === 0) return '';
+            return `<div class="tag-list">${friendly.map(item => `<span class="tag-badge ${item.cls}">${item.label}</span>`).join('')}</div>`;
+        }
+
+        // --- Entry Price Traffic Light & Plain-Language Metric Conclusions ---
+        function parseEntryZoneUpper(entryZone) {
+            if (!entryZone || typeof entryZone !== 'string') return null;
+            const rangeMatch = entryZone.match(/(\d+(?:\.\d+)?)\s*[~\-～至到]\s*(\d+(?:\.\d+)?)/);
+            if (rangeMatch) {
+                const a = parseFloat(rangeMatch[1]);
+                const b = parseFloat(rangeMatch[2]);
+                if (!isNaN(a) && !isNaN(b)) return Math.max(a, b);
+            }
+            const singleMatch = entryZone.match(/(\d+(?:\.\d+)?)/);
+            if (singleMatch) {
+                const n = parseFloat(singleMatch[1]);
+                if (!isNaN(n) && n > 0) return n;
+            }
+            return null;
+        }
+
+        function renderPriceTrafficLight(currentPrice, entryZone) {
+            if (currentPrice === null || currentPrice === undefined || isNaN(currentPrice)) return '';
+            const upper = parseEntryZoneUpper(entryZone);
+            if (upper === null || upper <= 0) return '';
+            const t = dict[state.lang];
+            if (currentPrice <= upper) {
+                return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
+            }
+            const overPct = (((currentPrice - upper) / upper) * 100).toFixed(1);
+            return `<span class="price-light price-light-yellow">${t['light_high_prefix']}${overPct}${t['light_high_suffix']}</span>`;
+        }
+
+        function buildPlainConclusions(m) {
+            if (!m) return [];
+            const isEn = state.lang === 'en';
+            const lines = [];
+            let line1Positive = false;
+
+            const hasRoe = m.roe !== null && m.roe !== undefined;
+            const hasGm = m.grossMargin !== null && m.grossMargin !== undefined;
+            const hasYield = m.yield !== null && m.yield !== undefined;
+
+            // Line 1: Company profitability / quality (ROE & Gross Margin, or ETF profile)
+            if (hasRoe || hasGm) {
+                const detailsZh = [];
+                const detailsEn = [];
+                if (hasRoe) {
+                    detailsZh.push(`ROE ${m.roe}%`);
+                    detailsEn.push(`ROE ${m.roe}%`);
+                }
+                if (hasGm) {
+                    detailsZh.push(`毛利率 ${m.grossMargin}%`);
+                    detailsEn.push(`Gross Margin ${m.grossMargin}%`);
+                }
+                const detailStrZh = detailsZh.join('、');
+                const detailStrEn = detailsEn.join(', ');
+
+                if ((hasRoe && m.roe >= 15) && (!hasGm || m.grossMargin >= 30)) {
+                    line1Positive = true;
+                    lines.push(isEn
+                        ? `High earning efficiency (${detailStrEn}) — strong business quality.`
+                        : `公司賺錢效率高（體質優良，${detailStrZh}）。`);
+                } else if ((hasRoe && m.roe >= 10) || (hasGm && m.grossMargin >= 25)) {
+                    line1Positive = true;
+                    lines.push(isEn
+                        ? `Solid earning power (${detailStrEn}) — steady fundamentals.`
+                        : `公司具備穩健賺錢能力（體質不錯，${detailStrZh}）。`);
+                } else {
+                    lines.push(isEn
+                        ? `Profitability is currently average (${detailStrEn}) — watch growth momentum.`
+                        : `公司目前獲利表現普通（${detailStrZh}），進場前建議多留意基本面變化。`);
+                }
+            } else if (hasYield && m.yield >= 6) {
+                line1Positive = true;
+                lines.push(isEn
+                    ? `High-yield dividend ETF (approx. ${m.yield}% yield) — suited for steady income.`
+                    : `屬於高配息型標的（殖利率約 ${m.yield}%），體質適合當包租公穩領股息。`);
+            } else if (m.divYears >= 3) {
+                line1Positive = true;
+                lines.push(isEn
+                    ? `Consistent dividend payout history (${m.divYears} yrs) — suited for steady long-term holding.`
+                    : `連續穩定配息紀錄良好（近 ${m.divYears} 年皆有配息），屬於穩健型標的。`);
+            } else {
+                lines.push(isEn
+                    ? `Market/sector tracking ETF — focus mainly on trend and entry timing.`
+                    : `屬於指數／主題型標的，重點看目前價格位階與進場時機。`);
+            }
+
+            // Line 2: Price level (MA20 bias) & today's buying heat (volume ratio)
+            const hasBias = m.bias20 !== null && m.bias20 !== undefined;
+            const hasVol = m.volMultiplier !== null && m.volMultiplier !== undefined;
+            if (hasBias || hasVol) {
+                const needBut = line1Positive && ((hasBias && m.bias20 > 3) || (hasVol && m.volMultiplier < 0.9));
+                let partA = '';
+                if (hasBias) {
+                    if (isEn) {
+                        if (m.bias20 > 8) partA = `price is ${m.bias20}% above the 1-month average (expensive — avoid chasing)`;
+                        else if (m.bias20 > 3) partA = `price is ${m.bias20}% above the 1-month average (slightly pricey)`;
+                        else if (m.bias20 >= 0) partA = `price sits close to the 1-month average (+${m.bias20}%, reasonable zone)`;
+                        else partA = `price is ${Math.abs(m.bias20)}% below the 1-month average (pullback zone)`;
+                    } else {
+                        if (m.bias20 > 8) partA = `股價已比過去一個月平均貴了 ${m.bias20}%（明顯偏貴，切勿追高）`;
+                        else if (m.bias20 > 3) partA = `股價已比過去一個月平均貴了 ${m.bias20}%（稍微偏貴）`;
+                        else if (m.bias20 >= 0) partA = `股價貼近過去一個月平均價（僅高出 ${m.bias20}%，位階相對溫和）`;
+                        else partA = `股價比過去一個月平均便宜 ${Math.abs(m.bias20)}%（處於拉回整理區）`;
+                    }
+                }
+
+                let partB = '';
+                if (hasVol) {
+                    if (isEn) {
+                        if (m.volMultiplier >= 1.5) partB = `today's buying interest is very active (${m.volMultiplier}x volume)`;
+                        else if (m.volMultiplier >= 1.1) partB = `today's buying interest is warming up (${m.volMultiplier}x volume)`;
+                        else if (m.volMultiplier >= 0.8) partB = `today's trading activity is calm`;
+                        else partB = `today's buying interest is quiet (${m.volMultiplier}x volume)`;
+                    } else {
+                        if (m.volMultiplier >= 1.5) partB = `且今日買氣相當熱絡（成交量明顯放大）`;
+                        else if (m.volMultiplier >= 1.1) partB = `且今日買氣溫和升溫、有資金承接`;
+                        else if (m.volMultiplier >= 0.8) partB = `且今日買氣平穩、觀望氣氛略濃`;
+                        else partB = `且今日買氣偏冷清`;
+                    }
+                }
+
+                if (isEn) {
+                    const joined = [partA, partB].filter(Boolean).join(', and ');
+                    const prefix = needBut ? 'However, ' : '';
+                    lines.push(`${prefix}${joined.charAt(0).toUpperCase() + joined.slice(1)}.`);
+                } else {
+                    const prefix = needBut ? '但' : '';
+                    const joined = partA && partB ? `${partA}，${partB}` : (partA || partB);
+                    lines.push(`${prefix}${joined}。`);
+                }
+            }
+
+            return lines;
+        }
+
+        function toggleRawMetrics(elId, btnEl) {
+            const box = document.getElementById(elId);
+            if (!box) return;
+            const isHidden = box.classList.toggle('hidden');
+            const t = dict[state.lang];
+            btnEl.innerText = isHidden ? t['show_raw_metrics'] : t['hide_raw_metrics'];
         }
 
         function renderHoldings() {
@@ -1321,17 +1725,13 @@
                 const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
+                const costBasis = h.buyPrice * h.shares;
+                const marketValue = isLoaded ? currentPrice * h.shares : null;
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
                 const pl = diff * h.shares;
-                const plPercent = isLoaded ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
+                const plPercent = isLoaded && h.buyPrice ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
                 const dayDiff = isLoaded ? currentPrice - prevClose : 0;
                 const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
-                
-                const limitDown = isLoaded ? calculateLimitDown(prevClose) : 0;
-                let buffer = 0;
-                if (isLoaded && (prevClose - limitDown) > 0) {
-                    buffer = (((currentPrice - limitDown) / (prevClose - limitDown)) * 100);
-                }
                 const isWarning = isLoaded && (dayPercent <= -6);
                 
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
@@ -1364,14 +1764,16 @@
                     </div>
                     <div class="stock-row">
                         <div>
-                            <div class="label">${t['lbl_unrealized_pl']}</div>
-                            <div class="value ${pl >= 0 ? 'up' : 'down'}">${isLoaded ? (pl >= 0 ? '+' : '') + pl.toFixed(0) + ' (' + plPercent + '%)' : 'N/A'}</div>
+                            <div class="label">${t['lbl_cost_basis']}</div>
+                            <div class="value">$ ${Math.round(costBasis).toLocaleString()}</div>
                         </div>
-                        <div style="grid-column: span 2;">
-                            <div class="label">${t['lbl_limit_down_buffer']} [${isLoaded ? limitDown.toFixed(2) : 'N/A'}]</div>
-                            <div class="progress-container">
-                                <div class="progress-bar" style="width: ${Math.max(0, Math.min(100, buffer))}%"></div>
-                            </div>
+                        <div>
+                            <div class="label">${t['lbl_market_value']}</div>
+                            <div class="value">${marketValue !== null ? '$ ' + Math.round(marketValue).toLocaleString() : 'N/A'}</div>
+                        </div>
+                        <div>
+                            <div class="label">${t['lbl_unrealized_pl']}</div>
+                            <div class="value ${pl >= 0 ? 'up' : 'down'}">${isLoaded ? (pl >= 0 ? '+' : '') + Math.round(pl).toLocaleString() + ' (' + (pl >= 0 ? '+' : '') + plPercent + '%)' : 'N/A'}</div>
                         </div>
                     </div>
                 `;
@@ -1451,24 +1853,88 @@
         }
 
         function updateTotalPL() {
-            let total = 0;
+            let totalCost = 0;
+            let totalValue = 0;
+            let totalPL = 0;
             state.holdings.forEach(h => {
+                const cost = h.buyPrice * h.shares;
+                totalCost += cost;
                 const price = state.prices[h.symbol]?.current;
                 if (price !== undefined && price !== null) {
-                    total += (price - h.buyPrice) * h.shares;
+                    const value = price * h.shares;
+                    totalValue += value;
+                    totalPL += (value - cost);
+                } else {
+                    totalValue += cost;
                 }
             });
-            const el = document.getElementById('total-pl');
-            el.innerText = `$ ${total.toLocaleString(undefined, { minimumFractionDigits: 0 })}`;
-            el.className = total >= 0 ? 'up' : 'down';
+            const roi = totalCost > 0 ? ((totalPL / totalCost) * 100).toFixed(2) : '0.00';
+            const costEl = document.getElementById('total-cost');
+            const valEl = document.getElementById('total-value');
+            const plEl = document.getElementById('total-pl');
+            if (costEl) costEl.innerText = `$ ${Math.round(totalCost).toLocaleString()}`;
+            if (valEl) valEl.innerText = `$ ${Math.round(totalValue).toLocaleString()}`;
+            if (plEl) {
+                const sign = totalPL > 0 ? '+' : '';
+                const roiSign = Number(roi) > 0 ? '+' : '';
+                plEl.innerText = `${sign}$ ${Math.round(totalPL).toLocaleString()} (${roiSign}${roi}%)`;
+                plEl.className = `summary-value ${totalPL >= 0 ? 'up' : 'down'}`;
+            }
         }
 
         let activeAiTab = '全部';
+        let activeScenario = null;
         let activeTagFilters = [];
         let latestSignalsData = [];
         let latestDarkHorseData = [];
         let availableTagsData = [];
         let isSignalsMock = false;
+
+        function matchesActiveFilters(rawTags) {
+            const tags = Array.isArray(rawTags) ? rawTags : [];
+            if (activeScenario && SCENARIO_PRESETS[activeScenario]) {
+                const presetRaw = SCENARIO_PRESETS[activeScenario].raw;
+                if (!presetRaw.some(r => tags.includes(r))) return false;
+            }
+            if (activeTagFilters.length > 0) {
+                const allMatch = activeTagFilters.every(groupId => {
+                    const g = findTagGroupById(groupId);
+                    if (g) return g.raw.some(r => tags.includes(r));
+                    return tags.includes(groupId);
+                });
+                if (!allMatch) return false;
+            }
+            return true;
+        }
+
+        function renderScenarioButtons() {
+            const quoteEntries = Object.entries(window.cachedQuotes || {});
+            Object.entries(SCENARIO_PRESETS).forEach(([key, preset]) => {
+                const btn = document.getElementById(`scenario-${key}`);
+                if (!btn) return;
+                btn.classList.toggle('active', activeScenario === key);
+                const count = quoteEntries.filter(([, q]) => {
+                    const qTags = q.tags || [];
+                    return preset.raw.some(r => qTags.includes(r));
+                }).length;
+                const title = state.lang === 'en' ? preset.enTitle : preset.zhTitle;
+                const desc = state.lang === 'en' ? preset.enDesc : preset.zhDesc;
+                const countBadge = quoteEntries.length > 0 ? ` (${count})` : '';
+                btn.innerHTML = `
+                    <span class="scenario-btn-title">${title}${countBadge}</span>
+                    <span class="scenario-btn-desc">${desc}</span>
+                `;
+            });
+        }
+
+        function toggleScenario(key) {
+            activeScenario = activeScenario === key ? null : key;
+            renderScenarioButtons();
+            renderTagFilterBar();
+            renderTagFilterMatches();
+            renderDarkHorseSection();
+            renderSignalContent(latestSignalsData, isSignalsMock);
+        }
 
         function setAiTab(tab) {
             activeAiTab = tab;
@@ -1490,12 +1956,13 @@
             renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
-        function toggleTagFilter(tag) {
-            if (activeTagFilters.includes(tag)) {
-                activeTagFilters = activeTagFilters.filter(t => t !== tag);
+        function toggleTagFilter(groupId) {
+            if (activeTagFilters.includes(groupId)) {
+                activeTagFilters = activeTagFilters.filter(t => t !== groupId);
             } else {
-                activeTagFilters.push(tag);
+                activeTagFilters.push(groupId);
             }
+            renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
             renderDarkHorseSection();
@@ -1503,7 +1970,9 @@
         }
 
         function clearTagFilters() {
+            activeScenario = null;
             activeTagFilters = [];
+            renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
             renderDarkHorseSection();
@@ -1526,15 +1995,13 @@
             const t = dict[state.lang];
             let items = Array.isArray(latestDarkHorseData) ? latestDarkHorseData : [];
 
-            if (activeTagFilters.length > 0) {
-                items = items.filter(item => {
-                    const iTags = getSymbolTags(item.symbol, item.tags);
-                    return activeTagFilters.every(f => iTags.includes(f));
-                });
+            const hasFilter = Boolean(activeScenario) || activeTagFilters.length > 0;
+            if (hasFilter) {
+                items = items.filter(item => matchesActiveFilters(getSymbolTags(item.symbol, item.tags)));
             }
 
             if (items.length === 0) {
-                const emptyText = (latestDarkHorseData && latestDarkHorseData.length > 0 && activeTagFilters.length > 0)
+                const emptyText = (latestDarkHorseData && latestDarkHorseData.length > 0 && hasFilter)
                     ? t['no_tag_matches']
                     : t['dark_horse_empty'];
                 content.innerHTML = `<div class="dark-horse-empty">🛡️ ${emptyText}</div>`;
@@ -1555,10 +2022,12 @@
                 const fcfVal = (b.fcfBillion ?? m.fcfBillion);
                 const biasVal = m.bias20;
                 const volVal = m.volMultiplier;
-                const priceDisplay = (item.current !== null && item.current !== undefined)
-                    ? Number(item.current).toFixed(2)
-                    : (quoteInfo && quoteInfo.current ? Number(quoteInfo.current).toFixed(2) : 'N/A');
+                const numericPrice = (quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined)
+                    ? Number(quoteInfo.current)
+                    : ((item.current !== null && item.current !== undefined) ? Number(item.current) : null);
+                const priceDisplay = numericPrice !== null ? numericPrice.toFixed(2) : 'N/A';
                 const a = item.analysis || {};
+                const trafficLightHtml = renderPriceTrafficLight(numericPrice, a.entry_zone);
 
                 return `
                     <div class="dark-horse-card">
@@ -1567,7 +2036,10 @@
                                 <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${item.symbol}] ${item.name || ''}</a>
                                 ${ownedTag}
                             </div>
-                            <div style="font-weight:900; font-size:1.05rem;">${t['lbl_price']} ${priceDisplay}</div>
+                            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+                                <span style="font-weight:900; font-size:1.05rem;">${t['lbl_price']} ${priceDisplay}</span>
+                                ${trafficLightHtml}
+                            </div>
                         </div>
                         ${renderTagBadges(sTags)}
                         <div class="buffett-grid">
@@ -1603,42 +2075,38 @@
             if (!bar) return;
             const t = dict[state.lang];
 
-            // Build counts from cachedQuotes (fallback to signals if quotes empty)
-            const tagCountMap = {};
-            const quoteEntries = Object.entries(window.cachedQuotes || {});
-            if (quoteEntries.length > 0) {
-                quoteEntries.forEach(([, q]) => {
-                    (q.tags || []).forEach(tag => {
-                        tagCountMap[tag] = (tagCountMap[tag] || 0) + 1;
-                    });
+            // Build deduplicated counts per friendly tag group
+            const groupCountMap = {};
+            const sourceList = Object.values(window.cachedQuotes || {});
+            const items = sourceList.length > 0 ? sourceList : latestSignalsData;
+            items.forEach(item => {
+                const friendly = getCanonicalFriendlyTags(item.tags || []);
+                friendly.forEach(f => {
+                    groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
                 });
-            } else {
-                latestSignalsData.forEach(s => {
-                    (s.tags || []).forEach(tag => {
-                        tagCountMap[tag] = (tagCountMap[tag] || 0) + 1;
-                    });
-                });
-            }
+            });
 
-            const orderedTags = [...new Set([...DEFAULT_TAG_ORDER, ...Object.keys(tagCountMap)])]
-                .filter(tag => (tagCountMap[tag] || 0) > 0 || activeTagFilters.includes(tag));
+            const orderedGroupIds = [
+                ...FRIENDLY_TAG_GROUPS.map(g => g.id),
+                ...Object.keys(groupCountMap).filter(id => !findTagGroupById(id))
+            ].filter(id => (groupCountMap[id] || 0) > 0 || activeTagFilters.includes(id));
 
             bar.innerHTML = '';
 
             // "All" button
             const allBtn = document.createElement('button');
-            allBtn.className = `tag-filter-btn ${activeTagFilters.length === 0 ? 'active' : ''}`;
+            allBtn.className = `tag-filter-btn ${(!activeScenario && activeTagFilters.length === 0) ? 'active' : ''}`;
             allBtn.innerText = `${t['all_tags']}`;
             allBtn.onclick = clearTagFilters;
             bar.appendChild(allBtn);
 
-            orderedTags.forEach(tag => {
-                const count = tagCountMap[tag] || 0;
+            orderedGroupIds.forEach(groupId => {
+                const count = groupCountMap[groupId] || 0;
                 const btn = document.createElement('button');
-                const isActive = activeTagFilters.includes(tag);
+                const isActive = activeTagFilters.includes(groupId);
                 btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
-                btn.innerText = `${translateTag(tag)} (${count})`;
-                btn.onclick = () => toggleTagFilter(tag);
+                btn.innerText = `${translateTagGroup(groupId)} (${count})`;
+                btn.onclick = () => toggleTagFilter(groupId);
                 bar.appendChild(btn);
             });
         }
@@ -1648,15 +2116,14 @@
             if (!box) return;
             const t = dict[state.lang];
 
-            if (activeTagFilters.length === 0) {
+            if (!activeScenario && activeTagFilters.length === 0) {
                 box.classList.add('hidden');
                 box.innerHTML = '';
                 return;
             }
 
             const entries = Object.entries(window.cachedQuotes || {}).filter(([, q]) => {
-                const qTags = q.tags || [];
-                return activeTagFilters.every(f => qTags.includes(f));
+                return matchesActiveFilters(q.tags || []);
             });
 
             box.classList.remove('hidden');
@@ -1665,7 +2132,13 @@
                 return;
             }
 
-            let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${activeTagFilters.map(f => `[${translateTag(f)}]`).join(' + ')}</div>`;
+            const filterLabels = [];
+            if (activeScenario && SCENARIO_PRESETS[activeScenario]) {
+                filterLabels.push(state.lang === 'en' ? SCENARIO_PRESETS[activeScenario].enTitle : SCENARIO_PRESETS[activeScenario].zhTitle);
+            }
+            activeTagFilters.forEach(f => filterLabels.push(`[${translateTagGroup(f)}]`));
+
+            let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${filterLabels.join(' + ')}</div>`;
             entries.forEach(([sym, q]) => {
                 const stockType = q.type === 'otc' ? 'TPEX' : 'TPE';
                 const inWatch = state.watchlist.includes(sym);
@@ -1711,6 +2184,7 @@
                 window.cachedQuotes = data.quotes || {};
                 window.cachedTimestamp = data.timestamp || null;
                 isSignalsMock = false;
+                renderScenarioButtons();
                 renderTagFilterBar();
                 renderTagFilterMatches();
                 renderDarkHorseSection();
@@ -1736,6 +2210,7 @@
                     window.cachedQuotes = mockData.quotes || {};
                     window.cachedTimestamp = mockData.timestamp || null;
                     isSignalsMock = true;
+                    renderScenarioButtons();
                     renderTagFilterBar();
                     renderTagFilterMatches();
                     renderDarkHorseSection();
@@ -1767,16 +2242,17 @@
             if (activeAiTab !== '全部') {
                 filteredSignals = filteredSignals.filter(s => s.category === activeAiTab);
             }
-            if (activeTagFilters.length > 0) {
+            const hasFilter = Boolean(activeScenario) || activeTagFilters.length > 0;
+            if (hasFilter) {
                 filteredSignals = filteredSignals.filter(s => {
                     if (!s.symbol) return false;
                     const sTags = getSymbolTags(s.symbol, s.tags);
-                    return activeTagFilters.every(f => sTags.includes(f));
+                    return matchesActiveFilters(sTags);
                 });
             }
 
             if (filteredSignals && filteredSignals.length > 0) {
-                filteredSignals.forEach(s => {
+                filteredSignals.forEach((s, sigIdx) => {
                     const hasSymbol = Boolean(s.symbol && s.symbol.trim());
                     const isOwned = hasSymbol && state.holdings.some(h => h.symbol === s.symbol);
                     const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
@@ -1789,16 +2265,25 @@
                     const m = s.metrics || (quoteInfo && quoteInfo.metrics) || null;
                     let metricsHtml = '';
                     if (hasSymbol && m) {
+                        const plainLines = buildPlainConclusions(m);
                         const mItems = [];
                         if (m.roe !== null && m.roe !== undefined) mItems.push(`ROE: ${m.roe}%`);
                         if (m.grossMargin !== null && m.grossMargin !== undefined) mItems.push(`${t['lbl_gross_margin']}: ${m.grossMargin}%`);
                         if (m.pe !== null && m.pe !== undefined) mItems.push(`${t['lbl_pe_short']}: ${m.pe}x`);
                         if (m.bias20 !== null && m.bias20 !== undefined) mItems.push(`${t['lbl_bias20_short']}: ${m.bias20}%`);
                         if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`${t['lbl_vol_short']}: ${m.volMultiplier}x`);
-                        if (m.foreignNet5d !== null && m.foreignNet5d !== undefined) mItems.push(`${t['lbl_foreign_5d']}: ${m.foreignNet5d >= 0 ? '+' : ''}${m.foreignNet5d}${t['unit_lots']}`);
-                        if (m.trustLatestNet !== null && m.trustLatestNet !== undefined) mItems.push(`${t['lbl_trust_recent']}: ${m.trustLatestNet >= 0 ? '+' : ''}${m.trustLatestNet}${t['unit_lots']}`);
-                        if (mItems.length > 0) {
-                            metricsHtml = `<div style="padding-left: 15px;"><div class="metrics-strip">${mItems.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+
+                        const rawBoxId = `raw-metrics-${s.symbol}-${sigIdx}`;
+                        const plainHtml = plainLines.length > 0
+                            ? `<div class="plain-summary-box">${plainLines.map(line => `<div class="plain-summary-line">• ${line}</div>`).join('')}</div>`
+                            : '';
+                        const rawToggleHtml = mItems.length > 0
+                            ? `<button type="button" class="raw-metrics-toggle" onclick="toggleRawMetrics('${rawBoxId}', this)">${t['show_raw_metrics']}</button>
+                               <div id="${rawBoxId}" class="metrics-strip hidden">${mItems.map(x => `<span>${x}</span>`).join('')}</div>`
+                            : '';
+
+                        if (plainHtml || rawToggleHtml) {
+                            metricsHtml = `<div style="padding-left: 15px;">${plainHtml}${rawToggleHtml}</div>`;
                         }
                     }
 
@@ -1812,6 +2297,7 @@
                         : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
                     let priceBadgeHtml = '';
+                    let trafficLightHtml = '';
                     if (hasSymbol && quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined) {
                         const curr = Number(quoteInfo.current);
                         const prev = quoteInfo.prevClose !== null && quoteInfo.prevClose !== undefined ? Number(quoteInfo.prevClose) : null;
@@ -1821,6 +2307,7 @@
                             ? `<span class="${diff >= 0 ? 'up' : 'down'}" style="font-size:0.8rem; margin-left:6px;">${diff >= 0 ? '▲' : '▼'}${Math.abs(pct)}%</span>`
                             : '';
                         priceBadgeHtml = `<span style="font-weight:900; font-size:0.95rem; color:#FFF; white-space:nowrap;">${t['lbl_price']} ${curr.toFixed(2)}${changeHtml}</span>`;
+                        trafficLightHtml = renderPriceTrafficLight(curr, analysisObj.entry_zone);
                     }
 
                     const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
@@ -1832,7 +2319,10 @@
                     div.innerHTML = `
                         <div style="color: #FFF; font-weight: bold; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <span>> ${titleHtml}</span>
-                            ${priceBadgeHtml}
+                            <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+                                ${priceBadgeHtml}
+                                ${trafficLightHtml}
+                            </span>
                         </div>
                         <div style="padding-left: 15px; margin-top: 5px;">
                             <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
@@ -1850,7 +2340,7 @@
                     content.appendChild(div);
                 });
             } else {
-                content.innerText = activeTagFilters.length > 0 ? t['no_tag_matches'] : t['no_signals'];
+                content.innerText = hasFilter ? t['no_tag_matches'] : t['no_signals'];
             }
         }
 
