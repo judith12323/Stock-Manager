@@ -53,7 +53,12 @@ function sanitizeSyncPayload(body) {
     const buyPrice = Number(item?.buyPrice);
     const shares = Math.floor(Number(item?.shares));
     if (symbol && Number.isFinite(buyPrice) && buyPrice > 0 && Number.isFinite(shares) && shares > 0) {
-      holdings.push({ symbol, buyPrice: Number(buyPrice.toFixed(2)), shares });
+      const entry = { symbol, buyPrice: Number(buyPrice.toFixed(2)), shares };
+      const tp = Number(item?.targetProfitPct);
+      if (Number.isFinite(tp) && tp > 0 && tp <= 1000) {
+        entry.targetProfitPct = Number(tp.toFixed(1));
+      }
+      holdings.push(entry);
     }
   }
 

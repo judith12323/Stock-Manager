@@ -331,6 +331,49 @@
             box-shadow: 0px 0px 0px var(--main-color);
         }
 
+        /* Conditional Sell Alert Banners (Hidden by default, shown only when triggered) */
+        .holding-alert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .holding-alert-banner {
+            border: 2px solid var(--main-color);
+            border-left-width: 5px;
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 8px 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            line-height: 1.5;
+            color: var(--main-color);
+        }
+
+        .holding-alert-tp {
+            background: #F5F1E2;
+        }
+
+        .holding-alert-heat {
+            background: #F7ECE1;
+        }
+
+        .holding-alert-defense {
+            background: #F6E6E6;
+        }
+
+        [data-theme="dark"] .holding-alert-tp {
+            background: #27241A;
+        }
+
+        [data-theme="dark"] .holding-alert-heat {
+            background: #2B2219;
+        }
+
+        [data-theme="dark"] .holding-alert-defense {
+            background: #2D1D1D;
+        }
+
         /* Collapsible Realized P/L & Sell History Panel */
         .realized-panel {
             background: var(--accent-color);
@@ -1495,10 +1538,28 @@
             <button class="nav-btn" style="flex: 1; padding: 0 5px;" onclick="fetchCurrentPriceForModal()" id="btn-fetch-price">FETCH</button>
         </div>
         <input type="number" id="add-shares" placeholder="SHARES">
+        <input type="number" id="add-target-tp" min="1" step="0.5" placeholder="目標停利報酬率 %（選填，預設 15）">
         <div style="display: flex; gap: 10px;">
             <button class="nav-btn" style="flex: 1;" onclick="addStock()" id="btn-add-confirm">CONFIRM</button>
             <button class="nav-btn" style="flex: 1;" onclick="hideModal('add-modal')" id="btn-add-cancel">CANCEL</button>
         </div>
+    </div>
+
+    <div id="edit-holding-modal" class="modal hidden">
+        <h3 style="margin-bottom: 10px;" id="modal-edit-title">編輯持股設定</h3>
+        <div id="edit-holding-info" class="sell-info-strip"></div>
+        <form onsubmit="event.preventDefault(); saveHoldingEdit();">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-edit-price">買進均價</div>
+            <input type="number" id="edit-price" min="0.01" step="0.01" placeholder="買進均價">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-edit-shares">持有股數</div>
+            <input type="number" id="edit-shares" min="1" step="1" placeholder="持有股數">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-edit-target-tp">目標停利報酬率 %（預設 15%）</div>
+            <input type="number" id="edit-target-tp" min="1" step="0.5" placeholder="15">
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="nav-btn" style="flex: 1; margin-left: 0;" id="btn-edit-confirm">儲存</button>
+                <button type="button" class="nav-btn" style="flex: 1; margin-left: 0;" onclick="hideModal('edit-holding-modal')" id="btn-edit-cancel">取消</button>
+            </div>
+        </form>
     </div>
 
     <div id="sell-modal" class="modal hidden">
@@ -1563,6 +1624,7 @@
             lang: 'zh'
         };
         let activeSellIndex = -1;
+        let activeEditIndex = -1;
 
         // Friendly plain-language tag groups (deduplicates overlapping raw tags)
         const FRIENDLY_TAG_GROUPS = [
@@ -1757,6 +1819,7 @@
                 'ph_symbol': '股票代號（如 0050、2330）',
                 'ph_price': '買進均價（填寫券商成交均價）',
                 'ph_shares': '持有股數（1張請填 1000）',
+                'ph_target_tp': '目標停利報酬率 %（選填，預設 15）',
                 'fetch_price': '帶入現價',
                 'tab_all': '全部',
                 'tab_cat1': '權值與AI',
@@ -1800,6 +1863,10 @@
                 'lbl_risk_warning': '風險警示',
                 'confirm_delete': '確定要刪除此筆持股嗎？',
                 'btn_sell': '賣出',
+                'btn_edit': '編輯',
+                'edit_modal_title': '編輯持股設定',
+                'lbl_edit_target_tp': '目標停利報酬率 %（預設 15%）',
+                'btn_save': '儲存',
                 'sell_modal_title': '賣出持股',
                 'lbl_sell_shares': '賣出股數',
                 'lbl_sell_price': '賣出成交價',
@@ -1860,6 +1927,7 @@
                 'ph_symbol': 'SYMBOL (e.g. 2330)',
                 'ph_price': 'BUY PRICE',
                 'ph_shares': 'SHARES',
+                'ph_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15)',
                 'fetch_price': 'FETCH',
                 'tab_all': 'ALL',
                 'tab_cat1': 'TECH AI',
@@ -1903,6 +1971,10 @@
                 'lbl_risk_warning': 'Risk Warning',
                 'confirm_delete': 'CONFIRM DELETE ASSET?',
                 'btn_sell': 'SELL',
+                'btn_edit': 'EDIT',
+                'edit_modal_title': 'EDIT HOLDING',
+                'lbl_edit_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15%)',
+                'btn_save': 'SAVE',
                 'sell_modal_title': 'SELL ASSET',
                 'lbl_sell_shares': 'SELL SHARES',
                 'lbl_sell_price': 'SELL PRICE',
@@ -1997,7 +2069,22 @@
             document.getElementById('add-symbol').placeholder = t['ph_symbol'];
             document.getElementById('add-price').placeholder = t['ph_price'];
             document.getElementById('add-shares').placeholder = t['ph_shares'];
+            const addTargetTp = document.getElementById('add-target-tp');
+            if (addTargetTp) addTargetTp.placeholder = t['ph_target_tp'];
             document.getElementById('btn-fetch-price').innerText = t['fetch_price'];
+
+            const editTitleEl = document.getElementById('modal-edit-title');
+            if (editTitleEl) editTitleEl.innerText = t['edit_modal_title'];
+            const lblEditPrice = document.getElementById('lbl-edit-price');
+            if (lblEditPrice) lblEditPrice.innerText = t['lbl_avg_cost'];
+            const lblEditShares = document.getElementById('lbl-edit-shares');
+            if (lblEditShares) lblEditShares.innerText = t['lbl_shares'];
+            const lblEditTp = document.getElementById('lbl-edit-target-tp');
+            if (lblEditTp) lblEditTp.innerText = t['lbl_edit_target_tp'];
+            const btnEditConfirm = document.getElementById('btn-edit-confirm');
+            if (btnEditConfirm) btnEditConfirm.innerText = t['btn_save'];
+            const btnEditCancel = document.getElementById('btn-edit-cancel');
+            if (btnEditCancel) btnEditCancel.innerText = t['cancel'];
 
             const sellTitleEl = document.getElementById('modal-sell-title');
             if (sellTitleEl) sellTitleEl.innerText = t['sell_modal_title'];
@@ -2560,6 +2647,117 @@
             scheduleCloudPush();
         }
 
+        function parseOptionalTargetTP(val) {
+            if (val === null || val === undefined || String(val).trim() === '') return null;
+            const num = Number(val);
+            if (!Number.isFinite(num) || num <= 0) return null;
+            return Number(Math.min(num, 1000).toFixed(1));
+        }
+
+        function getHoldingTargetTP(h) {
+            const custom = parseOptionalTargetTP(h && h.targetProfitPct);
+            return custom !== null ? custom : 15;
+        }
+
+        function hydrateCachedQuotesMa20(quotesMap) {
+            if (!quotesMap || typeof quotesMap !== 'object') return;
+            for (const sym of Object.keys(quotesMap)) {
+                const q = quotesMap[sym];
+                if (!q || typeof q !== 'object') continue;
+                const baseClose = Number(q.current);
+                const bias20 = q.metrics && q.metrics.bias20 !== null && q.metrics.bias20 !== undefined
+                    ? Number(q.metrics.bias20)
+                    : null;
+                if (Number.isFinite(baseClose) && baseClose > 0 && bias20 !== null && Number.isFinite(bias20)) {
+                    const denom = 1 + (bias20 / 100);
+                    if (denom > 0) {
+                        q.baseClose = baseClose;
+                        q.ma20 = baseClose / denom;
+                    }
+                }
+            }
+        }
+
+        function getHoldingLiveBias20(symbol, currentPrice) {
+            const sym = String(symbol || '').trim().toUpperCase();
+            const q = window.cachedQuotes && window.cachedQuotes[sym];
+            if (!q || !(currentPrice > 0)) return null;
+            if (Number.isFinite(Number(q.ma20)) && Number(q.ma20) > 0) {
+                return ((currentPrice - Number(q.ma20)) / Number(q.ma20)) * 100;
+            }
+            const rawBias = q.metrics && q.metrics.bias20 !== null && q.metrics.bias20 !== undefined
+                ? Number(q.metrics.bias20)
+                : null;
+            if (rawBias !== null && Number.isFinite(rawBias)) {
+                if (Number.isFinite(Number(q.baseClose)) && Number(q.baseClose) > 0) {
+                    const denom = 1 + (rawBias / 100);
+                    if (denom > 0) {
+                        const ma20 = Number(q.baseClose) / denom;
+                        return ((currentPrice - ma20) / ma20) * 100;
+                    }
+                }
+                return rawBias;
+            }
+            return null;
+        }
+
+        function evaluateHoldingAlerts(holding, currentPrice, stockName = '') {
+            if (!holding || !(currentPrice > 0) || !(holding.buyPrice > 0) || !(holding.shares > 0)) {
+                return [];
+            }
+            const alerts = [];
+            const isEn = state.lang === 'en';
+            const targetTP = getHoldingTargetTP(holding);
+            const calc = calculateSellBreakdown(holding.symbol, stockName, holding.buyPrice, currentPrice, holding.shares);
+            const plPercentNum = ((currentPrice - holding.buyPrice) / holding.buyPrice) * 100;
+            const liveBias20 = getHoldingLiveBias20(holding.symbol, currentPrice);
+            const isEtf = isTaiwanEtf(holding.symbol, stockName);
+
+            // Condition A: Take-profit threshold reached (after estimated broker fee & securities tax)
+            if (calc.roiPercent >= targetTP) {
+                const netRoiStr = calc.roiPercent.toFixed(1);
+                alerts.push({
+                    type: 'tp',
+                    cls: 'holding-alert-tp',
+                    text: isEn
+                        ? `🔔 Take-Profit Threshold Reached: Est. net ROI after fees & tax is +${netRoiStr}% (target +${targetTP}%). Consider evaluating staged profit-taking.`
+                        : `🔔 達預設停利門檻：扣除稅費後預估淨報酬率已達 +${netRoiStr}%，可評估是否分批獲利了結。`
+                });
+            }
+
+            // Condition B: Short-term MA20 bias overheated (> +10% above 20D MA while in profit)
+            if (plPercentNum > 0 && liveBias20 !== null && liveBias20 > 10) {
+                const biasStr = liveBias20.toFixed(1);
+                alerts.push({
+                    type: 'heat',
+                    cls: 'holding-alert-heat',
+                    text: isEn
+                        ? `🔥 Short-Term Overheated: Price is +${biasStr}% above 20D MA. Watch for short-term pullback risk.`
+                        : `🔥 短線乖離過熱：現價已高出月線 ${biasStr}%，留意短線獲利回吐風險。`
+                });
+            }
+
+            // Condition C: Individual stock trend weakness defense (excludes ETFs; below 20D MA & unrealized loss > -8%)
+            if (!isEtf && liveBias20 !== null && liveBias20 < 0 && plPercentNum < -8) {
+                const lossStr = plPercentNum.toFixed(1);
+                alerts.push({
+                    type: 'defense',
+                    cls: 'holding-alert-defense',
+                    text: isEn
+                        ? `⚠️ Defense Threshold Triggered: Below 20D MA with unrealized loss of ${lossStr}%. Review risk per your discipline.`
+                        : `⚠️ 觸及防守門檻：已跌破 20 日月線且帳面虧損達 ${lossStr}%，請依紀律檢視風險。`
+                });
+            }
+
+            return alerts;
+        }
+
+        function renderHoldingAlertsHtml(holding, currentPrice, stockName = '') {
+            const alerts = evaluateHoldingAlerts(holding, currentPrice, stockName);
+            if (alerts.length === 0) return '';
+            return `<div class="holding-alert-list">${alerts.map(a => `<div class="holding-alert-banner ${a.cls}">${a.text}</div>`).join('')}</div>`;
+        }
+
         function mergeDuplicateHoldings(list) {
             const map = new Map();
             (Array.isArray(list) ? list : []).forEach(item => {
@@ -2567,6 +2765,7 @@
                 const sym = String(item.symbol).trim().toUpperCase();
                 const shares = Number(item.shares) || 0;
                 const buyPrice = Number(item.buyPrice) || 0;
+                const customTP = parseOptionalTargetTP(item.targetProfitPct);
                 if (!sym || shares <= 0 || buyPrice <= 0) return;
                 if (map.has(sym)) {
                     const prev = map.get(sym);
@@ -2574,8 +2773,11 @@
                     const weightedAvg = ((prev.buyPrice * prev.shares) + (buyPrice * shares)) / totalShares;
                     prev.shares = totalShares;
                     prev.buyPrice = Number(weightedAvg.toFixed(2));
+                    if (customTP !== null) prev.targetProfitPct = customTP;
                 } else {
-                    map.set(sym, { symbol: sym, buyPrice: Number(buyPrice.toFixed(2)), shares });
+                    const entry = { symbol: sym, buyPrice: Number(buyPrice.toFixed(2)), shares };
+                    if (customTP !== null) entry.targetProfitPct = customTP;
+                    map.set(sym, entry);
                 }
             });
             return Array.from(map.values());
@@ -3095,14 +3297,16 @@
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
+                const alertsHtml = isLoaded ? renderHoldingAlertsHtml(h, currentPrice, stockName) : '';
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
                     <div class="card-top-actions">
+                        <button type="button" class="card-sell-btn" onclick="showEditHoldingModal(${index})">${t['btn_edit']}</button>
                         <button type="button" class="card-sell-btn" onclick="showSellModal(${index})">${t['btn_sell']}</button>
                         <button type="button" class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:86px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:136px;">
                         <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
                             <span class="stock-code-line">${h.symbol}</span>
                             <span class="stock-name-line">${stockName}</span>
@@ -3137,6 +3341,7 @@
                             <div class="value ${pl >= 0 ? 'up' : 'down'}">${isLoaded ? (pl >= 0 ? '+' : '') + Math.round(pl).toLocaleString() + ' (' + (pl >= 0 ? '+' : '') + plPercent + '%)' : 'N/A'}</div>
                         </div>
                     </div>
+                    ${alertsHtml}
                 `;
                 container.appendChild(card);
             });
@@ -3564,6 +3769,7 @@
                 latestDarkHorseData = Array.isArray(data.dark_horse_watchlist) ? data.dark_horse_watchlist : [];
                 availableTagsData = data.availableTags || [];
                 window.cachedQuotes = data.quotes || {};
+                hydrateCachedQuotesMa20(window.cachedQuotes);
                 updateGlobalSyncTime(data.timestamp || null, false);
                 isSignalsMock = false;
                 renderScenarioButtons();
@@ -3589,6 +3795,7 @@
                     latestSignalsData = mockData.signals;
                     latestDarkHorseData = mockData.dark_horse_watchlist || [];
                     window.cachedQuotes = mockData.quotes || {};
+                    hydrateCachedQuotesMa20(window.cachedQuotes);
                     updateGlobalSyncTime(mockData.timestamp || null, false);
                     isSignalsMock = true;
                     renderScenarioButtons();
@@ -3784,9 +3991,11 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const tpInput = document.getElementById('add-target-tp');
             if (symInput) symInput.value = '';
             if (priceInput) priceInput.value = '';
             if (sharesInput) sharesInput.value = '';
+            if (tpInput) tpInput.value = '';
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
             setTimeout(() => { if (symInput) symInput.focus(); }, 30);
@@ -3796,9 +4005,11 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const tpInput = document.getElementById('add-target-tp');
             if (symInput) symInput.value = String(sym || '').trim().toUpperCase();
             if (priceInput) priceInput.value = currentPrice !== '' && !isNaN(Number(currentPrice)) ? Number(currentPrice) : '';
             if (sharesInput) sharesInput.value = '';
+            if (tpInput) tpInput.value = '';
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
             setTimeout(() => {
@@ -3814,9 +4025,60 @@
 
         function hideAllModals() {
             hideModal('add-modal');
+            hideModal('edit-holding-modal');
             hideModal('sell-modal');
             hideModal('import-modal');
             hideModal('account-modal');
+        }
+
+        function showEditHoldingModal(index) {
+            const h = state.holdings[index];
+            if (!h) return;
+            activeEditIndex = index;
+            const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
+            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const infoEl = document.getElementById('edit-holding-info');
+            const priceEl = document.getElementById('edit-price');
+            const sharesEl = document.getElementById('edit-shares');
+            const tpEl = document.getElementById('edit-target-tp');
+
+            if (infoEl) infoEl.innerText = `${h.symbol} ${stockName}`;
+            if (priceEl) priceEl.value = h.buyPrice;
+            if (sharesEl) sharesEl.value = h.shares;
+            if (tpEl) tpEl.value = getHoldingTargetTP(h);
+
+            document.getElementById('edit-holding-modal').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+            setTimeout(() => { if (tpEl) tpEl.focus(); }, 30);
+        }
+
+        function saveHoldingEdit() {
+            const h = state.holdings[activeEditIndex];
+            if (!h) return;
+            const priceEl = document.getElementById('edit-price');
+            const sharesEl = document.getElementById('edit-shares');
+            const tpEl = document.getElementById('edit-target-tp');
+
+            const newPrice = parseFloat(priceEl.value);
+            const newShares = parseInt(sharesEl.value, 10);
+            const newTP = parseOptionalTargetTP(tpEl.value);
+
+            if (!(newPrice > 0)) { priceEl.focus(); return; }
+            if (!(newShares > 0)) { sharesEl.focus(); return; }
+
+            h.buyPrice = Number(newPrice.toFixed(2));
+            h.shares = newShares;
+            if (newTP !== null && newTP !== 15) {
+                h.targetProfitPct = newTP;
+            } else {
+                delete h.targetProfitPct;
+            }
+
+            activeEditIndex = -1;
+            saveState();
+            hideModal('edit-holding-modal');
+            renderHoldings();
+            updateTotalPL();
         }
 
         function showSellModal(index) {
@@ -4059,9 +4321,11 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const tpInput = document.getElementById('add-target-tp');
             const symbol = symInput.value.trim().toUpperCase();
             const price = parseFloat(priceInput.value);
             const shares = parseInt(sharesInput.value, 10);
+            const customTP = parseOptionalTargetTP(tpInput ? tpInput.value : null);
 
             if (!symbol) { symInput.focus(); return; }
             if (!(price > 0)) { priceInput.focus(); return; }
@@ -4073,13 +4337,17 @@
                 const weightedAvg = ((existing.buyPrice * existing.shares) + (price * shares)) / totalShares;
                 existing.shares = totalShares;
                 existing.buyPrice = Number(weightedAvg.toFixed(2));
+                if (customTP !== null) existing.targetProfitPct = customTP;
             } else {
-                state.holdings.push({ symbol, buyPrice: Number(price.toFixed(2)), shares });
+                const newEntry = { symbol, buyPrice: Number(price.toFixed(2)), shares };
+                if (customTP !== null && customTP !== 15) newEntry.targetProfitPct = customTP;
+                state.holdings.push(newEntry);
             }
             saveState();
             symInput.value = '';
             priceInput.value = '';
             sharesInput.value = '';
+            if (tpInput) tpInput.value = '';
             hideModal('add-modal');
             renderHoldings();
             updateTotalPL();
