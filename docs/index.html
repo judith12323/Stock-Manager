@@ -193,6 +193,29 @@
             opacity: 0.85;
         }
 
+        .stock-title-stack {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .stock-code-line {
+            font-size: 0.78rem;
+            font-weight: 800;
+            opacity: 0.65;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .stock-name-line {
+            font-size: 1.12rem;
+            font-weight: 900;
+            line-height: 1.25;
+            word-break: keep-all;
+        }
+
         .nav-btn {
             background: var(--accent-color);
             color: var(--main-color);
@@ -699,78 +722,76 @@
             font-weight: 700;
             padding: 4px 11px;
             border-radius: 999px;
-            border: 1px solid rgba(120, 116, 110, 0.34);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(13, 13, 13, 0.08);
-            backdrop-filter: blur(10px) saturate(115%);
-            -webkit-backdrop-filter: blur(10px) saturate(115%);
+            border: 1px solid rgba(120, 116, 110, 0.32);
+            box-shadow: none;
             color: #3A3835;
-            background: rgba(210, 206, 198, 0.46);
+            background: #E7E4DE;
             line-height: 1.3;
             letter-spacing: 0.2px;
         }
 
         .tag-badge.tag-fund {
-            background: rgba(208, 193, 165, 0.44);
-            border-color: rgba(164, 146, 118, 0.45);
+            background: #EAE3D5;
+            border-color: #D2C6B0;
             color: #4A4134;
         }
         .tag-badge.tag-insti {
-            background: rgba(165, 184, 196, 0.42);
-            border-color: rgba(118, 142, 158, 0.45);
+            background: #DCE4EA;
+            border-color: #BCCAD4;
             color: #2E3E4A;
         }
         .tag-badge.tag-tech {
-            background: rgba(173, 188, 174, 0.44);
-            border-color: rgba(122, 142, 124, 0.45);
+            background: #DFE7DF;
+            border-color: #BFCEBF;
             color: #314033;
         }
         .tag-badge.tag-eps {
-            background: rgba(204, 176, 173, 0.44);
-            border-color: rgba(163, 128, 124, 0.45);
+            background: #EADEDC;
+            border-color: #D2BEB9;
             color: #4D3634;
         }
         .tag-badge.tag-etf {
-            background: rgba(184, 178, 196, 0.44);
-            border-color: rgba(138, 130, 156, 0.45);
+            background: #E4E1EB;
+            border-color: #C7C2D6;
             color: #3C3747;
         }
 
         [data-theme="dark"] .tag-badge,
         .ai-terminal .tag-badge {
             color: #EAE7E1;
-            background: rgba(185, 181, 173, 0.20);
-            border-color: rgba(220, 216, 208, 0.30);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.28);
+            background: #2C2B29;
+            border-color: #484642;
+            box-shadow: none;
         }
 
         [data-theme="dark"] .tag-badge.tag-fund,
         .ai-terminal .tag-badge.tag-fund {
-            background: rgba(196, 178, 148, 0.24);
-            border-color: rgba(212, 196, 168, 0.38);
+            background: #353026;
+            border-color: #594F3E;
             color: #EFE6D5;
         }
         [data-theme="dark"] .tag-badge.tag-insti,
         .ai-terminal .tag-badge.tag-insti {
-            background: rgba(145, 170, 186, 0.24);
-            border-color: rgba(172, 195, 210, 0.38);
+            background: #263138;
+            border-color: #425563;
             color: #DCE8F0;
         }
         [data-theme="dark"] .tag-badge.tag-tech,
         .ai-terminal .tag-badge.tag-tech {
-            background: rgba(154, 175, 156, 0.24);
-            border-color: rgba(178, 198, 180, 0.38);
+            background: #283329;
+            border-color: #445746;
             color: #E0ECE1;
         }
         [data-theme="dark"] .tag-badge.tag-eps,
         .ai-terminal .tag-badge.tag-eps {
-            background: rgba(192, 158, 154, 0.24);
-            border-color: rgba(210, 180, 176, 0.38);
+            background: #382A29;
+            border-color: #5E4643;
             color: #F2E2E0;
         }
         [data-theme="dark"] .tag-badge.tag-etf,
         .ai-terminal .tag-badge.tag-etf {
-            background: rgba(168, 160, 186, 0.24);
-            border-color: rgba(192, 186, 208, 0.38);
+            background: #302D38;
+            border-color: #514C61;
             color: #E7E3F0;
         }
 
@@ -972,7 +993,7 @@
             <h3 id="lock-title" style="margin-bottom: 8px;">WELCOME TO STOCKMANAGER</h3>
             <p style="margin-bottom: 15px; font-size: 0.78rem; line-height: 1.5; opacity: 0.85;" id="lock-desc">首次使用請輸入用戶名與邀請碼綁定雲端同步（同一裝置只需輸入一次）</p>
             <form id="auth-form" onsubmit="event.preventDefault(); handleAuth();">
-                <input type="text" id="user-input" placeholder="輸入用戶名（如 shane.h）" autocomplete="username">
+                <input type="text" id="user-input" placeholder="輸入用戶名" autocomplete="username">
                 <input type="password" id="invite-input" placeholder="輸入邀請碼（跨裝置雲端同步）" autocomplete="current-password">
                 <div id="auth-error" class="hidden" style="color: var(--up-color); font-size: 0.75rem; font-weight: 800; margin-bottom: 12px;"></div>
                 <button type="submit" class="nav-btn" style="width: 100%; padding: 10px; margin-left: 0;" id="btn-unlock">綁定並進入</button>
@@ -1125,7 +1146,7 @@
         <div id="acct-status" style="font-size: 0.75rem; font-weight: 800; margin-bottom: 14px; padding: 6px 10px; border: 1.5px dashed var(--main-color); background: var(--bg-color);"></div>
         <form onsubmit="event.preventDefault(); saveAccountSettings();">
             <div class="label" style="margin-bottom: 4px;" id="lbl-acct-user">顯示用戶名</div>
-            <input type="text" id="acct-username" placeholder="shane.h" autocomplete="username">
+            <input type="text" id="acct-username" placeholder="輸入用戶名" autocomplete="username">
             <div class="label" style="margin-bottom: 4px;" id="lbl-acct-invite">雲端同步邀請碼</div>
             <input type="password" id="acct-invite" placeholder="輸入邀請碼啟用跨裝置同步" autocomplete="off">
             <div id="acct-msg" class="hidden" style="font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
@@ -2436,10 +2457,11 @@
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
                     <button class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-right:24px;">
-                        <span style="font-weight:900; font-size:1.2rem;">
-                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${h.symbol} ${stockName}</a>
-                        </span>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:24px;">
+                        <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
+                            <span class="stock-code-line">${h.symbol}</span>
+                            <span class="stock-name-line">${stockName}</span>
+                        </a>
                     </div>
                     ${tagsHtml ? `<div style="margin-bottom:10px;">${tagsHtml}</div>` : ''}
                     <div class="stock-row">
@@ -2511,12 +2533,13 @@
                 card.style.padding = '12px 15px';
                 card.innerHTML = `
                     <button class="card-close-btn" onclick="removeWatchlist('${sym}')" aria-label="Remove">×</button>
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-right:26px;">
-                        <span style="font-weight:bold; font-size:1.1rem;">
-                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${stockName}</a>
-                        </span>
-                        <div style="text-align:right;">
-                            <span class="value" style="margin-right:10px;">${displayPrice}</span>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding-right:24px;">
+                        <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
+                            <span class="stock-code-line">${sym}</span>
+                            <span class="stock-name-line">${stockName}</span>
+                        </a>
+                        <div style="text-align:right; flex-shrink:0;">
+                            <span class="value" style="margin-right:8px;">${displayPrice}</span>
                             <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
                             ${confidence}
                             ${timeLabel}
