@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>StockManager | Neo-Brutalism Stock Monitor</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
     <link rel="icon" type="image/png" href="favicon.png?v=3">
@@ -1085,16 +1085,16 @@
             border-color: var(--main-color);
         }
 
-        /* Floating Bottom-Right Dock (Sync Controls + FAB) */
+        /* Floating Bottom-Right Dock (Sync Controls + FAB Stack) */
         .floating-dock {
             position: fixed;
             bottom: 24px;
             right: 24px;
             z-index: 500;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             gap: 12px;
-            max-width: calc(100vw - 24px);
+            max-width: calc(100vw - 32px);
         }
 
         .sync-dock {
@@ -1143,57 +1143,124 @@
             background: rgba(26, 26, 26, 0.84);
         }
 
+        .fab-stack {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
         .fab {
-            width: 56px;
-            height: 56px;
+            width: 46px;
+            height: 46px;
             flex-shrink: 0;
             background: var(--main-color);
             color: var(--bg-color);
             border: var(--border);
-            box-shadow: 4px 4px 0px var(--accent-color), 6px 6px 0px var(--main-color);
+            box-shadow: 3px 3px 0px var(--accent-color), 5px 5px 0px var(--main-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 1.65rem;
+            line-height: 1;
             cursor: pointer;
+            user-select: none;
+        }
+
+        .fab-nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: var(--border);
+            box-shadow: 3px 3px 0px var(--main-color);
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .fab-nav-toggle.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .mobile-nav-menu {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 7px;
+            background: rgba(244, 244, 242, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--main-color);
+            border-radius: 10px;
+            z-index: 600;
+        }
+
+        [data-theme="dark"] .mobile-nav-menu {
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        @media (max-width: 1100px) {
+            .quick-nav {
+                display: none !important;
+            }
+            .fab-nav-toggle {
+                display: flex;
+            }
+            .fab {
+                width: 44px;
+                height: 44px;
+                font-size: 1.55rem;
+            }
         }
 
         @media (max-width: 600px) {
-            .quick-nav {
-                top: 68px;
-                right: 12px;
-                padding: 4px;
-                gap: 3px;
-            }
-            .quick-nav-btn {
-                font-size: 0.65rem;
-                padding: 3px 7px;
-            }
             .floating-dock {
-                left: 12px;
-                right: 12px;
-                bottom: 14px;
+                left: max(18px, calc(env(safe-area-inset-left, 0px) + 14px));
+                right: max(22px, calc(env(safe-area-inset-right, 0px) + 18px));
+                bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 20px));
                 justify-content: flex-end;
                 max-width: none;
-                gap: 6px;
+                gap: 8px;
             }
             .sync-dock {
                 padding: 5px 8px;
                 gap: 5px;
                 font-size: 0.64rem;
-                max-width: calc(100% - 54px);
+                max-width: calc(100% - 48px);
             }
             .sync-dock .nav-btn {
                 font-size: 0.64rem;
-                padding: 4px 7px;
+                padding: 4px 6px;
             }
             .dock-update-time {
                 font-size: 0.58rem;
             }
             .fab {
-                width: 46px;
-                height: 46px;
-                font-size: 1.6rem;
+                width: 38px;
+                height: 38px;
+                font-size: 1.35rem;
+                box-shadow: 2px 2px 0px var(--accent-color), 4px 4px 0px var(--main-color);
+            }
+            .fab-nav-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 1.05rem;
+                box-shadow: 3px 3px 0px var(--main-color);
             }
         }
 
@@ -1766,7 +1833,16 @@
             <button class="nav-btn" onclick="toggleAutoRefresh()" id="btn-toggle">TOGGLE</button>
             <button class="nav-btn" onclick="refreshAll()" id="btn-sync">SYNC NOW</button>
         </div>
-        <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
+        <div class="fab-stack" id="fab-stack">
+            <nav class="mobile-nav-menu hidden" id="mobile-quick-nav" aria-label="Quick Index Menu">
+                <button type="button" class="quick-nav-btn active" id="mqnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
+            </nav>
+            <button type="button" class="fab-nav-toggle" id="btn-mobile-nav" onclick="toggleMobileNav(event)" aria-expanded="false" aria-label="快速索引">☰</button>
+            <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
+        </div>
     </div>
 
     <!-- Modals -->
@@ -2422,6 +2498,15 @@
             if (qWatchlist) qWatchlist.innerText = t['watchlist_radar'];
             if (qAi) qAi.innerText = t['ai_signals'];
             if (qReport) qReport.innerText = t['ai_report_nav'];
+
+            const mqHoldings = document.getElementById('mqnav-holdings');
+            const mqWatchlist = document.getElementById('mqnav-watchlist');
+            const mqAi = document.getElementById('mqnav-ai');
+            const mqReport = document.getElementById('mqnav-report');
+            if (mqHoldings) mqHoldings.innerText = t['my_holdings'];
+            if (mqWatchlist) mqWatchlist.innerText = t['watchlist_radar'];
+            if (mqAi) mqAi.innerText = t['ai_signals'];
+            if (mqReport) mqReport.innerText = t['ai_report_nav'];
 
             // Update content placeholder if it's currently showing loading
             const aiContent = document.getElementById('ai-content').innerText;
@@ -4374,7 +4459,39 @@
         }
 
         // --- Quick Index Navigation ---
+        function toggleMobileNav(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('mobile-quick-nav');
+            const btn = document.getElementById('btn-mobile-nav');
+            if (!menu || !btn) return;
+            const isOpening = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isOpening);
+            btn.classList.toggle('active', isOpening);
+            btn.innerText = isOpening ? '×' : '☰';
+            btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+        }
+
+        function closeMobileNav() {
+            const menu = document.getElementById('mobile-quick-nav');
+            const btn = document.getElementById('btn-mobile-nav');
+            if (menu) menu.classList.add('hidden');
+            if (btn) {
+                btn.classList.remove('active');
+                btn.innerText = '☰';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const stack = document.getElementById('fab-stack');
+            const menu = document.getElementById('mobile-quick-nav');
+            if (menu && !menu.classList.contains('hidden') && stack && !stack.contains(e.target)) {
+                closeMobileNav();
+            }
+        });
+
         function jumpToSection(sectionId) {
+            closeMobileNav();
             const target = document.getElementById(sectionId);
             if (!target) return;
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4383,14 +4500,16 @@
 
         function setActiveQuickNav(sectionId) {
             const map = {
-                'holdings-section': 'qnav-holdings',
-                'watchlist-section': 'qnav-watchlist',
-                'ai-section': 'qnav-ai',
-                'ai-report-section': 'qnav-report'
+                'holdings-section': ['qnav-holdings', 'mqnav-holdings'],
+                'watchlist-section': ['qnav-watchlist', 'mqnav-watchlist'],
+                'ai-section': ['qnav-ai', 'mqnav-ai'],
+                'ai-report-section': ['qnav-report', 'mqnav-report']
             };
-            Object.entries(map).forEach(([secId, btnId]) => {
-                const btn = document.getElementById(btnId);
-                if (btn) btn.classList.toggle('active', secId === sectionId);
+            Object.entries(map).forEach(([secId, btnIds]) => {
+                btnIds.forEach(btnId => {
+                    const btn = document.getElementById(btnId);
+                    if (btn) btn.classList.toggle('active', secId === sectionId);
+                });
             });
         }
 
