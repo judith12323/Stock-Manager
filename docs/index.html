@@ -3518,14 +3518,28 @@
             const container = document.getElementById('holdings-list');
             container.innerHTML = '';
             const t = dict[state.lang];
-            
-            state.holdings.forEach((h, index) => {
+
+            const sortedHoldings = state.holdings.map((h, index) => {
                 const price = state.prices[h.symbol] || null;
                 const isLoaded = price !== null && price.current !== undefined && price.current !== null;
-                
-                const currentPrice = isLoaded ? price.current : 0;
-                const prevClose = isLoaded ? price.prevClose : 0;
-                
+                const currentPrice = isLoaded ? Number(price.current) : 0;
+                const prevClose = isLoaded ? Number(price.prevClose) : 0;
+                const dayDiff = isLoaded ? currentPrice - prevClose : 0;
+                const dayPercentNum = (isLoaded && prevClose > 0) ? ((dayDiff / prevClose) * 100) : null;
+                const plPercentNum = (isLoaded && h.buyPrice > 0) ? (((currentPrice - h.buyPrice) / h.buyPrice) * 100) : null;
+                return { h, index, price, isLoaded, currentPrice, prevClose, dayDiff, dayPercentNum, plPercentNum };
+            }).sort((a, b) => {
+                if (a.dayPercentNum === null && b.dayPercentNum === null) return a.index - b.index;
+                if (a.dayPercentNum === null) return 1;
+                if (b.dayPercentNum === null) return -1;
+                if (b.dayPercentNum !== a.dayPercentNum) return b.dayPercentNum - a.dayPercentNum;
+                if (a.plPercentNum !== null && b.plPercentNum !== null && b.plPercentNum !== a.plPercentNum) {
+                    return b.plPercentNum - a.plPercentNum;
+                }
+                return a.index - b.index;
+            });
+
+            sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, dayDiff, dayPercentNum }) => {
                 const stockName = price && price.name ? price.name : h.symbol;
                 const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
@@ -3535,9 +3549,8 @@
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
                 const pl = diff * h.shares;
                 const plPercent = isLoaded && h.buyPrice ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
-                const dayDiff = isLoaded ? currentPrice - prevClose : 0;
-                const dayPercent = isLoaded && prevClose ? ((dayDiff / prevClose) * 100).toFixed(2) : '0.00';
-                const isWarning = isLoaded && (dayPercent <= -6);
+                const dayPercent = dayPercentNum !== null ? dayPercentNum.toFixed(2) : '0.00';
+                const isWarning = isLoaded && (Number(dayPercent) <= -6);
                 
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
