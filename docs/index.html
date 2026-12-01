@@ -508,6 +508,175 @@
             color: var(--main-color);
         }
 
+        .realized-more-btn {
+            width: 100%;
+            margin-top: 10px;
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: var(--border);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 9px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .realized-more-btn:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .realized-more-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        /* Dedicated #history Full Trade History View */
+        .history-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .history-back-btn {
+            background: var(--main-color);
+            color: var(--bg-color);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--accent-color), 6px 6px 0px var(--main-color);
+            padding: 7px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .history-back-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--main-color);
+        }
+
+        .history-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .history-filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .history-filter-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 5px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .history-filter-btn.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .history-table-wrap {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            min-width: 680px;
+        }
+
+        .history-table th {
+            background: var(--main-color);
+            color: var(--bg-color);
+            text-align: left;
+            padding: 10px 10px;
+            font-weight: 900;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+
+        .history-table th:last-child {
+            border-right: none;
+            text-align: center;
+        }
+
+        .history-table td {
+            padding: 10px 10px;
+            border-top: 2px solid var(--main-color);
+            border-right: 1px dashed rgba(128, 128, 128, 0.45);
+            vertical-align: middle;
+        }
+
+        .history-table td:last-child {
+            border-right: none;
+            text-align: center;
+        }
+
+        .history-table tr:hover td {
+            background: var(--bg-color);
+        }
+
+        .history-num {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .history-table th.history-num {
+            text-align: right;
+        }
+
+        .history-fee-sub {
+            display: block;
+            font-size: 0.66rem;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .history-del-btn {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 7px;
+            cursor: pointer;
+        }
+
+        .history-del-btn:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        body.history-mode main {
+            max-width: 960px;
+        }
+
         .realized-item-meta {
             font-size: 0.72rem;
             line-height: 1.55;
@@ -1504,6 +1673,39 @@
             </div>
         </section>
 
+        <!-- Dedicated Full Trade History View (#history) -->
+        <section id="history-view" class="hidden">
+            <div class="history-top-bar">
+                <button type="button" class="history-back-btn" id="btn-history-back" onclick="closeHistoryView()">← 返回主畫面</button>
+            </div>
+            <h2 id="title-history-page">歷史交易紀錄總表</h2>
+            <div class="card" style="margin-bottom: 18px;">
+                <div class="summary-grid">
+                    <div class="summary-cell">
+                        <div class="summary-label" id="lbl-hist-total-pl">累計已實現總損益</div>
+                        <div id="hist-total-pl" class="summary-value">$ 0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-label" id="lbl-hist-total-count">累計交易筆數</div>
+                        <div id="hist-total-count" class="summary-value">0 筆</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-label" id="lbl-hist-win-rate">勝率（獲利筆數佔比）</div>
+                        <div id="hist-win-rate" class="summary-value">0.0%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="history-controls">
+                <div class="history-filter-group">
+                    <button type="button" class="history-filter-btn active" id="hfilter-all" onclick="setHistoryFilter('all')">全部</button>
+                    <button type="button" class="history-filter-btn" id="hfilter-profit" onclick="setHistoryFilter('profit')">獲利交易</button>
+                    <button type="button" class="history-filter-btn" id="hfilter-loss" onclick="setHistoryFilter('loss')">虧損交易</button>
+                </div>
+                <button type="button" class="nav-btn" id="btn-export-csv" style="margin-left:0;" onclick="exportRealizedCsv()">匯出 CSV</button>
+            </div>
+            <div class="history-table-wrap" id="history-table-wrap"></div>
+        </section>
+
         <footer class="site-footer">
             <p class="footer-disclaimer" id="footer-disclaimer">免責聲明：本網站（StockManager）僅為個人介面設計與公開金融數據整理工具，所有篩選條件與數值皆為歷史資料之客觀統計，不構成任何投資建議、買賣邀約或獲利保證。投資人應獨立判斷並自負盈虧。</p>
             <div class="footer-copyright">© 2026 Shane.h. All rights reserved.</div>
@@ -1885,14 +2087,34 @@
                 'realized_title': '[已實現總損益 & 賣出歷史紀錄]',
                 'realized_empty': '尚無已實現賣出紀錄（點擊庫存卡片右上角「賣出」即可記錄）',
                 'realized_count_unit': '筆',
+                'realized_view_more_pre': '查看更多（共 ',
+                'realized_view_more_suf': ' 筆）→',
                 'confirm_delete_realized': '確定要刪除此筆已實現賣出紀錄嗎？',
+                'history_back': '← 返回主畫面',
+                'history_title': '歷史交易紀錄總表',
+                'hist_total_pl': '累計已實現總損益',
+                'hist_total_count': '累計交易筆數',
+                'hist_win_rate': '勝率（獲利筆數佔比）',
+                'hfilter_all': '全部',
+                'hfilter_profit': '獲利交易',
+                'hfilter_loss': '虧損交易',
+                'export_csv': '匯出 CSV',
+                'hist_empty_filter': '此篩選條件下尚無交易紀錄',
+                'th_date': '賣出日期',
+                'th_stock': '股票代號與名稱',
+                'th_shares': '賣出股數',
+                'th_buy_price': '買進均價',
+                'th_sell_price': '賣出成交價',
+                'th_fees_tax': '手續費與證交稅',
+                'th_net_pl': '淨損益（含報酬率）',
+                'th_action': '刪除',
                 'edit_user_title': '點擊修改用戶名',
                 'edit_user_prompt': '請輸入顯示用戶名：',
                 'show_raw_metrics': '[查看原始指標]',
                 'hide_raw_metrics': '[收合原始指標]',
-                'light_fair': '[🟢 價格合理，可分批留意]',
-                'light_high_prefix': '[🟡 目前偏貴（高出觀察區間 ',
-                'light_high_suffix': '%），建議先放觀察名單等回檔]',
+                'light_fair': '🟢 價格合理',
+                'light_high_prefix': '🟡 目前偏貴（高出觀察區間 ',
+                'light_high_suffix': '%），建議先放觀察名單等回檔',
                 'footer_disclaimer': '免責聲明：本網站（StockManager）僅為個人介面設計與公開金融數據整理工具，所有篩選條件與數值皆為歷史資料之客觀統計，不構成任何投資建議、買賣邀約或獲利保證。投資人應獨立判斷並自負盈虧。'
             },
             'en': {
@@ -1993,14 +2215,34 @@
                 'realized_title': '[REALIZED P/L & SELL HISTORY]',
                 'realized_empty': 'No realized sell records yet (click SELL on any holding card)',
                 'realized_count_unit': 'trades',
+                'realized_view_more_pre': 'VIEW ALL (',
+                'realized_view_more_suf': ' TRADES) →',
                 'confirm_delete_realized': 'Delete this realized sell record?',
+                'history_back': '← BACK TO HOME',
+                'history_title': 'REALIZED TRADE HISTORY',
+                'hist_total_pl': 'TOTAL REALIZED P/L',
+                'hist_total_count': 'TOTAL TRADES',
+                'hist_win_rate': 'WIN RATE',
+                'hfilter_all': 'ALL',
+                'hfilter_profit': 'WINNERS',
+                'hfilter_loss': 'LOSERS',
+                'export_csv': 'EXPORT CSV',
+                'hist_empty_filter': 'No trade records match this filter',
+                'th_date': 'DATE',
+                'th_stock': 'STOCK',
+                'th_shares': 'SHARES',
+                'th_buy_price': 'AVG COST',
+                'th_sell_price': 'SELL PRICE',
+                'th_fees_tax': 'FEES & TAX',
+                'th_net_pl': 'NET P/L (ROI)',
+                'th_action': 'DEL',
                 'edit_user_title': 'Click to edit username',
                 'edit_user_prompt': 'Enter display username:',
                 'show_raw_metrics': '[Show Raw Metrics]',
                 'hide_raw_metrics': '[Hide Raw Metrics]',
-                'light_fair': '[🟢 Fair Price — Watch for Staged Entry]',
-                'light_high_prefix': '[🟡 Slightly High (+',
-                'light_high_suffix': '% above watch zone) — Wait for Pullback]',
+                'light_fair': '🟢 Fair Price',
+                'light_high_prefix': '🟡 Slightly High (+',
+                'light_high_suffix': '% above watch zone) — Wait for Pullback',
                 'footer_disclaimer': 'Disclaimer: StockManager is a personal UI design and public market data aggregation tool. All screening criteria and figures are objective statistics based on historical data and do not constitute investment advice, solicitation, or profit guarantees. Investors should make independent judgments and bear their own risks.'
             }
         };
@@ -2141,6 +2383,7 @@
             renderUserBadge();
             renderHoldings();
             renderRealizedSection();
+            renderHistoryView();
             renderWatchlist();
             renderScenarioButtons();
             renderTagFilterBar();
@@ -2938,6 +3181,7 @@
             renderUserBadge();
             renderHoldings();
             renderRealizedSection();
+            renderHistoryView();
             renderWatchlist();
             updateTotalPL();
             if (liveUpdated) {
@@ -3106,8 +3350,8 @@
                     return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
                 }
                 const label = state.lang === 'en'
-                    ? `[🟡 Slightly High (+${liveBias.toFixed(1)}% above MA20) — Wait for Pullback]`
-                    : `[🟡 目前偏貴（高於月線 ${liveBias.toFixed(1)}%），建議等回檔]`;
+                    ? `🟡 Slightly High (+${liveBias.toFixed(1)}% above MA20) — Wait for Pullback`
+                    : `🟡 目前偏貴（高於月線 ${liveBias.toFixed(1)}%），建議等回檔`;
                 return `<span class="price-light price-light-yellow">${label}</span>`;
             }
             return '';
@@ -3768,8 +4012,8 @@
                 const avgStr = `${avgSign}${sec.avgChangePct.toFixed(2)}%`;
                 btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
                 btn.innerText = isEn
-                    ? `🔥 Capital Focus: ${translateCategory(sec.category)} (${avgStr})`
-                    : `🔥 資金聚焦：${sec.category} (${avgStr})`;
+                    ? `Capital Focus: ${translateCategory(sec.category)} (${avgStr})`
+                    : `資金聚焦：${sec.category} (${avgStr})`;
                 btn.onclick = () => toggleSectorFilter(sec.category);
                 bar.appendChild(btn);
             });
@@ -3822,6 +4066,14 @@
                 const trafficLight = renderMatchTrafficLight(sym, q);
                 const lightRow = trafficLight ? `<div style="margin-top:5px;">${trafficLight}</div>` : '';
                 const numericCurrent = (q.current !== null && q.current !== undefined && !isNaN(q.current)) ? Number(q.current) : '';
+                const numericPrev = (q.prevClose !== null && q.prevClose !== undefined && !isNaN(q.prevClose)) ? Number(q.prevClose) : null;
+                let matchDayChangeHtml = '';
+                if (numericCurrent !== '' && numericPrev !== null && numericPrev > 0) {
+                    const dayDiff = numericCurrent - numericPrev;
+                    const dayPct = ((dayDiff / numericPrev) * 100).toFixed(2);
+                    const cls = dayDiff >= 0 ? 'up' : 'down';
+                    matchDayChangeHtml = `<div class="label ${cls}" style="margin:2px 0 0; font-weight:800;">${dayDiff >= 0 ? '▲' : '▼'}${Math.abs(dayPct)}%</div>`;
+                }
 
                 html += `
                     <div class="filter-match-item">
@@ -3834,7 +4086,10 @@
                             ${renderTagBadges(q.tags || [], sym)}
                         </div>
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <span style="font-weight:bold;">${numericCurrent !== '' ? numericCurrent.toFixed(2) : 'N/A'}</span>
+                            <div style="text-align:right; min-width:64px;">
+                                <div style="font-weight:bold;">${numericCurrent !== '' ? numericCurrent.toFixed(2) : 'N/A'}</div>
+                                ${matchDayChangeHtml}
+                            </div>
                             <div style="display:flex; flex-direction:column; gap:5px; min-width:74px;">
                                 <button class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                                 <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" onclick="showAddModalForSymbol('${sym}', '${numericCurrent}')">${t['add_to_holding']}</button>
@@ -4325,6 +4580,221 @@
             }
         }
 
+        let historyFilter = 'all';
+
+        function openHistoryView() {
+            if (window.location.hash !== '#history') {
+                window.location.hash = '#history';
+            } else {
+                applyRouteFromHash();
+            }
+        }
+
+        function closeHistoryView() {
+            if (window.location.hash === '#history') {
+                try {
+                    history.pushState(null, '', window.location.pathname + window.location.search);
+                } catch (e) {
+                    window.location.hash = '';
+                }
+            }
+            applyRouteFromHash();
+        }
+
+        function applyRouteFromHash() {
+            const isHistory = window.location.hash === '#history';
+            const mainSectionIds = ['holdings-section', 'watchlist-section', 'ai-section', 'ai-report-section'];
+            mainSectionIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', isHistory);
+            });
+            const historyView = document.getElementById('history-view');
+            if (historyView) historyView.classList.toggle('hidden', !isHistory);
+
+            const qNav = document.querySelector('.quick-nav');
+            if (qNav) qNav.classList.toggle('hidden', isHistory);
+            const fDock = document.querySelector('.floating-dock');
+            if (fDock) fDock.classList.toggle('hidden', isHistory);
+
+            document.body.classList.toggle('history-mode', isHistory);
+            if (isHistory) {
+                renderHistoryView();
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+        }
+
+        function setHistoryFilter(mode) {
+            historyFilter = (mode === 'profit' || mode === 'loss') ? mode : 'all';
+            renderHistoryView();
+        }
+
+        function getFilteredRealizedLogs() {
+            const logs = Array.isArray(state.realizedLogs) ? state.realizedLogs : [];
+            if (historyFilter === 'profit') return logs.filter(item => (Number(item.realizedPL) || 0) > 0);
+            if (historyFilter === 'loss') return logs.filter(item => (Number(item.realizedPL) || 0) < 0);
+            return logs;
+        }
+
+        function renderHistoryView() {
+            const t = dict[state.lang];
+            const isEn = state.lang === 'en';
+            const allLogs = Array.isArray(state.realizedLogs) ? state.realizedLogs : [];
+            const totalPL = allLogs.reduce((acc, item) => acc + (Number(item.realizedPL) || 0), 0);
+            const winCount = allLogs.filter(item => (Number(item.realizedPL) || 0) > 0).length;
+            const winRate = allLogs.length > 0 ? ((winCount / allLogs.length) * 100).toFixed(1) : '0.0';
+
+            const backBtn = document.getElementById('btn-history-back');
+            const titleEl = document.getElementById('title-history-page');
+            const lblTotalPl = document.getElementById('lbl-hist-total-pl');
+            const lblTotalCount = document.getElementById('lbl-hist-total-count');
+            const lblWinRate = document.getElementById('lbl-hist-win-rate');
+            const valTotalPl = document.getElementById('hist-total-pl');
+            const valTotalCount = document.getElementById('hist-total-count');
+            const valWinRate = document.getElementById('hist-win-rate');
+            const btnAll = document.getElementById('hfilter-all');
+            const btnProfit = document.getElementById('hfilter-profit');
+            const btnLoss = document.getElementById('hfilter-loss');
+            const btnCsv = document.getElementById('btn-export-csv');
+            const wrapEl = document.getElementById('history-table-wrap');
+
+            if (backBtn) backBtn.innerText = t['history_back'];
+            if (titleEl) titleEl.innerText = t['history_title'];
+            if (lblTotalPl) lblTotalPl.innerText = t['hist_total_pl'];
+            if (lblTotalCount) lblTotalCount.innerText = t['hist_total_count'];
+            if (lblWinRate) lblWinRate.innerText = t['hist_win_rate'];
+
+            if (valTotalPl) {
+                const sign = totalPL > 0 ? '+' : '';
+                valTotalPl.innerText = `${sign}$ ${Math.round(totalPL).toLocaleString()}`;
+                valTotalPl.className = `summary-value ${totalPL === 0 ? '' : (totalPL > 0 ? 'up' : 'down')}`;
+            }
+            if (valTotalCount) valTotalCount.innerText = `${allLogs.length} ${t['realized_count_unit']}`;
+            if (valWinRate) valWinRate.innerText = allLogs.length > 0 ? `${winRate}% (${winCount}/${allLogs.length})` : '0.0%';
+
+            const profitCount = winCount;
+            const lossCount = allLogs.filter(item => (Number(item.realizedPL) || 0) < 0).length;
+            if (btnAll) {
+                btnAll.innerText = `${t['hfilter_all']} (${allLogs.length})`;
+                btnAll.classList.toggle('active', historyFilter === 'all');
+            }
+            if (btnProfit) {
+                btnProfit.innerText = `${t['hfilter_profit']} (${profitCount})`;
+                btnProfit.classList.toggle('active', historyFilter === 'profit');
+            }
+            if (btnLoss) {
+                btnLoss.innerText = `${t['hfilter_loss']} (${lossCount})`;
+                btnLoss.classList.toggle('active', historyFilter === 'loss');
+            }
+            if (btnCsv) btnCsv.innerText = t['export_csv'];
+
+            if (!wrapEl) return;
+            const filtered = getFilteredRealizedLogs();
+            if (filtered.length === 0) {
+                const msg = allLogs.length === 0 ? t['realized_empty'] : t['hist_empty_filter'];
+                wrapEl.innerHTML = `<div class="realized-empty" style="border:none; padding:26px 14px;">${msg}</div>`;
+                return;
+            }
+
+            const rowsHtml = filtered.map(item => {
+                const pl = Number(item.realizedPL) || 0;
+                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
+                const plSign = pl > 0 ? '+' : '';
+                const roiSign = Number(roi) > 0 ? '+' : '';
+                const plCls = pl >= 0 ? 'up' : 'down';
+                const quoteUrl = getStockQuoteUrl(item.symbol);
+                const fee = Math.round(Number(item.fee) || 0);
+                const tax = Math.round(Number(item.tax) || 0);
+                const totalFees = fee + tax;
+                const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
+                const safeId = String(item.id).replace(/'/g, '');
+                const feeSub = isEn
+                    ? `Fee $${fee.toLocaleString()} · Tax $${tax.toLocaleString()} (${taxPct})`
+                    : `手續費 $${fee.toLocaleString()} · 稅 $${tax.toLocaleString()} (${taxPct})`;
+
+                return `
+                    <tr>
+                        <td style="white-space:nowrap; font-weight:700;">${item.date}</td>
+                        <td style="font-weight:900;">
+                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || item.symbol}</a>
+                        </td>
+                        <td class="history-num">${Number(item.shares).toLocaleString()}</td>
+                        <td class="history-num">${Number(item.buyPrice).toFixed(2)}</td>
+                        <td class="history-num">${Number(item.sellPrice).toFixed(2)}</td>
+                        <td class="history-num">
+                            $ ${totalFees.toLocaleString()}
+                            <span class="history-fee-sub">${feeSub}</span>
+                        </td>
+                        <td class="history-num ${plCls}" style="font-weight:900;">
+                            ${plSign}$ ${Math.round(pl).toLocaleString()} (${roiSign}${roi}%)
+                        </td>
+                        <td>
+                            <button type="button" class="history-del-btn" onclick="deleteRealizedLog('${safeId}')" aria-label="Delete">[X]</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            wrapEl.innerHTML = `
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>${t['th_date']}</th>
+                            <th>${t['th_stock']}</th>
+                            <th class="history-num">${t['th_shares']}</th>
+                            <th class="history-num">${t['th_buy_price']}</th>
+                            <th class="history-num">${t['th_sell_price']}</th>
+                            <th class="history-num">${t['th_fees_tax']}</th>
+                            <th class="history-num">${t['th_net_pl']}</th>
+                            <th>${t['th_action']}</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            `;
+        }
+
+        function exportRealizedCsv() {
+            const logs = getFilteredRealizedLogs();
+            const isEn = state.lang === 'en';
+            const headers = isEn
+                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Broker Fee', 'Securities Tax', 'Tax Rate', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
+                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出成交價', '賣出手續費', '證交稅', '稅率', '賣出淨收入', '已實現淨損益', '報酬率(%)'];
+            const esc = (v) => {
+                const s = String(v ?? '');
+                return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+            };
+            const lines = [headers.map(esc).join(',')];
+            logs.forEach(item => {
+                const pl = Number(item.realizedPL) || 0;
+                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
+                const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
+                lines.push([
+                    item.date,
+                    item.symbol,
+                    item.name || item.symbol,
+                    item.shares,
+                    Number(item.buyPrice).toFixed(2),
+                    Number(item.sellPrice).toFixed(2),
+                    Math.round(Number(item.fee) || 0),
+                    Math.round(Number(item.tax) || 0),
+                    taxPct,
+                    Math.round(Number(item.netProceeds) || 0),
+                    Math.round(pl),
+                    roi
+                ].map(esc).join(','));
+            });
+            const csvContent = '\uFEFF' + lines.join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `stockmanager_realized_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
         function toggleRealizedPanel() {
             state.realizedExpanded = !state.realizedExpanded;
             renderRealizedSection();
@@ -4335,6 +4805,7 @@
             state.realizedLogs = (state.realizedLogs || []).filter(item => item.id !== id);
             saveState();
             renderRealizedSection();
+            renderHistoryView();
         }
 
         function renderRealizedSection() {
@@ -4368,7 +4839,8 @@
                 return;
             }
 
-            listEl.innerHTML = logs.map(item => {
+            const recentLogs = logs.slice(0, 10);
+            const itemsHtml = recentLogs.map(item => {
                 const pl = Number(item.realizedPL) || 0;
                 const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
                 const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
@@ -4402,6 +4874,12 @@
                     </div>
                 `;
             }).join('');
+
+            const viewMoreHtml = logs.length > 10
+                ? `<button type="button" class="realized-more-btn" onclick="openHistoryView()">${t['realized_view_more_pre']}${logs.length}${t['realized_view_more_suf']}</button>`
+                : '';
+
+            listEl.innerHTML = itemsHtml + viewMoreHtml;
         }
 
         function addStock() {
@@ -4499,6 +4977,7 @@
                 renderHoldings();
                 renderWatchlist();
                 renderRealizedSection();
+                renderHistoryView();
                 updateTotalPL();
                 refreshAll(true);
             } catch (e) {
@@ -4506,12 +4985,17 @@
             }
         }
 
+        window.addEventListener('hashchange', applyRouteFromHash);
+        window.addEventListener('popstate', applyRouteFromHash);
+
         // --- Init ---
         async function initApp() {
             loadState();
+            applyRouteFromHash();
             await pullCloudState();
             await loadSignals();
             await refreshAll(true);
+            applyRouteFromHash();
         }
 
         window.onload = initAuth;
