@@ -630,6 +630,76 @@
             }
         }
 
+        /* Hot Sector Capital Focus Banner */
+        .sector-focus-banner {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--main-color);
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+        }
+
+        .sector-focus-label {
+            font-size: 0.78rem;
+            font-weight: 900;
+            background: var(--main-color);
+            color: var(--bg-color);
+            padding: 3px 8px;
+            white-space: nowrap;
+        }
+
+        .sector-focus-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .sector-focus-pill {
+            background: var(--bg-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1.35;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+            text-align: left;
+        }
+
+        .sector-focus-pill:hover {
+            background: var(--accent-color);
+        }
+
+        .sector-focus-pill:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        .sector-focus-pill.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: 2px 2px 0px var(--warning-color), 3px 3px 0px var(--main-color);
+        }
+
+        .sector-focus-pill.active .up,
+        .sector-focus-pill.active .down {
+            color: inherit;
+        }
+
+        .sector-focus-meta {
+            font-weight: 600;
+            opacity: 0.85;
+            font-size: 0.72rem;
+        }
+
         /* Scenario Quick-Preset Pack */
         .scenario-grid {
             display: grid;
@@ -1447,6 +1517,8 @@
         <!-- AI Signals Section -->
         <section id="ai-section">
             <h2 id="title-ai">AI MOMENTUM SIGNALS</h2>
+            <!-- Hot Sector Capital Focus Banner -->
+            <div class="sector-focus-banner hidden" id="sector-focus-banner"></div>
             <!-- 3 Scenario Quick-Preset Buttons -->
             <div class="scenario-grid" id="scenario-presets">
                 <button class="scenario-btn" id="scenario-dividend" onclick="toggleScenario('dividend')">
@@ -2143,6 +2215,7 @@
             renderRealizedSection();
             renderWatchlist();
             renderScenarioButtons();
+            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
             renderDarkHorseSection();
@@ -2941,6 +3014,7 @@
             renderWatchlist();
             updateTotalPL();
             if (liveUpdated) {
+                renderSectorFocusBanner();
                 renderDarkHorseSection();
                 renderTagFilterMatches();
                 renderSignalContent(latestSignalsData, isSignalsMock);
@@ -3460,6 +3534,7 @@
         }
 
         let activeAiTab = '全部';
+        let activeSectorFilter = null;
         let activeScenario = null;
         let activeTagFilters = [];
         let latestSignalsData = [];
@@ -3467,7 +3542,122 @@
         let availableTagsData = [];
         let isSignalsMock = false;
 
-        function matchesActiveFilters(rawTags, symbol = null, signalType = '') {
+        const SECTOR_FOCUS_CATEGORIES = ['權值與AI', '設備強勢', '重電傳產', '熱門ETF'];
+
+        function computeTopFocusSectors(quotesMap) {
+            const grouped = {};
+            for (const cat of SECTOR_FOCUS_CATEGORIES) {
+                grouped[cat] = [];
+            }
+            for (const [sym, q] of Object.entries(quotesMap || {})) {
+                const cat = q && q.category;
+                if (!cat || !grouped[cat]) continue;
+                const cleanTags = sanitizeRawTags(q.tags || [], sym);
+                const isClimbing = cleanTags.includes('短中期均線多頭') || cleanTags.includes('多頭趨勢中');
+                const isInsti = cleanTags.includes('外資最近常常買') || cleanTags.includes('投信近期布局');
+                const curr = Number(q.current);
+                const prev = Number(q.prevClose);
+                const changePct = (Number.isFinite(curr) && Number.isFinite(prev) && prev > 0)
+                    ? ((curr - prev) / prev) * 100
+                    : null;
+                grouped[cat].push({ sym, isClimbing, isInsti, isStrong: isClimbing || isInsti, changePct });
+            }
+
+            const stats = [];
+            for (const cat of SECTOR_FOCUS_CATEGORIES) {
+                const list = grouped[cat];
+                if (!list || list.length === 0) continue;
+                const total = list.length;
+                const strongCount = list.filter(x => x.isStrong).length;
+                const climbCount = list.filter(x => x.isClimbing).length;
+                const instiCount = list.filter(x => x.isInsti).length;
+                const strongPct = Math.round((strongCount / total) * 100);
+                const climbPct = Math.round((climbCount / total) * 100);
+                const instiPct = Math.round((instiCount / total) * 100);
+                const validChanges = list.filter(x => x.changePct !== null);
+                const avgChangePct = validChanges.length > 0
+                    ? validChanges.reduce((acc, x) => acc + x.changePct, 0) / validChanges.length
+                    : 0;
+                stats.push({
+                    category: cat,
+                    total,
+                    strongCount,
+                    strongPct,
+                    climbPct,
+                    instiPct,
+                    avgChangePct: Number(avgChangePct.toFixed(2))
+                });
+            }
+
+            stats.sort((a, b) => {
+                if (b.strongPct !== a.strongPct) return b.strongPct - a.strongPct;
+                if (b.avgChangePct !== a.avgChangePct) return b.avgChangePct - a.avgChangePct;
+                return b.climbPct - a.climbPct;
+            });
+            return stats.slice(0, 2);
+        }
+
+        function renderSectorFocusBanner() {
+            const banner = document.getElementById('sector-focus-banner');
+            if (!banner) return;
+            const topSectors = computeTopFocusSectors(window.cachedQuotes || {});
+            if (topSectors.length === 0) {
+                banner.classList.add('hidden');
+                banner.innerHTML = '';
+                return;
+            }
+            const isEn = state.lang === 'en';
+            const labelText = isEn ? 'CAPITAL FOCUS' : '今日資金聚焦';
+            const pillsHtml = topSectors.map((sec, idx) => {
+                const isActive = activeSectorFilter === sec.category;
+                const displayName = translateCategory(sec.category);
+                let metricDesc = '';
+                if (sec.climbPct >= sec.instiPct && sec.climbPct > 0) {
+                    metricDesc = isEn
+                        ? `${sec.strongPct}% trending up`
+                        : `${sec.strongPct}% 標的走強`;
+                } else if (sec.instiPct > 0) {
+                    metricDesc = isEn
+                        ? `${sec.instiPct}% insti buying`
+                        : `${sec.instiPct}% 標的獲法人買超`;
+                } else {
+                    metricDesc = isEn
+                        ? `${sec.strongPct}% strong`
+                        : `${sec.strongPct}% 標的走強`;
+                }
+                const avgSign = sec.avgChangePct > 0 ? '+' : '';
+                const avgCls = sec.avgChangePct >= 0 ? 'up' : 'down';
+                const avgLabel = isEn
+                    ? `Avg ${avgSign}${sec.avgChangePct.toFixed(2)}%`
+                    : `均漲 ${avgSign}${sec.avgChangePct.toFixed(2)}%`;
+                const clickHint = isEn ? 'Click to filter this sector' : '點擊篩選此產業標的';
+                return `
+                    <button type="button" class="sector-focus-pill ${isActive ? 'active' : ''}" title="${clickHint}" onclick="toggleSectorFilter('${sec.category}')">
+                        ${idx + 1}. ${displayName}
+                        <span class="sector-focus-meta">（${metricDesc} · <span class="${avgCls}">${avgLabel}</span>）</span>
+                    </button>
+                `;
+            }).join('');
+
+            banner.innerHTML = `
+                <span class="sector-focus-label">${labelText}</span>
+                <div class="sector-focus-list">${pillsHtml}</div>
+            `;
+            banner.classList.remove('hidden');
+        }
+
+        function toggleSectorFilter(category) {
+            activeSectorFilter = activeSectorFilter === category ? null : category;
+            renderSectorFocusBanner();
+            renderScenarioButtons();
+            renderTagFilterBar();
+            renderTagFilterMatches();
+        }
+
+        function matchesActiveFilters(rawTags, symbol = null, signalType = '', category = null) {
+            if (activeSectorFilter && category !== activeSectorFilter) {
+                return false;
+            }
             const tags = sanitizeRawTags(rawTags, symbol, signalType);
             if (activeScenario && SCENARIO_PRESETS[activeScenario]) {
                 const presetRaw = SCENARIO_PRESETS[activeScenario].raw;
@@ -3507,6 +3697,7 @@
         function toggleScenario(key) {
             activeScenario = activeScenario === key ? null : key;
             renderScenarioButtons();
+            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
@@ -3538,14 +3729,17 @@
                 activeTagFilters.push(groupId);
             }
             renderScenarioButtons();
+            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
 
         function clearTagFilters() {
+            activeSectorFilter = null;
             activeScenario = null;
             activeTagFilters = [];
             renderScenarioButtons();
+            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
@@ -3685,7 +3879,7 @@
 
             // "All" button
             const allBtn = document.createElement('button');
-            allBtn.className = `tag-filter-btn ${(!activeScenario && activeTagFilters.length === 0) ? 'active' : ''}`;
+            allBtn.className = `tag-filter-btn ${(!activeSectorFilter && !activeScenario && activeTagFilters.length === 0) ? 'active' : ''}`;
             allBtn.innerText = `${t['all_tags']}`;
             allBtn.onclick = clearTagFilters;
             bar.appendChild(allBtn);
@@ -3706,14 +3900,14 @@
             if (!box) return;
             const t = dict[state.lang];
 
-            if (!activeScenario && activeTagFilters.length === 0) {
+            if (!activeSectorFilter && !activeScenario && activeTagFilters.length === 0) {
                 box.classList.add('hidden');
                 box.innerHTML = '';
                 return;
             }
 
             const entries = Object.entries(window.cachedQuotes || {}).filter(([sym, q]) => {
-                return matchesActiveFilters(q.tags || [], sym);
+                return matchesActiveFilters(q.tags || [], sym, '', q.category || '');
             });
 
             box.classList.remove('hidden');
@@ -3723,6 +3917,9 @@
             }
 
             const filterLabels = [];
+            if (activeSectorFilter) {
+                filterLabels.push(`[${translateCategory(activeSectorFilter)}]`);
+            }
             if (activeScenario && SCENARIO_PRESETS[activeScenario]) {
                 filterLabels.push(state.lang === 'en' ? SCENARIO_PRESETS[activeScenario].enTitle : SCENARIO_PRESETS[activeScenario].zhTitle);
             }
