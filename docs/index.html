@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StockManager | Neo-Brutalism Stock Monitor</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
@@ -183,6 +184,26 @@
             padding: 20px;
             margin-bottom: 20px;
             position: relative;
+        }
+
+        .card-close-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #B5B5B5;
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1;
+            padding: 2px 4px;
+            transition: color 0.15s ease;
+        }
+
+        .card-close-btn:hover {
+            color: var(--main-color);
         }
 
         .stock-row {
@@ -794,7 +815,7 @@
     <header>
         <div class="header-left">
             <div class="logo">
-                <img src="icon-192.png" alt="StockManager Icon" class="logo-icon">
+                <img src="favicon.svg" alt="StockManager Icon" class="logo-icon">
                 <span>STOCKMANAGER</span>
             </div>
             <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
@@ -848,7 +869,7 @@
             <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;">
                 <h2 id="title-watchlist">WATCHLIST RADAR</h2>
                 <div style="margin-bottom: 15px;">
-                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 0.9rem; line-height: 1; padding: 5px 11px; margin-left: 0;" id="btn-add-watch" title="新增觀察">+</button>
+                    <button class="nav-btn" onclick="showAddWatchlist()" style="font-size: 1.5rem; font-weight: 900; line-height: 1; width: 34px; height: 34px; padding: 0; margin-left: 0; display: inline-flex; align-items: center; justify-content: center;" id="btn-add-watch" title="新增觀察">+</button>
                 </div>
             </div>
             <div id="watchlist-grid">
@@ -1811,11 +1832,11 @@
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <button class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-right:24px;">
                         <span style="font-weight:900; font-size:1.2rem;">
                             <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${h.symbol} ${stockName}</a>
                         </span>
-                        <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer; color:var(--main-color); font-weight:bold;">[X]</button>
                     </div>
                     ${tagsHtml ? `<div style="margin-bottom:10px;">${tagsHtml}</div>` : ''}
                     <div class="stock-row">
@@ -1884,20 +1905,18 @@
                 const card = document.createElement('div');
                 card.className = `card`;
                 card.style.marginBottom = '10px';
-                card.style.padding = '10px 15px';
+                card.style.padding = '12px 15px';
                 card.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <button class="card-close-btn" onclick="removeWatchlist('${sym}')" aria-label="Remove">×</button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-right:26px;">
                         <span style="font-weight:bold; font-size:1.1rem;">
                             <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${stockName}</a>
                         </span>
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <div style="text-align:right;">
-                                <span class="value" style="margin-right:10px;">${displayPrice}</span>
-                                <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
-                                ${confidence}
-                                ${timeLabel}
-                            </div>
-                            <button onclick="removeWatchlist('${sym}')" style="background:none; border:none; cursor:pointer; font-weight:bold; color:var(--main-color);">[X]</button>
+                        <div style="text-align:right;">
+                            <span class="value" style="margin-right:10px;">${displayPrice}</span>
+                            <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
+                            ${confidence}
+                            ${timeLabel}
                         </div>
                     </div>
                     ${tagsHtml}
