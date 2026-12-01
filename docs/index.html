@@ -1328,7 +1328,7 @@
             <div class="scenario-grid" id="scenario-presets">
                 <button class="scenario-btn" id="scenario-dividend" onclick="toggleScenario('dividend')">
                     <span class="scenario-btn-title">[我要穩領股息]</span>
-                    <span class="scenario-btn-desc">穩定配息、適合當包租公或高殖利率標的</span>
+                    <span class="scenario-btn-desc">穩定配息、適合當房東或高殖利率標的</span>
                 </button>
                 <button class="scenario-btn" id="scenario-bargain" onclick="toggleScenario('bargain')">
                     <span class="scenario-btn-title">[我要找跌深便宜貨]</span>
@@ -1483,7 +1483,7 @@
             {
                 id: 'dividend_landlord',
                 raw: ['長期現金分紅', '穩健配息標竿'],
-                zh: '適合當包租公領股息',
+                zh: '適合當房東領股息',
                 en: 'Steady Dividend Payer',
                 cls: 'tag-fund'
             },
@@ -1535,7 +1535,7 @@
             dividend: {
                 raw: ['長期現金分紅', '穩健配息標竿', '殖利率逾 6%'],
                 zhTitle: '[我要穩領股息]',
-                zhDesc: '穩定配息、適合當包租公或高殖利率標的',
+                zhDesc: '穩定配息、適合當房東或高殖利率標的',
                 enTitle: '[Steady Dividends]',
                 enDesc: 'Reliable dividend payers & yield > 6%'
             },
@@ -2822,7 +2822,7 @@
                 line1Positive = true;
                 lines.push(isEn
                     ? `High-yield dividend ETF (approx. ${m.yield}% yield) — suited for steady income.`
-                    : `屬於高配息型標的（殖利率約 ${m.yield}%），體質適合當包租公穩領股息。`);
+                    : `屬於高配息型標的（殖利率約 ${m.yield}%），體質適合當房東穩領股息。`);
             } else if (m.divYears >= 3) {
                 line1Positive = true;
                 lines.push(isEn
