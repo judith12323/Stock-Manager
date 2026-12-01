@@ -809,6 +809,28 @@
             border: 2px dashed var(--main-color);
             background: var(--bg-color);
         }
+
+        /* Neo-Brutalism Footer */
+        .site-footer {
+            margin-top: 48px;
+            padding: 18px 4px 12px;
+            border-top: 2px dashed var(--main-color);
+            color: var(--main-color);
+        }
+
+        .footer-disclaimer {
+            font-size: 0.72rem;
+            line-height: 1.7;
+            opacity: 0.78;
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
@@ -932,6 +954,11 @@
                 </div>
             </div>
         </section>
+
+        <footer class="site-footer">
+            <p class="footer-disclaimer" id="footer-disclaimer">免責聲明：本網站（StockManager）僅為個人介面設計與公開金融數據整理工具，所有篩選條件與數值皆為歷史資料之客觀統計，不構成任何投資建議、買賣邀約或獲利保證。投資人應獨立判斷並自負盈虧。</p>
+            <div class="footer-copyright">© 2026 Shane.h. All rights reserved.</div>
+        </footer>
     </main>
 
     <div class="floating-dock">
@@ -1204,7 +1231,8 @@
                 'hide_raw_metrics': '[收合原始指標]',
                 'light_fair': '[🟢 價格合理，可分批留意]',
                 'light_high_prefix': '[🟡 目前偏貴（高出觀察區間 ',
-                'light_high_suffix': '%），建議先放觀察名單等回檔]'
+                'light_high_suffix': '%），建議先放觀察名單等回檔]',
+                'footer_disclaimer': '免責聲明：本網站（StockManager）僅為個人介面設計與公開金融數據整理工具，所有篩選條件與數值皆為歷史資料之客觀統計，不構成任何投資建議、買賣邀約或獲利保證。投資人應獨立判斷並自負盈虧。'
             },
             'en': {
                 'my_holdings': 'MY HOLDINGS',
@@ -1282,7 +1310,8 @@
                 'hide_raw_metrics': '[Hide Raw Metrics]',
                 'light_fair': '[🟢 Fair Price — Watch for Staged Entry]',
                 'light_high_prefix': '[🟡 Slightly High (+',
-                'light_high_suffix': '% above watch zone) — Wait for Pullback]'
+                'light_high_suffix': '% above watch zone) — Wait for Pullback]',
+                'footer_disclaimer': 'Disclaimer: StockManager is a personal UI design and public market data aggregation tool. All screening criteria and figures are objective statistics based on historical data and do not constitute investment advice, solicitation, or profit guarantees. Investors should make independent judgments and bear their own risks.'
             }
         };
 
@@ -1330,6 +1359,8 @@
             document.getElementById('modal-import-title').innerText = t['import_data'];
             document.getElementById('btn-import-confirm').innerText = t['load'];
             document.getElementById('btn-import-cancel').innerText = t['cancel'];
+            const disclaimerEl = document.getElementById('footer-disclaimer');
+            if (disclaimerEl) disclaimerEl.innerText = t['footer_disclaimer'];
 
             // Update content placeholder if it's currently showing loading
             const aiContent = document.getElementById('ai-content').innerText;
