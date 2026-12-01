@@ -2365,8 +2365,15 @@
         }
 
         function showAddModal() {
+            const symInput = document.getElementById('add-symbol');
+            const priceInput = document.getElementById('add-price');
+            const sharesInput = document.getElementById('add-shares');
+            if (symInput) symInput.value = '';
+            if (priceInput) priceInput.value = '';
+            if (sharesInput) sharesInput.value = '';
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
+            setTimeout(() => { if (symInput) symInput.focus(); }, 30);
         }
 
         function hideModal(id) {
@@ -2380,13 +2387,19 @@
         }
 
         function addStock() {
-            const symbol = document.getElementById('add-symbol').value.trim();
-            const price = parseFloat(document.getElementById('add-price').value);
-            const shares = parseInt(document.getElementById('add-shares').value);
+            const symInput = document.getElementById('add-symbol');
+            const priceInput = document.getElementById('add-price');
+            const sharesInput = document.getElementById('add-shares');
+            const symbol = symInput.value.trim().toUpperCase();
+            const price = parseFloat(priceInput.value);
+            const shares = parseInt(sharesInput.value);
 
             if (symbol && price && shares) {
                 state.holdings.push({ symbol, buyPrice: price, shares });
                 saveState();
+                symInput.value = '';
+                priceInput.value = '';
+                sharesInput.value = '';
                 hideModal('add-modal');
                 refreshAll();
             }
