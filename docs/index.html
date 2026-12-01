@@ -332,20 +332,12 @@
         }
 
         /* Holdings Mini Sort Switcher */
-        .section-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 8px 12px;
-        }
-
         .holdings-sort-bar {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin: -8px 0 16px;
         }
 
         .sort-chip {
@@ -1603,13 +1595,11 @@
     <main>
         <!-- Holdings Section -->
         <section id="holdings-section">
-            <div class="section-header-row">
-                <h2 id="title-holdings">MY HOLDINGS</h2>
-                <div class="holdings-sort-bar" id="holdings-sort-bar" role="group" aria-label="Holdings sort">
-                    <button type="button" class="sort-chip active" id="hsort-value" onclick="setHoldingsSort('value')">市值最高</button>
-                    <button type="button" class="sort-chip" id="hsort-roi" onclick="setHoldingsSort('roi')">總報酬率</button>
-                    <button type="button" class="sort-chip" id="hsort-day" onclick="setHoldingsSort('day')">當日漲幅</button>
-                </div>
+            <h2 id="title-holdings">MY HOLDINGS</h2>
+            <div class="holdings-sort-bar" id="holdings-sort-bar" role="group" aria-label="Holdings sort">
+                <button type="button" class="sort-chip active" id="hsort-value" onclick="setHoldingsSort('value')">市值最高</button>
+                <button type="button" class="sort-chip" id="hsort-roi" onclick="setHoldingsSort('roi')">總報酬率</button>
+                <button type="button" class="sort-chip" id="hsort-day" onclick="setHoldingsSort('day')">當日漲幅</button>
             </div>
             <div id="holdings-list">
                 <!-- Stock Cards will be injected here -->
