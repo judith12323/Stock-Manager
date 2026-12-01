@@ -836,11 +836,12 @@ async function fetchGoogleFinance(symbol, preferredType = 'tse') {
         req.on('error', () => resolve(null));
     });
 
-    const firstEx = preferredType === 'otc' ? 'TPEX' : 'TPE';
-    const secondEx = preferredType === 'otc' ? 'TPE' : 'TPEX';
-    let res = await fetchEx(firstEx);
-    if (!res) res = await fetchEx(secondEx);
-    return res;
+    const exchanges = preferredType === 'otc' ? ['TWO', 'TPEX', 'TPE'] : ['TPE', 'TWO'];
+    for (const ex of exchanges) {
+        const res = await fetchEx(ex);
+        if (res) return res;
+    }
+    return null;
 }
 
 /**

@@ -1136,7 +1136,7 @@
                 'owned': '已持有',
                 'add_watch': '+',
                 'add_watch_prompt': '新增觀察',
-                'gf_label': 'Google財經',
+                'gf_label': 'Yahoo 奇摩股市',
                 'updated_label': '更新',
                 'pending_sync': '待排程更新',
                 'watchlist_empty': '目前無觀察標的',
@@ -1214,7 +1214,7 @@
                 'owned': 'OWNED',
                 'add_watch': '+',
                 'add_watch_prompt': 'ADD WATCH',
-                'gf_label': 'Google Finance',
+                'gf_label': 'Yahoo Finance TW',
                 'updated_label': 'Updated',
                 'pending_sync': 'Pending Sync',
                 'watchlist_empty': 'WATCHLIST EMPTY',
@@ -1707,6 +1707,14 @@
             btnEl.innerText = isHidden ? t['show_raw_metrics'] : t['hide_raw_metrics'];
         }
 
+        function getStockQuoteUrl(symbol, marketType) {
+            const clean = String(symbol || '').trim().toUpperCase();
+            const quoteInfo = window.cachedQuotes && window.cachedQuotes[clean];
+            const resolvedType = marketType || (quoteInfo && quoteInfo.type) || 'tse';
+            const suffix = resolvedType === 'otc' ? 'TWO' : 'TW';
+            return `https://tw.stock.yahoo.com/quote/${clean}.${suffix}`;
+        }
+
         function renderHoldings() {
             const container = document.getElementById('holdings-list');
             container.innerHTML = '';
@@ -1720,7 +1728,7 @@
                 const prevClose = isLoaded ? price.prevClose : 0;
                 
                 const stockName = price && price.name ? price.name : h.symbol;
-                const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
+                const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
                 const confidence = isLoaded && price.confidence ? `<span style="font-size:0.65rem; color:#888; font-weight:normal; margin-left:5px;">(${price.confidence})</span>` : '';
                 const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
@@ -1742,7 +1750,7 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <span style="font-weight:900; font-size:1.2rem;">
-                            <a href="https://www.google.com/finance/quote/${h.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${h.symbol} ${stockName}</a>
+                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${h.symbol} ${stockName}</a>
                         </span>
                         <button onclick="removeHolding(${index})" style="background:none; border:none; cursor:pointer; color:var(--main-color); font-weight:bold;">[X]</button>
                     </div>
@@ -1796,7 +1804,7 @@
                 const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 
                 const stockName = price && price.name ? price.name : sym;
-                const stockType = price && price.type === 'otc' ? 'TPEX' : 'TPE';
+                const quoteUrl = getStockQuoteUrl(sym, price && price.type);
                 const confidence = isLoaded && price.confidence ? `<div style="font-size:0.65rem; color:#888; font-weight:normal; margin-top:2px;">${price.confidence}</div>` : '';
                 const timeLabel = isLoaded && window.cachedTimestamp ? `<div style="font-size:0.6rem; color:#999; margin-top:2px;">${t['updated_label']}: ${window.cachedTimestamp}</div>` : '';
                 const tagsHtml = renderTagBadges(getSymbolTags(sym));
@@ -1817,7 +1825,7 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span style="font-weight:bold; font-size:1.1rem;">
-                            <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${stockName}</a>
+                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${stockName}</a>
                         </span>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <div style="text-align:right;">
@@ -2010,7 +2018,8 @@
 
             content.innerHTML = items.map(item => {
                 const quoteInfo = window.cachedQuotes && window.cachedQuotes[item.symbol];
-                const stockType = (item.marketType === 'otc' || (quoteInfo && quoteInfo.type === 'otc')) ? 'TPEX' : 'TPE';
+                const marketType = (item.marketType === 'otc' || (quoteInfo && quoteInfo.type === 'otc')) ? 'otc' : 'tse';
+                const quoteUrl = getStockQuoteUrl(item.symbol, marketType);
                 const isOwned = state.holdings.some(h => h.symbol === item.symbol);
                 const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:1px 5px; font-size:0.7rem; font-weight:900; border:1px solid #000; margin-left:6px;">[${t['owned']}]</span>` : '';
                 const sTags = getSymbolTags(item.symbol, item.tags);
@@ -2033,7 +2042,7 @@
                     <div class="dark-horse-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div style="font-weight:900; font-size:1.1rem;">
-                                <a href="https://www.google.com/finance/quote/${item.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${item.symbol}] ${item.name || ''}</a>
+                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${item.symbol}] ${item.name || ''}</a>
                                 ${ownedTag}
                             </div>
                             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
@@ -2140,7 +2149,7 @@
 
             let html = `<div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px;">${t['matched_stocks_title']} (${entries.length})：${filterLabels.join(' + ')}</div>`;
             entries.forEach(([sym, q]) => {
-                const stockType = q.type === 'otc' ? 'TPEX' : 'TPE';
+                const quoteUrl = getStockQuoteUrl(sym, q.type);
                 const inWatch = state.watchlist.includes(sym);
                 const m = q.metrics || {};
                 const metricParts = [];
@@ -2155,7 +2164,7 @@
                     <div class="filter-match-item">
                         <div style="flex:1; min-width:200px;">
                             <div style="font-weight:900; font-size:0.9rem;">
-                                <a href="https://www.google.com/finance/quote/${sym}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${q.name || sym}</a>
+                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${q.name || sym}</a>
                                 <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
                             ${metricLine}
@@ -2258,7 +2267,7 @@
                     const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
                     
                     const quoteInfo = hasSymbol && window.cachedQuotes && window.cachedQuotes[s.symbol];
-                    const stockType = quoteInfo && quoteInfo.type === 'otc' ? 'TPEX' : 'TPE';
+                    const quoteUrl = hasSymbol ? getStockQuoteUrl(s.symbol, quoteInfo && quoteInfo.type) : '#';
                     const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags) : [];
                     const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags)}</div>` : '';
 
@@ -2292,7 +2301,7 @@
                         : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
 
                     const titleHtml = hasSymbol
-                        ? `<a href="https://www.google.com/finance/quote/${s.symbol}:${stockType}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${s.symbol}] ${s.name || ''}</a>
+                        ? `<a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${s.symbol}] ${s.name || ''}</a>
                            ${ownedTag}`
                         : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
