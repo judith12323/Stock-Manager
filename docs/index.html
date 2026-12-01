@@ -2123,11 +2123,59 @@
             return null;
         }
 
-        function rewriteLegacyTagsInText(text, symbol = null, signalType = '') {
+        function extractMa20FromReason(reasonText, fallbackPrice = null, fallbackBias20 = null) {
+            if (typeof reasonText === 'string') {
+                const maMatch = reasonText.match(/月線\s*(\d+(?:\.\d+)?)/);
+                if (maMatch) {
+                    const ma = parseFloat(maMatch[1]);
+                    if (!isNaN(ma) && ma > 0) return ma;
+                }
+            }
+            if (fallbackPrice !== null && fallbackBias20 !== null && !isNaN(fallbackPrice) && !isNaN(fallbackBias20)) {
+                const denom = 1 + (Number(fallbackBias20) / 100);
+                if (denom > 0) return Number(fallbackPrice) / denom;
+            }
+            return null;
+        }
+
+        function computeLiveBias20(livePrice, reasonText, metricsObj) {
+            const origBias = (metricsObj && metricsObj.bias20 !== null && metricsObj.bias20 !== undefined && !isNaN(metricsObj.bias20))
+                ? Number(metricsObj.bias20)
+                : null;
+            if (livePrice === null || livePrice === undefined || isNaN(livePrice)) return origBias;
+            const ma20 = extractMa20FromReason(reasonText, null, null);
+            if (ma20 && ma20 > 0) {
+                return Number((((Number(livePrice) - ma20) / ma20) * 100).toFixed(2));
+            }
+            return origBias;
+        }
+
+        function syncReasonWithLivePrice(text, livePrice) {
             if (!text || typeof text !== 'string') return text || '';
+            const hasLive = livePrice !== null && livePrice !== undefined && !isNaN(Number(livePrice)) && Number(livePrice) > 0;
+            const liveNum = hasLive ? Number(livePrice) : null;
+            const ma20 = extractMa20FromReason(text, null, null);
+
+            let out = text.replace(/收盤\s*(\d+(?:\.\d+)?)/g, (_m, origNum) => {
+                return `參考價 ${hasLive ? liveNum.toFixed(2) : origNum}`;
+            });
+
+            if (hasLive && ma20 && ma20 > 0) {
+                const liveBias = (((liveNum - ma20) / ma20) * 100).toFixed(2);
+                out = out.replace(/（乖離\s*[+-]?\d+(?:\.\d+)?%】?/g, `（乖離 ${liveBias}%`);
+                out = out.replace(/\(乖離\s*[+-]?\d+(?:\.\d+)?%/g, `(乖離 ${liveBias}%`);
+            }
+            return out;
+        }
+
+        function rewriteLegacyTagsInText(text, symbol = null, signalType = '', livePrice = null) {
+            if (!text || typeof text !== 'string') return text || '';
+            // 0. Sync price label ("收盤 XXX" -> "參考價 XXX") and live MA20 bias
+            let out = syncReasonWithLivePrice(text, livePrice);
+
             // 1. Rewrite "具備【...】特徵" with sanitized & deduplicated friendly tags (single pass)
             const placeholders = [];
-            let out = text.replace(/具備【([^】]+)】特徵/g, (_m, inner) => {
+            out = out.replace(/具備【([^】]+)】特徵/g, (_m, inner) => {
                 const rawList = inner.split(/[、,，・]/).map(s => s.trim()).filter(Boolean);
                 const friendly = getCanonicalFriendlyTags(rawList, symbol, signalType);
                 const replaced = friendly.length > 0
@@ -2159,41 +2207,55 @@
             return out;
         }
 
+        function evaluatePriceStatus(currentPrice, entryZone, fallbackBias20 = null) {
+            if (currentPrice !== null && currentPrice !== undefined && !isNaN(currentPrice)) {
+                const upper = parseEntryZoneUpper(entryZone);
+                if (upper !== null && upper > 0) {
+                    const overPct = ((Number(currentPrice) - upper) / upper) * 100;
+                    return { isFair: overPct <= 3, overPct, upper, source: 'entry_zone' };
+                }
+            }
+            if (fallbackBias20 !== null && fallbackBias20 !== undefined && !isNaN(fallbackBias20)) {
+                const bias = Number(fallbackBias20);
+                return { isFair: bias <= 3, overPct: bias, upper: null, source: 'bias20' };
+            }
+            return null;
+        }
+
         function renderMatchTrafficLight(sym, q) {
             const sig = (latestSignalsData || []).find(s => s.symbol === sym && s.analysis && s.analysis.entry_zone)
                 || (latestDarkHorseData || []).find(d => d.symbol === sym && d.analysis && d.analysis.entry_zone);
-            if (sig && q.current !== null && q.current !== undefined) {
-                const light = renderPriceTrafficLight(Number(q.current), sig.analysis.entry_zone);
+            const curr = (q.current !== null && q.current !== undefined && !isNaN(q.current)) ? Number(q.current) : null;
+            if (sig && curr !== null) {
+                const light = renderPriceTrafficLight(curr, sig.analysis.entry_zone);
                 if (light) return light;
             }
             const m = q.metrics || {};
-            if (m.bias20 !== null && m.bias20 !== undefined && !isNaN(m.bias20)) {
+            const liveBias = computeLiveBias20(curr, sig && sig.analysis && sig.analysis.reason, m);
+            if (liveBias !== null) {
                 const t = dict[state.lang];
-                const bias = Number(m.bias20);
-                if (bias <= 3) {
+                if (liveBias <= 3) {
                     return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
                 }
                 const label = state.lang === 'en'
-                    ? `[🟡 Slightly High (+${bias.toFixed(1)}% above MA20) — Wait for Pullback]`
-                    : `[🟡 目前偏貴（高於月線 ${bias.toFixed(1)}%），建議等回檔]`;
+                    ? `[🟡 Slightly High (+${liveBias.toFixed(1)}% above MA20) — Wait for Pullback]`
+                    : `[🟡 目前偏貴（高於月線 ${liveBias.toFixed(1)}%），建議等回檔]`;
                 return `<span class="price-light price-light-yellow">${label}</span>`;
             }
             return '';
         }
 
         function renderPriceTrafficLight(currentPrice, entryZone) {
-            if (currentPrice === null || currentPrice === undefined || isNaN(currentPrice)) return '';
-            const upper = parseEntryZoneUpper(entryZone);
-            if (upper === null || upper <= 0) return '';
+            const status = evaluatePriceStatus(currentPrice, entryZone, null);
+            if (!status || status.source !== 'entry_zone') return '';
             const t = dict[state.lang];
-            const overPct = ((currentPrice - upper) / upper) * 100;
-            if (overPct <= 3) {
+            if (status.isFair) {
                 return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
             }
-            return `<span class="price-light price-light-yellow">${t['light_high_prefix']}${overPct.toFixed(1)}${t['light_high_suffix']}</span>`;
+            return `<span class="price-light price-light-yellow">${t['light_high_prefix']}${status.overPct.toFixed(1)}${t['light_high_suffix']}</span>`;
         }
 
-        function buildPlainConclusions(m) {
+        function buildPlainConclusions(m, priceStatus = null, liveBias20 = null) {
             if (!m) return [];
             const isEn = state.lang === 'en';
             const lines = [];
@@ -2249,23 +2311,49 @@
                     : `屬於指數／主題型標的，重點看目前價格位階與進場時機。`);
             }
 
-            // Line 2: Price level (MA20 bias) & today's buying heat (volume ratio)
-            const hasBias = m.bias20 !== null && m.bias20 !== undefined;
+            // Line 2: Synchronized with Traffic Light + live MA20 bias & today's buying heat
+            const effectiveBias = (liveBias20 !== null && liveBias20 !== undefined && !isNaN(liveBias20))
+                ? Number(liveBias20)
+                : ((m.bias20 !== null && m.bias20 !== undefined && !isNaN(m.bias20)) ? Number(m.bias20) : null);
+            const hasBias = effectiveBias !== null;
             const hasVol = m.volMultiplier !== null && m.volMultiplier !== undefined;
-            if (hasBias || hasVol) {
-                const needBut = line1Positive && ((hasBias && m.bias20 > 3) || (hasVol && m.volMultiplier < 0.9));
+
+            if (priceStatus || hasBias || hasVol) {
+                const isPriceHigh = priceStatus ? !priceStatus.isFair : (hasBias && effectiveBias > 3);
+                const needBut = line1Positive && (isPriceHigh || (hasVol && m.volMultiplier < 0.9));
                 let partA = '';
-                if (hasBias) {
+
+                if (priceStatus && priceStatus.isFair) {
+                    partA = isEn
+                        ? 'price sits in a reasonable zone close to the recent watch range'
+                        : '股價位階溫和，貼近近期觀察區間';
+                } else if (priceStatus && !priceStatus.isFair) {
                     if (isEn) {
-                        if (m.bias20 > 8) partA = `price is ${m.bias20}% above the 1-month average (expensive — avoid chasing)`;
-                        else if (m.bias20 > 3) partA = `price is ${m.bias20}% above the 1-month average (slightly pricey)`;
-                        else if (m.bias20 >= 0) partA = `price sits close to the 1-month average (+${m.bias20}%, reasonable zone)`;
-                        else partA = `price is ${Math.abs(m.bias20)}% below the 1-month average (pullback zone)`;
+                        if (hasBias && effectiveBias > 8) {
+                            partA = `price is ${effectiveBias}% above the 1-month average (expensive — avoid chasing)`;
+                        } else if (hasBias && effectiveBias > 0) {
+                            partA = `price is ${effectiveBias}% above the 1-month average (slightly pricey)`;
+                        } else {
+                            partA = `price is ${priceStatus.overPct.toFixed(1)}% above the watch range (slightly pricey)`;
+                        }
                     } else {
-                        if (m.bias20 > 8) partA = `股價已比過去一個月平均貴了 ${m.bias20}%（明顯偏貴，切勿追高）`;
-                        else if (m.bias20 > 3) partA = `股價已比過去一個月平均貴了 ${m.bias20}%（稍微偏貴）`;
-                        else if (m.bias20 >= 0) partA = `股價貼近過去一個月平均價（僅高出 ${m.bias20}%，位階相對溫和）`;
-                        else partA = `股價比過去一個月平均便宜 ${Math.abs(m.bias20)}%（處於拉回整理區）`;
+                        if (hasBias && effectiveBias > 8) {
+                            partA = `股價已比過去一個月平均貴了 ${effectiveBias}%（明顯偏貴，切勿追高）`;
+                        } else if (hasBias && effectiveBias > 0) {
+                            partA = `股價已比過去一個月平均貴了 ${effectiveBias}%（稍微偏貴）`;
+                        } else {
+                            partA = `股價已高出近期觀察區間 ${priceStatus.overPct.toFixed(1)}%（稍微偏貴）`;
+                        }
+                    }
+                } else if (hasBias) {
+                    if (isEn) {
+                        if (effectiveBias > 8) partA = `price is ${effectiveBias}% above the 1-month average (expensive — avoid chasing)`;
+                        else if (effectiveBias > 3) partA = `price is ${effectiveBias}% above the 1-month average (slightly pricey)`;
+                        else partA = `price sits in a reasonable zone close to the recent watch range`;
+                    } else {
+                        if (effectiveBias > 8) partA = `股價已比過去一個月平均貴了 ${effectiveBias}%（明顯偏貴，切勿追高）`;
+                        else if (effectiveBias > 3) partA = `股價已比過去一個月平均貴了 ${effectiveBias}%（稍微偏貴）`;
+                        else partA = `股價位階溫和，貼近近期觀察區間`;
                     }
                 }
 
@@ -2626,13 +2714,13 @@
                 const peVal = (b.pe ?? m.pe);
                 const gmVal = (b.grossMargin ?? m.grossMargin);
                 const fcfVal = (b.fcfBillion ?? m.fcfBillion);
-                const biasVal = m.bias20;
                 const volVal = m.volMultiplier;
                 const numericPrice = (quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined)
                     ? Number(quoteInfo.current)
                     : ((item.current !== null && item.current !== undefined) ? Number(item.current) : null);
                 const priceDisplay = numericPrice !== null ? numericPrice.toFixed(2) : 'N/A';
                 const a = item.analysis || {};
+                const biasVal = computeLiveBias20(numericPrice, a.reason, m);
                 const trafficLightHtml = renderPriceTrafficLight(numericPrice, a.entry_zone);
 
                 return `
@@ -2647,7 +2735,7 @@
                                 ${trafficLightHtml}
                             </div>
                         </div>
-                        ${renderTagBadges(sTags)}
+                        ${renderTagBadges(sTags, item.symbol, item.type)}
                         <div class="buffett-grid">
                             <div class="buffett-cell"><div class="label">ROE</div><div class="value">${roeVal !== null && roeVal !== undefined ? roeVal + '%' : 'N/A'}</div></div>
                             <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${peVal !== null && peVal !== undefined ? peVal + 'x' : 'N/A'}</div></div>
@@ -2659,7 +2747,7 @@
                         <div style="font-size:0.83rem; line-height:1.6;">
                             ${a.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${a.entry_zone}</div>` : ''}
                             ${a.stop_loss ? `<div><strong>${t['lbl_stop_loss']}：</strong>${a.stop_loss}</div>` : ''}
-                            ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${rewriteLegacyTagsInText(a.reason)}</div>` : ''}
+                            ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${rewriteLegacyTagsInText(a.reason, item.symbol, item.type, numericPrice)}</div>` : ''}
                             ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
                         </div>
                     </div>
@@ -2874,15 +2962,25 @@
                     const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags, s.type) : [];
                     const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags, s.symbol, s.type)}</div>` : '';
 
+                    const analysisObj = (s.analysis && typeof s.analysis === 'object')
+                        ? s.analysis
+                        : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
+
                     const m = s.metrics || (quoteInfo && quoteInfo.metrics) || null;
+                    const curr = (hasSymbol && quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined)
+                        ? Number(quoteInfo.current)
+                        : null;
+                    const liveBias20 = computeLiveBias20(curr, analysisObj.reason, m);
+                    const priceStatus = evaluatePriceStatus(curr, analysisObj.entry_zone, liveBias20);
+
                     let metricsHtml = '';
                     if (hasSymbol && m) {
-                        const plainLines = buildPlainConclusions(m);
+                        const plainLines = buildPlainConclusions(m, priceStatus, liveBias20);
                         const mItems = [];
                         if (m.roe !== null && m.roe !== undefined) mItems.push(`ROE: ${m.roe}%`);
                         if (m.grossMargin !== null && m.grossMargin !== undefined) mItems.push(`${t['lbl_gross_margin']}: ${m.grossMargin}%`);
                         if (m.pe !== null && m.pe !== undefined) mItems.push(`${t['lbl_pe_short']}: ${m.pe}x`);
-                        if (m.bias20 !== null && m.bias20 !== undefined) mItems.push(`${t['lbl_bias20_short']}: ${m.bias20}%`);
+                        if (liveBias20 !== null && liveBias20 !== undefined) mItems.push(`${t['lbl_bias20_short']}: ${liveBias20}%`);
                         if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`${t['lbl_vol_short']}: ${m.volMultiplier}x`);
 
                         const rawBoxId = `raw-metrics-${s.symbol}-${sigIdx}`;
@@ -2899,10 +2997,6 @@
                         }
                     }
 
-                    const analysisObj = (s.analysis && typeof s.analysis === 'object')
-                        ? s.analysis
-                        : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
-
                     const titleHtml = hasSymbol
                         ? `<a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${s.symbol}] ${s.name || ''}</a>
                            ${ownedTag}`
@@ -2910,8 +3004,7 @@
 
                     let priceBadgeHtml = '';
                     let trafficLightHtml = '';
-                    if (hasSymbol && quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined) {
-                        const curr = Number(quoteInfo.current);
+                    if (curr !== null) {
                         const prev = quoteInfo.prevClose !== null && quoteInfo.prevClose !== undefined ? Number(quoteInfo.prevClose) : null;
                         const diff = prev !== null ? curr - prev : null;
                         const pct = (diff !== null && prev) ? ((diff / prev) * 100).toFixed(2) : null;
@@ -2945,7 +3038,7 @@
                         <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
                             ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_entry_zone']}:</span> ${analysisObj.entry_zone}</div>` : ''}
                             ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_stop_loss']}:</span> ${analysisObj.stop_loss}</div>` : ''}
-                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type)}</div>` : ''}
+                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type, curr)}</div>` : ''}
                             ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
                         </div>
                     `;

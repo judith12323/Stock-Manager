@@ -652,7 +652,7 @@ async function getAIAnalysis(symbol, indicators, context = {}) {
             const gmText = (finInfo && finInfo.grossMargin !== null) ? `、毛利率 ${finInfo.grossMargin}%` : '';
             parts.push(`基本面與 ROE 依據：ROE ${valuation.roe}% (>12%)、本益比 ${valuation.pe} 倍 (<22倍)${gmText}${fcfText}`);
         }
-        parts.push(`技術面依據：收盤 ${indicators.price.toFixed(2)} 站上月線 ${indicators.sma20.toFixed(2)}（乖離 ${indicators.bias20}%），成交量為 5 日均量 ${indicators.volMultiplier} 倍`);
+        parts.push(`技術面依據：參考價 ${indicators.price.toFixed(2)} 站上月線 ${indicators.sma20.toFixed(2)}（乖離 ${indicators.bias20}%），成交量為 5 日均量 ${indicators.volMultiplier} 倍`);
         if (!isLowBase && finInfo && finInfo.grossMargin !== null) {
             parts.push(`最新季毛利率 ${finInfo.grossMargin}%`);
         }
