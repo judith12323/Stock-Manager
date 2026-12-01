@@ -1280,6 +1280,19 @@
             margin-top: 10px;
         }
 
+        .watch-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .watch-card-bottom .tag-list {
+            margin-top: 0;
+        }
+
         /* Neo-Brutalism Footer */
         .site-footer {
             margin-top: 48px;
@@ -3168,15 +3181,15 @@
                             <span class="stock-code-line">${sym}</span>
                             <span class="stock-name-line">${stockName}</span>
                         </a>
-                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-top:2px;">
-                            <div>
-                                <span class="value" style="margin-right:8px;">${displayPrice}</span>
-                                <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
-                            </div>
-                            <button type="button" class="card-sell-btn" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
+                        <div style="text-align:right; flex-shrink:0; padding-top:2px;">
+                            <span class="value" style="margin-right:8px;">${displayPrice}</span>
+                            <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
                         </div>
                     </div>
-                    ${tagsHtml}
+                    <div class="watch-card-bottom">
+                        ${tagsHtml}
+                        <button type="button" class="card-sell-btn" style="margin-left:auto; flex-shrink:0;" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
+                    </div>
                 `;
                 container.appendChild(card);
             });
@@ -3291,8 +3304,6 @@
             renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
-            renderDarkHorseSection();
-            renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
         function setAiTab(tab) {
@@ -3324,8 +3335,6 @@
             renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
-            renderDarkHorseSection();
-            renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
         function clearTagFilters() {
@@ -3334,8 +3343,6 @@
             renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
-            renderDarkHorseSection();
-            renderSignalContent(latestSignalsData, isSignalsMock);
         }
 
         function renderDarkHorseSection() {
@@ -3352,18 +3359,10 @@
             if (!showPanel) return;
 
             const t = dict[state.lang];
-            let items = Array.isArray(latestDarkHorseData) ? latestDarkHorseData : [];
-
-            const hasFilter = Boolean(activeScenario) || activeTagFilters.length > 0;
-            if (hasFilter) {
-                items = items.filter(item => matchesActiveFilters(getSymbolTags(item.symbol, item.tags)));
-            }
+            const items = Array.isArray(latestDarkHorseData) ? latestDarkHorseData : [];
 
             if (items.length === 0) {
-                const emptyText = (latestDarkHorseData && latestDarkHorseData.length > 0 && hasFilter)
-                    ? t['no_tag_matches']
-                    : t['dark_horse_empty'];
-                content.innerHTML = `<div class="dark-horse-empty">🛡️ ${emptyText}</div>`;
+                content.innerHTML = `<div class="dark-horse-empty">🛡️ ${t['dark_horse_empty']}</div>`;
                 return;
             }
 
@@ -3624,14 +3623,6 @@
             if (activeAiTab !== '全部') {
                 filteredSignals = filteredSignals.filter(s => s.category === activeAiTab);
             }
-            const hasFilter = Boolean(activeScenario) || activeTagFilters.length > 0;
-            if (hasFilter) {
-                filteredSignals = filteredSignals.filter(s => {
-                    if (!s.symbol) return false;
-                    const sTags = getSymbolTags(s.symbol, s.tags);
-                    return matchesActiveFilters(sTags);
-                });
-            }
 
             if (filteredSignals && filteredSignals.length > 0) {
                 filteredSignals.forEach((s, sigIdx) => {
@@ -3738,7 +3729,7 @@
                     content.appendChild(div);
                 });
             } else {
-                content.innerText = hasFilter ? t['no_tag_matches'] : t['no_signals'];
+                content.innerText = t['no_signals'];
             }
         }
 
