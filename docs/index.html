@@ -630,75 +630,6 @@
             }
         }
 
-        /* Hot Sector Capital Focus Banner (nested inside Custom Filter Panel) */
-        .sector-focus-banner {
-            background: var(--bg-color);
-            border: 1.5px dashed var(--main-color);
-            padding: 9px 11px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px 10px;
-        }
-
-        .sector-focus-label {
-            font-size: 0.78rem;
-            font-weight: 900;
-            background: var(--main-color);
-            color: var(--bg-color);
-            padding: 3px 8px;
-            white-space: nowrap;
-        }
-
-        .sector-focus-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .sector-focus-pill {
-            background: var(--accent-color);
-            color: var(--main-color);
-            border: 1.5px solid var(--main-color);
-            box-shadow: 2px 2px 0px var(--main-color);
-            padding: 4px 10px;
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            font-weight: 800;
-            cursor: pointer;
-            line-height: 1.35;
-            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
-            text-align: left;
-        }
-
-        .sector-focus-pill:hover {
-            background: var(--bg-color);
-        }
-
-        .sector-focus-pill:active {
-            transform: translate(1px, 1px);
-            box-shadow: 0px 0px 0px var(--main-color);
-        }
-
-        .sector-focus-pill.active {
-            background: var(--main-color);
-            color: var(--bg-color);
-            box-shadow: 2px 2px 0px var(--warning-color), 3px 3px 0px var(--main-color);
-        }
-
-        .sector-focus-pill.active .up,
-        .sector-focus-pill.active .down {
-            color: inherit;
-        }
-
-        .sector-focus-meta {
-            font-weight: 600;
-            opacity: 0.85;
-            font-size: 0.72rem;
-        }
-
         /* Scenario Quick-Preset Pack */
         .scenario-grid {
             display: grid;
@@ -1227,10 +1158,10 @@
         }
 
         .tag-filter-btn.active {
-            background: var(--warning-color);
-            color: #0D0D0D;
-            border-color: #0D0D0D;
-            box-shadow: 2px 2px 0px #0D0D0D;
+            background: var(--main-color);
+            color: var(--bg-color);
+            border-color: var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
         }
 
         .filter-matches-box {
@@ -1537,8 +1468,6 @@
                     <span class="filter-title" id="title-tag-filter">自訂選股條件（可複選）</span>
                     <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">清除條件</button>
                 </div>
-                <!-- Hot Sector Capital Focus Banner -->
-                <div class="sector-focus-banner hidden" id="sector-focus-banner"></div>
                 <div id="tag-filter-bar" class="tag-filter-bar">
                     <!-- Clickable tag filter buttons injected here -->
                 </div>
@@ -2214,7 +2143,6 @@
             renderRealizedSection();
             renderWatchlist();
             renderScenarioButtons();
-            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
             renderDarkHorseSection();
@@ -3013,7 +2941,7 @@
             renderWatchlist();
             updateTotalPL();
             if (liveUpdated) {
-                renderSectorFocusBanner();
+                renderTagFilterBar();
                 renderDarkHorseSection();
                 renderTagFilterMatches();
                 renderSignalContent(latestSignalsData, isSignalsMock);
@@ -3596,58 +3524,8 @@
             return stats.slice(0, 2);
         }
 
-        function renderSectorFocusBanner() {
-            const banner = document.getElementById('sector-focus-banner');
-            if (!banner) return;
-            const topSectors = computeTopFocusSectors(window.cachedQuotes || {});
-            if (topSectors.length === 0) {
-                banner.classList.add('hidden');
-                banner.innerHTML = '';
-                return;
-            }
-            const isEn = state.lang === 'en';
-            const labelText = isEn ? 'CAPITAL FOCUS' : '今日資金聚焦';
-            const pillsHtml = topSectors.map((sec, idx) => {
-                const isActive = activeSectorFilter === sec.category;
-                const displayName = translateCategory(sec.category);
-                let metricDesc = '';
-                if (sec.climbPct >= sec.instiPct && sec.climbPct > 0) {
-                    metricDesc = isEn
-                        ? `${sec.strongPct}% trending up`
-                        : `${sec.strongPct}% 標的走強`;
-                } else if (sec.instiPct > 0) {
-                    metricDesc = isEn
-                        ? `${sec.instiPct}% insti buying`
-                        : `${sec.instiPct}% 標的獲法人買超`;
-                } else {
-                    metricDesc = isEn
-                        ? `${sec.strongPct}% strong`
-                        : `${sec.strongPct}% 標的走強`;
-                }
-                const avgSign = sec.avgChangePct > 0 ? '+' : '';
-                const avgCls = sec.avgChangePct >= 0 ? 'up' : 'down';
-                const avgLabel = isEn
-                    ? `Avg ${avgSign}${sec.avgChangePct.toFixed(2)}%`
-                    : `均漲 ${avgSign}${sec.avgChangePct.toFixed(2)}%`;
-                const clickHint = isEn ? 'Click to filter this sector' : '點擊篩選此產業標的';
-                return `
-                    <button type="button" class="sector-focus-pill ${isActive ? 'active' : ''}" title="${clickHint}" onclick="toggleSectorFilter('${sec.category}')">
-                        ${idx + 1}. ${displayName}
-                        <span class="sector-focus-meta">（${metricDesc} · <span class="${avgCls}">${avgLabel}</span>）</span>
-                    </button>
-                `;
-            }).join('');
-
-            banner.innerHTML = `
-                <span class="sector-focus-label">${labelText}</span>
-                <div class="sector-focus-list">${pillsHtml}</div>
-            `;
-            banner.classList.remove('hidden');
-        }
-
         function toggleSectorFilter(category) {
             activeSectorFilter = activeSectorFilter === category ? null : category;
-            renderSectorFocusBanner();
             renderScenarioButtons();
             renderTagFilterBar();
             renderTagFilterMatches();
@@ -3696,7 +3574,6 @@
         function toggleScenario(key) {
             activeScenario = activeScenario === key ? null : key;
             renderScenarioButtons();
-            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
@@ -3728,7 +3605,6 @@
                 activeTagFilters.push(groupId);
             }
             renderScenarioButtons();
-            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
@@ -3738,7 +3614,6 @@
             activeScenario = null;
             activeTagFilters = [];
             renderScenarioButtons();
-            renderSectorFocusBanner();
             renderTagFilterBar();
             renderTagFilterMatches();
         }
@@ -3882,6 +3757,22 @@
             allBtn.innerText = `${t['all_tags']}`;
             allBtn.onclick = clearTagFilters;
             bar.appendChild(allBtn);
+
+            // Top-2 hot capital-focus sector pills inline right after "不限條件"
+            const topSectors = computeTopFocusSectors(window.cachedQuotes || {});
+            const isEn = state.lang === 'en';
+            topSectors.forEach(sec => {
+                const btn = document.createElement('button');
+                const isActive = activeSectorFilter === sec.category;
+                const avgSign = sec.avgChangePct > 0 ? '+' : '';
+                const avgStr = `${avgSign}${sec.avgChangePct.toFixed(2)}%`;
+                btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
+                btn.innerText = isEn
+                    ? `🔥 Capital Focus: ${translateCategory(sec.category)} (${avgStr})`
+                    : `🔥 資金聚焦：${sec.category} (${avgStr})`;
+                btn.onclick = () => toggleSectorFilter(sec.category);
+                bar.appendChild(btn);
+            });
 
             orderedGroupIds.forEach(groupId => {
                 const count = groupCountMap[groupId] || 0;
