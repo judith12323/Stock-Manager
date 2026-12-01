@@ -1257,6 +1257,21 @@
             box-shadow: none;
         }
 
+        .nav-btn.watch-active {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .terminal-action-btn.watch-active {
+            background: #FFFFFF;
+            color: #000000;
+        }
+
+        .terminal-action-btn.watch-active:hover {
+            background: transparent;
+            color: #FFFFFF;
+        }
+
         .dark-horse-actions {
             display: flex;
             align-items: center;
@@ -1746,6 +1761,7 @@
                 'add_to_watch': '+觀察',
                 'add_to_holding': '+新增持股',
                 'in_watch': '已觀察',
+                'unwatch_title': '點擊取消觀察',
                 'owned': '已持有',
                 'add_watch': '+',
                 'add_watch_prompt': '新增觀察',
@@ -1848,6 +1864,7 @@
                 'add_to_watch': '+WATCH',
                 'add_to_holding': '+HOLDING',
                 'in_watch': 'WATCHED',
+                'unwatch_title': 'Click to unwatch',
                 'owned': 'OWNED',
                 'add_watch': '+',
                 'add_watch_prompt': 'ADD WATCH',
@@ -3139,6 +3156,7 @@
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
+                const priceArg = isLoaded ? currentPrice : '';
                 const card = document.createElement('div');
                 card.className = `card`;
                 card.style.marginBottom = '10px';
@@ -3150,9 +3168,12 @@
                             <span class="stock-code-line">${sym}</span>
                             <span class="stock-name-line">${stockName}</span>
                         </a>
-                        <div style="text-align:right; flex-shrink:0; padding-top:2px;">
-                            <span class="value" style="margin-right:8px;">${displayPrice}</span>
-                            <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
+                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-top:2px;">
+                            <div>
+                                <span class="value" style="margin-right:8px;">${displayPrice}</span>
+                                <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
+                            </div>
+                            <button type="button" class="card-sell-btn" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
                         </div>
                     </div>
                     ${tagsHtml}
@@ -3398,7 +3419,7 @@
                             ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
                         </div>
                         <div class="dark-horse-actions">
-                            <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                            <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                             <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${item.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
                         </div>
                     </div>
@@ -3408,15 +3429,21 @@
 
         function quickAddWatchlist(sym) {
             const cleanSym = String(sym || '').trim().toUpperCase();
-            if (cleanSym && !state.watchlist.includes(cleanSym)) {
+            if (!cleanSym) return;
+            const existed = state.watchlist.includes(cleanSym);
+            if (existed) {
+                state.watchlist = state.watchlist.filter(s => s !== cleanSym);
+            } else {
                 state.watchlist.push(cleanSym);
-                saveState();
-                renderWatchlist();
-                renderTagFilterMatches();
-                renderDarkHorseSection();
-                if (latestSignalsData.length > 0 || isSignalsMock) {
-                    renderSignalContent(latestSignalsData, isSignalsMock);
-                }
+            }
+            saveState();
+            renderWatchlist();
+            renderTagFilterMatches();
+            renderDarkHorseSection();
+            if (latestSignalsData.length > 0 || isSignalsMock) {
+                renderSignalContent(latestSignalsData, isSignalsMock);
+            }
+            if (!existed) {
                 refreshAll(true);
             }
         }
@@ -3518,7 +3545,7 @@
                         <div style="display:flex; align-items:center; gap:10px;">
                             <span style="font-weight:bold;">${numericCurrent !== '' ? numericCurrent.toFixed(2) : 'N/A'}</span>
                             <div style="display:flex; flex-direction:column; gap:5px; min-width:74px;">
-                                <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                                <button class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${sym}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                                 <button class="nav-btn" style="margin-left:0; font-size:0.65rem; padding:3px 7px; width:100%;" onclick="showAddModalForSymbol('${sym}', '${numericCurrent}')">${t['add_to_holding']}</button>
                             </div>
                         </div>
@@ -3675,7 +3702,7 @@
                     const priceArg = curr !== null ? curr : '';
                     const actionsHtml = hasSymbol
                         ? `<span class="terminal-action-group">
-                                <button type="button" class="terminal-action-btn" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                                <button type="button" class="terminal-action-btn ${inWatch ? 'watch-active' : ''}" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                                 <button type="button" class="terminal-action-btn" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
                            </span>`
                         : '';
