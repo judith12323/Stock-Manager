@@ -331,6 +331,47 @@
             box-shadow: 0px 0px 0px var(--main-color);
         }
 
+        /* Holdings Mini Sort Switcher */
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+
+        .holdings-sort-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .sort-chip {
+            background: var(--accent-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 3px 9px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1.3;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .sort-chip:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        .sort-chip.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
         /* Conditional Sell Alert Banners (Hidden by default, shown only when triggered) */
         .holding-alert-list {
             display: flex;
@@ -1562,7 +1603,14 @@
     <main>
         <!-- Holdings Section -->
         <section id="holdings-section">
-            <h2 id="title-holdings">MY HOLDINGS</h2>
+            <div class="section-header-row">
+                <h2 id="title-holdings">MY HOLDINGS</h2>
+                <div class="holdings-sort-bar" id="holdings-sort-bar" role="group" aria-label="Holdings sort">
+                    <button type="button" class="sort-chip active" id="hsort-value" onclick="setHoldingsSort('value')">市值最高</button>
+                    <button type="button" class="sort-chip" id="hsort-roi" onclick="setHoldingsSort('roi')">總報酬率</button>
+                    <button type="button" class="sort-chip" id="hsort-day" onclick="setHoldingsSort('day')">當日漲幅</button>
+                </div>
+            </div>
             <div id="holdings-list">
                 <!-- Stock Cards will be injected here -->
             </div>
@@ -1816,6 +1864,7 @@
             watchlist: [],
             realizedLogs: [],
             realizedExpanded: false,
+            holdingsSort: 'value',
             prices: {},
             lastPrices: {},
             theme: 'light',
@@ -1991,6 +2040,9 @@
         const dict = {
             'zh': {
                 'my_holdings': '我的庫存',
+                'hsort_value': '市值最高',
+                'hsort_roi': '總報酬率',
+                'hsort_day': '當日漲幅',
                 'total_cost': '總投入成本',
                 'total_value': '目前總市值',
                 'total_pl': '帳面總損益（含總報酬率）',
@@ -2119,6 +2171,9 @@
             },
             'en': {
                 'my_holdings': 'MY HOLDINGS',
+                'hsort_value': 'MARKET VALUE',
+                'hsort_roi': 'TOTAL ROI',
+                'hsort_day': 'DAILY CHG',
                 'total_cost': 'TOTAL COST',
                 'total_value': 'MARKET VALUE',
                 'total_pl': 'UNREALIZED P/L (ROI)',
@@ -2287,6 +2342,12 @@
         function renderLanguage() {
             const t = dict[state.lang];
             document.getElementById('title-holdings').innerText = t['my_holdings'];
+            const hsVal = document.getElementById('hsort-value');
+            const hsRoi = document.getElementById('hsort-roi');
+            const hsDay = document.getElementById('hsort-day');
+            if (hsVal) hsVal.innerText = t['hsort_value'];
+            if (hsRoi) hsRoi.innerText = t['hsort_roi'];
+            if (hsDay) hsDay.innerText = t['hsort_day'];
             document.getElementById('title-total-cost').innerText = t['total_cost'];
             document.getElementById('title-total-value').innerText = t['total_value'];
             document.getElementById('title-total-pl').innerText = t['total_pl'];
@@ -3514,37 +3575,64 @@
             return `https://tw.stock.yahoo.com/quote/${clean}.${suffix}`;
         }
 
+        function setHoldingsSort(mode) {
+            state.holdingsSort = (mode === 'roi' || mode === 'day') ? mode : 'value';
+            renderHoldingsSortBar();
+            renderHoldings();
+        }
+
+        function renderHoldingsSortBar() {
+            const mode = state.holdingsSort || 'value';
+            const map = { value: 'hsort-value', roi: 'hsort-roi', day: 'hsort-day' };
+            Object.entries(map).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                if (btn) btn.classList.toggle('active', k === mode);
+            });
+        }
+
         function renderHoldings() {
+            renderHoldingsSortBar();
             const container = document.getElementById('holdings-list');
             container.innerHTML = '';
             const t = dict[state.lang];
+            const sortMode = state.holdingsSort || 'value';
 
             const sortedHoldings = state.holdings.map((h, index) => {
                 const price = state.prices[h.symbol] || null;
                 const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 const currentPrice = isLoaded ? Number(price.current) : 0;
                 const prevClose = isLoaded ? Number(price.prevClose) : 0;
+                const costBasis = h.buyPrice * h.shares;
+                const marketValueNum = isLoaded ? currentPrice * h.shares : costBasis;
                 const dayDiff = isLoaded ? currentPrice - prevClose : 0;
                 const dayPercentNum = (isLoaded && prevClose > 0) ? ((dayDiff / prevClose) * 100) : null;
                 const plPercentNum = (isLoaded && h.buyPrice > 0) ? (((currentPrice - h.buyPrice) / h.buyPrice) * 100) : null;
-                return { h, index, price, isLoaded, currentPrice, prevClose, dayDiff, dayPercentNum, plPercentNum };
+                return { h, index, price, isLoaded, currentPrice, prevClose, costBasis, marketValueNum, dayDiff, dayPercentNum, plPercentNum };
             }).sort((a, b) => {
-                if (a.dayPercentNum === null && b.dayPercentNum === null) return a.index - b.index;
-                if (a.dayPercentNum === null) return 1;
-                if (b.dayPercentNum === null) return -1;
-                if (b.dayPercentNum !== a.dayPercentNum) return b.dayPercentNum - a.dayPercentNum;
-                if (a.plPercentNum !== null && b.plPercentNum !== null && b.plPercentNum !== a.plPercentNum) {
-                    return b.plPercentNum - a.plPercentNum;
+                if (sortMode === 'roi') {
+                    if (a.plPercentNum === null && b.plPercentNum === null) return b.marketValueNum - a.marketValueNum;
+                    if (a.plPercentNum === null) return 1;
+                    if (b.plPercentNum === null) return -1;
+                    if (b.plPercentNum !== a.plPercentNum) return b.plPercentNum - a.plPercentNum;
+                    return b.marketValueNum - a.marketValueNum;
                 }
+                if (sortMode === 'day') {
+                    if (a.dayPercentNum === null && b.dayPercentNum === null) return b.marketValueNum - a.marketValueNum;
+                    if (a.dayPercentNum === null) return 1;
+                    if (b.dayPercentNum === null) return -1;
+                    if (b.dayPercentNum !== a.dayPercentNum) return b.dayPercentNum - a.dayPercentNum;
+                    return b.marketValueNum - a.marketValueNum;
+                }
+                // Default ('value'): sort by current market value (fallback to cost basis) descending
+                if (b.marketValueNum !== a.marketValueNum) return b.marketValueNum - a.marketValueNum;
                 return a.index - b.index;
             });
 
-            sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, dayDiff, dayPercentNum }) => {
+            sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, costBasis, dayDiff, dayPercentNum }) => {
                 const stockName = price && price.name ? price.name : h.symbol;
                 const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
-                const costBasis = h.buyPrice * h.shares;
                 const marketValue = isLoaded ? currentPrice * h.shares : null;
                 const diff = isLoaded ? currentPrice - h.buyPrice : 0;
                 const pl = diff * h.shares;
