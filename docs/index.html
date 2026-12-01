@@ -243,8 +243,14 @@
         }
 
         section {
-            margin-bottom: 40px;
+            margin-bottom: 84px;
             scroll-margin-top: 76px;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                margin-bottom: 64px;
+            }
         }
 
         h2 {
@@ -1213,6 +1219,52 @@
             background: var(--bg-color);
         }
 
+        /* Action Buttons inside Black Terminal & Dark Horse Cards */
+        .terminal-action-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .terminal-action-btn {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1.5px solid #FFFFFF;
+            box-shadow: 2px 2px 0px rgba(255, 255, 255, 0.35);
+            padding: 2px 8px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1.35;
+            transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+        }
+
+        .terminal-action-btn:hover:not(:disabled) {
+            background: #FFFFFF;
+            color: #000000;
+        }
+
+        .terminal-action-btn:active:not(:disabled) {
+            transform: translate(1px, 1px);
+            box-shadow: none;
+        }
+
+        .terminal-action-btn:disabled {
+            opacity: 0.45;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .dark-horse-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
         /* Neo-Brutalism Footer */
         .site-footer {
             margin-top: 48px;
@@ -1339,17 +1391,22 @@
                     <span class="scenario-btn-desc">大戶／基金最近在買、股價正在往上爬</span>
                 </button>
             </div>
-            <!-- Plain-Text Rule Tag Filter Bar (top of AI Signals section) -->
+            <!-- Custom Tag Filter Bar (top of AI Signals section) -->
             <div class="filter-panel" id="tag-filter-section">
                 <div class="filter-header">
-                    <span class="filter-title" id="title-tag-filter">白話條件一鍵篩選（點擊立即過濾）</span>
-                    <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">全部顯示</button>
+                    <span class="filter-title" id="title-tag-filter">自訂選股條件（可複選）</span>
+                    <button class="nav-btn" onclick="clearTagFilters()" id="btn-clear-tags" style="font-size:0.7rem; margin-left:0;">清除條件</button>
                 </div>
                 <div id="tag-filter-bar" class="tag-filter-bar">
                     <!-- Clickable tag filter buttons injected here -->
                 </div>
                 <div id="tag-filter-matches" class="filter-matches-box hidden"></div>
             </div>
+        </section>
+
+        <!-- Featured Deep Analysis Section -->
+        <section id="ai-report-section">
+            <h2 id="title-ai-report">今日精選深度診斷</h2>
             <div id="ai-tabs" style="margin-bottom: 15px; display: flex; gap: 5px; flex-wrap: wrap;">
                 <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color); margin-left: 0;">ALL</button>
                 <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5" style="margin-left: 0;">LOW BASE ROE</button>
@@ -1386,6 +1443,7 @@
         <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
         <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
         <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+        <button type="button" class="quick-nav-btn" id="qnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
     </nav>
 
     <div class="floating-dock">
@@ -1678,7 +1736,9 @@
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
                 'tab_cat5': '低基期潛力股觀察',
-                'tag_filter_title': '白話條件進階微調（可複選）',
+                'tag_filter_title': '自訂選股條件（可複選）',
+                'ai_report_title': '今日精選深度診斷',
+                'ai_report_nav': '今日精選深度診斷',
                 'clear_tags': '清除條件',
                 'all_tags': '不限條件',
                 'no_tag_matches': '目前無符合所選白話條件之標的',
@@ -1778,7 +1838,9 @@
                 'tab_cat3': 'HOT ETF',
                 'tab_cat4': 'SEMI EQUIP',
                 'tab_cat5': 'LOW BASE ROE',
-                'tag_filter_title': 'PLAIN TEXT TAG FILTERS',
+                'tag_filter_title': 'CUSTOM STOCK FILTERS (MULTI-SELECT)',
+                'ai_report_title': "TODAY'S FEATURED DEEP ANALYSIS",
+                'ai_report_nav': 'DEEP ANALYSIS',
                 'clear_tags': 'CLEAR',
                 'all_tags': 'NO FILTER',
                 'no_tag_matches': 'NO STOCKS MATCH SELECTED TAGS',
@@ -1933,6 +1995,8 @@
             document.getElementById('title-dark-horse').innerText = t['tab_cat5'];
             document.getElementById('dark-horse-rules-badge').innerText = t['dark_horse_rules'];
             document.getElementById('title-tag-filter').innerText = t['tag_filter_title'];
+            const aiReportEl = document.getElementById('title-ai-report');
+            if (aiReportEl) aiReportEl.innerText = t['ai_report_title'];
             document.getElementById('btn-clear-tags').innerText = t['clear_tags'];
             
             document.getElementById('modal-import-title').innerText = t['import_data'];
@@ -1943,9 +2007,11 @@
             const qHoldings = document.getElementById('qnav-holdings');
             const qWatchlist = document.getElementById('qnav-watchlist');
             const qAi = document.getElementById('qnav-ai');
+            const qReport = document.getElementById('qnav-report');
             if (qHoldings) qHoldings.innerText = t['my_holdings'];
             if (qWatchlist) qWatchlist.innerText = t['watchlist_radar'];
             if (qAi) qAi.innerText = t['ai_signals'];
+            if (qReport) qReport.innerText = t['ai_report_nav'];
 
             // Update content placeholder if it's currently showing loading
             const aiContent = document.getElementById('ai-content').innerText;
@@ -3064,6 +3130,11 @@
             state.watchlist = state.watchlist.filter(s => s !== sym);
             saveState();
             renderWatchlist();
+            renderTagFilterMatches();
+            renderDarkHorseSection();
+            if (latestSignalsData.length > 0 || isSignalsMock) {
+                renderSignalContent(latestSignalsData, isSignalsMock);
+            }
         }
 
         function updateTotalPL() {
@@ -3243,6 +3314,8 @@
                 const a = item.analysis || {};
                 const biasVal = computeLiveBias20(numericPrice, a.reason, m);
                 const trafficLightHtml = renderPriceTrafficLight(numericPrice, a.entry_zone);
+                const inWatch = state.watchlist.includes(item.symbol);
+                const priceArg = numericPrice !== null ? numericPrice : '';
 
                 return `
                     <div class="dark-horse-card">
@@ -3271,6 +3344,10 @@
                             ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${rewriteLegacyTagsInText(a.reason, item.symbol, item.type, numericPrice)}</div>` : ''}
                             ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
                         </div>
+                        <div class="dark-horse-actions">
+                            <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                            <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${item.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -3282,6 +3359,10 @@
                 saveState();
                 refreshAll();
                 renderTagFilterMatches();
+                renderDarkHorseSection();
+                if (latestSignalsData.length > 0 || isSignalsMock) {
+                    renderSignalContent(latestSignalsData, isSignalsMock);
+                }
             }
         }
 
@@ -3535,6 +3616,14 @@
                     }
 
                     const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
+                    const inWatch = hasSymbol && state.watchlist.includes(s.symbol);
+                    const priceArg = curr !== null ? curr : '';
+                    const actionsHtml = hasSymbol
+                        ? `<span class="terminal-action-group">
+                                <button type="button" class="terminal-action-btn" ${inWatch ? 'disabled' : ''} onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                                <button type="button" class="terminal-action-btn" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
+                           </span>`
+                        : '';
 
                     const div = document.createElement('div');
                     div.style.marginBottom = '18px';
@@ -3548,9 +3637,12 @@
                                 ${trafficLightHtml}
                             </span>
                         </div>
-                        <div style="padding-left: 15px; margin-top: 5px;">
-                            <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
-                            ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + translateCategory(s.category) + '</span>' : ''}
+                        <div style="padding-left: 15px; margin-top: 6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <span>
+                                <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
+                                ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + translateCategory(s.category) + '</span>' : ''}
+                            </span>
+                            ${actionsHtml}
                         </div>
                         ${tagsHtml}
                         ${metricsHtml}
@@ -3580,7 +3672,8 @@
             const map = {
                 'holdings-section': 'qnav-holdings',
                 'watchlist-section': 'qnav-watchlist',
-                'ai-section': 'qnav-ai'
+                'ai-section': 'qnav-ai',
+                'ai-report-section': 'qnav-report'
             };
             Object.entries(map).forEach(([secId, btnId]) => {
                 const btn = document.getElementById(btnId);
@@ -3589,7 +3682,7 @@
         }
 
         function updateQuickNavOnScroll() {
-            const sections = ['holdings-section', 'watchlist-section', 'ai-section'];
+            const sections = ['holdings-section', 'watchlist-section', 'ai-section', 'ai-report-section'];
             const offset = 120;
             let current = sections[0];
             for (const id of sections) {
