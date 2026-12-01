@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StokeManager | Neo-Brutalism Stock Monitor</title>
+    <title>StockManager | Neo-Brutalism Stock Monitor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#F4F4F2">
     <style>
@@ -76,11 +78,22 @@
         }
 
         .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-weight: 900;
             font-size: 1.2rem;
             text-transform: uppercase;
             letter-spacing: -1px;
             white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            display: block;
+            flex-shrink: 0;
+            object-fit: contain;
         }
 
         .user-badge {
@@ -352,24 +365,28 @@
             border: 1px solid rgba(255, 204, 0, 0.65);
         }
 
-        .dark-horse-card .price-light-green {
-            background: rgba(52, 199, 89, 0.18);
+        .dark-horse-card .price-light-green,
+        .filter-match-item .price-light-green {
+            background: rgba(52, 199, 89, 0.16);
             color: #166534;
             border: 1.5px solid #166534;
         }
 
-        .dark-horse-card .price-light-yellow {
-            background: rgba(255, 204, 0, 0.30);
+        .dark-horse-card .price-light-yellow,
+        .filter-match-item .price-light-yellow {
+            background: rgba(255, 204, 0, 0.28);
             color: #5C4400;
             border: 1.5px solid #8A6700;
         }
 
-        [data-theme="dark"] .dark-horse-card .price-light-green {
+        [data-theme="dark"] .dark-horse-card .price-light-green,
+        [data-theme="dark"] .filter-match-item .price-light-green {
             color: #A7F3BD;
             border-color: rgba(52, 199, 89, 0.65);
         }
 
-        [data-theme="dark"] .dark-horse-card .price-light-yellow {
+        [data-theme="dark"] .dark-horse-card .price-light-yellow,
+        [data-theme="dark"] .filter-match-item .price-light-yellow {
             color: #FFE580;
             border-color: rgba(255, 204, 0, 0.65);
         }
@@ -776,7 +793,10 @@
 <body>
     <header>
         <div class="header-left">
-            <div class="logo">STOCKMANAGER</div>
+            <div class="logo">
+                <img src="icon-192.png" alt="StockManager Icon" class="logo-icon">
+                <span>STOCKMANAGER</span>
+            </div>
             <button class="user-badge hidden" id="current-user-badge" onclick="editUsername()" title="點擊修改用戶名"></button>
         </div>
         <div>
@@ -1582,6 +1602,49 @@
             return null;
         }
 
+        function rewriteLegacyTagsInText(text) {
+            if (!text || typeof text !== 'string') return text || '';
+            // Rewrite "具備【...】特徵" using deduplicated friendly tags
+            let out = text.replace(/具備【([^】]+)】特徵/g, (_m, inner) => {
+                const rawList = inner.split(/[、,，]/).map(s => s.trim()).filter(Boolean);
+                const friendly = getCanonicalFriendlyTags(rawList);
+                if (friendly.length === 0) return _m;
+                return `具備【${friendly.map(f => f.label).join('・')}】特徵`;
+            });
+            // Also replace any remaining standalone legacy tag terms
+            for (const g of FRIENDLY_TAG_GROUPS) {
+                const targetLabel = state.lang === 'en' ? g.en : g.zh;
+                for (const raw of g.raw) {
+                    if (out.includes(raw)) {
+                        out = out.split(raw).join(targetLabel);
+                    }
+                }
+            }
+            return out;
+        }
+
+        function renderMatchTrafficLight(sym, q) {
+            const sig = (latestSignalsData || []).find(s => s.symbol === sym && s.analysis && s.analysis.entry_zone)
+                || (latestDarkHorseData || []).find(d => d.symbol === sym && d.analysis && d.analysis.entry_zone);
+            if (sig && q.current !== null && q.current !== undefined) {
+                const light = renderPriceTrafficLight(Number(q.current), sig.analysis.entry_zone);
+                if (light) return light;
+            }
+            const m = q.metrics || {};
+            if (m.bias20 !== null && m.bias20 !== undefined && !isNaN(m.bias20)) {
+                const t = dict[state.lang];
+                const bias = Number(m.bias20);
+                if (bias <= 3) {
+                    return `<span class="price-light price-light-green">${t['light_fair']}</span>`;
+                }
+                const label = state.lang === 'en'
+                    ? `[🟡 Slightly High (+${bias.toFixed(1)}% above MA20) — Wait for Pullback]`
+                    : `[🟡 目前偏貴（高於月線 ${bias.toFixed(1)}%），建議等回檔]`;
+                return `<span class="price-light price-light-yellow">${label}</span>`;
+            }
+            return '';
+        }
+
         function renderPriceTrafficLight(currentPrice, entryZone) {
             if (currentPrice === null || currentPrice === undefined || isNaN(currentPrice)) return '';
             const upper = parseEntryZoneUpper(entryZone);
@@ -2062,7 +2125,7 @@
                         <div style="font-size:0.83rem; line-height:1.6;">
                             ${a.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${a.entry_zone}</div>` : ''}
                             ${a.stop_loss ? `<div><strong>${t['lbl_stop_loss']}：</strong>${a.stop_loss}</div>` : ''}
-                            ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${a.reason}</div>` : ''}
+                            ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${rewriteLegacyTagsInText(a.reason)}</div>` : ''}
                             ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
                         </div>
                     </div>
@@ -2151,14 +2214,8 @@
             entries.forEach(([sym, q]) => {
                 const quoteUrl = getStockQuoteUrl(sym, q.type);
                 const inWatch = state.watchlist.includes(sym);
-                const m = q.metrics || {};
-                const metricParts = [];
-                if (m.roe !== null && m.roe !== undefined) metricParts.push(`ROE ${m.roe}%`);
-                if (m.grossMargin !== null && m.grossMargin !== undefined) metricParts.push(`${t['lbl_gross_margin']} ${m.grossMargin}%`);
-                if (m.pe !== null && m.pe !== undefined) metricParts.push(`PE ${m.pe}`);
-                if (m.bias20 !== null && m.bias20 !== undefined) metricParts.push(`${t['lbl_bias20_short']} ${m.bias20}%`);
-                if (m.volMultiplier !== null && m.volMultiplier !== undefined) metricParts.push(`${t['lbl_vol_short']} ${m.volMultiplier}x`);
-                const metricLine = metricParts.length > 0 ? `<div style="font-size:0.7rem; color:#666; margin-top:3px;">${metricParts.join(' | ')}</div>` : '';
+                const trafficLight = renderMatchTrafficLight(sym, q);
+                const lightRow = trafficLight ? `<div style="margin-top:5px;">${trafficLight}</div>` : '';
 
                 html += `
                     <div class="filter-match-item">
@@ -2167,7 +2224,7 @@
                                 <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${q.name || sym}</a>
                                 <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
-                            ${metricLine}
+                            ${lightRow}
                             ${renderTagBadges(q.tags || [])}
                         </div>
                         <div style="display:flex; align-items:center; gap:8px;">
@@ -2342,7 +2399,7 @@
                         <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
                             ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_entry_zone']}:</span> ${analysisObj.entry_zone}</div>` : ''}
                             ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_stop_loss']}:</span> ${analysisObj.stop_loss}</div>` : ''}
-                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${analysisObj.reason}</div>` : ''}
+                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason)}</div>` : ''}
                             ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
                         </div>
                     `;
