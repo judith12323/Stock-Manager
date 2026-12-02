@@ -752,6 +752,45 @@
             width: 580px;
             max-width: calc(100vw - 24px);
             padding: 22px;
+            z-index: 1550;
+        }
+
+        /* Subtle inline glossary triggers (plain text at rest, bolds on hover) */
+        .term-trigger {
+            color: inherit;
+            font-weight: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: text-shadow 0.1s ease;
+        }
+
+        .term-trigger:hover {
+            font-weight: 900;
+            text-shadow: 0.45px 0 0 currentColor, -0.2px 0 0 currentColor;
+        }
+
+        /* Balanced 5x2 Grid for Featured Deep Analysis Tabs */
+        .ai-tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 7px;
+            margin-bottom: 15px;
+        }
+
+        .ai-tabs-grid .nav-btn {
+            margin-left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 6px 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 720px) {
+            .ai-tabs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .glossary-block {
@@ -2244,17 +2283,17 @@
         <!-- Featured Deep Analysis Section -->
         <section id="ai-report-section">
             <h2 id="title-ai-report">今日精選深度診斷</h2>
-            <div id="ai-tabs" style="margin-bottom: 15px; display: flex; gap: 5px; flex-wrap: wrap;">
-                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color); margin-left: 0;">ALL</button>
-                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5" style="margin-left: 0;">LOW BASE ROE</button>
-                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1" style="margin-left: 0;">TECH AI</button>
-                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2" style="margin-left: 0;">HEAVY ELEC SHIP</button>
-                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3" style="margin-left: 0;">HOT ETF</button>
-                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4" style="margin-left: 0;">SEMI EQUIP</button>
-                <button class="nav-btn" onclick="setAiTab('記憶體面板')" id="tab-cat6" style="margin-left: 0;">記憶體面板</button>
-                <button class="nav-btn" onclick="setAiTab('散熱PCB')" id="tab-cat7" style="margin-left: 0;">散熱PCB</button>
-                <button class="nav-btn" onclick="setAiTab('網通光通訊')" id="tab-cat8" style="margin-left: 0;">網通光通訊</button>
-                <button class="nav-btn" onclick="setAiTab('金融生技')" id="tab-cat9" style="margin-left: 0;">金融生技</button>
+            <div id="ai-tabs" class="ai-tabs-grid">
+                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
+                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5">LOW BASE ROE</button>
+                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1">TECH AI</button>
+                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2">HEAVY ELEC SHIP</button>
+                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3">HOT ETF</button>
+                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4">SEMI EQUIP</button>
+                <button class="nav-btn" onclick="setAiTab('記憶體面板')" id="tab-cat6">記憶體面板</button>
+                <button class="nav-btn" onclick="setAiTab('散熱PCB')" id="tab-cat7">散熱PCB</button>
+                <button class="nav-btn" onclick="setAiTab('網通光通訊')" id="tab-cat8">網通光通訊</button>
+                <button class="nav-btn" onclick="setAiTab('金融生技')" id="tab-cat9">金融生技</button>
             </div>
             <!-- Dedicated Low-Base High-ROE Watchlist Section Card -->
             <div id="dark-horse-panel" class="dark-horse-panel">
@@ -4370,7 +4409,6 @@
         function renderHoldingAdviceHtml(holding, currentPrice, stockName = '') {
             const advice = buildDailyAdviceForHolding(holding, currentPrice, stockName);
             if (!advice) return '';
-            const t = dict[state.lang];
             const dotCls = advice.light === 'green'
                 ? 'advice-dot-green'
                 : (advice.light === 'red' ? 'advice-dot-red' : 'advice-dot-yellow');
@@ -4378,7 +4416,6 @@
                 <div class="holding-advice-box">
                     <div class="holding-advice-top">
                         <span class="holding-advice-badge"><span class="advice-dot ${dotCls}"></span>【${advice.badge}】</span>
-                        <span class="holding-advice-label">${t['daily_advice_label']}</span>
                     </div>
                     <div class="holding-advice-text">${advice.summary}</div>
                 </div>
@@ -4511,6 +4548,7 @@
                 `;
                 container.appendChild(card);
             });
+            enhanceGlossaryTermsInElement(container);
         }
 
         function renderWatchlist() {
@@ -4862,7 +4900,7 @@
                             ${a.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${a.entry_zone}</div>` : ''}
                             ${a.stop_loss ? `<div><strong>${t['lbl_stop_loss']}：</strong>${a.stop_loss}</div>` : ''}
                             ${a.reason ? `<div><strong>${t['lbl_dual_reason']}：</strong>${rewriteLegacyTagsInText(a.reason, item.symbol, item.type, numericPrice)}</div>` : ''}
-                            ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${a.risk_warning}</div>` : ''}
+                            ${a.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${a.risk_warning}</div>` : ''}
                         </div>
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
@@ -4871,6 +4909,8 @@
                     </div>
                 `;
             }).join('');
+            enhanceGlossaryTermsInElement(content);
+            enhanceGlossaryTermsInElement(document.getElementById('dark-horse-rules-badge'));
         }
 
         function quickAddWatchlist(sym) {
@@ -5059,6 +5099,7 @@
                 `;
             });
             box.innerHTML = html;
+            enhanceGlossaryTermsInElement(box);
         }
 
         async function loadSignals() {
@@ -5247,7 +5288,7 @@
                             ${analysisObj.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${analysisObj.entry_zone}</div>` : ''}
                             ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div><strong>${t['lbl_stop_loss']}：</strong>${analysisObj.stop_loss}</div>` : ''}
                             ${analysisObj.reason ? `<div><strong>${t['lbl_analysis_reason']}：</strong>${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type, curr)}</div>` : ''}
-                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
+                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${analysisObj.risk_warning}</div>` : ''}
                         </div>
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
@@ -5260,6 +5301,7 @@
             const wrapper = document.createElement('div');
             wrapper.innerHTML = cardsHtml;
             content.appendChild(wrapper);
+            enhanceGlossaryTermsInElement(content);
         }
 
         // --- Quick Index Navigation ---
@@ -5379,12 +5421,25 @@
         function hideModal(id) {
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
-            const ov = document.getElementById('overlay');
-            if (ov) ov.classList.add('hidden');
             if (id === 'glossary-modal') activeGlossaryId = null;
+            const modalIds = ['add-modal', 'edit-holding-modal', 'sell-modal', 'health-modal', 'glossary-modal', 'import-modal', 'account-modal'];
+            const stillOpen = modalIds.some(mid => {
+                const mel = document.getElementById(mid);
+                return mel && !mel.classList.contains('hidden');
+            });
+            if (!stillOpen) {
+                const ov = document.getElementById('overlay');
+                if (ov) ov.classList.add('hidden');
+            }
         }
 
         function hideAllModals() {
+            const glossaryEl = document.getElementById('glossary-modal');
+            const healthEl = document.getElementById('health-modal');
+            if (glossaryEl && !glossaryEl.classList.contains('hidden') && healthEl && !healthEl.classList.contains('hidden')) {
+                hideModal('glossary-modal');
+                return;
+            }
             hideModal('add-modal');
             hideModal('edit-holding-modal');
             hideModal('sell-modal');
@@ -5394,10 +5449,16 @@
             hideModal('account-modal');
         }
 
-        // Global ESC key handler to close any open modal or mobile nav menu
+        // Global ESC key handler to close topmost open modal (or mobile nav menu)
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const modalIds = ['health-modal', 'glossary-modal', 'add-modal', 'edit-holding-modal', 'sell-modal', 'import-modal', 'account-modal'];
+                const glossaryEl = document.getElementById('glossary-modal');
+                if (glossaryEl && !glossaryEl.classList.contains('hidden')) {
+                    hideModal('glossary-modal');
+                    closeMobileNav();
+                    return;
+                }
+                const modalIds = ['health-modal', 'add-modal', 'edit-holding-modal', 'sell-modal', 'import-modal', 'account-modal'];
                 const hasOpenModal = modalIds.some(id => {
                     const el = document.getElementById(id);
                     return el && !el.classList.contains('hidden');
@@ -5408,6 +5469,103 @@
                 closeMobileNav();
             }
         });
+
+        // Inline interactive glossary term linker (plain text at rest, bolds on hover, opens Glossary Modal on click)
+        const GLOSSARY_INLINE_RULES = [
+            ['本益比河流', 'pe_band'], ['5年本益比', 'pe_band'], ['5 年本益比', 'pe_band'],
+            ['股價淨值比', 'pb'], ['本益比 P/E', 'pe'], ['本益比', 'pe'],
+            ['股東權益報酬率', 'roe'], ['毛利率', 'gross_margin'],
+            ['月線乖離率', 'bias20'], ['月線正乖離', 'bias20'], ['月線乖離', 'bias20'], ['季線乖離', 'bias20'], ['乖離率', 'bias20'], ['乖離', 'bias20'],
+            ['20 日月線', 'ma'], ['20日月線', 'ma'], ['60 日季線', 'ma'], ['60日季線', 'ma'], ['月線', 'ma'], ['季線', 'ma'], ['週線', 'ma'], ['均線', 'ma'],
+            ['成交量比', 'vol_ratio'], ['5日量比', 'vol_ratio'], ['5 日均量', 'vol_ratio'], ['5日均量', 'vol_ratio'], ['量比', 'vol_ratio'],
+            ['相對強弱指標', 'rsi'], ['自由現金流', 'fcf'],
+            ['近月營收年增', 'rev_yoy'], ['營收年增率', 'rev_yoy'], ['營收年增', 'rev_yoy'],
+            ['三大法人', 'insti'], ['外資', 'insti'], ['投信', 'insti'],
+            ['現金殖利率', 'yield'], ['殖利率', 'yield'],
+            ['每股盈餘', 'eps'], ['由虧轉盈', 'eps'],
+            ['假突破', 'false_breakout'],
+            ['跌破停損點', 'support_stoploss'], ['停損價', 'support_stoploss'], ['停損點', 'support_stoploss'], ['停損', 'support_stoploss'], ['支撐區間', 'support_stoploss'], ['支撐位', 'support_stoploss'], ['支撐', 'support_stoploss'],
+            ['量縮止穩', 'volume_contraction'], ['量縮', 'volume_contraction'],
+            ['低基期', 'low_base'], ['近四季累計', 'ttm'],
+            ['基本面', 'three_pillars'], ['技術面', 'three_pillars'], ['籌碼面', 'three_pillars'], ['籌碼', 'three_pillars'],
+            ['P/E', 'pe'], ['P/B', 'pb'], ['ROE', 'roe'], ['MA60', 'ma'], ['MA20', 'ma'], ['MA5', 'ma'],
+            ['RSI', 'rsi'], ['FCF', 'fcf'], ['YoY', 'rev_yoy'], ['EPS', 'eps'], ['TTM', 'ttm'], ['PE', 'pe'], ['PB', 'pb']
+        ];
+        const GLOSSARY_INLINE_MAP = new Map(GLOSSARY_INLINE_RULES);
+        const GLOSSARY_INLINE_REGEX = new RegExp(
+            GLOSSARY_INLINE_RULES
+                .map(([term]) => {
+                    const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    return /^[A-Za-z0-9/]+$/.test(term) ? `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])` : esc;
+                })
+                .join('|'),
+            'g'
+        );
+
+        function enhanceGlossaryTermsInElement(rootEl) {
+            if (!rootEl) return;
+            const skipTags = new Set(['A', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'SCRIPT', 'STYLE']);
+            const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    let p = node.parentNode;
+                    while (p && p !== rootEl) {
+                        if (skipTags.has(p.nodeName)) return NodeFilter.FILTER_REJECT;
+                        if (p.classList && p.classList.contains('term-trigger')) return NodeFilter.FILTER_REJECT;
+                        if (p.id === 'glossary-section' || p.id === 'glossary-modal') return NodeFilter.FILTER_REJECT;
+                        p = p.parentNode;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            const textNodes = [];
+            let cur;
+            while ((cur = walker.nextNode())) textNodes.push(cur);
+
+            for (const textNode of textNodes) {
+                const text = textNode.nodeValue;
+                GLOSSARY_INLINE_REGEX.lastIndex = 0;
+                if (!GLOSSARY_INLINE_REGEX.test(text)) continue;
+
+                GLOSSARY_INLINE_REGEX.lastIndex = 0;
+                const frag = document.createDocumentFragment();
+                let lastIdx = 0;
+                let match;
+                while ((match = GLOSSARY_INLINE_REGEX.exec(text)) !== null) {
+                    const matchedTerm = match[0];
+                    const termId = GLOSSARY_INLINE_MAP.get(matchedTerm);
+                    if (!termId) continue;
+                    if (match.index > lastIdx) {
+                        frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+                    }
+                    const span = document.createElement('span');
+                    span.className = 'term-trigger';
+                    span.textContent = matchedTerm;
+                    span.setAttribute('role', 'button');
+                    span.setAttribute('tabindex', '0');
+                    span.onclick = (ev) => {
+                        ev.stopPropagation();
+                        openGlossaryModal(termId);
+                    };
+                    span.onkeydown = (ev) => {
+                        if (ev.key === 'Enter' || ev.key === ' ') {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            openGlossaryModal(termId);
+                        }
+                    };
+                    frag.appendChild(span);
+                    lastIdx = match.index + matchedTerm.length;
+                }
+                if (lastIdx < text.length) {
+                    frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+                }
+                if (textNode.parentNode) {
+                    textNode.parentNode.replaceChild(frag, textNode);
+                }
+            }
+        }
 
         // --- Plain-Language Financial Glossary & Visual Number Line Modal ---
         let activeGlossaryId = null;
@@ -6197,6 +6355,7 @@
                     <button type="button" class="nav-btn" style="margin-left:0; flex:1;" onclick="healthModalAddHolding('${data.symbol}', '${data.current}')">${t['add_to_holding']}</button>
                 </div>
             `;
+            enhanceGlossaryTermsInElement(contentEl);
         }
 
         function healthModalToggleWatch(sym) {
