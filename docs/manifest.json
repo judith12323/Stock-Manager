@@ -1,6 +1,6 @@
 {
   "name": "StockManager",
-  "short_name": "StockMgr",
+  "short_name": "StockManager",
   "description": "Neo-Brutalism Stock Monitor & AI Analysis",
   "start_url": "index.html",
   "display": "standalone",
