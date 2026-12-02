@@ -485,34 +485,46 @@
             align-items: stretch;
         }
 
-        .health-input-row input {
+        .health-input-row input[type="text"] {
             flex: 1;
+            min-width: 0;
+            height: 42px;
             margin-bottom: 0;
             font-size: 0.9rem;
             font-weight: 700;
             border: var(--border);
             background: var(--bg-color);
             color: var(--main-color);
-            padding: 9px 12px;
+            padding: 0 12px;
+            box-sizing: border-box;
         }
 
         .health-run-btn {
+            height: 42px;
             background: var(--main-color);
             color: var(--bg-color);
             border: var(--border);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             padding: 0 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-family: var(--font-mono);
             font-size: 0.84rem;
             font-weight: 900;
+            line-height: 1;
             cursor: pointer;
             white-space: nowrap;
-            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            box-sizing: border-box;
+            transition: transform 0.08s ease, opacity 0.08s ease;
+        }
+
+        .health-run-btn:hover {
+            opacity: 0.88;
         }
 
         .health-run-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 0px 0px 0px var(--main-color);
+            transform: translateY(1px);
         }
 
         .health-quick-chips {
@@ -685,7 +697,7 @@
                 flex-direction: column;
             }
             .health-run-btn {
-                padding: 10px 14px;
+                padding: 0 14px;
             }
         }
 
@@ -2004,13 +2016,13 @@
         <section id="health-check-section">
             <h2 id="title-health-check">股票健檢</h2>
             <div class="health-check-card">
-                <div class="health-check-desc" id="desc-health-check">輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生白話健檢報告。</div>
+                <div class="health-check-desc" id="desc-health-check">輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生健檢報告。</div>
                 <form class="health-input-row" onsubmit="event.preventDefault(); runStockHealthCheck();">
                     <input type="text" id="health-symbol-input" placeholder="輸入股票代號（例如 1513、2330、00878）" autocomplete="off">
                     <button type="submit" class="health-run-btn" id="btn-health-run">開始健檢</button>
                 </form>
                 <div class="health-quick-chips">
-                    <span style="opacity:0.65; font-weight:700;" id="lbl-health-quick">快速範例：</span>
+                    <span style="opacity:0.65; font-weight:700;" id="lbl-health-quick">近期熱門：</span>
                     <button type="button" class="health-chip" onclick="runStockHealthCheck('2330')">2330 台積電</button>
                     <button type="button" class="health-chip" onclick="runStockHealthCheck('1513')">1513 中興電</button>
                     <button type="button" class="health-chip" onclick="runStockHealthCheck('00878')">00878</button>
@@ -2422,10 +2434,10 @@
                 'total_pl': '帳面總損益（含總報酬率）',
                 'watchlist_radar': '觀察雷達',
                 'health_check_title': '股票健檢',
-                'health_check_desc': '輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生白話健檢報告。',
+                'health_check_desc': '輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生健檢報告。',
                 'health_ph': '輸入股票代號（例如 1513、2330、00878）',
                 'health_run': '開始健檢',
-                'health_quick': '快速範例：',
+                'health_quick': '近期熱門：',
                 'daily_advice_label': '每日近況與策略燈號',
                 'ai_signals': '趨勢選股',
                 'system_status': '系統狀態：正常',
@@ -2559,10 +2571,10 @@
                 'total_pl': 'UNREALIZED P/L (ROI)',
                 'watchlist_radar': 'WATCHLIST RADAR',
                 'health_check_title': 'STOCK HEALTH CHECK',
-                'health_check_desc': 'Enter any Taiwan stock or ETF symbol for an instant plain-language check across MA trend, revenue momentum, valuation/flows, and risk.',
+                'health_check_desc': 'Enter any Taiwan stock or ETF symbol for an instant check across MA trend, revenue momentum, valuation/flows, and risk.',
                 'health_ph': 'ENTER SYMBOL (e.g. 1513, 2330, 00878)',
                 'health_run': 'RUN CHECK',
-                'health_quick': 'Quick Examples:',
+                'health_quick': 'Trending:',
                 'daily_advice_label': 'DAILY STATUS & STRATEGY LIGHT',
                 'ai_signals': 'TREND SCREENER',
                 'system_status': 'SYSTEM STATUS: OK',
@@ -4022,13 +4034,14 @@
                 ? `latest revenue YoY ${revYoY >= 0 ? '+' : ''}${revYoY}%`
                 : (isEtf && m.yield ? `yield ~${m.yield}%` : 'fundamentals intact');
 
+            const windNote = (!isEn && m.windVane && m.windVane.note) ? ` ${m.windVane.note}` : '';
             if (liveBias20 !== null && liveBias20 > 10) {
                 return {
                     badge: isEn ? 'Overheated / Consider Staged Trim' : '短線過熱／留意分批停利',
                     light: 'yellow',
                     summary: isEn
                         ? `Price is +${liveBias20.toFixed(1)}% above 20D MA (${revTextEn}); avoid chasing and consider partial profit-taking.`
-                        : `現價高於月線 ${liveBias20.toFixed(1)}% 乖離偏大，${revTextZh}，建議避免追高並評估分批鎖利。`
+                        : `現價高於月線 ${liveBias20.toFixed(1)}% 乖離偏大，${revTextZh}，建議避免追高並評估分批鎖利。${windNote}`
                 };
             }
             if ((revTrend === 'declining' && (liveBias20 === null || liveBias20 < 0)) || (liveBias60 !== null && liveBias60 < -5 && !isFundamentalSolid)) {
@@ -4046,7 +4059,7 @@
                     light: 'green',
                     summary: isEn
                         ? `Testing 60D MA support (${liveBias60 >= 0 ? '+' : ''}${liveBias60.toFixed(1)}%) with ${revTextEn}; suitable for staged odd-lot accumulation.`
-                        : `回測季線支撐（季線乖離 ${liveBias60 >= 0 ? '+' : ''}${liveBias60.toFixed(1)}%）且${revTextZh}，可採零股分批觀察切入。`
+                        : `回測季線支撐（季線乖離 ${liveBias60 >= 0 ? '+' : ''}${liveBias60.toFixed(1)}%）且${revTextZh}，可採零股分批觀察切入。${windNote}`
                 };
             }
             if (liveBias20 !== null && liveBias20 >= 0 && liveBias20 <= 10) {
@@ -4055,7 +4068,7 @@
                     light: 'green',
                     summary: isEn
                         ? `Holding above 20D MA (+${liveBias20.toFixed(1)}%) with ${revTextEn}; trend remains constructive.`
-                        : `站穩月線（月線乖離 +${liveBias20.toFixed(1)}%），${revTextZh}${instiAligned === 'buy' ? '且外資與投信同步偏多' : ''}，趨勢健康可依紀律續抱。`
+                        : `站穩月線（月線乖離 +${liveBias20.toFixed(1)}%），${revTextZh}${instiAligned === 'buy' ? '且外資與投信同步偏多' : ''}，趨勢健康可依紀律續抱。${windNote}`
                 };
             }
             if (liveBias20 !== null && liveBias20 < 0) {
@@ -4064,7 +4077,7 @@
                     light: 'yellow',
                     summary: isEn
                         ? `Trading ${Math.abs(liveBias20).toFixed(1)}% below 20D MA (${revTextEn}); wait for stabilization.`
-                        : `目前在月線下方 ${Math.abs(liveBias20).toFixed(1)}% 整理，${revTextZh}，建議等待量縮止穩或站回月線。`
+                        : `目前在月線下方 ${Math.abs(liveBias20).toFixed(1)}% 整理，${revTextZh}，建議等待量縮止穩或站回月線。${windNote}`
                 };
             }
             // Fallback for symbols outside tracked signals.json
@@ -5170,7 +5183,8 @@
                     revTrend: pick(lm.revTrend, cm.revTrend),
                     foreignNet10d: pick(lm.foreignNet10d, cm.foreignNet10d !== undefined ? cm.foreignNet10d : cm.foreignNet5d),
                     trustNet10d: pick(lm.trustNet10d, cm.trustNet10d !== undefined ? cm.trustNet10d : cm.trustNet5d),
-                    instiAligned: pick(lm.instiAligned, cm.instiAligned)
+                    instiAligned: pick(lm.instiAligned, cm.instiAligned),
+                    windVane: pick(null, cm.windVane)
                 }
             };
         }
@@ -5327,6 +5341,15 @@
                     : '目前無明顯短線過熱或籌碼崩壞訊號；仍須嚴控單一持股資金佔比，分批操作拒絕一次重壓。');
             }
 
+            const windVane = (m.windVane && m.windVane.note && trendClassZh !== '基本面轉弱／利多出盡')
+                ? m.windVane
+                : null;
+            const windVaneText = windVane
+                ? (isEn
+                    ? `Sector Wind-Vane Ref: Recent Gooaye episode(s) (${(windVane.matchedEpisodes || []).join(', ')}) noted supportive demand/inventory trends in ${(windVane.matchedKeywords || []).join(' / ')}.`
+                    : windVane.note)
+                : '';
+
             return {
                 verdictLight,
                 verdictBadge,
@@ -5338,7 +5361,8 @@
                 revDesc,
                 valStat: valParts.join(' · ') || (isEn ? 'Valuation N/A' : '估值指標參考官方公告'),
                 instiDesc,
-                riskText: risks.join(' ')
+                riskText: risks.join(' '),
+                windVaneText
             };
         }
 
@@ -5378,6 +5402,7 @@
                         <span class="health-trend-tag">${isEn ? 'CLASS:' : '趨勢分類：'}${r.trendClass}</span>
                     </div>
                     <div class="health-verdict-summary">${r.verdictSummary}</div>
+                    ${r.windVaneText ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--main-color); font-size:0.72rem; font-weight:700; opacity:0.88;">${r.windVaneText}</div>` : ''}
                 </div>
 
                 <div class="health-grid">

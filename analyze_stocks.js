@@ -94,6 +94,183 @@ function httpsGetJson(url, headers = {}, timeoutMs = 12000) {
 }
 
 /**
+ * Generic HTTPS Plain-Text GET helper with timeout (silent fail)
+ */
+function httpsGetText(url, headers = {}, timeoutMs = 8000) {
+    return new Promise((resolve) => {
+        const req = https.get(url, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept': 'text/plain, text/markdown, text/html, */*',
+                ...headers
+            }
+        }, (res) => {
+            if (res.statusCode !== 200) {
+                res.resume();
+                resolve({ statusCode: res.statusCode, text: null });
+                return;
+            }
+            let body = '';
+            res.on('data', chunk => body += chunk);
+            res.on('end', () => resolve({ statusCode: 200, text: body }));
+        });
+
+        req.setTimeout(timeoutMs, () => {
+            req.destroy();
+            resolve({ statusCode: 0, text: null });
+        });
+
+        req.on('error', () => resolve({ statusCode: 0, text: null }));
+    });
+}
+
+/**
+ * Sector Wind-Vane Reference from Gooaye Transcript Archive (https://whatmkreallysaid.com/)
+ * Strictly follows GEMINI.md §5:
+ * - Only extracts supply-chain demand & inventory-cycle signals for sector themes (never single-stock tips)
+ * - Silent skip on network failure, timeout, or no clear positive sector signal
+ */
+const GOOAYE_SECTOR_THEMES = {
+    semiconductor_ai: {
+        label: '半導體／AI 伺服器與先進封裝',
+        keywords: ['半導體', 'AI 伺服器', 'AI伺服器', '先進封裝', 'CoWoS', '算力', '晶圓代工', 'GPU', 'ASIC', '光通訊', 'CPO', '散熱', 'AI 晶片', 'AI晶片', '先進製程']
+    },
+    power_grid: {
+        label: '重電／電網與 AI 電力需求',
+        keywords: ['重電', '電網', 'AI 電力', 'AI電力', '電力需求', '變壓器', '配電', '能源基礎建設', '核電', '電力設備', '儲能', '資料中心用電']
+    },
+    shipping: {
+        label: '航運／運價與貨櫃拉貨需求',
+        keywords: ['航運', '運價', '貨櫃', '海運', '航空', '塞港', '紅海', '拉貨']
+    },
+    dividend_macro: {
+        label: 'AI 與權值供應鏈景氣循環',
+        keywords: ['庫存回補', '景氣循環', 'AI 需求', 'AI需求', '半導體', '降息']
+    }
+};
+
+const GOOAYE_POSITIVE_TERMS = [
+    '需求強', '需求仍', '需求很好', '需求不墜', '需求持續', '需求爆發', '需求看增', '需求不錯',
+    '訂單滿', '拉貨', '庫存回補', '庫存回溫', '庫存去化完成', '庫存見底', '供不應求',
+    '產能滿載', '能見度高', '基本面強', '支撐', '上修', '成長', '受惠', '強勁', '看旺', '正向', '回溫', '轉強'
+];
+
+const GOOAYE_CAUTION_TERMS = [
+    '需求轉弱', '需求不如預期', '需求下滑', '庫存過高', '砍單', '下修',
+    '雜音', '過熱', '泡沫', '利多出盡', '衰退', '風險高'
+];
+
+function getSectorThemeForSymbol(symbol) {
+    const sym = String(symbol || '').trim().toUpperCase();
+    const powerSymbols = ['1503', '1513', '1514', '1519', '1504'];
+    const shippingSymbols = ['2603', '2609', '2615', '2618', '2610'];
+    const techMarketEtfs = ['0050', '006208', '00922'];
+
+    if (powerSymbols.includes(sym)) return 'power_grid';
+    if (shippingSymbols.includes(sym)) return 'shipping';
+    if (techMarketEtfs.includes(sym)) return 'semiconductor_ai';
+    if (isEtfSymbol(sym)) return 'dividend_macro';
+
+    const cat = symbolToCategory[sym];
+    if (cat === '權值與AI' || cat === '設備強勢' || cat === '潛力候選池') return 'semiconductor_ai';
+    return null;
+}
+
+async function fetchGooayeSectorWindVane() {
+    try {
+        const indexRes = await httpsGetJson('https://whatmkreallysaid.com/episodes.json', {}, 8000);
+        if (!indexRes.data || !Array.isArray(indexRes.data) || indexRes.data.length === 0) {
+            return null;
+        }
+
+        const latestEps = [...indexRes.data]
+            .filter(ep => ep && ep.filename)
+            .sort((a, b) => (Number(b.number) || 0) - (Number(a.number) || 0))
+            .slice(0, 3);
+
+        if (latestEps.length === 0) return null;
+
+        const transcripts = await Promise.all(latestEps.map(async (ep) => {
+            const epTag = ep.number ? `EP${ep.number}` : (ep.display_title || ep.title || '');
+            const url = `https://whatmkreallysaid.com/episodes/${encodeURIComponent(ep.filename)}`;
+            const mdRes = await httpsGetText(url, {}, 8000);
+            const fallbackText = [ep.title, ep.description, ep.summary].filter(Boolean).join('。');
+            return {
+                epTag,
+                date: ep.date || '',
+                text: (mdRes.text && mdRes.text.length > 100) ? mdRes.text : fallbackText
+            };
+        }));
+
+        const themeSignals = {};
+        for (const [themeKey, cfg] of Object.entries(GOOAYE_SECTOR_THEMES)) {
+            let positiveHits = 0;
+            let cautionHits = 0;
+            const matchedKeywordsSet = new Set();
+            const matchedEpsSet = new Set();
+
+            for (const item of transcripts) {
+                if (!item.text) continue;
+                const sentences = item.text.split(/[。！？!\?\n]+/);
+                for (const rawSent of sentences) {
+                    const sent = rawSent.trim();
+                    if (sent.length < 6) continue;
+                    const hitKeywords = cfg.keywords.filter(kw => sent.toLowerCase().includes(kw.toLowerCase()));
+                    if (hitKeywords.length === 0) continue;
+
+                    const hasCaution = GOOAYE_CAUTION_TERMS.some(w => sent.includes(w));
+                    const hasPositive = GOOAYE_POSITIVE_TERMS.some(w => sent.includes(w));
+
+                    if (hasCaution) {
+                        cautionHits++;
+                    } else if (hasPositive) {
+                        positiveHits++;
+                        hitKeywords.forEach(kw => matchedKeywordsSet.add(kw));
+                        if (item.epTag) matchedEpsSet.add(item.epTag);
+                    }
+                }
+            }
+
+            if (positiveHits >= 2 && positiveHits > cautionHits) {
+                const matchedKeywords = [...matchedKeywordsSet].slice(0, 3);
+                const matchedEpisodes = [...matchedEpsSet];
+                const epText = matchedEpisodes.length > 0 ? `（${matchedEpisodes.join('、')}）` : '';
+                const kwText = matchedKeywords.length > 0 ? matchedKeywords.join('／') : cfg.label;
+                themeSignals[themeKey] = {
+                    themeKey,
+                    label: cfg.label,
+                    matchedEpisodes,
+                    matchedKeywords,
+                    positiveHits,
+                    cautionHits,
+                    scoreBonus: 5,
+                    note: `產業風向參考：近期股癌節目${epText}提及 ${kwText} 需求或庫存回溫仍具支撐。`
+                };
+            }
+        }
+
+        const checkedEpisodes = transcripts.map(t => ({ ep: t.epTag, date: t.date }));
+        const activeThemes = Object.keys(themeSignals);
+        console.log(`Loaded Gooaye transcript wind-vane (${checkedEpisodes.map(e => e.ep).join(', ')}); positive themes: ${activeThemes.length > 0 ? activeThemes.join(', ') : 'none'}.`);
+        return {
+            source: 'https://whatmkreallysaid.com/',
+            checkedEpisodes,
+            themes: themeSignals
+        };
+    } catch (err) {
+        // Silent skip per user spec & GEMINI.md §4 fallback rule
+        return null;
+    }
+}
+
+function getSymbolWindVane(symbol, windVaneData) {
+    if (!windVaneData || !windVaneData.themes) return null;
+    const themeKey = getSectorThemeForSymbol(symbol);
+    if (!themeKey) return null;
+    return windVaneData.themes[themeKey] || null;
+}
+
+/**
  * Fetch latest official Institutional Investors Buy/Sell (三大法人買賣超)
  * Sources:
  * - TWSE: https://www.twse.com.tw/rwd/zh/fund/T86?response=json&selectType=ALLBUT0999
@@ -667,7 +844,7 @@ function calculateIndicators(history) {
  * Daily Holding Status & Plain-Language Action Advice (GEMINI.md §2)
  * Uses MA20/MA60 bias + 3-month revenue YoY momentum + 10-day institutional alignment
  */
-function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
+function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo, windVane = null) {
     const etf = isEtfSymbol(symbol);
     const bias20 = indicators && indicators.bias20 !== null ? indicators.bias20 : null;
     const bias60 = indicators && indicators.bias60 !== null ? indicators.bias60 : null;
@@ -692,17 +869,23 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
         ? `近月營收年增 ${revYoY >= 0 ? '+' : ''}${revYoY}%`
         : (etf && valuation && valuation.yield ? `殖利率約 ${valuation.yield}%` : '基本面維持穩健');
 
+    // Auxiliary reference note & bonus from Gooaye transcript (never applied to weak/declining stocks)
+    const canAttachWindVane = Boolean(windVane && windVane.note && trendClass !== '基本面轉弱／利多出盡');
+    const windSuffix = canAttachWindVane ? ` ${windVane.note}` : '';
+    const windBonus = canAttachWindVane ? (Number(windVane.scoreBonus) || 5) : 0;
+
     // 1. Short-term overheated
     if (bias20 !== null && bias20 > 10) {
         return {
             badge: '短線過熱／留意分批停利',
             light: 'yellow',
             trendClass,
-            summary: `現價高於月線 ${bias20.toFixed(1)}% 乖離偏大，${revText}，建議避免追高並評估分批鎖利。`
+            windVaneBonus: windBonus,
+            summary: `現價高於月線 ${bias20.toFixed(1)}% 乖離偏大，${revText}，建議避免追高並評估分批鎖利。${windSuffix}`
         };
     }
 
-    // 2. Weak fundamentals / broken trend
+    // 2. Weak fundamentals / broken trend (strictly ignore podcast optimism when fundamentals break)
     if (trendClass === '基本面轉弱／利多出盡' || (bias60 !== null && bias60 < -5 && !isFundamentalSolid)) {
         const maNote = bias60 !== null && bias60 < 0
             ? `跌破季線 ${Math.abs(bias60).toFixed(1)}%`
@@ -711,6 +894,7 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
             badge: '動能轉弱／嚴守紀律',
             light: 'red',
             trendClass: '基本面轉弱／利多出盡',
+            windVaneBonus: 0,
             summary: `${maNote}且${!etf && revYoY !== null ? `營收年增 ${revYoY}%` : '籌碼偏空'}，建議先觀望並檢視部位風險。`
         };
     }
@@ -721,7 +905,8 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
             badge: '低檔觀察／可分批加碼',
             light: 'green',
             trendClass: '漲多修正找支撐',
-            summary: `回測季線支撐（季線乖離 ${bias60 >= 0 ? '+' : ''}${bias60.toFixed(1)}%）且${revText}，可採零股分批觀察切入。`
+            windVaneBonus: windBonus,
+            summary: `回測季線支撐（季線乖離 ${bias60 >= 0 ? '+' : ''}${bias60.toFixed(1)}%）且${revText}，可採零股分批觀察切入。${windSuffix}`
         };
     }
 
@@ -732,7 +917,8 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
             badge: '趨勢偏多／建議續抱',
             light: 'green',
             trendClass,
-            summary: `站穩月線（月線乖離 +${bias20.toFixed(1)}%），${revText}${instiNote}，趨勢健康可依紀律續抱。`
+            windVaneBonus: windBonus,
+            summary: `站穩月線（月線乖離 +${bias20.toFixed(1)}%），${revText}${instiNote}，趨勢健康可依紀律續抱。${windSuffix}`
         };
     }
 
@@ -742,7 +928,8 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
         badge: '回測支撐／耐心觀察',
         light: 'yellow',
         trendClass: '漲多修正找支撐',
-        summary: `${maDesc}，${revText}，建議等待量縮止穩或站回月線再動作。`
+        windVaneBonus: windBonus,
+        summary: `${maDesc}，${revText}，建議等待量縮止穩或站回月線再動作。${windSuffix}`
     };
 }
 
@@ -848,7 +1035,7 @@ function checkLowBaseHighRoe(symbol, indicators, valuation) {
  * AI Analysis via Gemini (Cold-blooded Quantitative Risk Manager)
  */
 async function getAIAnalysis(symbol, indicators, context = {}) {
-    const { name = symbol, valuation = null, finInfo = null, cashFlowInfo = null, insti = null, tags = [], isLowBase = false } = context;
+    const { name = symbol, valuation = null, finInfo = null, cashFlowInfo = null, insti = null, tags = [], isLowBase = false, windVane = null } = context;
 
     const buildFallback = () => {
         const rawLow = Math.min(indicators.sma5, indicators.sma10);
@@ -872,6 +1059,9 @@ async function getAIAnalysis(symbol, indicators, context = {}) {
         }
         if (tags.length > 0) {
             parts.push(`具備【${tags.join('、')}】特徵`);
+        }
+        if (windVane && windVane.note) {
+            parts.push(windVane.note.replace(/。$/, ''));
         }
 
         let riskMsg = '請嚴守月線防守紀律，切忌於乖離擴大時追高';
@@ -912,6 +1102,10 @@ async function getAIAnalysis(symbol, indicators, context = {}) {
         ? `【特別分類：低基期潛力股觀察】此標的嚴格通過「ROE > 12%、本益比 < 22 倍、站上月線乖離 0%~6%、成交量為 5 日均量 1.1~2.0 倍」四大防雷條件。你的 reason 必須同時給出「技術面與 ROE 基本面雙重依據」，且 stop_loss 必須嚴格設在月線（${indicators.sma20.toFixed(2)}）下方 2%~3%（約 ${sl3} ~ ${sl2}）。`
         : '';
 
+    const windLine = (windVane && windVane.note)
+        ? `\n- 輔助參考（僅供產業供應鏈景氣參考，禁止視為單一個股買進明牌）：${windVane.note}`
+        : '';
+
     const prompt = {
         contents: [{
             parts: [{
@@ -923,7 +1117,7 @@ ${specialNote}
 - 量比（今日/5日均量）：${indicators.volMultiplier} 倍、RSI(14)：${indicators.rsi}、綜合技術評分：${indicators.score} 分 (${indicators.typeDesc})
 - 基本面：${fundSummary}
 - 籌碼面：${instiSummary}
-- 系統白話標籤：${tags.join('、') || '無'}
+- 系統白話標籤：${tags.join('、') || '無'}${windLine}
 
 請嚴格根據這些數據，以客觀、冷靜的繁體中文，給出具體的交易計畫。必須回傳純 JSON 格式（不要加上 \`\`\`json 等 Markdown 標記，直接輸出 JSON 物件）：
 {
@@ -1113,12 +1307,13 @@ async function run() {
     const lowBaseCandidates = [];
     const quotes = {};
 
-    console.log('Fetching live MIS quotes, official quotes, valuation (PE/PB/ROE/Yield), and TWSE/TPEX institutional data...');
-    const [misQuotes, dailyOfficial, officialValuation, officialInstiMap] = await Promise.all([
+    console.log('Fetching live MIS quotes, official quotes, valuation (PE/PB/ROE/Yield), TWSE/TPEX institutional data, and Gooaye transcript wind-vane...');
+    const [misQuotes, dailyOfficial, officialValuation, officialInstiMap, gooayeWindVane] = await Promise.all([
         fetchTwseMisQuotes(WATCH_SYMBOLS),
         fetchDailyOfficial(),
         fetchOfficialValuation(),
-        fetchOfficialInstitutionalDaily()
+        fetchOfficialInstitutionalDaily(),
+        fetchGooayeSectorWindVane()
     ]);
 
     for (const sym of WATCH_SYMBOLS) {
@@ -1214,6 +1409,8 @@ async function run() {
                 ? Number(((divInfo.ttmDiv / finalPrice) * 100).toFixed(2))
                 : null;
 
+            const symWindVane = getSymbolWindVane(sym, gooayeWindVane);
+
             const metrics = {
                 pe: valuation ? valuation.pe : null,
                 pb: valuation ? valuation.pb : null,
@@ -1244,10 +1441,16 @@ async function run() {
                 pe5yLow: peBandInfo ? peBandInfo.pe5yLow : null,
                 pe5yMid: peBandInfo ? peBandInfo.pe5yMid : null,
                 pe5yHigh: peBandInfo ? peBandInfo.pe5yHigh : null,
+                windVane: symWindVane ? {
+                    matchedEpisodes: symWindVane.matchedEpisodes,
+                    matchedKeywords: symWindVane.matchedKeywords,
+                    scoreBonus: symWindVane.scoreBonus,
+                    note: symWindVane.note
+                } : null,
                 divYears: divInfo ? divInfo.divYears : 0
             };
 
-            const dailyAdvice = generateDailyAdvice(sym, validatedIndicators, valuation, insti, revInfo);
+            const dailyAdvice = generateDailyAdvice(sym, validatedIndicators, valuation, insti, revInfo, symWindVane);
 
             quotes[sym] = {
                 current: finalPrice,
@@ -1267,16 +1470,18 @@ async function run() {
             );
 
             if (validatedIndicators && validatedIndicators.isBullish) {
+                const effectiveScore = validatedIndicators.score + (symWindVane ? symWindVane.scoreBonus : 0);
                 allSignals.push({
                     sym,
-                    indicators: validatedIndicators,
+                    indicators: { ...validatedIndicators, score: effectiveScore },
                     name: stockName,
                     valuation,
                     finInfo,
                     cashFlowInfo,
                     insti,
                     tags,
-                    metrics
+                    metrics,
+                    windVane: symWindVane
                 });
             }
 
@@ -1287,7 +1492,8 @@ async function run() {
                     (finInfo && finInfo.grossMargin >= 30 ? 15 : 0) +
                     (cashFlowInfo && cashFlowInfo.fcfBillion > 0 ? 10 : 0) +
                     (insti && insti.foreignNet5d > 0 ? 5 : 0) +
-                    (insti && insti.trustLatestNet > 0 ? 5 : 0);
+                    (insti && insti.trustLatestNet > 0 ? 5 : 0) +
+                    (symWindVane ? symWindVane.scoreBonus : 0);
                 lowBaseCandidates.push({
                     sym,
                     price: finalPrice,
@@ -1300,6 +1506,7 @@ async function run() {
                     insti,
                     tags,
                     metrics,
+                    windVane: symWindVane,
                     compositeStrength
                 });
             }
@@ -1343,7 +1550,8 @@ async function run() {
                     finInfo: s.finInfo,
                     insti: s.insti,
                     tags: s.tags,
-                    isLowBase: false
+                    isLowBase: false,
+                    windVane: s.windVane
                 });
                 finalSignals.push({
                     category: cat,
@@ -1373,7 +1581,8 @@ async function run() {
             cashFlowInfo: s.cashFlowInfo,
             insti: s.insti,
             tags: s.tags,
-            isLowBase: true
+            isLowBase: true,
+            windVane: s.windVane
         });
         darkHorseWatchlist.push({
             category: LOW_BASE_CATEGORY,
@@ -1405,6 +1614,7 @@ async function run() {
 
     const output = {
         timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
+        podcast_wind_vane: gooayeWindVane || null,
         availableTags: Object.entries(tagCounts)
             .sort((a, b) => b[1] - a[1])
             .map(([tag, count]) => ({ tag, count })),
