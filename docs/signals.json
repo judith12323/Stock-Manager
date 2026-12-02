@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/2 上午11:12:24",
+  "timestamp": "2026/12/2 下午9:57:49",
   "availableTags": [
     {
       "tag": "長期現金分紅",
@@ -7,7 +7,7 @@
     },
     {
       "tag": "外資最近常常買",
-      "count": 27
+      "count": 28
     },
     {
       "tag": "投信近期布局",
@@ -26,55 +26,166 @@
       "count": 8
     },
     {
-      "tag": "短中期均線多頭",
+      "tag": "多頭趨勢中",
       "count": 3
     },
     {
-      "tag": "多頭趨勢中",
-      "count": 3
+      "tag": "短中期均線多頭",
+      "count": 2
     },
     {
       "tag": "近一季由虧轉盈",
       "count": 1
     }
   ],
-  "dark_horse_watchlist": [],
-  "signals": [
+  "dark_horse_watchlist": [
     {
-      "category": "權值與AI",
-      "symbol": "2330",
-      "name": "台積電",
-      "type": "趨勢多頭",
+      "category": "低基期潛力股觀察",
+      "symbol": "3293",
+      "name": "鈊象",
+      "current": 817,
+      "marketType": "otc",
+      "type": "低基期高ROE轉強",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河"
+        "高獲利護城河",
+        "外資最近常常買",
+        "投信近期布局",
+        "短中期均線多頭"
       ],
+      "buffett": {
+        "roe": 69.25,
+        "pe": 17.82,
+        "grossMargin": 97.6,
+        "fcfBillion": 87.55,
+        "fcfDate": "2026-09-30"
+      },
       "metrics": {
-        "pe": 23.21,
-        "pb": 8.45,
-        "roe": 36.41,
-        "grossMargin": 66.41,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 0.96,
-        "bias20": 4.2,
-        "volMultiplier": 0.31,
-        "latestEps": 29.43,
-        "prevEps": 27.25,
-        "foreignNet5d": -51302,
-        "foreignLatestNet": -1149,
-        "trustLatestNet": -491,
-        "trustNet5d": 7682,
-        "divYears": 6
+        "pe": 17.82,
+        "pb": 12.34,
+        "roe": 69.25,
+        "grossMargin": 97.6,
+        "fcfBillion": 87.55,
+        "fcfDate": "2026-09-30",
+        "yield": 4.41,
+        "ma20": 779.2,
+        "ma60": 768.63,
+        "bias20": 4.85,
+        "bias60": 6.29,
+        "volMultiplier": 1.29,
+        "latestEps": 12.46,
+        "prevEps": 11.59,
+        "revYoYLatest": 18.7,
+        "revYoYAvg3m": 22.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 24.8
+          },
+          {
+            "month": "2026-09",
+            "yoy": 25.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 18.7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 1342,
+        "foreignNet10d": 1781,
+        "foreignLatestNet": -15,
+        "trustLatestNet": 440,
+        "trustNet5d": 740,
+        "trustNet10d": 1447,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 13.4,
+        "pe5yMid": 17.6,
+        "pe5yHigh": 21.8,
+        "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 2305.00 站上月線 2212.00（乖離 4.2%），成交量為 5 日均量 0.31 倍；最新季毛利率 66.41%；近5日外資 -51302張 / 近日投信 -491張；具備【長期現金分紅、高獲利護城河】特徵。",
-        "entry_zone": "2212.00 ~ 2258.50（貼近月線/短均回測觀察區間）",
-        "stop_loss": "2212.00（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.31 倍，動能偏弱須防假突破"
+        "reason": "基本面與 ROE 依據：ROE 69.25% (>12%)、本益比 17.82 倍 (<22倍)、毛利率 97.6%、自由現金流 87.55 億；技術面依據：參考價 817.00 站上月線 779.20（乖離 4.85%），成交量為 5 日均量 1.29 倍；近5日外資 +1342張 / 近日投信 +440張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+        "entry_zone": "787.20 ~ 802.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "755.82 ~ 763.62（嚴格設在 20 日月線 779.20 下方 2%~3%）",
+        "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（755.82）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-02T03:12:23.483Z"
+      "timestamp": "2026-12-02T13:57:48.913Z"
     },
+    {
+      "category": "低基期潛力股觀察",
+      "symbol": "2603",
+      "name": "長榮",
+      "current": 256,
+      "marketType": "tse",
+      "type": "低基期高ROE轉強",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買"
+      ],
+      "buffett": {
+        "roe": 13.01,
+        "pe": 6.92,
+        "grossMargin": 38.47,
+        "fcfBillion": 869.36,
+        "fcfDate": "2026-09-30"
+      },
+      "metrics": {
+        "pe": 6.92,
+        "pb": 0.9,
+        "roe": 13.01,
+        "grossMargin": 38.47,
+        "fcfBillion": 869.36,
+        "fcfDate": "2026-09-30",
+        "yield": 6.3,
+        "ma20": 251.78,
+        "ma60": 249.24,
+        "bias20": 1.68,
+        "bias60": 2.71,
+        "volMultiplier": 1.15,
+        "latestEps": 21.53,
+        "prevEps": 7.41,
+        "revYoYLatest": 96.1,
+        "revYoYAvg3m": 69.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 48.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 65
+          },
+          {
+            "month": "2026-10",
+            "yoy": 96.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 77551,
+        "foreignNet10d": 102921,
+        "foreignLatestNet": 13408,
+        "trustLatestNet": -13782,
+        "trustNet5d": -81320,
+        "trustNet10d": -106252,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 2,
+        "pe5yMid": 4,
+        "pe5yHigh": 6.1,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "基本面與 ROE 依據：ROE 13.01% (>12%)、本益比 6.92 倍 (<22倍)、毛利率 38.47%、自由現金流 869.36 億；技術面依據：參考價 256.00 站上月線 251.78（乖離 1.68%），成交量為 5 日均量 1.15 倍；近5日外資 +77551張 / 近日投信 -13782張；具備【長期現金分紅、外資最近常常買】特徵。",
+        "entry_zone": "251.78 ~ 253.89（貼近月線/短均回測觀察區間）",
+        "stop_loss": "244.22 ~ 246.74（嚴格設在 20 日月線 251.78 下方 2%~3%）",
+        "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（244.22）或量能急縮，必須果斷執行停損"
+      },
+      "timestamp": "2026-12-02T13:57:49.019Z"
+    }
+  ],
+  "signals": [
     {
       "category": "權值與AI",
       "symbol": "2454",
@@ -84,8 +195,7 @@
         "長期現金分紅",
         "高獲利護城河",
         "外資最近常常買",
-        "投信近期布局",
-        "短中期均線多頭"
+        "投信近期布局"
       ],
       "metrics": {
         "pe": 66.91,
@@ -95,59 +205,303 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.29,
-        "bias20": 5.48,
-        "volMultiplier": 0.61,
+        "ma20": 3792.75,
+        "ma60": 4275,
+        "bias20": 3.49,
+        "bias60": -8.19,
+        "volMultiplier": 0.96,
         "latestEps": 17.5,
         "prevEps": 15.28,
-        "foreignNet5d": -2086,
-        "foreignLatestNet": 1220,
-        "trustLatestNet": 918,
-        "trustNet5d": 2867,
+        "revYoYLatest": 5.8,
+        "revYoYAvg3m": 17.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 44.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 5.8
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 547,
+        "foreignNet10d": -8431,
+        "foreignLatestNet": -1120,
+        "trustLatestNet": 19,
+        "trustNet5d": 2196,
+        "trustNet10d": 3716,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 11.9,
+        "pe5yMid": 19.9,
+        "pe5yHigh": 22.4,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 4005.00 站上月線 3796.75（乖離 5.48%），成交量為 5 日均量 0.61 倍；最新季毛利率 46.32%；近5日外資 -2086張 / 近日投信 +918張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
-        "entry_zone": "3799.50 ~ 3909.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "3796.75（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.61 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 3925.00 站上月線 3792.75（乖離 3.49%），成交量為 5 日均量 0.96 倍；最新季毛利率 46.32%；近5日外資 +547張 / 近日投信 +19張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局】特徵。",
+        "entry_zone": "3792.75 ~ 3893.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "3792.75（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.96 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-02T03:12:23.548Z"
+      "timestamp": "2026-12-02T13:57:47.490Z"
     },
     {
       "category": "權值與AI",
-      "symbol": "3231",
-      "name": "緯創",
+      "symbol": "3293",
+      "name": "鈊象",
       "type": "趨勢多頭",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買",
-        "投信近期布局"
+        "投信近期布局",
+        "短中期均線多頭"
       ],
       "metrics": {
-        "pe": 11.22,
-        "pb": 2.15,
-        "roe": 19.16,
-        "grossMargin": 5.9,
-        "fcfBillion": -1977.94,
+        "pe": 17.82,
+        "pb": 12.34,
+        "roe": 69.25,
+        "grossMargin": 97.6,
+        "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
-        "yield": 3.29,
-        "bias20": 1.35,
-        "volMultiplier": 0.37,
-        "latestEps": 5.74,
-        "prevEps": 4.72,
-        "foreignNet5d": 3399,
-        "foreignLatestNet": 6538,
-        "trustLatestNet": 3246,
-        "trustNet5d": 5232,
+        "yield": 4.41,
+        "ma20": 779.2,
+        "ma60": 768.63,
+        "bias20": 4.85,
+        "bias60": 6.29,
+        "volMultiplier": 1.29,
+        "latestEps": 12.46,
+        "prevEps": 11.59,
+        "revYoYLatest": 18.7,
+        "revYoYAvg3m": 22.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 24.8
+          },
+          {
+            "month": "2026-09",
+            "yoy": 25.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 18.7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 1342,
+        "foreignNet10d": 1781,
+        "foreignLatestNet": -15,
+        "trustLatestNet": 440,
+        "trustNet5d": 740,
+        "trustNet10d": 1447,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 13.4,
+        "pe5yMid": 17.6,
+        "pe5yHigh": 21.8,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 165.00 站上月線 162.80（乖離 1.35%），成交量為 5 日均量 0.37 倍；最新季毛利率 5.9%；近5日外資 +3399張 / 近日投信 +3246張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "162.80 ~ 165.60（貼近月線/短均回測觀察區間）",
-        "stop_loss": "162.80（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.37 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 817.00 站上月線 779.20（乖離 4.85%），成交量為 5 日均量 1.29 倍；最新季毛利率 97.6%；近5日外資 +1342張 / 近日投信 +440張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+        "entry_zone": "787.20 ~ 802.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "779.20（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-02T03:12:23.617Z"
+      "timestamp": "2026-12-02T13:57:47.636Z"
+    },
+    {
+      "category": "權值與AI",
+      "symbol": "2330",
+      "name": "台積電",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "外資最近常常買"
+      ],
+      "metrics": {
+        "pe": 23.21,
+        "pb": 8.45,
+        "roe": 36.41,
+        "grossMargin": 66.41,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.96,
+        "ma20": 2212.25,
+        "ma60": 2366.75,
+        "bias20": 4.42,
+        "bias60": -2.4,
+        "volMultiplier": 0.58,
+        "latestEps": 29.43,
+        "prevEps": 27.25,
+        "revYoYLatest": 59.7,
+        "revYoYAvg3m": 55.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 53.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 54.6
+          },
+          {
+            "month": "2026-10",
+            "yoy": 59.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -18158,
+        "foreignNet10d": -80764,
+        "foreignLatestNet": 6172,
+        "trustLatestNet": -348,
+        "trustNet5d": 2542,
+        "trustNet10d": 7277,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 16.7,
+        "pe5yMid": 23.2,
+        "pe5yHigh": 27.5,
+        "divYears": 6
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 2310.00 站上月線 2212.25（乖離 4.42%），成交量為 5 日均量 0.58 倍；最新季毛利率 66.41%；近5日外資 -18158張 / 近日投信 -348張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵。",
+        "entry_zone": "2212.25 ~ 2261.13（貼近月線/短均回測觀察區間）",
+        "stop_loss": "2212.25（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.58 倍，動能偏弱須防假突破"
+      },
+      "timestamp": "2026-12-02T13:57:47.754Z"
+    },
+    {
+      "category": "重電傳產",
+      "symbol": "1519",
+      "name": "華城",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "投信近期布局"
+      ],
+      "metrics": {
+        "pe": 36.38,
+        "pb": 18.3,
+        "roe": 50.3,
+        "grossMargin": 45,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 2.15,
+        "ma20": 482.65,
+        "ma60": 605.2,
+        "bias20": 8.77,
+        "bias60": -13.25,
+        "volMultiplier": 1.19,
+        "latestEps": 4.55,
+        "prevEps": 3.23,
+        "revYoYLatest": -15.4,
+        "revYoYAvg3m": 1.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 12.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 7.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": -15.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -232,
+        "foreignNet10d": -173,
+        "foreignLatestNet": -590,
+        "trustLatestNet": 470,
+        "trustNet5d": 1247,
+        "trustNet10d": 1171,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 34,
+        "pe5yMid": 40.7,
+        "pe5yHigh": 53,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 525.00 站上月線 482.65（乖離 8.77%），成交量為 5 日均量 1.19 倍；最新季毛利率 45%；近5日外資 -232張 / 近日投信 +470張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵。",
+        "entry_zone": "482.65 ~ 514.80（貼近月線/短均回測觀察區間）",
+        "stop_loss": "482.65（跌破 20 日月線嚴格停損）",
+        "risk_warning": "月線正乖離達 8.77% 偏大，切忌追高，須防獲利了結回吐"
+      },
+      "timestamp": "2026-12-02T13:57:47.871Z"
+    },
+    {
+      "category": "重電傳產",
+      "symbol": "2603",
+      "name": "長榮",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買"
+      ],
+      "metrics": {
+        "pe": 6.92,
+        "pb": 0.9,
+        "roe": 13.01,
+        "grossMargin": 38.47,
+        "fcfBillion": 869.36,
+        "fcfDate": "2026-09-30",
+        "yield": 6.3,
+        "ma20": 251.78,
+        "ma60": 249.24,
+        "bias20": 1.68,
+        "bias60": 2.71,
+        "volMultiplier": 1.15,
+        "latestEps": 21.53,
+        "prevEps": 7.41,
+        "revYoYLatest": 96.1,
+        "revYoYAvg3m": 69.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 48.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 65
+          },
+          {
+            "month": "2026-10",
+            "yoy": 96.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 77551,
+        "foreignNet10d": 102921,
+        "foreignLatestNet": 13408,
+        "trustLatestNet": -13782,
+        "trustNet5d": -81320,
+        "trustNet10d": -106252,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 2,
+        "pe5yMid": 4,
+        "pe5yHigh": 6.1,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 256.00 站上月線 251.78（乖離 1.68%），成交量為 5 日均量 1.15 倍；最新季毛利率 38.47%；近5日外資 +77551張 / 近日投信 -13782張；具備【長期現金分紅、外資最近常常買】特徵。",
+        "entry_zone": "251.78 ~ 253.89（貼近月線/短均回測觀察區間）",
+        "stop_loss": "251.78（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+      },
+      "timestamp": "2026-12-02T13:57:47.996Z"
     },
     {
       "category": "重電傳產",
@@ -166,100 +520,107 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.96,
-        "bias20": 1.91,
-        "volMultiplier": 0.39,
+        "ma20": 163.32,
+        "ma60": 185.02,
+        "bias20": 1.33,
+        "bias60": -10.55,
+        "volMultiplier": 0.69,
         "latestEps": 1.71,
         "prevEps": 2.25,
-        "foreignNet5d": 797,
-        "foreignLatestNet": 111,
+        "revYoYLatest": 16.4,
+        "revYoYAvg3m": 8.1,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": -0.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 8.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 16.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 798,
+        "foreignNet10d": 771,
+        "foreignLatestNet": 57,
         "trustLatestNet": -2,
-        "trustNet5d": -9,
+        "trustNet5d": -8,
+        "trustNet10d": 134,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 20.7,
+        "pe5yMid": 28.5,
+        "pe5yHigh": 34.4,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 166.50 站上月線 163.38（乖離 1.91%），成交量為 5 日均量 0.39 倍；最新季毛利率 21.68%；近5日外資 +797張 / 近日投信 -2張；具備【長期現金分紅、外資最近常常買】特徵。",
-        "entry_zone": "163.38 ~ 165.20（貼近月線/短均回測觀察區間）",
-        "stop_loss": "163.38（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.39 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 165.50 站上月線 163.32（乖離 1.33%），成交量為 5 日均量 0.69 倍；最新季毛利率 21.68%；近5日外資 +798張 / 近日投信 -2張；具備【長期現金分紅、外資最近常常買】特徵。",
+        "entry_zone": "163.32 ~ 165.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "163.32（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.69 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-02T03:12:23.673Z"
+      "timestamp": "2026-12-02T13:57:48.130Z"
     },
     {
-      "category": "重電傳產",
-      "symbol": "1514",
-      "name": "亞力",
+      "category": "熱門ETF",
+      "symbol": "00922",
+      "name": "國泰台灣領袖50",
       "type": "趨勢多頭",
       "tags": [
-        "長期現金分紅",
+        "穩健配息標竿",
+        "殖利率逾 6%",
+        "多頭趨勢中",
         "外資最近常常買"
       ],
       "metrics": {
-        "pe": 23.2,
-        "pb": 3.49,
-        "roe": 15.04,
-        "grossMargin": 20.57,
+        "pe": null,
+        "pb": null,
+        "roe": null,
+        "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 2.69,
-        "bias20": 2.01,
-        "volMultiplier": 0.59,
-        "latestEps": 0.83,
-        "prevEps": 0.91,
-        "foreignNet5d": 515,
-        "foreignLatestNet": 47,
-        "trustLatestNet": -1,
-        "trustNet5d": -9,
-        "divYears": 5
+        "yield": 11.7,
+        "ma20": 34.55,
+        "ma60": 39.48,
+        "bias20": 1.39,
+        "bias60": -11.28,
+        "volMultiplier": 1.25,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 4599,
+        "foreignNet10d": -9518,
+        "foreignLatestNet": 3753,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "divYears": 4
       },
       "analysis": {
-        "reason": "技術面依據：參考價 80.50 站上月線 78.91（乖離 2.01%），成交量為 5 日均量 0.59 倍；最新季毛利率 20.57%；近5日外資 +515張 / 近日投信 -1張；具備【長期現金分紅、外資最近常常買】特徵。",
-        "entry_zone": "78.91 ~ 79.71（貼近月線/短均回測觀察區間）",
-        "stop_loss": "78.91（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.59 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 35.03 站上月線 34.55（乖離 1.39%），成交量為 5 日均量 1.25 倍；近5日外資 +4599張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、多頭趨勢中、外資最近常常買】特徵。",
+        "entry_zone": "34.55 ~ 34.79（貼近月線/短均回測觀察區間）",
+        "stop_loss": "34.55（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-02T03:12:23.738Z"
-    },
-    {
-      "category": "重電傳產",
-      "symbol": "1519",
-      "name": "華城",
-      "type": "趨勢多頭",
-      "tags": [
-        "長期現金分紅",
-        "高獲利護城河",
-        "外資最近常常買"
-      ],
-      "metrics": {
-        "pe": 36.38,
-        "pb": 18.3,
-        "roe": 50.3,
-        "grossMargin": 45,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 2.15,
-        "bias20": 11.32,
-        "volMultiplier": 0.6,
-        "latestEps": 4.55,
-        "prevEps": 3.23,
-        "foreignNet5d": 478,
-        "foreignLatestNet": 463,
-        "trustLatestNet": -1,
-        "trustNet5d": 778,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 538.00 站上月線 483.30（乖離 11.32%），成交量為 5 日均量 0.6 倍；最新季毛利率 45%；近5日外資 +478張 / 近日投信 -1張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵。",
-        "entry_zone": "483.30 ~ 517.40（貼近月線/短均回測觀察區間）",
-        "stop_loss": "483.30（跌破 20 日月線嚴格停損）",
-        "risk_warning": "月線正乖離達 11.32% 偏大，切忌追高，須防獲利了結回吐"
-      },
-      "timestamp": "2026-12-02T03:12:23.795Z"
+      "timestamp": "2026-12-02T13:57:48.263Z"
     },
     {
       "category": "熱門ETF",
       "symbol": "0050",
       "name": "元大台灣50",
-      "type": "回測支撐觀察",
+      "type": "趨勢多頭",
       "tags": [
         "穩健配息標竿",
         "多頭趨勢中",
@@ -274,23 +635,37 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.64,
-        "bias20": 2.5,
-        "volMultiplier": 0.39,
+        "ma20": 95.15,
+        "ma60": 104.71,
+        "bias20": 2.26,
+        "bias60": -7.08,
+        "volMultiplier": 0.59,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -60159,
-        "foreignLatestNet": 22493,
-        "trustLatestNet": 6859,
-        "trustNet5d": 52146,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 56123,
+        "foreignNet10d": -271611,
+        "foreignLatestNet": -623,
+        "trustLatestNet": 4310,
+        "trustNet5d": 33936,
+        "trustNet10d": 72806,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 97.65 站上月線 95.26（乖離 2.5%），成交量為 5 日均量 0.39 倍；近5日外資 -60159張 / 近日投信 +6859張；具備【穩健配息標竿、多頭趨勢中、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "95.26 ~ 96.46（貼近月線/短均回測觀察區間）",
-        "stop_loss": "95.26（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.39 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 97.30 站上月線 95.15（乖離 2.26%），成交量為 5 日均量 0.59 倍；近5日外資 +56123張 / 近日投信 +4310張；具備【穩健配息標竿、多頭趨勢中、外資最近常常買、投信近期布局】特徵。",
+        "entry_zone": "95.15 ~ 96.22（貼近月線/短均回測觀察區間）",
+        "stop_loss": "95.15（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.59 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-02T03:12:23.846Z"
+      "timestamp": "2026-12-02T13:57:48.371Z"
     },
     {
       "category": "熱門ETF",
@@ -309,130 +684,38 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 3.92,
-        "bias20": 1.82,
-        "volMultiplier": 0.24,
-        "latestEps": null,
-        "prevEps": null,
-        "foreignNet5d": 537,
-        "foreignLatestNet": 596,
-        "trustLatestNet": -370,
-        "trustNet5d": -370,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 220.05 站上月線 216.12（乖離 1.82%），成交量為 5 日均量 0.24 倍；近5日外資 +537張 / 近日投信 -370張；具備【穩健配息標竿、多頭趨勢中、外資最近常常買】特徵。",
-        "entry_zone": "216.12 ~ 218.09（貼近月線/短均回測觀察區間）",
-        "stop_loss": "216.12（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.24 倍，動能偏弱須防假突破"
-      },
-      "timestamp": "2026-12-02T03:12:23.897Z"
-    },
-    {
-      "category": "熱門ETF",
-      "symbol": "00922",
-      "name": "國泰台灣領袖50",
-      "type": "回測支撐觀察",
-      "tags": [
-        "穩健配息標竿",
-        "殖利率逾 6%",
-        "多頭趨勢中"
-      ],
-      "metrics": {
-        "pe": null,
-        "pb": null,
-        "roe": null,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 11.6,
-        "bias20": 2.1,
+        "yield": 3.93,
+        "ma20": 215.68,
+        "ma60": 239.02,
+        "bias20": 1.77,
+        "bias60": -8.17,
         "volMultiplier": 0.49,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -5234,
-        "foreignLatestNet": -1652,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 521,
+        "foreignNet10d": 1931,
+        "foreignLatestNet": -414,
         "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "divYears": 4
+        "trustNet5d": -370,
+        "trustNet10d": -812,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 35.34 站上月線 34.61（乖離 2.1%），成交量為 5 日均量 0.49 倍；近5日外資 -5234張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、多頭趨勢中】特徵。",
-        "entry_zone": "34.61 ~ 34.98（貼近月線/短均回測觀察區間）",
-        "stop_loss": "34.61（跌破 20 日月線嚴格停損）",
+        "reason": "技術面依據：參考價 219.50 站上月線 215.68（乖離 1.77%），成交量為 5 日均量 0.49 倍；近5日外資 +521張 / 近日投信 +0張；具備【穩健配息標竿、多頭趨勢中、外資最近常常買】特徵。",
+        "entry_zone": "215.68 ~ 217.59（貼近月線/短均回測觀察區間）",
+        "stop_loss": "215.68（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.49 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-02T03:12:23.962Z"
-    },
-    {
-      "category": "設備強勢",
-      "symbol": "3583",
-      "name": "辛耘",
-      "type": "趨勢多頭",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買"
-      ],
-      "metrics": {
-        "pe": 25.46,
-        "pb": 3.54,
-        "roe": 13.9,
-        "grossMargin": 41.28,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 1.26,
-        "bias20": 5.67,
-        "volMultiplier": 2.21,
-        "latestEps": 5.24,
-        "prevEps": 5.01,
-        "foreignNet5d": 115,
-        "foreignLatestNet": -61,
-        "trustLatestNet": 0,
-        "trustNet5d": -159,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 461.00 站上月線 436.27（乖離 5.67%），成交量為 5 日均量 2.21 倍；最新季毛利率 41.28%；近5日外資 +115張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買】特徵。",
-        "entry_zone": "436.27 ~ 448.64（貼近月線/短均回測觀察區間）",
-        "stop_loss": "436.27（跌破 20 日月線嚴格停損）",
-        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
-      },
-      "timestamp": "2026-12-02T03:12:24.020Z"
-    },
-    {
-      "category": "設備強勢",
-      "symbol": "2360",
-      "name": "致茂",
-      "type": "趨勢多頭",
-      "tags": [
-        "長期現金分紅",
-        "高獲利護城河"
-      ],
-      "metrics": {
-        "pe": 31.8,
-        "pb": 14.17,
-        "roe": 44.56,
-        "grossMargin": 57.5,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 1.51,
-        "bias20": 7.47,
-        "volMultiplier": 1.3,
-        "latestEps": 13.33,
-        "prevEps": 12.15,
-        "foreignNet5d": -399,
-        "foreignLatestNet": 60,
-        "trustLatestNet": -15,
-        "trustNet5d": -28,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 1270.00 站上月線 1181.70（乖離 7.47%），成交量為 5 日均量 1.3 倍；最新季毛利率 57.5%；近5日外資 -399張 / 近日投信 -15張；具備【長期現金分紅、高獲利護城河】特徵。",
-        "entry_zone": "1181.70 ~ 1225.85（貼近月線/短均回測觀察區間）",
-        "stop_loss": "1181.70（跌破 20 日月線嚴格停損）",
-        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
-      },
-      "timestamp": "2026-12-02T03:12:24.067Z"
+      "timestamp": "2026-12-02T13:57:48.471Z"
     },
     {
       "category": "設備強勢",
@@ -445,35 +728,187 @@
         "投信近期布局"
       ],
       "metrics": {
-        "pe": 29.54,
-        "pb": 11.19,
-        "roe": 37.88,
+        "pe": 28.08,
+        "pb": 10.63,
+        "roe": 37.86,
         "grossMargin": 36.59,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 2.68,
-        "bias20": 6.37,
-        "volMultiplier": 0.6,
+        "yield": 2.82,
+        "ma20": 1550.5,
+        "ma60": 2039.58,
+        "bias20": 5.45,
+        "bias60": -19.84,
+        "volMultiplier": 0.97,
         "latestEps": 13.39,
         "prevEps": 11.18,
-        "foreignNet5d": -121,
-        "foreignLatestNet": -110,
+        "revYoYLatest": 30.5,
+        "revYoYAvg3m": 45.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 43.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 61.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 30.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -225,
+        "foreignNet10d": -231,
+        "foreignLatestNet": -11,
         "trustLatestNet": 1,
-        "trustNet5d": 17,
+        "trustNet5d": 12,
+        "trustNet10d": -53,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 17.9,
+        "pe5yMid": 37,
+        "pe5yHigh": 50.6,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1650.00 站上月線 1551.25（乖離 6.37%），成交量為 5 日均量 0.6 倍；最新季毛利率 36.59%；近5日外資 -121張 / 近日投信 +1張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵。",
-        "entry_zone": "1551.25 ~ 1600.63（貼近月線/短均回測觀察區間）",
-        "stop_loss": "1551.25（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.6 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 1635.00 站上月線 1550.50（乖離 5.45%），成交量為 5 日均量 0.97 倍；最新季毛利率 36.59%；近5日外資 -225張 / 近日投信 +1張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵。",
+        "entry_zone": "1550.50 ~ 1592.75（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1550.50（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.97 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-02T03:12:24.125Z"
+      "timestamp": "2026-12-02T13:57:48.573Z"
+    },
+    {
+      "category": "設備強勢",
+      "symbol": "3680",
+      "name": "家登",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "投信近期布局"
+      ],
+      "metrics": {
+        "pe": 21.63,
+        "pb": 2.93,
+        "roe": 13.55,
+        "grossMargin": 45.99,
+        "fcfBillion": -1.18,
+        "fcfDate": "2026-09-30",
+        "yield": 1.8,
+        "ma20": 373.3,
+        "ma60": 474.93,
+        "bias20": 2.87,
+        "bias60": -19.15,
+        "volMultiplier": 1.24,
+        "latestEps": 4.46,
+        "prevEps": 5.53,
+        "revYoYLatest": 24.1,
+        "revYoYAvg3m": 47.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 49.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 67.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 24.1
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -30,
+        "foreignNet10d": -293,
+        "foreignLatestNet": -58,
+        "trustLatestNet": 2,
+        "trustNet5d": 65,
+        "trustNet10d": 65,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 30.7,
+        "pe5yMid": 36.6,
+        "pe5yHigh": 49.3,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 384.00 站上月線 373.30（乖離 2.87%），成交量為 5 日均量 1.24 倍；最新季毛利率 45.99%；近5日外資 -30張 / 近日投信 +2張；具備【長期現金分紅、投信近期布局】特徵。",
+        "entry_zone": "373.30 ~ 378.65（貼近月線/短均回測觀察區間）",
+        "stop_loss": "373.30（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+      },
+      "timestamp": "2026-12-02T13:57:48.703Z"
+    },
+    {
+      "category": "設備強勢",
+      "symbol": "6805",
+      "name": "富世達",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "投信近期布局"
+      ],
+      "metrics": {
+        "pe": 35.19,
+        "pb": 13.67,
+        "roe": 38.85,
+        "grossMargin": 38.03,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.65,
+        "ma20": 1754.5,
+        "ma60": 2120.17,
+        "bias20": 4.3,
+        "bias60": -13.69,
+        "volMultiplier": 1.17,
+        "latestEps": 18.11,
+        "prevEps": 12.39,
+        "revYoYLatest": 26.5,
+        "revYoYAvg3m": 29.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 29.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 32.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 26.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -1169,
+        "foreignNet10d": -1193,
+        "foreignLatestNet": -83,
+        "trustLatestNet": 161,
+        "trustNet5d": 1177,
+        "trustNet10d": 1359,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 44.5,
+        "pe5yMid": 53.7,
+        "pe5yHigh": 62.9,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 1830.00 站上月線 1754.50（乖離 4.3%），成交量為 5 日均量 1.17 倍；最新季毛利率 38.03%；近5日外資 -1169張 / 近日投信 +161張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵。",
+        "entry_zone": "1754.50 ~ 1792.25（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1754.50（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+      },
+      "timestamp": "2026-12-02T13:57:48.810Z"
     }
   ],
   "quotes": {
     "1503": {
-      "current": 166.5,
+      "current": 165.5,
       "prevClose": 169,
       "name": "士電",
       "category": "重電傳產",
@@ -491,19 +926,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.96,
-        "bias20": 1.91,
-        "volMultiplier": 0.39,
+        "ma20": 163.32,
+        "ma60": 185.02,
+        "bias20": 1.33,
+        "bias60": -10.55,
+        "volMultiplier": 0.69,
         "latestEps": 1.71,
         "prevEps": 2.25,
-        "foreignNet5d": 797,
-        "foreignLatestNet": 111,
+        "revYoYLatest": 16.4,
+        "revYoYAvg3m": 8.1,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": -0.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 8.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 16.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 798,
+        "foreignNet10d": 771,
+        "foreignLatestNet": 57,
         "trustLatestNet": -2,
-        "trustNet5d": -9,
+        "trustNet5d": -8,
+        "trustNet10d": 134,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 20.7,
+        "pe5yMid": 28.5,
+        "pe5yHigh": 34.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.3%），近月營收年增 +16.4%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "1504": {
-      "current": 59.8,
+      "current": 59.6,
       "prevClose": 62,
       "name": "東元",
       "category": "重電傳產",
@@ -521,19 +989,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.23,
-        "bias20": -0.17,
-        "volMultiplier": 1.24,
+        "ma20": 59.89,
+        "ma60": 66.44,
+        "bias20": -0.48,
+        "bias60": -10.3,
+        "volMultiplier": 1.83,
         "latestEps": 0.75,
         "prevEps": 1.12,
-        "foreignNet5d": 4888,
-        "foreignLatestNet": 949,
-        "trustLatestNet": -2,
-        "trustNet5d": -57,
+        "revYoYLatest": 16.1,
+        "revYoYAvg3m": 15.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 16.8
+          },
+          {
+            "month": "2026-09",
+            "yoy": 13.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 16.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 1517,
+        "foreignNet10d": 2061,
+        "foreignLatestNet": -3028,
+        "trustLatestNet": -19,
+        "trustNet5d": -26,
+        "trustNet10d": 160,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 17.1,
+        "pe5yMid": 19.8,
+        "pe5yHigh": 25.3,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 0.5% 整理，近月營收年增 +16.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1513": {
-      "current": 140.5,
+      "current": 138.5,
       "prevClose": 144,
       "name": "中興電",
       "category": "重電傳產",
@@ -551,19 +1052,52 @@
         "fcfBillion": 38.47,
         "fcfDate": "2026-09-30",
         "yield": 4.17,
-        "bias20": -0.3,
-        "volMultiplier": 0.6,
+        "ma20": 140.82,
+        "ma60": 155.79,
+        "bias20": -1.65,
+        "bias60": -11.1,
+        "volMultiplier": 1.22,
         "latestEps": 2.61,
         "prevEps": 2.56,
-        "foreignNet5d": 1119,
-        "foreignLatestNet": -35,
-        "trustLatestNet": -12,
-        "trustNet5d": 49,
+        "revYoYLatest": 18.2,
+        "revYoYAvg3m": 12.8,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 8.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 11.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 18.2
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 812,
+        "foreignNet10d": -608,
+        "foreignLatestNet": -219,
+        "trustLatestNet": -6,
+        "trustNet5d": 45,
+        "trustNet10d": 831,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 16.3,
+        "pe5yMid": 20.3,
+        "pe5yHigh": 23.8,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 1.6% 整理，近月營收年增 +18.2%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1514": {
-      "current": 80.5,
+      "current": 79,
       "prevClose": 81.9,
       "name": "亞力",
       "category": "重電傳產",
@@ -581,19 +1115,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.69,
-        "bias20": 2.01,
-        "volMultiplier": 0.59,
+        "ma20": 78.84,
+        "ma60": 93.1,
+        "bias20": 0.2,
+        "bias60": -15.14,
+        "volMultiplier": 1,
         "latestEps": 0.83,
         "prevEps": 0.91,
-        "foreignNet5d": 515,
-        "foreignLatestNet": 47,
+        "revYoYLatest": 9.4,
+        "revYoYAvg3m": -2.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": -26.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 10.4
+          },
+          {
+            "month": "2026-10",
+            "yoy": 9.4
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 580,
+        "foreignNet10d": 1411,
+        "foreignLatestNet": -39,
         "trustLatestNet": -1,
-        "trustNet5d": -9,
+        "trustNet5d": -3,
+        "trustNet10d": 23,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 19.1,
+        "pe5yMid": 30.3,
+        "pe5yHigh": 36.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +0.2%），近月營收年增 +9.4%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "1519": {
-      "current": 538,
+      "current": 525,
       "prevClose": 557,
       "name": "華城",
       "category": "重電傳產",
@@ -602,7 +1169,7 @@
       "tags": [
         "長期現金分紅",
         "高獲利護城河",
-        "外資最近常常買"
+        "投信近期布局"
       ],
       "metrics": {
         "pe": 36.38,
@@ -612,19 +1179,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.15,
-        "bias20": 11.32,
-        "volMultiplier": 0.6,
+        "ma20": 482.65,
+        "ma60": 605.2,
+        "bias20": 8.77,
+        "bias60": -13.25,
+        "volMultiplier": 1.19,
         "latestEps": 4.55,
         "prevEps": 3.23,
-        "foreignNet5d": 478,
-        "foreignLatestNet": 463,
-        "trustLatestNet": -1,
-        "trustNet5d": 778,
+        "revYoYLatest": -15.4,
+        "revYoYAvg3m": 1.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 12.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 7.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": -15.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -232,
+        "foreignNet10d": -173,
+        "foreignLatestNet": -590,
+        "trustLatestNet": 470,
+        "trustNet5d": 1247,
+        "trustNet10d": 1171,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 34,
+        "pe5yMid": 40.7,
+        "pe5yHigh": 53,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "動能轉弱／嚴守紀律",
+        "light": "red",
+        "trendClass": "基本面轉弱／利多出盡",
+        "summary": "跌破季線 13.3%且營收年增 -15.4%，建議先觀望並檢視部位風險。"
       }
     },
     "2308": {
-      "current": 1130,
+      "current": 1125,
       "prevClose": 1165,
       "name": "台達電",
       "category": "權值與AI",
@@ -632,7 +1232,8 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河"
+        "高獲利護城河",
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": 34.98,
@@ -642,19 +1243,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1,
-        "bias20": 1.05,
-        "volMultiplier": 0.41,
+        "ma20": 1118,
+        "ma60": 1514.92,
+        "bias20": 0.63,
+        "bias60": -25.74,
+        "volMultiplier": 0.69,
         "latestEps": 9.04,
         "prevEps": 9.68,
-        "foreignNet5d": -9397,
-        "foreignLatestNet": -25,
-        "trustLatestNet": -421,
-        "trustNet5d": 2718,
+        "revYoYLatest": 30.1,
+        "revYoYAvg3m": 26.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 34.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 14.6
+          },
+          {
+            "month": "2026-10",
+            "yoy": 30.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -6906,
+        "foreignNet10d": -14862,
+        "foreignLatestNet": 1068,
+        "trustLatestNet": -2233,
+        "trustNet5d": -1319,
+        "trustNet10d": 1025,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 24.5,
+        "pe5yMid": 26.9,
+        "pe5yHigh": 37.2,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +0.6%），近月營收年增 +30.1%，趨勢健康可依紀律續抱。"
       }
     },
     "2317": {
-      "current": 225.5,
+      "current": 224,
       "prevClose": 226.5,
       "name": "鴻海",
       "category": "權值與AI",
@@ -662,8 +1296,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
-        "投信近期布局"
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": 13.7,
@@ -673,26 +1306,60 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.17,
-        "bias20": 0.09,
-        "volMultiplier": 0.36,
+        "ma20": 225.22,
+        "ma60": 240.86,
+        "bias20": -0.54,
+        "bias60": -7,
+        "volMultiplier": 0.6,
         "latestEps": 5.51,
         "prevEps": 4.27,
-        "foreignNet5d": -6375,
-        "foreignLatestNet": 5270,
-        "trustLatestNet": 87,
-        "trustNet5d": 587,
+        "revYoYLatest": 45.7,
+        "revYoYAvg3m": 45.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 52
+          },
+          {
+            "month": "2026-09",
+            "yoy": 38.4
+          },
+          {
+            "month": "2026-10",
+            "yoy": 45.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 31020,
+        "foreignNet10d": -17360,
+        "foreignLatestNet": 816,
+        "trustLatestNet": -592,
+        "trustNet5d": -108,
+        "trustNet10d": 2920,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 10.7,
+        "pe5yMid": 13,
+        "pe5yHigh": 16.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 0.5% 整理，近月營收年增 +45.7%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2324": {
-      "current": 26.3,
+      "current": 26.2,
       "prevClose": 26.85,
       "name": "仁寶",
       "category": "權值與AI",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "tse",
       "tags": [
-        "長期現金分紅"
+        "長期現金分紅",
+        "投信近期布局"
       ],
       "metrics": {
         "pe": 12.85,
@@ -702,19 +1369,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 4.1,
-        "bias20": -7.52,
-        "volMultiplier": 0.72,
+        "ma20": 28.43,
+        "ma60": 34.1,
+        "bias20": -7.85,
+        "bias60": -23.16,
+        "volMultiplier": 1.2,
         "latestEps": 0.61,
         "prevEps": 0.73,
-        "foreignNet5d": -29939,
-        "foreignLatestNet": -10290,
-        "trustLatestNet": 0,
-        "trustNet5d": -1299,
+        "revYoYLatest": 40.7,
+        "revYoYAvg3m": 30.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 14.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 35.4
+          },
+          {
+            "month": "2026-10",
+            "yoy": 40.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -20590,
+        "foreignNet10d": -75189,
+        "foreignLatestNet": -9398,
+        "trustLatestNet": 55,
+        "trustNet5d": -1253,
+        "trustNet10d": -1213,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 11.3,
+        "pe5yMid": 16.9,
+        "pe5yHigh": 20.1,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "動能轉弱／嚴守紀律",
+        "light": "red",
+        "trendClass": "基本面轉弱／利多出盡",
+        "summary": "跌破季線 23.2%且營收年增 40.7%，建議先觀望並檢視部位風險。"
       }
     },
     "2330": {
-      "current": 2305,
+      "current": 2310,
       "prevClose": 2280,
       "name": "台積電",
       "category": "權值與AI",
@@ -722,7 +1422,8 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河"
+        "高獲利護城河",
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": 23.21,
@@ -732,19 +1433,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.96,
-        "bias20": 4.2,
-        "volMultiplier": 0.31,
+        "ma20": 2212.25,
+        "ma60": 2366.75,
+        "bias20": 4.42,
+        "bias60": -2.4,
+        "volMultiplier": 0.58,
         "latestEps": 29.43,
         "prevEps": 27.25,
-        "foreignNet5d": -51302,
-        "foreignLatestNet": -1149,
-        "trustLatestNet": -491,
-        "trustNet5d": 7682,
+        "revYoYLatest": 59.7,
+        "revYoYAvg3m": 55.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 53.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 54.6
+          },
+          {
+            "month": "2026-10",
+            "yoy": 59.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -18158,
+        "foreignNet10d": -80764,
+        "foreignLatestNet": 6172,
+        "trustLatestNet": -348,
+        "trustNet5d": 2542,
+        "trustNet10d": 7277,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 16.7,
+        "pe5yMid": 23.2,
+        "pe5yHigh": 27.5,
         "divYears": 6
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +4.4%），近月營收年增 +59.7%，趨勢健康可依紀律續抱。"
       }
     },
     "2357": {
-      "current": 803,
+      "current": 806,
       "prevClose": 807,
       "name": "華碩",
       "category": "權值與AI",
@@ -762,19 +1496,52 @@
         "fcfBillion": -1399.58,
         "fcfDate": "2026-09-30",
         "yield": 5.2,
-        "bias20": -3.12,
-        "volMultiplier": 0.29,
+        "ma20": 829,
+        "ma60": 917.17,
+        "bias20": -2.77,
+        "bias60": -12.12,
+        "volMultiplier": 0.85,
         "latestEps": 29.13,
         "prevEps": 25.64,
-        "foreignNet5d": 5350,
-        "foreignLatestNet": 1345,
-        "trustLatestNet": -1170,
-        "trustNet5d": -5436,
+        "revYoYLatest": 62.2,
+        "revYoYAvg3m": 43.7,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 51.2
+          },
+          {
+            "month": "2026-09",
+            "yoy": 17.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 62.2
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 6554,
+        "foreignNet10d": 6334,
+        "foreignLatestNet": 1161,
+        "trustLatestNet": -584,
+        "trustNet5d": -5535,
+        "trustNet10d": -7872,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 7,
+        "pe5yMid": 13.2,
+        "pe5yHigh": 15.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 2.8% 整理，近月營收年增 +62.2%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2360": {
-      "current": 1270,
+      "current": 1250,
       "prevClose": 1290,
       "name": "致茂",
       "category": "設備強勢",
@@ -792,19 +1559,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.51,
-        "bias20": 7.47,
-        "volMultiplier": 1.3,
+        "ma20": 1180.7,
+        "ma60": 1802.73,
+        "bias20": 5.87,
+        "bias60": -30.66,
+        "volMultiplier": 1.79,
         "latestEps": 13.33,
         "prevEps": 12.15,
-        "foreignNet5d": -399,
-        "foreignLatestNet": 60,
-        "trustLatestNet": -15,
-        "trustNet5d": -28,
+        "revYoYLatest": 163.3,
+        "revYoYAvg3m": 175.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 156.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 206.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 163.3
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -256,
+        "foreignNet10d": 937,
+        "foreignLatestNet": 310,
+        "trustLatestNet": -44,
+        "trustNet5d": -132,
+        "trustNet10d": -915,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 20.6,
+        "pe5yMid": 25.9,
+        "pe5yHigh": 36,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +5.9%），近月營收年增 +163.3%，趨勢健康可依紀律續抱。"
       }
     },
     "2368": {
-      "current": 923,
+      "current": 921,
       "prevClose": 989,
       "name": "金像電",
       "category": "潛力候選池",
@@ -813,7 +1613,7 @@
       "tags": [
         "長期現金分紅",
         "高獲利護城河",
-        "投信近期布局"
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": 29.66,
@@ -823,19 +1623,52 @@
         "fcfBillion": 46.41,
         "fcfDate": "2026-09-30",
         "yield": 0.99,
-        "bias20": 1.67,
-        "volMultiplier": 0.5,
+        "ma20": 907.7,
+        "ma60": 1044.2,
+        "bias20": 1.47,
+        "bias60": -11.8,
+        "volMultiplier": 0.84,
         "latestEps": 12.18,
         "prevEps": 9.28,
-        "foreignNet5d": -7259,
-        "foreignLatestNet": -1116,
-        "trustLatestNet": 505,
-        "trustNet5d": 6345,
+        "revYoYLatest": 76.2,
+        "revYoYAvg3m": 69.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 76.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 55.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 76.2
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -3542,
+        "foreignNet10d": -6561,
+        "foreignLatestNet": 856,
+        "trustLatestNet": -2741,
+        "trustNet5d": 1593,
+        "trustNet10d": 5250,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 15.8,
+        "pe5yMid": 21.4,
+        "pe5yHigh": 33.7,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.5%），近月營收年增 +76.2%，趨勢健康可依紀律續抱。"
       }
     },
     "2376": {
-      "current": 265,
+      "current": 265.5,
       "prevClose": 270,
       "name": "技嘉",
       "category": "權值與AI",
@@ -853,19 +1686,52 @@
         "fcfBillion": -859.55,
         "fcfDate": "2026-09-30",
         "yield": 4.44,
-        "bias20": -5.09,
-        "volMultiplier": 0.5,
+        "ma20": 279.25,
+        "ma60": 330.19,
+        "bias20": -4.92,
+        "bias60": -19.59,
+        "volMultiplier": 0.84,
         "latestEps": 12.8,
         "prevEps": 9.86,
-        "foreignNet5d": 2405,
-        "foreignLatestNet": 1001,
-        "trustLatestNet": -1643,
-        "trustNet5d": -4688,
+        "revYoYLatest": 136.7,
+        "revYoYAvg3m": 120.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 98.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 125.4
+          },
+          {
+            "month": "2026-10",
+            "yoy": 136.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 1551,
+        "foreignNet10d": 5538,
+        "foreignLatestNet": 115,
+        "trustLatestNet": -622,
+        "trustNet5d": -4315,
+        "trustNet10d": -6461,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 9,
+        "pe5yMid": 16.3,
+        "pe5yHigh": 24.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 4.9% 整理，近月營收年增 +136.7%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2382": {
-      "current": 274.5,
+      "current": 273.5,
       "prevClose": 276.5,
       "name": "廣達",
       "category": "權值與AI",
@@ -883,15 +1749,48 @@
         "fcfBillion": 357.88,
         "fcfDate": "2026-09-30",
         "yield": 5.64,
-        "bias20": -0.78,
-        "volMultiplier": 0.27,
+        "ma20": 276.6,
+        "ma60": 312.12,
+        "bias20": -1.12,
+        "bias60": -12.37,
+        "volMultiplier": 0.65,
         "latestEps": 7.08,
         "prevEps": 7.43,
-        "foreignNet5d": -1762,
-        "foreignLatestNet": -2908,
-        "trustLatestNet": 1991,
-        "trustNet5d": 1333,
+        "revYoYLatest": 104,
+        "revYoYAvg3m": 119.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 177.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 76.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 104
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -2147,
+        "foreignNet10d": -15872,
+        "foreignLatestNet": -1579,
+        "trustLatestNet": 1296,
+        "trustNet5d": 1003,
+        "trustNet10d": 8598,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 10.9,
+        "pe5yMid": 15.9,
+        "pe5yHigh": 20.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 1.1% 整理，近月營收年增 +104%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2383": {
@@ -914,19 +1813,52 @@
         "fcfBillion": -45.86,
         "fcfDate": "2026-09-30",
         "yield": 0.6,
+        "ma20": 3765.25,
+        "ma60": 4701.67,
         "bias20": 11.02,
-        "volMultiplier": 0.68,
+        "bias60": -11.1,
+        "volMultiplier": 0.97,
         "latestEps": 40.47,
         "prevEps": 27.55,
-        "foreignNet5d": -6896,
-        "foreignLatestNet": -352,
-        "trustLatestNet": 1108,
-        "trustNet5d": 4268,
+        "revYoYLatest": 203.1,
+        "revYoYAvg3m": 167.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 129.8
+          },
+          {
+            "month": "2026-09",
+            "yoy": 168.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 203.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -4683,
+        "foreignNet10d": -6583,
+        "foreignLatestNet": -148,
+        "trustLatestNet": 770,
+        "trustNet5d": 3260,
+        "trustNet10d": 4520,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 16.2,
+        "pe5yMid": 23.1,
+        "pe5yHigh": 35.5,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "現價高於月線 11.0% 乖離偏大，近月營收年增 +203.1%，建議避免追高並評估分批鎖利。"
       }
     },
     "2454": {
-      "current": 4005,
+      "current": 3925,
       "prevClose": 4160,
       "name": "聯發科",
       "category": "權值與AI",
@@ -936,8 +1868,7 @@
         "長期現金分紅",
         "高獲利護城河",
         "外資最近常常買",
-        "投信近期布局",
-        "短中期均線多頭"
+        "投信近期布局"
       ],
       "metrics": {
         "pe": 66.91,
@@ -947,19 +1878,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.29,
-        "bias20": 5.48,
-        "volMultiplier": 0.61,
+        "ma20": 3792.75,
+        "ma60": 4275,
+        "bias20": 3.49,
+        "bias60": -8.19,
+        "volMultiplier": 0.96,
         "latestEps": 17.5,
         "prevEps": 15.28,
-        "foreignNet5d": -2086,
-        "foreignLatestNet": 1220,
-        "trustLatestNet": 918,
-        "trustNet5d": 2867,
+        "revYoYLatest": 5.8,
+        "revYoYAvg3m": 17.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 44.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 5.8
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 547,
+        "foreignNet10d": -8431,
+        "foreignLatestNet": -1120,
+        "trustLatestNet": 19,
+        "trustNet5d": 2196,
+        "trustNet10d": 3716,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 11.9,
+        "pe5yMid": 19.9,
+        "pe5yHigh": 22.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +3.5%），近月營收年增 +5.8%，趨勢健康可依紀律續抱。"
       }
     },
     "2603": {
-      "current": 250.5,
+      "current": 256,
       "prevClose": 254,
       "name": "長榮",
       "category": "重電傳產",
@@ -977,19 +1941,52 @@
         "fcfBillion": 869.36,
         "fcfDate": "2026-09-30",
         "yield": 6.3,
-        "bias20": -0.4,
-        "volMultiplier": 0.41,
+        "ma20": 251.78,
+        "ma60": 249.24,
+        "bias20": 1.68,
+        "bias60": 2.71,
+        "volMultiplier": 1.15,
         "latestEps": 21.53,
         "prevEps": 7.41,
-        "foreignNet5d": 75607,
-        "foreignLatestNet": 17311,
-        "trustLatestNet": -18421,
-        "trustNet5d": -78459,
+        "revYoYLatest": 96.1,
+        "revYoYAvg3m": 69.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 48.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 65
+          },
+          {
+            "month": "2026-10",
+            "yoy": 96.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 77551,
+        "foreignNet10d": 102921,
+        "foreignLatestNet": 13408,
+        "trustLatestNet": -13782,
+        "trustNet5d": -81320,
+        "trustNet10d": -106252,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 2,
+        "pe5yMid": 4,
+        "pe5yHigh": 6.1,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "低檔觀察／可分批加碼",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "回測季線支撐（季線乖離 +2.7%）且近月營收年增 +96.1%，可採零股分批觀察切入。"
       }
     },
     "2609": {
-      "current": 56.8,
+      "current": 57.1,
       "prevClose": 56.6,
       "name": "陽明",
       "category": "重電傳產",
@@ -997,7 +1994,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
         "投信近期布局"
       ],
       "metrics": {
@@ -1008,19 +2004,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.53,
-        "bias20": -1.09,
-        "volMultiplier": 0.44,
+        "ma20": 57.44,
+        "ma60": 59.77,
+        "bias20": -0.59,
+        "bias60": -4.48,
+        "volMultiplier": 0.99,
         "latestEps": 5.32,
         "prevEps": 1.64,
-        "foreignNet5d": 1283,
-        "foreignLatestNet": -332,
-        "trustLatestNet": 2154,
-        "trustNet5d": 3547,
+        "revYoYLatest": 82.4,
+        "revYoYAvg3m": 69.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 56.2
+          },
+          {
+            "month": "2026-09",
+            "yoy": 69.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 82.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -5501,
+        "foreignNet10d": -7489,
+        "foreignLatestNet": -2059,
+        "trustLatestNet": 5964,
+        "trustNet5d": 9545,
+        "trustNet10d": 7679,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 2.2,
+        "pe5yMid": 4.2,
+        "pe5yHigh": 9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 0.6% 整理，近月營收年增 +82.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2610": {
-      "current": 21.8,
+      "current": 21.85,
       "prevClose": 22.1,
       "name": "華航",
       "category": "重電傳產",
@@ -1028,7 +2057,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
         "投信近期布局"
       ],
       "metrics": {
@@ -1039,19 +2067,52 @@
         "fcfBillion": 320.53,
         "fcfDate": "2026-09-30",
         "yield": 3.67,
-        "bias20": -2.06,
-        "volMultiplier": 0.54,
+        "ma20": 22.26,
+        "ma60": 21,
+        "bias20": -1.84,
+        "bias60": 4.04,
+        "volMultiplier": 1.39,
         "latestEps": 0.72,
         "prevEps": 0.23,
-        "foreignNet5d": 5207,
-        "foreignLatestNet": -10165,
-        "trustLatestNet": 1107,
-        "trustNet5d": 10284,
+        "revYoYLatest": 22.4,
+        "revYoYAvg3m": 27.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 27.2
+          },
+          {
+            "month": "2026-09",
+            "yoy": 31.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 22.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -28561,
+        "foreignNet10d": 16132,
+        "foreignLatestNet": -21705,
+        "trustLatestNet": 22733,
+        "trustNet5d": 32779,
+        "trustNet10d": 38557,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 8.8,
+        "pe5yMid": 11.1,
+        "pe5yHigh": 19,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 1.8% 整理，近月營收年增 +22.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2615": {
-      "current": 101,
+      "current": 105,
       "prevClose": 101,
       "name": "萬海",
       "category": "重電傳產",
@@ -1070,19 +2131,52 @@
         "fcfBillion": 377.94,
         "fcfDate": "2026-09-30",
         "yield": 2.97,
-        "bias20": -2.96,
-        "volMultiplier": 0.22,
+        "ma20": 104.28,
+        "ma60": 112.09,
+        "bias20": 0.69,
+        "bias60": -6.32,
+        "volMultiplier": 0.43,
         "latestEps": 7.77,
         "prevEps": 4.11,
-        "foreignNet5d": 2926,
-        "foreignLatestNet": 8898,
-        "trustLatestNet": -1295,
-        "trustNet5d": -2152,
+        "revYoYLatest": 124.4,
+        "revYoYAvg3m": 95.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 65.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 97.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 124.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -4071,
+        "foreignNet10d": 3561,
+        "foreignLatestNet": 2271,
+        "trustLatestNet": -237,
+        "trustNet5d": -1968,
+        "trustNet10d": -6771,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 3,
+        "pe5yMid": 5.7,
+        "pe5yHigh": 7.3,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +0.7%），近月營收年增 +124.4%，趨勢健康可依紀律續抱。"
       }
     },
     "2618": {
-      "current": 46.9,
+      "current": 46.85,
       "prevClose": 47.9,
       "name": "長榮航",
       "category": "重電傳產",
@@ -1090,7 +2184,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
         "投信近期布局"
       ],
       "metrics": {
@@ -1101,19 +2194,52 @@
         "fcfBillion": 474.9,
         "fcfDate": "2026-09-30",
         "yield": 4.18,
-        "bias20": 0.96,
-        "volMultiplier": 0.21,
+        "ma20": 46.45,
+        "ma60": 43.74,
+        "bias20": 0.86,
+        "bias60": 7.1,
+        "volMultiplier": 0.58,
         "latestEps": 1.26,
         "prevEps": 0.71,
-        "foreignNet5d": 1200,
-        "foreignLatestNet": -14845,
-        "trustLatestNet": 3385,
-        "trustNet5d": 18213,
+        "revYoYLatest": 22.6,
+        "revYoYAvg3m": 26.8,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 24.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 32.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 22.6
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -1462,
+        "foreignNet10d": -3217,
+        "foreignLatestNet": -6199,
+        "trustLatestNet": 5724,
+        "trustNet5d": 26790,
+        "trustNet10d": 32403,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 7.8,
+        "pe5yMid": 9,
+        "pe5yHigh": 11.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +0.9%），近月營收年增 +22.6%，趨勢健康可依紀律續抱。"
       }
     },
     "3017": {
-      "current": 2840,
+      "current": 2830,
       "prevClose": 2900,
       "name": "奇鋐",
       "category": "潛力候選池",
@@ -1132,19 +2258,52 @@
         "fcfBillion": 249.62,
         "fcfDate": "2026-09-30",
         "yield": 0.72,
-        "bias20": 6.16,
-        "volMultiplier": 0.48,
+        "ma20": 2674.75,
+        "ma60": 3099.58,
+        "bias20": 5.8,
+        "bias60": -8.7,
+        "volMultiplier": 0.76,
         "latestEps": 29.32,
         "prevEps": 24.37,
-        "foreignNet5d": -3261,
-        "foreignLatestNet": -892,
-        "trustLatestNet": 112,
-        "trustNet5d": 3566,
+        "revYoYLatest": 34.4,
+        "revYoYAvg3m": 44.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 54.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 44.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 34.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -1950,
+        "foreignNet10d": -3200,
+        "foreignLatestNet": 25,
+        "trustLatestNet": 102,
+        "trustNet5d": 2156,
+        "trustNet10d": 3910,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 13.6,
+        "pe5yMid": 29.1,
+        "pe5yHigh": 38.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +5.8%），近月營收年增 +34.4%，趨勢健康可依紀律續抱。"
       }
     },
     "3131": {
-      "current": 1650,
+      "current": 1635,
       "prevClose": 1720,
       "name": "弘塑",
       "category": "設備強勢",
@@ -1156,22 +2315,55 @@
         "投信近期布局"
       ],
       "metrics": {
-        "pe": 29.54,
-        "pb": 11.19,
-        "roe": 37.88,
+        "pe": 28.08,
+        "pb": 10.63,
+        "roe": 37.86,
         "grossMargin": 36.59,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 2.68,
-        "bias20": 6.37,
-        "volMultiplier": 0.6,
+        "yield": 2.82,
+        "ma20": 1550.5,
+        "ma60": 2039.58,
+        "bias20": 5.45,
+        "bias60": -19.84,
+        "volMultiplier": 0.97,
         "latestEps": 13.39,
         "prevEps": 11.18,
-        "foreignNet5d": -121,
-        "foreignLatestNet": -110,
+        "revYoYLatest": 30.5,
+        "revYoYAvg3m": 45.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 43.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 61.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 30.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -225,
+        "foreignNet10d": -231,
+        "foreignLatestNet": -11,
         "trustLatestNet": 1,
-        "trustNet5d": 17,
+        "trustNet5d": 12,
+        "trustNet10d": -53,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 17.9,
+        "pe5yMid": 37,
+        "pe5yHigh": 50.6,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +5.5%），近月營收年增 +30.5%，趨勢健康可依紀律續抱。"
       }
     },
     "3231": {
@@ -1183,8 +2375,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
-        "投信近期布局"
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": 11.22,
@@ -1194,19 +2385,52 @@
         "fcfBillion": -1977.94,
         "fcfDate": "2026-09-30",
         "yield": 3.29,
+        "ma20": 162.8,
+        "ma60": 178.41,
         "bias20": 1.35,
-        "volMultiplier": 0.37,
+        "bias60": -7.52,
+        "volMultiplier": 0.76,
         "latestEps": 5.74,
         "prevEps": 4.72,
-        "foreignNet5d": 3399,
-        "foreignLatestNet": 6538,
-        "trustLatestNet": 3246,
-        "trustNet5d": 5232,
+        "revYoYLatest": 117.6,
+        "revYoYAvg3m": 123.8,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 166.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 87.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 117.6
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 7244,
+        "foreignNet10d": 1479,
+        "foreignLatestNet": 337,
+        "trustLatestNet": -921,
+        "trustNet5d": 4001,
+        "trustNet10d": 5150,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 11.2,
+        "pe5yMid": 17.1,
+        "pe5yHigh": 20.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.4%），近月營收年增 +117.6%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "3293": {
-      "current": 807,
+      "current": 817,
       "prevClose": 818,
       "name": "鈊象",
       "category": "權值與AI",
@@ -1220,26 +2444,59 @@
         "短中期均線多頭"
       ],
       "metrics": {
-        "pe": 17.84,
-        "pb": 12.36,
-        "roe": 69.28,
+        "pe": 17.82,
+        "pb": 12.34,
+        "roe": 69.25,
         "grossMargin": 97.6,
         "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
-        "yield": 4.4,
-        "bias20": 3.63,
-        "volMultiplier": 0.59,
+        "yield": 4.41,
+        "ma20": 779.2,
+        "ma60": 768.63,
+        "bias20": 4.85,
+        "bias60": 6.29,
+        "volMultiplier": 1.29,
         "latestEps": 12.46,
         "prevEps": 11.59,
-        "foreignNet5d": 1555,
-        "foreignLatestNet": 140,
-        "trustLatestNet": 675,
-        "trustNet5d": 331,
+        "revYoYLatest": 18.7,
+        "revYoYAvg3m": 22.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 24.8
+          },
+          {
+            "month": "2026-09",
+            "yoy": 25.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 18.7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 1342,
+        "foreignNet10d": 1781,
+        "foreignLatestNet": -15,
+        "trustLatestNet": 440,
+        "trustNet5d": 740,
+        "trustNet10d": 1447,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 13.4,
+        "pe5yMid": 17.6,
+        "pe5yHigh": 21.8,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +4.8%），近月營收年增 +18.7%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "3443": {
-      "current": 6335,
+      "current": 6380,
       "prevClose": 6150,
       "name": "創意",
       "category": "設備強勢",
@@ -1247,7 +2504,8 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買"
+        "外資最近常常買",
+        "投信近期布局"
       ],
       "metrics": {
         "pe": 124.24,
@@ -1257,19 +2515,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.33,
-        "bias20": -1.02,
-        "volMultiplier": 2.88,
+        "ma20": 6402.75,
+        "ma60": 7085.83,
+        "bias20": -0.36,
+        "bias60": -9.96,
+        "volMultiplier": 4.27,
         "latestEps": 16.95,
         "prevEps": 11.61,
-        "foreignNet5d": 500,
-        "foreignLatestNet": 311,
-        "trustLatestNet": -18,
-        "trustNet5d": -387,
+        "revYoYLatest": 127,
+        "revYoYAvg3m": 111.9,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 111
+          },
+          {
+            "month": "2026-09",
+            "yoy": 97.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 127
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 684,
+        "foreignNet10d": 1734,
+        "foreignLatestNet": 202,
+        "trustLatestNet": 313,
+        "trustNet5d": -87,
+        "trustNet10d": -618,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 41.2,
+        "pe5yMid": 48,
+        "pe5yHigh": 57.8,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +127%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3533": {
-      "current": 1770,
+      "current": 1695,
       "prevClose": 1645,
       "name": "嘉澤",
       "category": "潛力候選池",
@@ -1288,19 +2579,52 @@
         "fcfBillion": 39.31,
         "fcfDate": "2026-09-30",
         "yield": 2.12,
-        "bias20": 7.7,
-        "volMultiplier": 0.48,
+        "ma20": 1639.75,
+        "ma60": 1717.67,
+        "bias20": 3.37,
+        "bias60": -1.32,
+        "volMultiplier": 0.84,
         "latestEps": 17.07,
         "prevEps": 17.68,
-        "foreignNet5d": -764,
-        "foreignLatestNet": -406,
-        "trustLatestNet": 423,
-        "trustNet5d": 625,
+        "revYoYLatest": 12.5,
+        "revYoYAvg3m": 16.1,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 19.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 16.1
+          },
+          {
+            "month": "2026-10",
+            "yoy": 12.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -653,
+        "foreignNet10d": -570,
+        "foreignLatestNet": 134,
+        "trustLatestNet": 46,
+        "trustNet5d": 671,
+        "trustNet10d": 675,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 16.4,
+        "pe5yMid": 19.8,
+        "pe5yHigh": 24.6,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +3.4%），近月營收年增 +12.5%，趨勢健康可依紀律續抱。"
       }
     },
     "3551": {
-      "current": 166,
+      "current": 165,
       "prevClose": 169.5,
       "name": "世禾",
       "category": "設備強勢",
@@ -1311,34 +2635,66 @@
         "外資最近常常買"
       ],
       "metrics": {
-        "pe": 15.38,
-        "pb": 2,
-        "roe": 13,
+        "pe": 14.97,
+        "pb": 1.94,
+        "roe": 12.96,
         "grossMargin": 42.14,
         "fcfBillion": 7.97,
         "fcfDate": "2026-09-30",
-        "yield": 2.83,
-        "bias20": 0.94,
-        "volMultiplier": 0.39,
+        "yield": 2.91,
+        "ma20": 164.4,
+        "ma60": 176.12,
+        "bias20": 0.36,
+        "bias60": -6.31,
+        "volMultiplier": 0.72,
         "latestEps": 3.52,
         "prevEps": 2.94,
-        "foreignNet5d": 36,
-        "foreignLatestNet": 153,
+        "revYoYLatest": 11.2,
+        "revYoYAvg3m": 17,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 22
+          },
+          {
+            "month": "2026-09",
+            "yoy": 17.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 11.2
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 135,
+        "foreignNet10d": 1,
+        "foreignLatestNet": -42,
         "trustLatestNet": 0,
         "trustNet5d": 18,
+        "trustNet10d": 88,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 9.8,
+        "pe5yMid": 17.4,
+        "pe5yHigh": 21.2,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +0.4%），近月營收年增 +11.2%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "3583": {
-      "current": 461,
+      "current": 454,
       "prevClose": 458,
       "name": "辛耘",
       "category": "設備強勢",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "tse",
       "tags": [
-        "長期現金分紅",
-        "外資最近常常買"
+        "長期現金分紅"
       ],
       "metrics": {
         "pe": 25.46,
@@ -1348,19 +2704,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.26,
-        "bias20": 5.67,
-        "volMultiplier": 2.21,
+        "ma20": 435.93,
+        "ma60": 592.81,
+        "bias20": 4.15,
+        "bias60": -23.42,
+        "volMultiplier": 3.73,
         "latestEps": 5.24,
         "prevEps": 5.01,
-        "foreignNet5d": 115,
-        "foreignLatestNet": -61,
+        "revYoYLatest": 25.5,
+        "revYoYAvg3m": 15.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 18.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 2.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 25.5
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -989,
+        "foreignNet10d": -604,
+        "foreignLatestNet": -1088,
         "trustLatestNet": 0,
-        "trustNet5d": -159,
+        "trustNet5d": -70,
+        "trustNet10d": -541,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 16.4,
+        "pe5yMid": 27.8,
+        "pe5yHigh": 37.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +4.2%），近月營收年增 +25.5%，趨勢健康可依紀律續抱。"
       }
     },
     "3661": {
-      "current": 3990,
+      "current": 3930,
       "prevClose": 4230,
       "name": "世芯-KY",
       "category": "潛力候選池",
@@ -1380,19 +2769,52 @@
         "fcfBillion": -186.13,
         "fcfDate": "2026-09-30",
         "yield": 0.77,
-        "bias20": 10.39,
-        "volMultiplier": 1.02,
+        "ma20": 3611.5,
+        "ma60": 3696.33,
+        "bias20": 8.82,
+        "bias60": 6.32,
+        "volMultiplier": 1.46,
         "latestEps": 37.68,
         "prevEps": 20.01,
-        "foreignNet5d": 631,
-        "foreignLatestNet": 1254,
-        "trustLatestNet": 214,
-        "trustNet5d": 809,
+        "revYoYLatest": 515.8,
+        "revYoYAvg3m": 428.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 273.6
+          },
+          {
+            "month": "2026-09",
+            "yoy": 496
+          },
+          {
+            "month": "2026-10",
+            "yoy": 515.8
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 460,
+        "foreignNet10d": 397,
+        "foreignLatestNet": -449,
+        "trustLatestNet": 155,
+        "trustNet5d": 560,
+        "trustNet10d": 1556,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 39.4,
+        "pe5yMid": 47.2,
+        "pe5yHigh": 59,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +8.8%），近月營收年增 +515.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "3680": {
-      "current": 390,
+      "current": 384,
       "prevClose": 396.5,
       "name": "家登",
       "category": "設備強勢",
@@ -1403,26 +2825,59 @@
         "投信近期布局"
       ],
       "metrics": {
-        "pe": 22.34,
-        "pb": 3.03,
-        "roe": 13.56,
+        "pe": 21.63,
+        "pb": 2.93,
+        "roe": 13.55,
         "grossMargin": 45.99,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 1.74,
-        "bias20": 4.39,
-        "volMultiplier": 0.73,
+        "fcfBillion": -1.18,
+        "fcfDate": "2026-09-30",
+        "yield": 1.8,
+        "ma20": 373.3,
+        "ma60": 474.93,
+        "bias20": 2.87,
+        "bias60": -19.15,
+        "volMultiplier": 1.24,
         "latestEps": 4.46,
         "prevEps": 5.53,
-        "foreignNet5d": -209,
-        "foreignLatestNet": -11,
-        "trustLatestNet": 29,
-        "trustNet5d": 63,
+        "revYoYLatest": 24.1,
+        "revYoYAvg3m": 47.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 49.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 67.7
+          },
+          {
+            "month": "2026-10",
+            "yoy": 24.1
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -30,
+        "foreignNet10d": -293,
+        "foreignLatestNet": -58,
+        "trustLatestNet": 2,
+        "trustNet5d": 65,
+        "trustNet10d": 65,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 30.7,
+        "pe5yMid": 36.6,
+        "pe5yHigh": 49.3,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +2.9%），近月營收年增 +24.1%，趨勢健康可依紀律續抱。"
       }
     },
     "5274": {
-      "current": 11105,
+      "current": 11165,
       "prevClose": 11190,
       "name": "信驊",
       "category": "潛力候選池",
@@ -1434,26 +2889,59 @@
         "投信近期布局"
       ],
       "metrics": {
-        "pe": 72.1,
-        "pb": 47.03,
-        "roe": 65.23,
+        "pe": 71.93,
+        "pb": 46.93,
+        "roe": 65.24,
         "grossMargin": 69.48,
         "fcfBillion": 51.08,
         "fcfDate": "2026-09-30",
-        "yield": 0.72,
-        "bias20": 6.17,
-        "volMultiplier": 0.86,
+        "yield": 0.73,
+        "ma20": 10463,
+        "ma60": 15305.17,
+        "bias20": 6.71,
+        "bias60": -27.05,
+        "volMultiplier": 1.3,
         "latestEps": 48.13,
         "prevEps": 44.27,
-        "foreignNet5d": -306,
-        "foreignLatestNet": -86,
-        "trustLatestNet": 40,
-        "trustNet5d": 191,
+        "revYoYLatest": 177.8,
+        "revYoYAvg3m": 132.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 118.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 100.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 177.8
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -372,
+        "foreignNet10d": -132,
+        "foreignLatestNet": -65,
+        "trustLatestNet": 59,
+        "trustNet5d": 158,
+        "trustNet10d": -11,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 51.5,
+        "pe5yMid": 69.3,
+        "pe5yHigh": 100.8,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +6.7%），近月營收年增 +177.8%，趨勢健康可依紀律續抱。"
       }
     },
     "5443": {
-      "current": 79.3,
+      "current": 78.6,
       "prevClose": 80.4,
       "name": "均豪",
       "category": "設備強勢",
@@ -1464,26 +2952,59 @@
         "外資最近常常買"
       ],
       "metrics": {
-        "pe": 25.69,
-        "pb": 0.73,
-        "roe": 2.84,
+        "pe": 25.11,
+        "pb": 0.71,
+        "roe": 2.83,
         "grossMargin": 37.99,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 2.74,
-        "bias20": 2.67,
-        "volMultiplier": 0.68,
+        "yield": 2.8,
+        "ma20": 77.21,
+        "ma60": 96.73,
+        "bias20": 1.81,
+        "bias60": -18.74,
+        "volMultiplier": 1.13,
         "latestEps": 1.32,
         "prevEps": 1.07,
-        "foreignNet5d": 312,
-        "foreignLatestNet": 101,
+        "revYoYLatest": 126,
+        "revYoYAvg3m": 65.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 14.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 55.1
+          },
+          {
+            "month": "2026-10",
+            "yoy": 126
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 331,
+        "foreignNet10d": 297,
+        "foreignLatestNet": 43,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 16.5,
+        "pe5yMid": 40,
+        "pe5yHigh": 46.3,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.8%），近月營收年增 +126%，趨勢健康可依紀律續抱。"
       }
     },
     "6187": {
-      "current": 843,
+      "current": 814,
       "prevClose": 838,
       "name": "萬潤",
       "category": "設備強勢",
@@ -1496,26 +3017,59 @@
         "投信近期布局"
       ],
       "metrics": {
-        "pe": 35.81,
-        "pb": 7.57,
-        "roe": 21.14,
+        "pe": 34.79,
+        "pb": 7.35,
+        "roe": 21.13,
         "grossMargin": 48.46,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 1.39,
-        "bias20": 2.89,
-        "volMultiplier": 1.03,
+        "yield": 1.43,
+        "ma20": 817.9,
+        "ma60": 1153.22,
+        "bias20": -0.48,
+        "bias60": -29.41,
+        "volMultiplier": 1.67,
         "latestEps": 8.47,
         "prevEps": 8.5,
-        "foreignNet5d": 2076,
-        "foreignLatestNet": 377,
-        "trustLatestNet": 171,
-        "trustNet5d": -1464,
+        "revYoYLatest": 217.7,
+        "revYoYAvg3m": 143.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 103.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 109.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 217.7
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 1188,
+        "foreignNet10d": 1033,
+        "foreignLatestNet": -962,
+        "trustLatestNet": 342,
+        "trustNet5d": -1172,
+        "trustNet10d": -1246,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 17.7,
+        "pe5yMid": 24.3,
+        "pe5yHigh": 64.5,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 0.5% 整理，近月營收年增 +217.7%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6274": {
-      "current": 792,
+      "current": 784,
       "prevClose": 822,
       "name": "台燿",
       "category": "潛力候選池",
@@ -1523,29 +3077,63 @@
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河"
+        "高獲利護城河",
+        "外資最近常常買"
       ],
       "metrics": {
-        "pe": 28.82,
-        "pb": 8.75,
-        "roe": 30.36,
+        "pe": 27.49,
+        "pb": 8.35,
+        "roe": 30.37,
         "grossMargin": 36.93,
         "fcfBillion": -11.04,
         "fcfDate": "2026-09-30",
-        "yield": 0.91,
-        "bias20": -5.37,
-        "volMultiplier": 0.48,
+        "yield": 0.96,
+        "ma20": 836.55,
+        "ma60": 1256.6,
+        "bias20": -6.28,
+        "bias60": -37.61,
+        "volMultiplier": 0.76,
         "latestEps": 12.88,
         "prevEps": 8.02,
-        "foreignNet5d": -1598,
-        "foreignLatestNet": -471,
-        "trustLatestNet": -41,
-        "trustNet5d": -1223,
+        "revYoYLatest": 127,
+        "revYoYAvg3m": 124.8,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 132.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 114.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 127
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 2120,
+        "foreignNet10d": 1940,
+        "foreignLatestNet": 772,
+        "trustLatestNet": -759,
+        "trustNet5d": -2045,
+        "trustNet10d": -4489,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 14.3,
+        "pe5yMid": 27.3,
+        "pe5yHigh": 47.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 6.3% 整理，近月營收年增 +127%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6643": {
-      "current": 342.5,
+      "current": 340,
       "prevClose": 352,
       "name": "M31",
       "category": "設備強勢",
@@ -1557,26 +3145,59 @@
         "外資最近常常買"
       ],
       "metrics": {
-        "pe": 241.1,
-        "pb": 7.2,
-        "roe": 2.99,
+        "pe": 232.88,
+        "pb": 6.95,
+        "roe": 2.98,
         "grossMargin": 100,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 0.34,
-        "bias20": -3.97,
-        "volMultiplier": 0.65,
+        "yield": 0.35,
+        "ma20": 356.55,
+        "ma60": 421.47,
+        "bias20": -4.64,
+        "bias60": -19.33,
+        "volMultiplier": 1.07,
         "latestEps": 0.35,
         "prevEps": -0.06,
-        "foreignNet5d": 26,
-        "foreignLatestNet": 27,
+        "revYoYLatest": 28.2,
+        "revYoYAvg3m": 41.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 73.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 23
+          },
+          {
+            "month": "2026-10",
+            "yoy": 28.2
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 19,
+        "foreignNet10d": 205,
+        "foreignLatestNet": -23,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 44.7,
+        "pe5yMid": 64.8,
+        "pe5yHigh": 89,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 4.6% 整理，近月營收年增 +28.2%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6669": {
-      "current": 1585,
+      "current": 1555,
       "prevClose": 1660,
       "name": "緯穎",
       "category": "潛力候選池",
@@ -1594,19 +3215,52 @@
         "fcfBillion": -679.85,
         "fcfDate": "2026-09-30",
         "yield": 9.89,
-        "bias20": 1.85,
-        "volMultiplier": 0.65,
+        "ma20": 1554.75,
+        "ma60": 1916,
+        "bias20": 0.02,
+        "bias60": -18.84,
+        "volMultiplier": 1.04,
         "latestEps": 41.46,
         "prevEps": 80.43,
-        "foreignNet5d": -1946,
-        "foreignLatestNet": 524,
-        "trustLatestNet": -621,
-        "trustNet5d": 1903,
+        "revYoYLatest": 80.9,
+        "revYoYAvg3m": 77.1,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 50.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 100
+          },
+          {
+            "month": "2026-10",
+            "yoy": 80.9
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -253,
+        "foreignNet10d": -175,
+        "foreignLatestNet": 1093,
+        "trustLatestNet": -1299,
+        "trustNet5d": -240,
+        "trustNet10d": 810,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 13.9,
+        "pe5yMid": 17.8,
+        "pe5yHigh": 21.4,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +0.0%），近月營收年增 +80.9%，趨勢健康可依紀律續抱。"
       }
     },
     "6805": {
-      "current": 1900,
+      "current": 1830,
       "prevClose": 1930,
       "name": "富世達",
       "category": "設備強勢",
@@ -1625,19 +3279,52 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.65,
-        "bias20": 8.08,
-        "volMultiplier": 0.69,
+        "ma20": 1754.5,
+        "ma60": 2120.17,
+        "bias20": 4.3,
+        "bias60": -13.69,
+        "volMultiplier": 1.17,
         "latestEps": 18.11,
         "prevEps": 12.39,
-        "foreignNet5d": -1055,
-        "foreignLatestNet": -629,
-        "trustLatestNet": 525,
-        "trustNet5d": 1108,
+        "revYoYLatest": 26.5,
+        "revYoYAvg3m": 29.3,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 29.1
+          },
+          {
+            "month": "2026-09",
+            "yoy": 32.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 26.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -1169,
+        "foreignNet10d": -1193,
+        "foreignLatestNet": -83,
+        "trustLatestNet": 161,
+        "trustNet5d": 1177,
+        "trustNet10d": 1359,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 44.5,
+        "pe5yMid": 53.7,
+        "pe5yHigh": 62.9,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "summary": "站穩月線（月線乖離 +4.3%），近月營收年增 +26.5%，趨勢健康可依紀律續抱。"
       }
     },
     "8069": {
-      "current": 122.5,
+      "current": 123,
       "prevClose": 123,
       "name": "元太",
       "category": "潛力候選池",
@@ -1645,6 +3332,7 @@
       "type": "otc",
       "tags": [
         "長期現金分紅",
+        "外資最近常常買",
         "投信近期布局"
       ],
       "metrics": {
@@ -1655,19 +3343,52 @@
         "fcfBillion": 43.89,
         "fcfDate": "2026-09-30",
         "yield": 4.79,
-        "bias20": -8.26,
-        "volMultiplier": 0.47,
+        "ma20": 133.55,
+        "ma60": 143.49,
+        "bias20": -7.9,
+        "bias60": -14.28,
+        "volMultiplier": 0.78,
         "latestEps": 2.3,
         "prevEps": 3.23,
-        "foreignNet5d": -1483,
-        "foreignLatestNet": -6405,
-        "trustLatestNet": 69,
-        "trustNet5d": 93,
+        "revYoYLatest": 74.4,
+        "revYoYAvg3m": 30.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 3.3
+          },
+          {
+            "month": "2026-09",
+            "yoy": 13.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 74.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -1366,
+        "foreignNet10d": -4222,
+        "foreignLatestNet": 1402,
+        "trustLatestNet": 5,
+        "trustNet5d": 115,
+        "trustNet10d": 3021,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 20.4,
+        "pe5yMid": 25.8,
+        "pe5yHigh": 37.7,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 7.9% 整理，近月營收年增 +74.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "0050": {
-      "current": 97.65,
+      "current": 97.3,
       "prevClose": 97.9,
       "name": "元大台灣50",
       "category": "熱門ETF",
@@ -1687,19 +3408,39 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.64,
-        "bias20": 2.5,
-        "volMultiplier": 0.39,
+        "ma20": 95.15,
+        "ma60": 104.71,
+        "bias20": 2.26,
+        "bias60": -7.08,
+        "volMultiplier": 0.59,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -60159,
-        "foreignLatestNet": 22493,
-        "trustLatestNet": 6859,
-        "trustNet5d": 52146,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 56123,
+        "foreignNet10d": -271611,
+        "foreignLatestNet": -623,
+        "trustLatestNet": 4310,
+        "trustNet5d": 33936,
+        "trustNet10d": 72806,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +2.3%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     },
     "0056": {
-      "current": 48.28,
+      "current": 48.02,
       "prevClose": 48.96,
       "name": "元大高股息",
       "category": "熱門ETF",
@@ -1717,20 +3458,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 10.22,
-        "bias20": -2.53,
-        "volMultiplier": 0.32,
+        "yield": 10.28,
+        "ma20": 49.32,
+        "ma60": 54.27,
+        "bias20": -2.63,
+        "bias60": -11.51,
+        "volMultiplier": 0.69,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -21732,
-        "foreignLatestNet": -2327,
-        "trustLatestNet": 3323,
-        "trustNet5d": 11019,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -6240,
+        "foreignNet10d": -41714,
+        "foreignLatestNet": -2372,
+        "trustLatestNet": 450,
+        "trustNet5d": 8633,
+        "trustNet10d": 13899,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 2.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "00878": {
-      "current": 29.76,
+      "current": 29.54,
       "prevClose": 29.97,
       "name": "國泰永續高股息",
       "category": "熱門ETF",
@@ -1747,20 +3508,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 11.22,
-        "bias20": -4.31,
-        "volMultiplier": 0.32,
+        "yield": 11.31,
+        "ma20": 30.91,
+        "ma60": 33.53,
+        "bias20": -4.43,
+        "bias60": -11.9,
+        "volMultiplier": 0.89,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -3879,
-        "foreignLatestNet": -3577,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -890,
+        "foreignNet10d": -2338,
+        "foreignLatestNet": -752,
         "trustLatestNet": 0,
         "trustNet5d": -2000,
+        "trustNet10d": -6300,
+        "instiAligned": "sell",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "動能轉弱／嚴守紀律",
+        "light": "red",
+        "trendClass": "基本面轉弱／利多出盡",
+        "summary": "跌破季線 11.9%且籌碼偏空，建議先觀望並檢視部位風險。"
       }
     },
     "00919": {
-      "current": 28.69,
+      "current": 28.63,
       "prevClose": 28.93,
       "name": "群益台灣精選高息",
       "category": "熱門ETF",
@@ -1777,20 +3558,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 11.92,
-        "bias20": -3.62,
-        "volMultiplier": 1.28,
+        "yield": 11.95,
+        "ma20": 29.65,
+        "ma60": 31.4,
+        "bias20": -3.43,
+        "bias60": -8.82,
+        "volMultiplier": 2.01,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -52089,
-        "foreignLatestNet": -32775,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -59477,
+        "foreignNet10d": -82890,
+        "foreignLatestNet": -23411,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 3.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "00929": {
-      "current": 23.46,
+      "current": 23.37,
       "prevClose": 23.72,
       "name": "復華台灣科技優息",
       "category": "熱門ETF",
@@ -1798,8 +3599,7 @@
       "type": "tse",
       "tags": [
         "穩健配息標竿",
-        "殖利率逾 6%",
-        "外資最近常常買"
+        "殖利率逾 6%"
       ],
       "metrics": {
         "pe": null,
@@ -1808,16 +3608,36 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 12.02,
-        "bias20": -1.93,
-        "volMultiplier": 0.49,
+        "yield": 12.07,
+        "ma20": 23.79,
+        "ma60": 27.3,
+        "bias20": -1.77,
+        "bias60": -14.41,
+        "volMultiplier": 1.21,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": 1248,
-        "foreignLatestNet": -1032,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -1807,
+        "foreignNet10d": -11778,
+        "foreignLatestNet": -4998,
         "trustLatestNet": 0,
-        "trustNet5d": -5000,
+        "trustNet5d": -2500,
+        "trustNet10d": -10000,
+        "instiAligned": "sell",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 1.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "00713": {
@@ -1840,19 +3660,39 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 6.38,
-        "bias20": -2.85,
-        "volMultiplier": 0.26,
+        "ma20": 61.25,
+        "ma60": 63.29,
+        "bias20": -2.54,
+        "bias60": -5.67,
+        "volMultiplier": 0.62,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -1003,
-        "foreignLatestNet": 34,
-        "trustLatestNet": 920,
-        "trustNet5d": 6150,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -1662,
+        "foreignNet10d": -1788,
+        "foreignLatestNet": 33,
+        "trustLatestNet": 276,
+        "trustNet5d": 4936,
+        "trustNet10d": 8426,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 2.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "00915": {
-      "current": 29.6,
+      "current": 29.49,
       "prevClose": 29.75,
       "name": "凱基優選高股息30",
       "category": "熱門ETF",
@@ -1860,7 +3700,8 @@
       "type": "tse",
       "tags": [
         "穩健配息標竿",
-        "殖利率逾 6%"
+        "殖利率逾 6%",
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": null,
@@ -1869,20 +3710,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 7.09,
-        "bias20": -2.3,
-        "volMultiplier": 0.5,
+        "yield": 7.12,
+        "ma20": 30.18,
+        "ma60": 32.13,
+        "bias20": -2.29,
+        "bias60": -8.21,
+        "volMultiplier": 1.28,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -956,
-        "foreignLatestNet": 50,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 252,
+        "foreignNet10d": -203,
+        "foreignLatestNet": 174,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 2.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "00918": {
-      "current": 30.49,
+      "current": 30.47,
       "prevClose": 30.64,
       "name": "大華優利高填息30",
       "category": "熱門ETF",
@@ -1899,20 +3760,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 13.76,
-        "bias20": -2.86,
-        "volMultiplier": 0.97,
+        "yield": 13.77,
+        "ma20": 31.26,
+        "ma60": 33.45,
+        "bias20": -2.53,
+        "bias60": -8.91,
+        "volMultiplier": 1.94,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -2300,
-        "foreignLatestNet": -1349,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -2422,
+        "foreignNet10d": -4107,
+        "foreignLatestNet": -1522,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "summary": "目前在月線下方 2.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "006208": {
-      "current": 220.05,
+      "current": 219.5,
       "prevClose": 220.3,
       "name": "富邦台50",
       "category": "熱門ETF",
@@ -1930,20 +3811,40 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 3.92,
-        "bias20": 1.82,
-        "volMultiplier": 0.24,
+        "yield": 3.93,
+        "ma20": 215.68,
+        "ma60": 239.02,
+        "bias20": 1.77,
+        "bias60": -8.17,
+        "volMultiplier": 0.49,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": 537,
-        "foreignLatestNet": 596,
-        "trustLatestNet": -370,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 521,
+        "foreignNet10d": 1931,
+        "foreignLatestNet": -414,
+        "trustLatestNet": 0,
         "trustNet5d": -370,
+        "trustNet10d": -812,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.8%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     },
     "00922": {
-      "current": 35.34,
+      "current": 35.03,
       "prevClose": 35.58,
       "name": "國泰台灣領袖50",
       "category": "熱門ETF",
@@ -1952,7 +3853,8 @@
       "tags": [
         "穩健配息標竿",
         "殖利率逾 6%",
-        "多頭趨勢中"
+        "多頭趨勢中",
+        "外資最近常常買"
       ],
       "metrics": {
         "pe": null,
@@ -1961,16 +3863,36 @@
         "grossMargin": null,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 11.6,
-        "bias20": 2.1,
-        "volMultiplier": 0.49,
+        "yield": 11.7,
+        "ma20": 34.55,
+        "ma60": 39.48,
+        "bias20": 1.39,
+        "bias60": -11.28,
+        "volMultiplier": 1.25,
         "latestEps": null,
         "prevEps": null,
-        "foreignNet5d": -5234,
-        "foreignLatestNet": -1652,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 4599,
+        "foreignNet10d": -9518,
+        "foreignLatestNet": 3753,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "基本面轉強的起漲期",
+        "summary": "站穩月線（月線乖離 +1.4%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     }
   }
