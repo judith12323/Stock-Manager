@@ -816,28 +816,43 @@
         }
 
         .nl-zone-sweet {
-            background: #34C759;
-            color: #0D0D0D;
+            background: #CFE0D0;
+            color: #1E3322;
+        }
+
+        [data-theme="dark"] .nl-zone-sweet {
+            background: #2C4030;
+            color: #E2F0E4;
         }
 
         .nl-zone-neutral {
-            background: #E8E8E4;
-            color: #0D0D0D;
+            background: #EBE9E4;
+            color: #2B2A28;
         }
 
         [data-theme="dark"] .nl-zone-neutral {
-            background: #2E2E2B;
-            color: #F4F4F2;
+            background: #2D2C2A;
+            color: #EAE8E3;
         }
 
         .nl-zone-warn {
-            background: #FFCC00;
-            color: #0D0D0D;
+            background: #EFE4C4;
+            color: #3E3319;
+        }
+
+        [data-theme="dark"] .nl-zone-warn {
+            background: #463C24;
+            color: #F5EBD0;
         }
 
         .nl-zone-danger {
-            background: #FF3B30;
-            color: #FFFFFF;
+            background: #E8CBC8;
+            color: #4A211E;
+        }
+
+        [data-theme="dark"] .nl-zone-danger {
+            background: #4A2B29;
+            color: #F4DFDD;
         }
 
         .nl-ticks {
@@ -848,31 +863,6 @@
             font-weight: 900;
             opacity: 0.85;
             gap: 4px;
-        }
-
-        .nl-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px dashed var(--main-color);
-            font-size: 0.68rem;
-            font-weight: 800;
-        }
-
-        .nl-legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .nl-swatch {
-            width: 11px;
-            height: 11px;
-            border: 1.5px solid var(--main-color);
-            display: inline-block;
-            flex-shrink: 0;
         }
 
         .glossary-takeaway {
@@ -887,13 +877,14 @@
 
         .glossary-takeaway-tag {
             display: inline-block;
-            background: var(--warning-color);
-            color: #0D0D0D;
-            border: 1.5px solid #0D0D0D;
-            font-size: 0.68rem;
+            background: var(--main-color);
+            color: var(--bg-color);
+            border: 1.5px solid var(--main-color);
+            font-size: 0.78rem;
             font-weight: 900;
+            line-height: 1.2;
             padding: 1px 6px;
-            margin-right: 6px;
+            margin-right: 7px;
         }
 
         @media (max-width: 600px) {
@@ -2334,7 +2325,6 @@
         <section id="glossary-section">
             <h2 id="title-glossary">專有名詞解析</h2>
             <div class="glossary-card">
-                <div class="glossary-desc" id="desc-glossary">點擊下方任一指標，透過白話比喻與視覺化數線圖，快速看懂黃金甜蜜區與實戰選股判讀重點。</div>
                 <div class="glossary-grid" id="glossary-grid"></div>
             </div>
         </section>
@@ -5471,8 +5461,8 @@
             {
                 id: 'pe',
                 code: 'PE',
-                zhTitle: '本益比（PE）',
-                enTitle: 'P/E Ratio (PE)',
+                zhTitle: '本益比',
+                enTitle: 'P/E Ratio',
                 zhAnalogy: '把買股票想成頂下一間飲料店：本益比就是「只靠這間店每年賺的錢，大概要幾年才能把本金賺回來」。本益比 15 倍代表大約 15 年回本；數字越低越便宜，越高代表市場給它很高的未來成長期待（但也越貴）。',
                 enAnalogy: 'Think of buying a stock like buying a bubble-tea shop: P/E tells you how many years of current profits it takes to earn your money back. A P/E of 15 means ~15 years; lower is cheaper, while higher prices in big growth expectations.',
                 ticks: ['0x', '10x', '20x', '30x+'],
@@ -5488,8 +5478,8 @@
             {
                 id: 'roe',
                 code: 'ROE',
-                zhTitle: '股東權益報酬率（ROE）',
-                enTitle: 'Return on Equity (ROE)',
+                zhTitle: '股東權益報酬率',
+                enTitle: 'Return on Equity',
                 zhAnalogy: '想像你跟朋友合資 100 萬開早餐店，年底淨賺 20 萬，那這家店的 ROE 就是 20%。它衡量公司「幫股東把錢變大的效率」——同樣拿 100 萬，ROE 越高的公司越會賺錢。',
                 enAnalogy: 'If you and friends put $100k into a cafe and clear $20k profit in a year, ROE is 20%. It measures how efficiently a company turns shareholders’ money into real profit.',
                 ticks: ['0%', '5%', '12%', '15%+'],
@@ -5505,7 +5495,7 @@
             {
                 id: 'gross_margin',
                 code: 'GROSS MARGIN',
-                zhTitle: '毛利率（Gross Margin）',
+                zhTitle: '毛利率',
                 enTitle: 'Gross Margin',
                 zhAnalogy: '一杯成本 30 元的咖啡賣 100 元，還沒扣房租水電前就先賺 70 元，毛利率就是 70%。毛利率越高，代表商品越有定價權、別人越難靠殺價競爭搶走生意。',
                 enAnalogy: 'If a coffee costs $3 to make and sells for $10, gross margin is 70%. Higher margins mean stronger pricing power and better insulation from price wars.',
@@ -5522,7 +5512,7 @@
             {
                 id: 'bias20',
                 code: 'MA20 BIAS',
-                zhTitle: '月線乖離率（MA20 Bias）',
+                zhTitle: '月線乖離率',
                 enTitle: '20D MA Bias',
                 zhAnalogy: '把月線想像成主人、股價想像成綁著牽繩的小狗：乖離率就是「小狗跑離主人有多遠」。狗跑太遠（正乖離太大）遲早會被牽繩拉回休息，貼在腳邊剛起跑時反而最安全。',
                 enAnalogy: 'Think of the 20-day moving average as an owner walking a dog on a leash: bias measures how far price has sprinted away. Too far ahead risks a snapback.',
@@ -5540,8 +5530,8 @@
             {
                 id: 'ma',
                 code: 'MA5 / MA20 / MA60',
-                zhTitle: '均線（MA5 / MA20 / MA60）',
-                enTitle: 'Moving Averages (MA5/20/60)',
+                zhTitle: '均線',
+                enTitle: 'Moving Averages',
                 zhAnalogy: '均線就是過去 5 天（週線）、20 天（月線）、60 天（季線）大家買這檔股票的「平均成本線」。股價站在均線上面代表最近買的人大多賺錢、氣氛偏多；跌破代表上面套牢的人變多、容易有賣壓。',
                 enAnalogy: 'Moving averages show the average cost of buyers over the last 5, 20, or 60 trading days. Price above them means recent buyers are in profit; below means overhead resistance.',
                 ticks: ['跌破季線', '季線 MA60', '月線 MA20', '多頭排列'],
@@ -5556,8 +5546,8 @@
             {
                 id: 'vol_ratio',
                 code: 'VOL RATIO',
-                zhTitle: '成交量比（Volume Multiplier）',
-                enTitle: 'Volume Ratio (vs 5D Avg)',
+                zhTitle: '成交量比',
+                enTitle: 'Volume Ratio',
                 zhAnalogy: '把股票市場想成夜市攤位：量比就是「今天排隊的人潮是過去 5 天平均的幾倍」。1.1～2 倍代表開始有買氣聚集、熱度剛好；突然暴增到 3 倍以上反而要留意是不是人擠人準備散場。',
                 enAnalogy: 'Think of a night-market stall: volume ratio compares today’s crowd to the 5-day average. 1.1x–2.0x is healthy fresh demand; extreme spikes can signal a blow-off top.',
                 ticks: ['0x', '0.8x', '1.1x', '2.0x', '3.0x+'],
@@ -5572,9 +5562,9 @@
             },
             {
                 id: 'rsi',
-                code: 'RSI (14)',
-                zhTitle: '相對強弱指標（RSI）',
-                enTitle: 'Relative Strength Index (RSI)',
+                code: 'RSI 14',
+                zhTitle: '相對強弱指標',
+                enTitle: 'Relative Strength Index',
                 zhAnalogy: '把股價想成跑馬拉松的選手，RSI（0～100 分）就是他的「心跳速度」。50～70 分代表跑得很有力又穩健；飆破 75 分代表快喘不過氣隨時可能停下來喘口氣，跌破 30 分則是過度恐慌、可能出現反彈。',
                 enAnalogy: 'RSI (0–100) is like a runner’s heart rate. 50–70 shows strong, steady momentum; above 75 means overheated and due for a breather; below 30 signals oversold panic.',
                 ticks: ['0', '30', '50', '70', '100'],
@@ -5590,8 +5580,8 @@
             {
                 id: 'fcf',
                 code: 'FCF',
-                zhTitle: '自由現金流（FCF）',
-                enTitle: 'Free Cash Flow (FCF)',
+                zhTitle: '自由現金流',
+                enTitle: 'Free Cash Flow',
                 zhAnalogy: '你每個月領薪水扣掉房租、吃飯和必買裝備後，「真正能存進口袋、想發獎金或投資都能自由花用的現金」就是自由現金流。帳面賺錢但口袋沒現金的公司，遇到不景氣很容易周轉不靈。',
                 enAnalogy: 'Free cash flow is the real cash left in your pocket after paying all living expenses and equipment upgrades—money the business can freely use for dividends or growth.',
                 ticks: ['負值 (<0)', '0 億', '穩定正數 (>0)'],
@@ -5606,7 +5596,7 @@
             {
                 id: 'rev_yoy',
                 code: 'REV YoY',
-                zhTitle: '營收年增率（YoY）',
+                zhTitle: '營收年增率',
                 enTitle: 'Monthly Revenue YoY',
                 zhAnalogy: '拿今年 10 月跟「去年 10 月」的總營業額相比（避開過年、淡旺季影響）。就像開冷氣行不能拿冬天比夏天，要跟去年同月比才公平——正成長代表生意真的比去年更旺！',
                 enAnalogy: 'Compares this month’s sales to the same month last year to remove seasonal swings—like comparing summer ice-cream sales to last summer, not winter.',
@@ -5623,8 +5613,8 @@
             {
                 id: 'insti',
                 code: 'INSTITUTIONAL',
-                zhTitle: '三大法人買賣超（外資／投信）',
-                enTitle: 'Institutional Flows (Foreign / Trust)',
+                zhTitle: '三大法人買賣超',
+                enTitle: 'Institutional Flows',
                 zhAnalogy: '外資像資金龐大的國際大船、投信則是熟門熟路的本土專業基金經理人。看近 10 天他們是「一起上車買」還是「聯手下車賣」，就能知道聰明錢現在站在哪一邊。',
                 enAnalogy: 'Foreign investors are global giants and domestic trusts are local fund managers. Tracking their combined 10-day buying or selling reveals where smart money is leaning.',
                 ticks: ['同步連賣', '方向分歧', '同步買超'],
@@ -5639,7 +5629,7 @@
             {
                 id: 'yield',
                 code: 'DIV YIELD',
-                zhTitle: '現金殖利率（Dividend Yield）',
+                zhTitle: '現金殖利率',
                 enTitle: 'Cash Dividend Yield',
                 zhAnalogy: '把股票想成買房收租：花 100 萬買進、一年領到 6 萬現金股息，殖利率就是 6%。殖利率越高，領息就像當房東一樣有感，但也要注意房價（股價）會不會跟著跌。',
                 enAnalogy: 'Like rental yield on an apartment: investing $100k and collecting $6k cash dividends a year is a 6% yield—just be sure the underlying business stays healthy.',
@@ -5668,6 +5658,141 @@
                 ],
                 zhTakeaway: '基本面成長＋位階在「偏低～合理區」最容易賺到獲利與估值雙升；若已處於 5 年偏高區間，一旦成長放緩很容易面臨估值下修。',
                 enTakeaway: 'Growing fundamentals in the lower-to-mid band offer the best risk/reward; upper-band valuations risk sharp multiple compression if growth slows.'
+            },
+            {
+                id: 'eps',
+                code: 'EPS',
+                zhTitle: '每股盈餘',
+                enTitle: 'Earnings Per Share',
+                zhAnalogy: '把公司想成一塊大披薩、股數是切成幾片，EPS 就是「公司今年賺的總利潤，平均分給每一股可以分到幾塊錢」。若原本虧錢（負數）最新一季翻成正數，就叫「由虧轉盈」，常是營運出現轉機的訊號。',
+                enAnalogy: 'Picture a company’s profit as a giant pizza sliced by total shares—EPS is how much profit each slice earns. Flipping from negative to positive signals a turnaround.',
+                ticks: ['虧損 (<0)', '0 元', '穩定獲利', '連季成長'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '虧損警戒區', enLabel: 'Loss-Making', range: '< 0 元' },
+                    { flex: 1, zone: 'warn', zhLabel: '由虧轉盈觀察', enLabel: 'Turnaround', range: '翻正轉折' },
+                    { flex: 1, zone: 'neutral', zhLabel: '穩定獲利區', enLabel: 'Profitable', range: '> 0 元' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 獲利成長區', enLabel: '★ Growing EPS', range: '連季走升' }
+                ],
+                zhTakeaway: '優先挑 EPS 穩定為正且逐年墊高的公司；若出現「近一季由虧轉盈」，記得確認是不是本業營收帶動，而非賣地賣股的一次性業外收入。',
+                enTakeaway: 'Favor steady, rising EPS; when a company turns profitable, verify it is driven by core revenue rather than a one-off asset sale.'
+            },
+            {
+                id: 'pb',
+                code: 'PB',
+                zhTitle: '股價淨值比',
+                enTitle: 'Price-to-Book Ratio',
+                zhAnalogy: '淨值就是公司把廠房、設備與現金加起來還完債後剩下的「實際家產」，股價淨值比就是「你現在花幾倍家產的價格買它」。低於 1 倍代表股價打折賣得比家產還便宜，高於 3 倍代表市場給了高成長溢價。',
+                enAnalogy: 'Book value is a company’s net worth after paying all debts; P/B shows how many times that net worth you are paying. Below 1x means buying below net asset value.',
+                ticks: ['0x', '1x', '2x', '3x+'],
+                segments: [
+                    { flex: 1.2, zone: 'sweet', zhLabel: '★ 折價便宜區', enLabel: '★ Discounted', range: '< 1x' },
+                    { flex: 1.1, zone: 'neutral', zhLabel: '一般合理區', enLabel: 'Reasonable', range: '1~2x' },
+                    { flex: 1, zone: 'warn', zhLabel: '成長溢價區', enLabel: 'Premium', range: '2~3x' },
+                    { flex: 1, zone: 'danger', zhLabel: '高溢價留意', enLabel: 'High Premium', range: '> 3x' }
+                ],
+                zhTakeaway: '金融股、航運與原物料等景氣循環股最適合看股價淨值比（1～1.5 倍以下相對抗跌）；高 ROE 科技龍頭本來就常 > 3 倍，不該單靠 PB 高就誤判太貴。',
+                enTakeaway: 'P/B shines for banks, shipping, and cyclicals (< 1–1.5x offers a cushion); high-ROE tech leaders naturally trade above 3x.'
+            },
+            {
+                id: 'false_breakout',
+                code: 'FALSE BREAKOUT',
+                zhTitle: '假突破',
+                enTitle: 'False Breakout',
+                zhAnalogy: '想像球員帶球衝過得分線，卻沒有隊友跟上助攻，一秒就被抄球反擊。股價盤中看似衝破月線或前高壓力，但成交量冷清沒放大，隔天立刻跌回原點，就是專門騙人追高上車的「假突破」。',
+                enAnalogy: 'Like a player sprinting past the goal line with no teammates backing them up—price pokes above resistance on weak volume, then quickly snaps back and traps late buyers.',
+                ticks: ['0.5x', '0.8x', '1.0x', '1.2x+'],
+                segments: [
+                    { flex: 1.1, zone: 'danger', zhLabel: '量縮易假突破', enLabel: 'High Trap Risk', range: '< 0.8x' },
+                    { flex: 1, zone: 'warn', zhLabel: '力道偏弱警戒', enLabel: 'Weak Follow-Thru', range: '0.8~1.0x' },
+                    { flex: 0.9, zone: 'neutral', zhLabel: '觀察確認區', enLabel: 'Borderline', range: '1.0~1.2x' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 帶量真突破', enLabel: '★ Confirmed', range: '> 1.2x' }
+                ],
+                zhTakeaway: '看到股價突破壓力先別急著追，檢查「突破時成交量比是否 > 1.2 倍」且收盤穩穩站上，才不容易在假突破高點接盤。',
+                enTakeaway: 'Never chase a breakout blindly—check for volume ratio > 1.2x and a solid close above resistance to avoid traps.'
+            },
+            {
+                id: 'support_stoploss',
+                code: 'SUPPORT & STOP LOSS',
+                zhTitle: '支撐位與停損點',
+                enTitle: 'Support & Stop Loss',
+                zhAnalogy: '支撐位就像爬山時的「安全平地」（大家平均買進的月線／季線成本區，跌到這裡容易有人接手）；停損點則是「保命安全繩」——一旦有效跌破月線下方 2%～3% 代表走勢轉弱，先果斷撤退才不會小虧變深套。',
+                enAnalogy: 'Support is the buyers’ average-cost floor where demand steps in; stop-loss is your safety rope—exiting cleanly 2–3% below support keeps small losses from becoming disasters.',
+                ticks: ['<-3%', '-2%', '月線 0%', '+3%'],
+                segments: [
+                    { flex: 1.1, zone: 'danger', zhLabel: '跌破嚴格停損', enLabel: 'Exit / Stop', range: '< -3%' },
+                    { flex: 1, zone: 'warn', zhLabel: '保命停損線', enLabel: 'Stop Zone', range: '-3~-2%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '回測防守區', enLabel: 'Defending MA', range: '-2~0%' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 支撐甜蜜區', enLabel: '★ Support Entry', range: '0~+3%' }
+                ],
+                zhTakeaway: '下單前就先把停損價寫清楚（例如月線下方 2%～3%）；貼近支撐分批買風險最小，若真的有效跌破就照紀律執行，絕不情緒化攤平。',
+                enTakeaway: 'Define your stop-loss before buying (e.g. 2–3% below MA20); accumulate near support and honor the exit if it breaks.'
+            },
+            {
+                id: 'volume_contraction',
+                code: 'VOLUME CONTRACTION',
+                zhTitle: '量縮止穩',
+                enTitle: 'Volume Contraction',
+                zhAnalogy: '就像換季大拍賣最後一天，急著拋貨的人都賣完了、攤位前安靜下來。股價回檔時若成交量萎縮到 5 日均量的 0.5～0.8 倍且不再破底，代表浮額洗乾淨、賣壓枯竭，往往是打底完成的前兆。',
+                enAnalogy: 'Like the quiet end of a clearance sale when everyone who wanted to sell is gone—volume drying up to 0.5x–0.8x average while price holds steady signals sellers are exhausted.',
+                ticks: ['1.5x+', '1.0x', '0.8x', '0.5x'],
+                segments: [
+                    { flex: 1.1, zone: 'danger', zhLabel: '爆量恐慌殺盤', enLabel: 'Panic Selling', range: '> 1.5x' },
+                    { flex: 1, zone: 'warn', zhLabel: '賣壓仍重觀望', enLabel: 'Heavy Supply', range: '1.0~1.5x' },
+                    { flex: 1, zone: 'neutral', zhLabel: '降溫整理區', enLabel: 'Cooling Down', range: '0.8~1.0x' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 量縮止穩打底', enLabel: '★ Dry-Up Base', range: '0.5~0.8x' }
+                ],
+                zhTakeaway: '回測月線或季線時最怕「帶量長黑」，最喜歡「量縮不破底」；等量縮止穩後再搭配溫和放量轉強分批切入，勝率高很多。',
+                enTakeaway: 'Look for quiet, low-volume pullbacks that hold support, then scale in once gentle volume returns on an uptick.'
+            },
+            {
+                id: 'low_base',
+                code: 'LOW BASE',
+                zhTitle: '低基期',
+                enTitle: 'Low Base',
+                zhAnalogy: '把股價上漲想成爬山，低基期就是「剛從登山口出發、離起跑線（月線）還沒太遠的相對安全位置」。這時候上車就算短線震盪，下檔空間有限；反之已經爬到山頂才追，摔下來就會很痛。',
+                enAnalogy: 'Like starting a hike right near the trailhead—entering while price is still close to its 20D MA limits downside, whereas chasing far above risks a painful drop.',
+                ticks: ['<0%', '0%', '+6%', '+10%+'],
+                segments: [
+                    { flex: 1, zone: 'neutral', zhLabel: '月線下整理', enLabel: 'Below MA20', range: '< 0%' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 低基期甜蜜區', enLabel: '★ Low Base Zone', range: '0~+6%' },
+                    { flex: 0.9, zone: 'warn', zhLabel: '中段留意區', enLabel: 'Mid-Rally', range: '+6~+10%' },
+                    { flex: 1.1, zone: 'danger', zhLabel: '高基期勿追高', enLabel: 'High Base Risk', range: '> +10%' }
+                ],
+                zhTakeaway: '本網站「低基期潛力股觀察」嚴格鎖定月線乖離 0%～6%，就是為了幫你守住安全進場點——寧可錯過噴出一段的飆股，也絕不在高基期當最後一棒。',
+                enTakeaway: 'Our Low-Base screener strictly caps MA20 bias at 0%–6%—better to miss a runaway rally than buy at an overextended top.'
+            },
+            {
+                id: 'ttm',
+                code: 'TTM',
+                zhTitle: '近四季累計',
+                enTitle: 'Trailing 12 Months',
+                zhAnalogy: '如果只看「去年一整年」的舊成績單太過時，近四季累計（TTM）就是永遠把「最近剛公布完的連續 4 季」加起來算成一整年，讓你隨時掌握公司最新鮮的年度真實獲利能力。',
+                enAnalogy: 'Instead of relying on stale last-year annual reports, TTM always adds up the latest 4 consecutive quarters so you see the freshest full-year earning power.',
+                ticks: ['3季前', '2季前', '上一季', '最新1季 = 近四季累計'],
+                segments: [
+                    { flex: 1, zone: 'neutral', zhLabel: 'Q-3', enLabel: 'Q-3', range: '往前第 4 季' },
+                    { flex: 1, zone: 'neutral', zhLabel: 'Q-2', enLabel: 'Q-2', range: '往前第 3 季' },
+                    { flex: 1, zone: 'neutral', zhLabel: 'Q-1', enLabel: 'Q-1', range: '上一季' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 最新季滾動納入', enLabel: '★ Latest Quarter', range: '4 季合計' }
+                ],
+                zhTakeaway: '當公司剛開始大賺或轉盈時，用「近四季累計（TTM）」算出的 EPS 與本益比會比看去年年報早一兩季抓到轉折，估值判斷更貼近現況。',
+                enTakeaway: 'TTM EPS and P/E spot earnings inflections quarters earlier than last year’s annual report.'
+            },
+            {
+                id: 'three_pillars',
+                code: '基本面／技術面／籌碼面',
+                zhTitle: '三大分析面向',
+                enTitle: 'Three Analysis Pillars',
+                zhAnalogy: '選股就像挑籃球明星：基本面看他「實力強不強（營收、ROE、毛利）」、技術面看他「最近手感熱不熱（均線、量能）」、籌碼面看「職業球探和大戶有沒有搶著簽他（外資、投信買超）」。',
+                enAnalogy: 'Picking stocks is like scouting an athlete: Fundamentals = true skill (revenue, ROE), Technicals = current hot hand (MAs, volume), Flows = pro scouts buying in (institutions).',
+                ticks: ['0~1 項', '2 項符合', '三面共振'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '訊號不足觀望', enLabel: '0–1 Aligned', range: '0~1 項亮燈' },
+                    { flex: 1.1, zone: 'warn', zhLabel: '部分符合追蹤', enLabel: '2 Aligned', range: '2 項亮燈' },
+                    { flex: 1.5, zone: 'sweet', zhLabel: '★ 三面共振甜蜜區', enLabel: '★ All 3 Aligned', range: '基本＋技術＋籌碼' }
+                ],
+                zhTakeaway: '單看任何一面都有盲點（基本面好可能還沒起漲、技術面強可能是假題材）；當基本面成長＋技術面站穩月線＋法人同步買超三面共振時，才是勝率最高的安全區間。',
+                enTakeaway: 'No single pillar is enough alone—the highest-conviction setups align growing fundamentals, bullish MA trend, and institutional buying.'
             }
         ];
 
@@ -5710,27 +5835,18 @@
                 </div>
 
                 <div class="glossary-block">
-                    <span class="glossary-block-label">${isEn ? '1. PLAIN ANALOGY' : '1. 白話定義與生活比喻'}</span>
                     <div class="glossary-analogy">${isEn ? item.enAnalogy : item.zhAnalogy}</div>
                 </div>
 
                 <div class="glossary-block">
-                    <span class="glossary-block-label">${isEn ? '2. VISUAL NUMBER LINE' : '2. 視覺化數線圖（黃金甜蜜區一眼看懂）'}</span>
                     <div class="number-line-wrap">
                         <div class="number-line-bar">${segsHtml}</div>
                         <div class="nl-ticks">${ticksHtml}</div>
-                        <div class="nl-legend">
-                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-sweet"></span>${isEn ? 'Ideal Sweet Spot' : '理想／黃金甜蜜區'}</span>
-                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-neutral"></span>${isEn ? 'Reasonable Zone' : '一般合理區'}</span>
-                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-warn"></span>${isEn ? 'Watch / Caution' : '留意警戒區'}</span>
-                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-danger"></span>${isEn ? 'Weak / Overheated' : '偏弱／過熱警戒區'}</span>
-                        </div>
                     </div>
                 </div>
 
                 <div class="glossary-takeaway">
-                    <span class="glossary-takeaway-tag">${isEn ? '3. PRACTICAL TIP' : '3. 實戰判讀一句話'}</span>
-                    ${isEn ? item.enTakeaway : item.zhTakeaway}
+                    <span class="glossary-takeaway-tag">*</span>${isEn ? item.enTakeaway : item.zhTakeaway}
                 </div>
             `;
 
