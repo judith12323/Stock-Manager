@@ -4561,7 +4561,7 @@
                     <div class="dark-horse-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div style="font-weight:900; font-size:1.1rem;">
-                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${item.symbol}] ${item.name || ''}</a>
+                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || ''}</a>
                                 ${ownedTag}
                             </div>
                             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
@@ -4870,7 +4870,7 @@
                     }
 
                     const titleHtml = hasSymbol
-                        ? `<a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">[${s.symbol}] ${s.name || ''}</a>
+                        ? `<a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${s.symbol} ${s.name || ''}</a>
                            ${ownedTag}`
                         : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
 
@@ -5377,20 +5377,19 @@
             const dayPct = data.prevClose > 0 ? ((dayDiff / data.prevClose) * 100).toFixed(2) : '0.00';
             const dayCls = dayDiff >= 0 ? 'up' : 'down';
             const dayStr = `${dayDiff >= 0 ? '▲' : '▼'}${Math.abs(dayPct)}%`;
-            const gfUrl = getGoogleFinanceUrl(data.symbol, data.type);
-            const yahooUrl = getStockQuoteUrl(data.symbol, data.type);
+            const quoteUrl = getStockQuoteUrl(data.symbol, data.type);
             const inWatch = state.watchlist.includes(data.symbol);
             const dotCls = r.verdictLight === 'green' ? 'advice-dot-green' : (r.verdictLight === 'red' ? 'advice-dot-red' : 'advice-dot-yellow');
 
             contentEl.innerHTML = `
                 <div class="health-modal-header">
                     <div>
-                        <div class="health-modal-title" id="health-modal-heading">[${data.symbol}] ${data.name}</div>
+                        <div class="health-modal-title" id="health-modal-heading">
+                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${data.symbol} ${data.name}</a>
+                        </div>
                         <div class="health-modal-price-line">
                             <span>${data.current.toFixed(2)}</span>
                             <span class="${dayCls}">${dayStr}</span>
-                            <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" class="health-gf-link">Google Finance ↗</a>
-                            <a href="${yahooUrl}" target="_blank" rel="noopener noreferrer" class="health-gf-link">Yahoo ↗</a>
                         </div>
                     </div>
                     <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('health-modal')" aria-label="Close">×</button>
