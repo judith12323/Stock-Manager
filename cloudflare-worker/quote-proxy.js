@@ -283,6 +283,286 @@ async function handleLiveQuotes(url, corsHeaders) {
   });
 }
 
+async function fetchJsonSafe(url, headers = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { headers, signal: controller.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function handleHealthCheck(url, corsHeaders) {
+  const sym = String(url.searchParams.get('symbol') || '').trim().toUpperCase();
+  if (!/^[0-9A-Z]{4,6}$/.test(sym)) {
+    return new Response(JSON.stringify({ ok: false, error: 'INVALID_SYMBOL' }), {
+      status: 400,
+      headers: corsHeaders,
+    });
+  }
+
+  const isEtf = /^00\d{2,4}[A-Z]?$/i.test(sym);
+  const now = Date.now();
+  const revStart = new Date(now - 560 * 24 * 3600 * 1000).toISOString().split('T')[0];
+  const instiStart = new Date(now - 25 * 24 * 3600 * 1000).toISOString().split('T')[0];
+  const perStart = new Date(now - 5 * 365 * 24 * 3600 * 1000).toISOString().split('T')[0];
+
+  const misUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${encodeURIComponent(`tse_${sym}.tw|otc_${sym}.tw`)}&json=1&delay=0&_=${now}`;
+  const misHeaders = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+    'Referer': 'https://mis.twse.com.tw/stock/fibest.jsp',
+    'Accept': 'application/json, text/plain, */*',
+  };
+
+  const fetchYahoo120d = async () => {
+    for (const suffix of ['TW', 'TWO']) {
+      const yData = await fetchJsonSafe(
+        `https://query1.finance.yahoo.com/v8/finance/chart/${sym}.${suffix}?interval=1d&range=120d`,
+        { 'User-Agent': 'Mozilla/5.0' },
+        8000
+      );
+      const result = yData?.chart?.result?.[0];
+      const q = result?.indicators?.quote?.[0];
+      const ts = result?.timestamp;
+      if (Array.isArray(ts) && q && Array.isArray(q.close)) {
+        const rows = ts.map((t, i) => ({
+          close: q.close[i],
+          volume: q.volume ? Number(q.volume[i]) || 0 : 0,
+        })).filter(r => r.close !== null && r.close !== undefined && r.close > 0);
+        if (rows.length > 0) {
+          return {
+            rows,
+            type: suffix === 'TWO' ? 'otc' : 'tse',
+            meta: result.meta || {},
+          };
+        }
+      }
+    }
+    return null;
+  };
+
+  const [misData, yahooData, revData, instiData, perData] = await Promise.all([
+    fetchJsonSafe(misUrl, misHeaders, 7000),
+    fetchYahoo120d(),
+    isEtf ? Promise.resolve(null) : fetchJsonSafe(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=${sym}&start_date=${revStart}`, {}, 8000),
+    fetchJsonSafe(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInstitutionalInvestorsBuySell&data_id=${sym}&start_date=${instiStart}`, {}, 8000),
+    isEtf ? Promise.resolve(null) : fetchJsonSafe(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPER&data_id=${sym}&start_date=${perStart}`, {}, 8000),
+  ]);
+
+  // 1. Live price & basic info
+  let current = null;
+  let prevClose = null;
+  let name = sym;
+  let marketType = yahooData ? yahooData.type : 'tse';
+
+  const misRows = Array.isArray(misData?.msgArray) ? misData.msgArray : [];
+  for (const item of misRows) {
+    if (String(item.c || '').trim().toUpperCase() !== sym) continue;
+    const p = parseFirstValidNumber(item.z, item.trade && item.trade.z, item.pz, item.b, item.a, item.y);
+    const y = parseFirstValidNumber(item.y);
+    if (p !== null) {
+      current = p;
+      prevClose = y ?? p;
+      name = item.n || sym;
+      marketType = item.ex === 'otc' ? 'otc' : 'tse';
+      break;
+    }
+  }
+
+  if (current === null && yahooData && yahooData.rows.length > 0) {
+    const rows = yahooData.rows;
+    current = Number(yahooData.meta?.regularMarketPrice || rows[rows.length - 1].close);
+    prevClose = Number(yahooData.meta?.chartPreviousClose || (rows.length >= 2 ? rows[rows.length - 2].close : current));
+    name = yahooData.meta?.shortName || yahooData.meta?.longName || sym;
+  }
+
+  if (current === null) {
+    return new Response(JSON.stringify({ ok: false, error: 'SYMBOL_NOT_FOUND' }), {
+      status: 404,
+      headers: corsHeaders,
+    });
+  }
+
+  // 2. Technical indicators (MA5, MA20, MA60, bias20, bias60, volMultiplier)
+  let ma5 = null;
+  let ma20 = null;
+  let ma60 = null;
+  let bias20 = null;
+  let bias60 = null;
+  let volMultiplier = null;
+
+  if (yahooData && yahooData.rows.length >= 20) {
+    const closes = yahooData.rows.map(r => r.close);
+    closes[closes.length - 1] = current;
+    const vols = yahooData.rows.map(r => r.volume);
+    const len = closes.length;
+    ma5 = Number((closes.slice(-5).reduce((a, b) => a + b, 0) / 5).toFixed(2));
+    ma20 = Number((closes.slice(-20).reduce((a, b) => a + b, 0) / 20).toFixed(2));
+    if (len >= 60) {
+      ma60 = Number((closes.slice(-60).reduce((a, b) => a + b, 0) / 60).toFixed(2));
+    }
+    if (ma20 > 0) bias20 = Number((((current - ma20) / ma20) * 100).toFixed(2));
+    if (ma60 && ma60 > 0) bias60 = Number((((current - ma60) / ma60) * 100).toFixed(2));
+
+    let lastVol = vols[len - 1];
+    let prev5 = vols.slice(-6, -1);
+    if (lastVol === 0 && len >= 7 && vols[len - 2] > 0) {
+      lastVol = vols[len - 2];
+      prev5 = vols.slice(-7, -2);
+    }
+    const avg5 = prev5.reduce((a, b) => a + b, 0) / Math.max(1, prev5.length);
+    if (avg5 > 0) volMultiplier = Number((lastVol / avg5).toFixed(2));
+  }
+
+  // 3. Monthly Revenue YoY (3 months)
+  let revYoYLatest = null;
+  let revYoYAvg3m = null;
+  let revYoY3m = [];
+  let revTrend = null;
+
+  if (revData?.status === 200 && Array.isArray(revData.data) && revData.data.length > 0) {
+    const byYM = {};
+    for (const r of revData.data) {
+      const y = Number(r.revenue_year);
+      const m = Number(r.revenue_month);
+      const rev = Number(r.revenue);
+      if (y > 2000 && m >= 1 && m <= 12 && rev > 0) {
+        byYM[`${y}-${String(m).padStart(2, '0')}`] = { y, m, rev };
+      }
+    }
+    const keys = Object.keys(byYM).sort();
+    const yoyList = [];
+    for (const k of keys) {
+      const cur = byYM[k];
+      const prev = byYM[`${cur.y - 1}-${String(cur.m).padStart(2, '0')}`];
+      if (prev && prev.rev > 0) {
+        yoyList.push({ month: k, yoy: Number((((cur.rev - prev.rev) / prev.rev) * 100).toFixed(1)) });
+      }
+    }
+    if (yoyList.length > 0) {
+      revYoY3m = yoyList.slice(-3);
+      revYoYLatest = revYoY3m[revYoY3m.length - 1].yoy;
+      const prevYoy = revYoY3m.length >= 2 ? revYoY3m[revYoY3m.length - 2].yoy : null;
+      revYoYAvg3m = Number((revYoY3m.reduce((s, x) => s + x.yoy, 0) / revYoY3m.length).toFixed(1));
+      if (revYoYLatest < 0 && revYoYAvg3m < 0) revTrend = 'declining';
+      else if (revYoYLatest >= 10 && (prevYoy === null || revYoYLatest >= prevYoy)) revTrend = 'accelerating';
+      else if (prevYoy !== null && revYoYLatest < prevYoy - 3) revTrend = 'slowing';
+      else if (revYoYLatest > 0) revTrend = 'steady';
+      else revTrend = 'declining';
+    }
+  }
+
+  // 4. 10-day Institutional Flow
+  let foreignNet10d = null;
+  let trustNet10d = null;
+  let instiAligned = null;
+
+  if (instiData?.status === 200 && Array.isArray(instiData.data) && instiData.data.length > 0) {
+    const byDate = {};
+    for (const row of instiData.data) {
+      const dt = row.date;
+      if (!byDate[dt]) byDate[dt] = { foreign: 0, trust: 0 };
+      const net = (Number(row.buy) || 0) - (Number(row.sell) || 0);
+      if (row.name === 'Foreign_Investor') byDate[dt].foreign += net;
+      else if (row.name === 'Investment_Trust') byDate[dt].trust += net;
+    }
+    const recent10 = Object.keys(byDate).sort().slice(-10);
+    if (recent10.length > 0) {
+      let fSum = 0;
+      let tSum = 0;
+      for (const dt of recent10) {
+        fSum += byDate[dt].foreign;
+        tSum += byDate[dt].trust;
+      }
+      foreignNet10d = Math.round(fSum / 1000);
+      trustNet10d = Math.round(tSum / 1000);
+      if (foreignNet10d > 0 && trustNet10d > 0) instiAligned = 'buy';
+      else if (foreignNet10d < 0 && trustNet10d < 0) instiAligned = 'sell';
+      else instiAligned = 'mixed';
+    }
+  }
+
+  // 5. 5-year PE Band & Valuation (PE, PB, Yield, ROE)
+  let pe = null;
+  let pb = null;
+  let divYield = null;
+  let roe = null;
+  let peBand = null;
+  let pe5yLow = null;
+  let pe5yMid = null;
+  let pe5yHigh = null;
+
+  if (perData?.status === 200 && Array.isArray(perData.data) && perData.data.length > 0) {
+    const latestPer = perData.data[perData.data.length - 1];
+    const pVal = Number(latestPer.PER);
+    const pbVal = Number(latestPer.PBR);
+    const yVal = Number(latestPer.dividend_yield);
+    if (Number.isFinite(pVal) && pVal > 0) pe = Number(pVal.toFixed(2));
+    if (Number.isFinite(pbVal) && pbVal > 0) pb = Number(pbVal.toFixed(2));
+    if (Number.isFinite(yVal) && yVal >= 0) divYield = Number(yVal.toFixed(2));
+    if (pe && pb) roe = Number(((pb / pe) * 100).toFixed(2));
+
+    const validPes = perData.data
+      .map(r => Number(r.PER))
+      .filter(v => Number.isFinite(v) && v > 0 && v < 150)
+      .sort((a, b) => a - b);
+    if (pe && validPes.length >= 20) {
+      const q = (p) => validPes[Math.min(validPes.length - 1, Math.max(0, Math.floor(validPes.length * p)))];
+      pe5yLow = Number(q(0.25).toFixed(1));
+      pe5yMid = Number(q(0.50).toFixed(1));
+      pe5yHigh = Number(q(0.75).toFixed(1));
+      if (pe <= pe5yLow) peBand = 'low';
+      else if (pe >= pe5yHigh) peBand = 'high';
+      else peBand = 'fair';
+    }
+  }
+
+  const timestamp = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+  console.log(JSON.stringify({ event: 'health_check_served', symbol: sym, marketType, hasMa60: Boolean(ma60), hasRev: revYoY3m.length > 0 }));
+
+  return new Response(JSON.stringify({
+    ok: true,
+    timestamp,
+    symbol: sym,
+    name,
+    type: marketType,
+    isEtf,
+    current,
+    prevClose,
+    metrics: {
+      ma5,
+      ma20,
+      ma60,
+      bias20,
+      bias60,
+      volMultiplier,
+      pe,
+      pb,
+      roe,
+      yield: divYield,
+      peBand,
+      pe5yLow,
+      pe5yMid,
+      pe5yHigh,
+      revYoYLatest,
+      revYoYAvg3m,
+      revYoY3m,
+      revTrend,
+      foreignNet10d,
+      trustNet10d,
+      instiAligned,
+    },
+  }), {
+    status: 200,
+    headers: corsHeaders,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = getCorsHeaders();
@@ -293,6 +573,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/sync') {
       return handleSync(request, env, corsHeaders);
+    }
+    if (url.pathname === '/api/health-check') {
+      return handleHealthCheck(url, corsHeaders);
     }
 
     return handleLiveQuotes(url, corsHeaders);

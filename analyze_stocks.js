@@ -176,7 +176,7 @@ async function fetchHistory(symbol, marketType = 'tse', retries = 1) {
 
     const fetchBySuffix = async (suffix, retryCount) => {
         const host = Math.random() > 0.5 ? 'query1.finance.yahoo.com' : 'query2.finance.yahoo.com';
-        const url = `https://${host}/v8/finance/chart/${symbol}.${suffix}?interval=1d&range=60d`;
+        const url = `https://${host}/v8/finance/chart/${symbol}.${suffix}?interval=1d&range=120d`;
 
         const res = await httpsGetJson(url);
         if (res.statusCode === 429 && retryCount > 0) {
@@ -290,6 +290,7 @@ async function fetchInstitutional(symbol, officialDaily = null) {
 
     const dates = Object.keys(byDate).sort();
     const recent5 = dates.slice(-5);
+    const recent10 = dates.slice(-10);
     if (recent5.length === 0) return null;
 
     let foreignBuyDays = 0;
@@ -307,21 +308,144 @@ async function fetchInstitutional(symbol, officialDaily = null) {
         dealerNet5d += d.dealer;
     }
 
+    let foreignNet10d = 0;
+    let trustNet10d = 0;
+    for (const dt of recent10) {
+        const d = byDate[dt];
+        foreignNet10d += d.foreign;
+        trustNet10d += d.trust;
+    }
+
     const latestDay = byDate[recent5[recent5.length - 1]];
     const fmForeignLatest = Math.round(latestDay.foreign / 1000);
     const fmTrustLatest = Math.round(latestDay.trust / 1000);
+    const f10 = Math.round(foreignNet10d / 1000);
+    const t10 = Math.round(trustNet10d / 1000);
+    let instiAligned = 'mixed';
+    if (f10 > 0 && t10 > 0) instiAligned = 'buy';
+    else if (f10 < 0 && t10 < 0) instiAligned = 'sell';
 
     return {
         daysCount: recent5.length,
+        daysCount10d: recent10.length,
         latestDate: recent5[recent5.length - 1],
         foreignBuyDays,
         foreignNet5d: Math.round(foreignNet5d / 1000),
+        foreignNet10d: f10,
         foreignLatestNet: officialDaily ? officialDaily.foreignLatestNet : fmForeignLatest,
         trustBuyDays,
         trustNet5d: Math.round(trustNet5d / 1000),
+        trustNet10d: t10,
         trustLatestNet: officialDaily ? officialDaily.trustLatestNet : fmTrustLatest,
-        dealerNet5d: Math.round(dealerNet5d / 1000)
+        dealerNet5d: Math.round(dealerNet5d / 1000),
+        instiAligned
     };
+}
+
+/**
+ * Fetch Monthly Revenue YoY (近 3 個月單月營收年增率) via FinMind (GEMINI.md §2.3)
+ */
+async function fetchMonthlyRevenueYoY(symbol) {
+    if (isEtfSymbol(symbol)) return null;
+    try {
+        const startDt = new Date(Date.now() - 560 * 24 * 3600 * 1000); // ~18 months to compute 3 months YoY
+        const startDate = startDt.toISOString().split('T')[0];
+        let url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=${symbol}&start_date=${startDate}`;
+        if (FINMIND_TOKEN) url += `&token=${FINMIND_TOKEN}`;
+
+        const res = await httpsGetJson(url, {}, 10000);
+        if (!res.data || res.data.status !== 200 || !Array.isArray(res.data.data) || res.data.data.length === 0) {
+            return null;
+        }
+
+        const byYM = {};
+        for (const r of res.data.data) {
+            const y = Number(r.revenue_year);
+            const m = Number(r.revenue_month);
+            const rev = Number(r.revenue);
+            if (y > 2000 && m >= 1 && m <= 12 && rev > 0) {
+                const key = `${y}-${String(m).padStart(2, '0')}`;
+                byYM[key] = { year: y, month: m, revenue: rev };
+            }
+        }
+
+        const sortedKeys = Object.keys(byYM).sort();
+        const yoyList = [];
+        for (const key of sortedKeys) {
+            const cur = byYM[key];
+            const prevKey = `${cur.year - 1}-${String(cur.month).padStart(2, '0')}`;
+            const prev = byYM[prevKey];
+            if (prev && prev.revenue > 0) {
+                const yoy = Number((((cur.revenue - prev.revenue) / prev.revenue) * 100).toFixed(1));
+                yoyList.push({ month: key, yoy });
+            }
+        }
+
+        if (yoyList.length === 0) return null;
+        const recent3 = yoyList.slice(-3);
+        const latest = recent3[recent3.length - 1].yoy;
+        const prev = recent3.length >= 2 ? recent3[recent3.length - 2].yoy : null;
+        const avg3 = Number((recent3.reduce((s, x) => s + x.yoy, 0) / recent3.length).toFixed(1));
+
+        let trend = 'steady';
+        if (latest < 0 && avg3 < 0) {
+            trend = 'declining';
+        } else if (latest >= 10 && (prev === null || latest >= prev)) {
+            trend = 'accelerating';
+        } else if (prev !== null && latest < prev - 3) {
+            trend = 'slowing';
+        } else if (latest > 0) {
+            trend = 'steady';
+        } else {
+            trend = 'declining';
+        }
+
+        return {
+            latestMonth: recent3[recent3.length - 1].month,
+            revYoYLatest: latest,
+            revYoYAvg3m: avg3,
+            revYoY3m: recent3,
+            revTrend: trend
+        };
+    } catch (e) {
+        return null;
+    }
+}
+
+/**
+ * Fetch 5-year PE Band (5 年本益比位階：偏低 / 合理 / 偏高) via FinMind TaiwanStockPER
+ */
+async function fetchPeBand5Y(symbol, currentPe = null) {
+    if (isEtfSymbol(symbol) || !currentPe || currentPe <= 0) return null;
+    try {
+        const startDt = new Date(Date.now() - 5 * 365 * 24 * 3600 * 1000);
+        const startDate = startDt.toISOString().split('T')[0];
+        let url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPER&data_id=${symbol}&start_date=${startDate}`;
+        if (FINMIND_TOKEN) url += `&token=${FINMIND_TOKEN}`;
+
+        const res = await httpsGetJson(url, {}, 10000);
+        if (!res.data || res.data.status !== 200 || !Array.isArray(res.data.data) || res.data.data.length < 20) {
+            return null;
+        }
+        const validPes = res.data.data
+            .map(r => Number(r.PER))
+            .filter(v => Number.isFinite(v) && v > 0 && v < 150)
+            .sort((a, b) => a - b);
+        if (validPes.length < 20) return null;
+
+        const q = (p) => validPes[Math.min(validPes.length - 1, Math.max(0, Math.floor(validPes.length * p)))];
+        const pe5yLow = Number(q(0.25).toFixed(1));
+        const pe5yMid = Number(q(0.50).toFixed(1));
+        const pe5yHigh = Number(q(0.75).toFixed(1));
+
+        let peBand = 'fair';
+        if (currentPe <= pe5yLow) peBand = 'low';
+        else if (currentPe >= pe5yHigh) peBand = 'high';
+
+        return { peBand, pe5yLow, pe5yMid, pe5yHigh };
+    } catch (e) {
+        return null;
+    }
 }
 
 /**
@@ -490,6 +614,7 @@ function calculateIndicators(history) {
     const sma10 = closes.slice(-10).reduce((a, b) => a + b, 0) / 10;
     const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
     const prevSma20 = closes.slice(-21, -1).reduce((a, b) => a + b, 0) / 20;
+    const sma60 = len >= 60 ? closes.slice(-60).reduce((a, b) => a + b, 0) / 60 : null;
 
     let lastVol = volumes[len - 1];
     let prev5Slice = volumes.slice(-6, -1);
@@ -510,6 +635,7 @@ function calculateIndicators(history) {
 
     const price = closes[len - 1];
     const bias20 = sma20 > 0 ? ((price - sma20) / sma20) * 100 : null;
+    const bias60 = (sma60 && sma60 > 0) ? ((price - sma60) / sma60) * 100 : null;
 
     let score = 0;
     if (price > sma20) score += 35;
@@ -525,13 +651,98 @@ function calculateIndicators(history) {
         sma5,
         sma10,
         sma20,
+        sma60,
         prevSma20,
         bias20: bias20 !== null ? Number(bias20.toFixed(2)) : null,
+        bias60: bias60 !== null ? Number(bias60.toFixed(2)) : null,
         rsi: Number(rsi.toFixed(1)),
         volMultiplier: Number(volMultiplier.toFixed(2)),
         score,
         typeDesc,
         isBullish
+    };
+}
+
+/**
+ * Daily Holding Status & Plain-Language Action Advice (GEMINI.md §2)
+ * Uses MA20/MA60 bias + 3-month revenue YoY momentum + 10-day institutional alignment
+ */
+function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo) {
+    const etf = isEtfSymbol(symbol);
+    const bias20 = indicators && indicators.bias20 !== null ? indicators.bias20 : null;
+    const bias60 = indicators && indicators.bias60 !== null ? indicators.bias60 : null;
+    const revYoY = revInfo && revInfo.revYoYLatest !== null ? revInfo.revYoYLatest : null;
+    const revTrend = revInfo ? revInfo.revTrend : null;
+    const instiAligned = insti ? insti.instiAligned : null;
+    const isFundamentalSolid = etf
+        ? true
+        : (revYoY !== null ? revYoY >= 0 : (valuation && valuation.roe !== null ? valuation.roe >= 10 : true));
+
+    // Classify strictly into GEMINI.md's 3 trend states
+    let trendClass = '漲多修正找支撐';
+    if ((revTrend === 'declining' && (bias20 === null || bias20 < 0)) || (instiAligned === 'sell' && bias20 !== null && bias20 < -3)) {
+        trendClass = '基本面轉弱／利多出盡';
+    } else if (bias20 !== null && bias20 >= 0 && (etf || revTrend === 'accelerating' || revTrend === 'steady' || instiAligned === 'buy')) {
+        trendClass = '基本面轉強的起漲期';
+    } else if (bias20 !== null && bias20 < 0 && isFundamentalSolid) {
+        trendClass = '漲多修正找支撐';
+    }
+
+    const revText = !etf && revYoY !== null
+        ? `近月營收年增 ${revYoY >= 0 ? '+' : ''}${revYoY}%`
+        : (etf && valuation && valuation.yield ? `殖利率約 ${valuation.yield}%` : '基本面維持穩健');
+
+    // 1. Short-term overheated
+    if (bias20 !== null && bias20 > 10) {
+        return {
+            badge: '短線過熱／留意分批停利',
+            light: 'yellow',
+            trendClass,
+            summary: `現價高於月線 ${bias20.toFixed(1)}% 乖離偏大，${revText}，建議避免追高並評估分批鎖利。`
+        };
+    }
+
+    // 2. Weak fundamentals / broken trend
+    if (trendClass === '基本面轉弱／利多出盡' || (bias60 !== null && bias60 < -5 && !isFundamentalSolid)) {
+        const maNote = bias60 !== null && bias60 < 0
+            ? `跌破季線 ${Math.abs(bias60).toFixed(1)}%`
+            : (bias20 !== null && bias20 < 0 ? `位於月線下方 ${Math.abs(bias20).toFixed(1)}%` : '均線轉弱');
+        return {
+            badge: '動能轉弱／嚴守紀律',
+            light: 'red',
+            trendClass: '基本面轉弱／利多出盡',
+            summary: `${maNote}且${!etf && revYoY !== null ? `營收年增 ${revYoY}%` : '籌碼偏空'}，建議先觀望並檢視部位風險。`
+        };
+    }
+
+    // 3. Pullback near MA60 support with solid fundamentals (low-base / staged add zone)
+    if (bias60 !== null && bias60 >= -3 && bias60 <= 4 && (bias20 === null || bias20 <= 2) && isFundamentalSolid) {
+        return {
+            badge: '低檔觀察／可分批加碼',
+            light: 'green',
+            trendClass: '漲多修正找支撐',
+            summary: `回測季線支撐（季線乖離 ${bias60 >= 0 ? '+' : ''}${bias60.toFixed(1)}%）且${revText}，可採零股分批觀察切入。`
+        };
+    }
+
+    // 4. Healthy uptrend above MA20
+    if (bias20 !== null && bias20 >= 0 && bias20 <= 10) {
+        const instiNote = instiAligned === 'buy' ? '且外資與投信同步偏多' : '';
+        return {
+            badge: '趨勢偏多／建議續抱',
+            light: 'green',
+            trendClass,
+            summary: `站穩月線（月線乖離 +${bias20.toFixed(1)}%），${revText}${instiNote}，趨勢健康可依紀律續抱。`
+        };
+    }
+
+    // 5. Mild pullback below MA20 but fundamentals intact
+    const maDesc = bias20 !== null ? `目前在月線下方 ${Math.abs(bias20).toFixed(1)}% 整理` : '均線區間整理中';
+    return {
+        badge: '回測支撐／耐心觀察',
+        light: 'yellow',
+        trendClass: '漲多修正找支撐',
+        summary: `${maDesc}，${revText}，建議等待量縮止穩或站回月線再動作。`
     };
 }
 
@@ -921,12 +1132,14 @@ async function run() {
             const needCashFlow = DARK_HORSE_POOL.includes(sym) ||
                 (valuation && valuation.roe !== null && valuation.roe > 12 && valuation.pe !== null && valuation.pe > 0 && valuation.pe < 22);
 
-            const [data, gfData, insti, finInfo, cashFlowInfo] = await Promise.all([
+            const [data, gfData, insti, finInfo, cashFlowInfo, revInfo, peBandInfo] = await Promise.all([
                 fetchHistory(sym, preferredType),
                 fetchGoogleFinance(sym, preferredType),
                 fetchInstitutional(sym, officialInsti),
                 fetchFinancialStatements(sym),
-                needCashFlow ? fetchCashFlow(sym) : Promise.resolve(null)
+                needCashFlow ? fetchCashFlow(sym) : Promise.resolve(null),
+                fetchMonthlyRevenueYoY(sym),
+                fetchPeBand5Y(sym, valuation ? valuation.pe : null)
             ]);
 
             const suffix = data ? data.suffix : (preferredType === 'otc' ? 'TWO' : 'TW');
@@ -1009,16 +1222,32 @@ async function run() {
                 fcfBillion: cashFlowInfo ? cashFlowInfo.fcfBillion : null,
                 fcfDate: cashFlowInfo ? cashFlowInfo.date : null,
                 yield: valuation ? valuation.yield : etfYield,
+                ma20: validatedIndicators && validatedIndicators.sma20 ? Number(validatedIndicators.sma20.toFixed(2)) : null,
+                ma60: validatedIndicators && validatedIndicators.sma60 ? Number(validatedIndicators.sma60.toFixed(2)) : null,
                 bias20: validatedIndicators ? validatedIndicators.bias20 : null,
+                bias60: validatedIndicators ? validatedIndicators.bias60 : null,
                 volMultiplier: validatedIndicators ? validatedIndicators.volMultiplier : null,
                 latestEps: finInfo ? finInfo.latestEps : null,
                 prevEps: finInfo ? finInfo.prevEps : null,
+                revYoYLatest: revInfo ? revInfo.revYoYLatest : null,
+                revYoYAvg3m: revInfo ? revInfo.revYoYAvg3m : null,
+                revYoY3m: revInfo ? revInfo.revYoY3m : null,
+                revTrend: revInfo ? revInfo.revTrend : null,
                 foreignNet5d: insti ? insti.foreignNet5d : null,
+                foreignNet10d: insti ? insti.foreignNet10d : null,
                 foreignLatestNet: insti ? insti.foreignLatestNet : null,
                 trustLatestNet: insti ? insti.trustLatestNet : null,
                 trustNet5d: insti ? insti.trustNet5d : null,
+                trustNet10d: insti ? insti.trustNet10d : null,
+                instiAligned: insti ? insti.instiAligned : null,
+                peBand: peBandInfo ? peBandInfo.peBand : null,
+                pe5yLow: peBandInfo ? peBandInfo.pe5yLow : null,
+                pe5yMid: peBandInfo ? peBandInfo.pe5yMid : null,
+                pe5yHigh: peBandInfo ? peBandInfo.pe5yHigh : null,
                 divYears: divInfo ? divInfo.divYears : 0
             };
+
+            const dailyAdvice = generateDailyAdvice(sym, validatedIndicators, valuation, insti, revInfo);
 
             quotes[sym] = {
                 current: finalPrice,
@@ -1028,7 +1257,8 @@ async function run() {
                 confidence: confidence,
                 type: stockType,
                 tags: tags,
-                metrics: metrics
+                metrics: metrics,
+                dailyAdvice: dailyAdvice
             };
 
             const fcfLog = metrics.fcfBillion !== null ? ` FCF=${metrics.fcfBillion}億` : '';

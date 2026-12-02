@@ -407,6 +407,288 @@
             background: #2D1D1D;
         }
 
+        /* Daily Holding Status & Strategy Light (GEMINI.md §3 Neo-Brutalism Monochrome) */
+        .holding-advice-box {
+            margin-top: 10px;
+            padding: 8px 11px;
+            background: var(--bg-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            font-size: 0.76rem;
+            line-height: 1.5;
+        }
+
+        .holding-advice-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .holding-advice-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 900;
+            font-size: 0.74rem;
+            padding: 1px 7px;
+            border: 1.5px solid var(--main-color);
+            background: var(--accent-color);
+            color: var(--main-color);
+        }
+
+        .advice-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid #000;
+            flex-shrink: 0;
+        }
+
+        .advice-dot-green { background: #34C759; }
+        .advice-dot-yellow { background: #FFCC00; }
+        .advice-dot-red { background: #FF3B30; }
+
+        .holding-advice-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            opacity: 0.65;
+            text-transform: uppercase;
+        }
+
+        .holding-advice-text {
+            font-size: 0.75rem;
+            opacity: 0.92;
+        }
+
+        /* Standalone Stock Health Check Section */
+        .health-check-card {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 18px 18px 16px;
+        }
+
+        .health-check-desc {
+            font-size: 0.78rem;
+            line-height: 1.55;
+            opacity: 0.82;
+            margin-bottom: 12px;
+        }
+
+        .health-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .health-input-row input {
+            flex: 1;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: var(--border);
+            background: var(--bg-color);
+            color: var(--main-color);
+            padding: 9px 12px;
+        }
+
+        .health-run-btn {
+            background: var(--main-color);
+            color: var(--bg-color);
+            border: var(--border);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 0 18px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .health-run-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        .health-quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 0.7rem;
+        }
+
+        .health-chip {
+            background: var(--bg-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            padding: 2px 8px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .health-chip:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        /* Instant Stock Health Check Modal (Strict Neo-Brutalism) */
+        .modal.health-modal {
+            width: 580px;
+            max-width: calc(100vw - 24px);
+            padding: 22px;
+            border: 3px solid var(--main-color);
+            box-shadow: 12px 12px 0px var(--main-color);
+        }
+
+        .health-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--main-color);
+            margin-bottom: 14px;
+        }
+
+        .health-modal-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .health-modal-price-line {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .health-gf-link {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            padding: 1px 6px;
+            text-decoration: none;
+            background: var(--bg-color);
+        }
+
+        .health-gf-link:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .health-verdict-box {
+            border: 2px solid var(--main-color);
+            box-shadow: 4px 4px 0px var(--main-color);
+            padding: 11px 13px;
+            margin-bottom: 14px;
+            background: var(--bg-color);
+        }
+
+        .health-verdict-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .health-verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border: 2px solid var(--main-color);
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .health-trend-tag {
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border: 1.5px solid var(--main-color);
+            background: var(--accent-color);
+            color: var(--main-color);
+        }
+
+        .health-verdict-summary {
+            font-size: 0.78rem;
+            line-height: 1.55;
+        }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .health-card-item {
+            border: 1.5px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 10px 11px;
+            background: var(--accent-color);
+        }
+
+        .health-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            padding-bottom: 5px;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed var(--main-color);
+        }
+
+        .health-card-body {
+            font-size: 0.74rem;
+            line-height: 1.55;
+        }
+
+        .health-card-stat {
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .health-modal-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 2px dashed var(--main-color);
+        }
+
+        @media (max-width: 600px) {
+            .health-grid {
+                grid-template-columns: 1fr;
+            }
+            .health-input-row {
+                flex-direction: column;
+            }
+            .health-run-btn {
+                padding: 10px 14px;
+            }
+        }
+
         /* Collapsible Realized P/L & Sell History Panel */
         .realized-panel {
             background: var(--accent-color);
@@ -1718,9 +2000,29 @@
             </div>
         </section>
 
+        <!-- Stock Health Check Section -->
+        <section id="health-check-section">
+            <h2 id="title-health-check">股票健檢</h2>
+            <div class="health-check-card">
+                <div class="health-check-desc" id="desc-health-check">輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生白話健檢報告。</div>
+                <form class="health-input-row" onsubmit="event.preventDefault(); runStockHealthCheck();">
+                    <input type="text" id="health-symbol-input" placeholder="輸入股票代號（例如 1513、2330、00878）" autocomplete="off">
+                    <button type="submit" class="health-run-btn" id="btn-health-run">開始健檢</button>
+                </form>
+                <div class="health-quick-chips">
+                    <span style="opacity:0.65; font-weight:700;" id="lbl-health-quick">快速範例：</span>
+                    <button type="button" class="health-chip" onclick="runStockHealthCheck('2330')">2330 台積電</button>
+                    <button type="button" class="health-chip" onclick="runStockHealthCheck('1513')">1513 中興電</button>
+                    <button type="button" class="health-chip" onclick="runStockHealthCheck('00878')">00878</button>
+                    <button type="button" class="health-chip" onclick="runStockHealthCheck('00919')">00919</button>
+                    <button type="button" class="health-chip" onclick="runStockHealthCheck('006208')">006208</button>
+                </div>
+            </div>
+        </section>
+
         <!-- AI Signals Section -->
         <section id="ai-section">
-            <h2 id="title-ai">AI MOMENTUM SIGNALS</h2>
+            <h2 id="title-ai">趨勢選股</h2>
             <!-- 3 Scenario Quick-Preset Buttons -->
             <div class="scenario-grid" id="scenario-presets">
                 <button class="scenario-btn" id="scenario-dividend" onclick="toggleScenario('dividend')">
@@ -1820,7 +2122,8 @@
     <nav class="quick-nav" aria-label="Section Quick Index">
         <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
         <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
-        <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+        <button type="button" class="quick-nav-btn" id="qnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
+        <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
         <button type="button" class="quick-nav-btn" id="qnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
     </nav>
 
@@ -1837,7 +2140,8 @@
             <nav class="mobile-nav-menu hidden" id="mobile-quick-nav" aria-label="Quick Index Menu">
                 <button type="button" class="quick-nav-btn active" id="mqnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
-                <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">AI 趨勢選股</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
             </nav>
             <button type="button" class="fab-nav-toggle" id="btn-mobile-nav" onclick="toggleMobileNav(event)" aria-expanded="false" aria-label="快速索引">☰</button>
@@ -1893,6 +2197,10 @@
                 <button type="button" class="nav-btn" style="flex: 1; margin-left: 0;" onclick="hideModal('sell-modal')" id="btn-sell-cancel">取消</button>
             </div>
         </form>
+    </div>
+
+    <div id="health-modal" class="modal health-modal hidden" role="dialog" aria-modal="true" aria-labelledby="health-modal-heading">
+        <div id="health-modal-content"></div>
     </div>
 
     <div id="import-modal" class="modal hidden">
@@ -2113,7 +2421,13 @@
                 'total_value': '目前總市值',
                 'total_pl': '帳面總損益（含總報酬率）',
                 'watchlist_radar': '觀察雷達',
-                'ai_signals': 'AI 趨勢選股',
+                'health_check_title': '股票健檢',
+                'health_check_desc': '輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生白話健檢報告。',
+                'health_ph': '輸入股票代號（例如 1513、2330、00878）',
+                'health_run': '開始健檢',
+                'health_quick': '快速範例：',
+                'daily_advice_label': '每日近況與策略燈號',
+                'ai_signals': '趨勢選股',
                 'system_status': '系統狀態：正常',
                 'last_update': '最後更新：',
                 'loading': '載入數據流中...',
@@ -2244,7 +2558,13 @@
                 'total_value': 'MARKET VALUE',
                 'total_pl': 'UNREALIZED P/L (ROI)',
                 'watchlist_radar': 'WATCHLIST RADAR',
-                'ai_signals': 'AI MOMENTUM SIGNALS',
+                'health_check_title': 'STOCK HEALTH CHECK',
+                'health_check_desc': 'Enter any Taiwan stock or ETF symbol for an instant plain-language check across MA trend, revenue momentum, valuation/flows, and risk.',
+                'health_ph': 'ENTER SYMBOL (e.g. 1513, 2330, 00878)',
+                'health_run': 'RUN CHECK',
+                'health_quick': 'Quick Examples:',
+                'daily_advice_label': 'DAILY STATUS & STRATEGY LIGHT',
+                'ai_signals': 'TREND SCREENER',
                 'system_status': 'SYSTEM STATUS: OK',
                 'last_update': 'LAST UPDATE: ',
                 'loading': 'LOADING DATA STREAM...',
@@ -2418,6 +2738,16 @@
             document.getElementById('title-total-value').innerText = t['total_value'];
             document.getElementById('title-total-pl').innerText = t['total_pl'];
             document.getElementById('title-watchlist').innerText = t['watchlist_radar'];
+            const hcTitle = document.getElementById('title-health-check');
+            const hcDesc = document.getElementById('desc-health-check');
+            const hcInput = document.getElementById('health-symbol-input');
+            const hcBtn = document.getElementById('btn-health-run');
+            const hcQuick = document.getElementById('lbl-health-quick');
+            if (hcTitle) hcTitle.innerText = t['health_check_title'];
+            if (hcDesc) hcDesc.innerText = t['health_check_desc'];
+            if (hcInput) hcInput.placeholder = t['health_ph'];
+            if (hcBtn) hcBtn.innerText = t['health_run'];
+            if (hcQuick) hcQuick.innerText = t['health_quick'];
             document.getElementById('title-ai').innerText = t['ai_signals'];
             document.getElementById('system-status').innerText = t['system_status'];
             document.getElementById('btn-lang').innerText = t['lang_btn'];
@@ -2492,19 +2822,23 @@
             if (disclaimerEl) disclaimerEl.innerText = t['footer_disclaimer'];
             const qHoldings = document.getElementById('qnav-holdings');
             const qWatchlist = document.getElementById('qnav-watchlist');
+            const qHealth = document.getElementById('qnav-health');
             const qAi = document.getElementById('qnav-ai');
             const qReport = document.getElementById('qnav-report');
             if (qHoldings) qHoldings.innerText = t['my_holdings'];
             if (qWatchlist) qWatchlist.innerText = t['watchlist_radar'];
+            if (qHealth) qHealth.innerText = t['health_check_title'];
             if (qAi) qAi.innerText = t['ai_signals'];
             if (qReport) qReport.innerText = t['ai_report_nav'];
 
             const mqHoldings = document.getElementById('mqnav-holdings');
             const mqWatchlist = document.getElementById('mqnav-watchlist');
+            const mqHealth = document.getElementById('mqnav-health');
             const mqAi = document.getElementById('mqnav-ai');
             const mqReport = document.getElementById('mqnav-report');
             if (mqHoldings) mqHoldings.innerText = t['my_holdings'];
             if (mqWatchlist) mqWatchlist.innerText = t['watchlist_radar'];
+            if (mqHealth) mqHealth.innerText = t['health_check_title'];
             if (mqAi) mqAi.innerText = t['ai_signals'];
             if (mqReport) mqReport.innerText = t['ai_report_nav'];
 
@@ -2527,6 +2861,10 @@
             renderDarkHorseSection();
             if (latestSignalsData.length > 0 || isSignalsMock) {
                 renderSignalContent(latestSignalsData, isSignalsMock);
+            }
+            const healthModalEl = document.getElementById('health-modal');
+            if (lastHealthCheckData && healthModalEl && !healthModalEl.classList.contains('hidden')) {
+                renderHealthCheckModal(lastHealthCheckData);
             }
         }
 
@@ -3642,6 +3980,123 @@
             btnEl.innerText = isHidden ? t['show_raw_metrics'] : t['hide_raw_metrics'];
         }
 
+        function getGoogleFinanceUrl(symbol, marketType) {
+            const clean = String(symbol || '').trim().toUpperCase();
+            const quoteInfo = window.cachedQuotes && window.cachedQuotes[clean];
+            const resolvedType = marketType || (quoteInfo && quoteInfo.type) || 'tse';
+            const ex = resolvedType === 'otc' ? 'TWO' : 'TPE';
+            return `https://www.google.com/finance/quote/${clean}:${ex}`;
+        }
+
+        function buildDailyAdviceForHolding(holding, currentPrice, stockName = '') {
+            const sym = String(holding && holding.symbol || '').trim().toUpperCase();
+            const q = window.cachedQuotes && window.cachedQuotes[sym];
+            const m = (q && q.metrics) || {};
+            const isEn = state.lang === 'en';
+            const isEtf = isTaiwanEtf(sym, stockName);
+            const liveBias20 = getHoldingLiveBias20(sym, currentPrice);
+            const ma60 = Number(m.ma60);
+            const liveBias60 = (Number.isFinite(ma60) && ma60 > 0 && currentPrice > 0)
+                ? ((currentPrice - ma60) / ma60) * 100
+                : (m.bias60 !== null && m.bias60 !== undefined ? Number(m.bias60) : null);
+
+            // Use GitHub Actions pre-generated dailyAdvice directly when in ZH and live intraday hasn't crossed overheat/breakdown
+            if (!isEn && q && q.dailyAdvice && q.dailyAdvice.badge && q.dailyAdvice.summary) {
+                const liveOverheated = liveBias20 !== null && liveBias20 > 10;
+                const storedOverheated = q.dailyAdvice.badge.includes('過熱');
+                if (liveOverheated === storedOverheated) {
+                    return q.dailyAdvice;
+                }
+            }
+
+            const revYoY = (m.revYoYLatest !== null && m.revYoYLatest !== undefined) ? Number(m.revYoYLatest) : null;
+            const revTrend = m.revTrend || null;
+            const instiAligned = m.instiAligned || null;
+            const isFundamentalSolid = isEtf
+                ? true
+                : (revYoY !== null ? revYoY >= 0 : (m.roe !== null && m.roe !== undefined ? Number(m.roe) >= 10 : true));
+            const revTextZh = !isEtf && revYoY !== null
+                ? `近月營收年增 ${revYoY >= 0 ? '+' : ''}${revYoY}%`
+                : (isEtf && m.yield ? `殖利率約 ${m.yield}%` : '基本面維持穩健');
+            const revTextEn = !isEtf && revYoY !== null
+                ? `latest revenue YoY ${revYoY >= 0 ? '+' : ''}${revYoY}%`
+                : (isEtf && m.yield ? `yield ~${m.yield}%` : 'fundamentals intact');
+
+            if (liveBias20 !== null && liveBias20 > 10) {
+                return {
+                    badge: isEn ? 'Overheated / Consider Staged Trim' : '短線過熱／留意分批停利',
+                    light: 'yellow',
+                    summary: isEn
+                        ? `Price is +${liveBias20.toFixed(1)}% above 20D MA (${revTextEn}); avoid chasing and consider partial profit-taking.`
+                        : `現價高於月線 ${liveBias20.toFixed(1)}% 乖離偏大，${revTextZh}，建議避免追高並評估分批鎖利。`
+                };
+            }
+            if ((revTrend === 'declining' && (liveBias20 === null || liveBias20 < 0)) || (liveBias60 !== null && liveBias60 < -5 && !isFundamentalSolid)) {
+                return {
+                    badge: isEn ? 'Weak Momentum / Guard Risk' : '動能轉弱／嚴守紀律',
+                    light: 'red',
+                    summary: isEn
+                        ? `Below key moving average with weakening momentum (${revTextEn}); monitor risk closely.`
+                        : `跌破關鍵均線且${!isEtf && revYoY !== null ? `營收年增 ${revYoY}%` : '動能轉弱'}，建議依紀律檢視風險。`
+                };
+            }
+            if (liveBias60 !== null && liveBias60 >= -3 && liveBias60 <= 4 && (liveBias20 === null || liveBias20 <= 2) && isFundamentalSolid) {
+                return {
+                    badge: isEn ? 'Support Watch / Staged Add' : '低檔觀察／可分批加碼',
+                    light: 'green',
+                    summary: isEn
+                        ? `Testing 60D MA support (${liveBias60 >= 0 ? '+' : ''}${liveBias60.toFixed(1)}%) with ${revTextEn}; suitable for staged odd-lot accumulation.`
+                        : `回測季線支撐（季線乖離 ${liveBias60 >= 0 ? '+' : ''}${liveBias60.toFixed(1)}%）且${revTextZh}，可採零股分批觀察切入。`
+                };
+            }
+            if (liveBias20 !== null && liveBias20 >= 0 && liveBias20 <= 10) {
+                return {
+                    badge: isEn ? 'Bullish Trend / Hold' : '趨勢偏多／建議續抱',
+                    light: 'green',
+                    summary: isEn
+                        ? `Holding above 20D MA (+${liveBias20.toFixed(1)}%) with ${revTextEn}; trend remains constructive.`
+                        : `站穩月線（月線乖離 +${liveBias20.toFixed(1)}%），${revTextZh}${instiAligned === 'buy' ? '且外資與投信同步偏多' : ''}，趨勢健康可依紀律續抱。`
+                };
+            }
+            if (liveBias20 !== null && liveBias20 < 0) {
+                return {
+                    badge: isEn ? 'Pullback / Watch Support' : '回測支撐／耐心觀察',
+                    light: 'yellow',
+                    summary: isEn
+                        ? `Trading ${Math.abs(liveBias20).toFixed(1)}% below 20D MA (${revTextEn}); wait for stabilization.`
+                        : `目前在月線下方 ${Math.abs(liveBias20).toFixed(1)}% 整理，${revTextZh}，建議等待量縮止穩或站回月線。`
+                };
+            }
+            // Fallback for symbols outside tracked signals.json
+            const plPct = (currentPrice > 0 && holding.buyPrice > 0) ? ((currentPrice - holding.buyPrice) / holding.buyPrice) * 100 : null;
+            if (plPct === null) return null;
+            return {
+                badge: isEn ? 'Tracked Live / Use Health Check' : '已同步報價／可用健檢深查',
+                light: plPct >= 0 ? 'green' : 'yellow',
+                summary: isEn
+                    ? `Live quote synced (unrealized ${plPct >= 0 ? '+' : ''}${plPct.toFixed(1)}%). Run Stock Health Check below for full MA & revenue analysis.`
+                    : `已取得即時報價（帳面 ${plPct >= 0 ? '+' : ''}${plPct.toFixed(1)}%），可至下方「股票健檢」查詢完整均線與營收報告。`
+            };
+        }
+
+        function renderHoldingAdviceHtml(holding, currentPrice, stockName = '') {
+            const advice = buildDailyAdviceForHolding(holding, currentPrice, stockName);
+            if (!advice) return '';
+            const t = dict[state.lang];
+            const dotCls = advice.light === 'green'
+                ? 'advice-dot-green'
+                : (advice.light === 'red' ? 'advice-dot-red' : 'advice-dot-yellow');
+            return `
+                <div class="holding-advice-box">
+                    <div class="holding-advice-top">
+                        <span class="holding-advice-badge"><span class="advice-dot ${dotCls}"></span>【${advice.badge}】</span>
+                        <span class="holding-advice-label">${t['daily_advice_label']}</span>
+                    </div>
+                    <div class="holding-advice-text">${advice.summary}</div>
+                </div>
+            `;
+        }
+
         function getStockQuoteUrl(symbol, marketType) {
             const clean = String(symbol || '').trim().toUpperCase();
             const quoteInfo = window.cachedQuotes && window.cachedQuotes[clean];
@@ -3718,6 +4173,7 @@
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
+                const adviceHtml = isLoaded ? renderHoldingAdviceHtml(h, currentPrice, stockName) : '';
                 const alertsHtml = isLoaded ? renderHoldingAlertsHtml(h, currentPrice, stockName) : '';
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
@@ -3762,6 +4218,7 @@
                             <div class="value ${pl >= 0 ? 'up' : 'down'}">${isLoaded ? (pl >= 0 ? '+' : '') + Math.round(pl).toLocaleString() + ' (' + (pl >= 0 ? '+' : '') + plPercent + '%)' : 'N/A'}</div>
                         </div>
                     </div>
+                    ${adviceHtml}
                     ${alertsHtml}
                 `;
                 container.appendChild(card);
@@ -3847,6 +4304,10 @@
             renderDarkHorseSection();
             if (latestSignalsData.length > 0 || isSignalsMock) {
                 renderSignalContent(latestSignalsData, isSignalsMock);
+            }
+            const healthModalEl = document.getElementById('health-modal');
+            if (lastHealthCheckData && healthModalEl && !healthModalEl.classList.contains('hidden')) {
+                renderHealthCheckModal(lastHealthCheckData);
             }
         }
 
@@ -4502,6 +4963,7 @@
             const map = {
                 'holdings-section': ['qnav-holdings', 'mqnav-holdings'],
                 'watchlist-section': ['qnav-watchlist', 'mqnav-watchlist'],
+                'health-check-section': ['qnav-health', 'mqnav-health'],
                 'ai-section': ['qnav-ai', 'mqnav-ai'],
                 'ai-report-section': ['qnav-report', 'mqnav-report']
             };
@@ -4514,7 +4976,7 @@
         }
 
         function updateQuickNavOnScroll() {
-            const sections = ['holdings-section', 'watchlist-section', 'ai-section', 'ai-report-section'];
+            const sections = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section'];
             const offset = 120;
             let current = sections[0];
             for (const id of sections) {
@@ -4579,8 +5041,395 @@
             hideModal('add-modal');
             hideModal('edit-holding-modal');
             hideModal('sell-modal');
+            hideModal('health-modal');
             hideModal('import-modal');
             hideModal('account-modal');
+        }
+
+        // --- Instant Stock Health Check Engine (GEMINI.md §2 & §3) ---
+        let lastHealthCheckData = null;
+
+        async function runStockHealthCheck(symbolOverride = null) {
+            const inputEl = document.getElementById('health-symbol-input');
+            const rawSym = symbolOverride !== null ? symbolOverride : (inputEl ? inputEl.value : '');
+            const sym = String(rawSym || '').trim().toUpperCase().replace(/\.(TW|TWO)$/i, '');
+            const isEn = state.lang === 'en';
+
+            if (!/^[0-9A-Z]{4,6}$/.test(sym)) {
+                alert(isEn ? 'Please enter a valid Taiwan stock/ETF symbol (e.g. 1513, 2330, 00878).' : '請輸入正確的台股或 ETF 代號（例如 1513、2330、00878）');
+                if (inputEl) inputEl.focus();
+                return;
+            }
+            if (inputEl) inputEl.value = sym;
+
+            const modal = document.getElementById('health-modal');
+            const contentEl = document.getElementById('health-modal-content');
+            const overlay = document.getElementById('overlay');
+            if (!modal || !contentEl) return;
+
+            contentEl.innerHTML = `
+                <div class="health-modal-header">
+                    <div class="health-modal-title" id="health-modal-heading">${isEn ? `ANALYZING ${sym}...` : `正在健檢 ${sym}...`}</div>
+                    <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('health-modal')" aria-label="Close">×</button>
+                </div>
+                <div style="padding: 24px 10px; text-align: center; font-size: 0.84rem; font-weight: 800; border: 1.5px dashed var(--main-color); background: var(--bg-color);">
+                    ${isEn ? 'Fetching live price, MA20/MA60, 3M revenue YoY, 10D institutional flow & 5Y PE band...' : '正在即時串接現價、月線／季線乖離、近 3 月營收動能、近 10 日法人籌碼與 5 年估值位階...'}
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            if (overlay) overlay.classList.remove('hidden');
+
+            const cached = (window.cachedQuotes && window.cachedQuotes[sym]) ? window.cachedQuotes[sym] : null;
+            let livePayload = null;
+
+            // Fetch via CORS-enabled Cloudflare Worker (works on static GitHub Pages for ANY Taiwan symbol)
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 12000);
+                const res = await fetch(`${LIVE_QUOTE_PROXY_URL}/api/health-check?symbol=${encodeURIComponent(sym)}&t=${Date.now()}`, {
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.ok && json.current !== null && json.current !== undefined) {
+                        livePayload = json;
+                    }
+                }
+            } catch (err) {
+                console.warn('Live health-check proxy fallback to local database:', err.message);
+            }
+
+            // Merge live Worker data with local signals.json cache (fallback when offline or partial source timeout)
+            const merged = mergeHealthCheckSources(sym, livePayload, cached);
+            if (!merged) {
+                contentEl.innerHTML = `
+                    <div class="health-modal-header">
+                        <div class="health-modal-title" id="health-modal-heading">${sym}</div>
+                        <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('health-modal')" aria-label="Close">×</button>
+                    </div>
+                    <div style="padding: 18px 12px; font-size: 0.82rem; font-weight: 800; border: 2px solid var(--main-color); background: var(--bg-color); margin-bottom: 12px;">
+                        ${isEn ? `Unable to find market data for "${sym}". Please double-check the symbol or retry later.` : `查無代號「${sym}」之行情資料，請確認台股／ETF 代號是否正確，或稍後再試。`}
+                    </div>
+                    <div style="display:flex; justify-content:flex-end;">
+                        <button type="button" class="nav-btn" style="margin-left:0;" onclick="hideModal('health-modal')">${dict[state.lang]['cancel']}</button>
+                    </div>
+                `;
+                return;
+            }
+
+            lastHealthCheckData = merged;
+            renderHealthCheckModal(merged);
+        }
+
+        function mergeHealthCheckSources(sym, live, cached) {
+            if (!live && !cached) return null;
+            const cm = (cached && cached.metrics) || {};
+            const lm = (live && live.metrics) || {};
+            const pick = (a, b) => (a !== null && a !== undefined) ? a : ((b !== null && b !== undefined) ? b : null);
+
+            const current = pick(live && live.current, cached && cached.current);
+            if (current === null) return null;
+            const prevClose = pick(live && live.prevClose, cached && cached.prevClose) ?? current;
+            const name = (live && live.name && live.name !== sym) ? live.name : ((cached && cached.name) || (live && live.name) || sym);
+            const marketType = (live && live.type) || (cached && cached.type) || 'tse';
+            const isEtf = Boolean((live && live.isEtf) || isTaiwanEtf(sym, name));
+
+            const ma20 = pick(lm.ma20, cached && cached.ma20 ? Number(cached.ma20.toFixed(2)) : cm.ma20);
+            const ma60 = pick(lm.ma60, cm.ma60);
+            const bias20 = (ma20 && ma20 > 0) ? Number((((current - ma20) / ma20) * 100).toFixed(2)) : pick(lm.bias20, cm.bias20);
+            const bias60 = (ma60 && ma60 > 0) ? Number((((current - ma60) / ma60) * 100).toFixed(2)) : pick(lm.bias60, cm.bias60);
+
+            return {
+                symbol: sym,
+                name,
+                type: marketType,
+                isEtf,
+                current: Number(current),
+                prevClose: Number(prevClose),
+                sourceLabel: live ? (state.lang === 'en' ? 'Live Market + Official Data' : '即時行情＋官方結構化數據') : (state.lang === 'en' ? 'Cached Signals DB' : '資料庫快取備援'),
+                metrics: {
+                    ma5: pick(lm.ma5, null),
+                    ma20,
+                    ma60,
+                    bias20,
+                    bias60,
+                    volMultiplier: pick(lm.volMultiplier, cm.volMultiplier),
+                    pe: pick(lm.pe, cm.pe),
+                    pb: pick(lm.pb, cm.pb),
+                    roe: pick(lm.roe, cm.roe),
+                    yield: pick(lm.yield, cm.yield),
+                    peBand: pick(lm.peBand, cm.peBand),
+                    pe5yLow: pick(lm.pe5yLow, cm.pe5yLow),
+                    pe5yMid: pick(lm.pe5yMid, cm.pe5yMid),
+                    pe5yHigh: pick(lm.pe5yHigh, cm.pe5yHigh),
+                    revYoYLatest: pick(lm.revYoYLatest, cm.revYoYLatest),
+                    revYoYAvg3m: pick(lm.revYoYAvg3m, cm.revYoYAvg3m),
+                    revYoY3m: (Array.isArray(lm.revYoY3m) && lm.revYoY3m.length > 0) ? lm.revYoY3m : (Array.isArray(cm.revYoY3m) ? cm.revYoY3m : []),
+                    revTrend: pick(lm.revTrend, cm.revTrend),
+                    foreignNet10d: pick(lm.foreignNet10d, cm.foreignNet10d !== undefined ? cm.foreignNet10d : cm.foreignNet5d),
+                    trustNet10d: pick(lm.trustNet10d, cm.trustNet10d !== undefined ? cm.trustNet10d : cm.trustNet5d),
+                    instiAligned: pick(lm.instiAligned, cm.instiAligned)
+                }
+            };
+        }
+
+        function evaluateHealthCheckReport(data) {
+            const m = data.metrics || {};
+            const isEn = state.lang === 'en';
+            const isEtf = Boolean(data.isEtf);
+            const bias20 = m.bias20 !== null && m.bias20 !== undefined ? Number(m.bias20) : null;
+            const bias60 = m.bias60 !== null && m.bias60 !== undefined ? Number(m.bias60) : null;
+            const revYoY = m.revYoYLatest !== null && m.revYoYLatest !== undefined ? Number(m.revYoYLatest) : null;
+            const revTrend = m.revTrend || null;
+            const pe = m.pe !== null && m.pe !== undefined ? Number(m.pe) : null;
+            const peBand = m.peBand || null;
+            const instiAligned = m.instiAligned || null;
+
+            // 1. Trend classification strictly into GEMINI.md's 3 categories
+            let trendClassZh = '漲多修正找支撐';
+            let trendClassEn = 'Pullback Seeking Support';
+            if ((!isEtf && revTrend === 'declining' && (bias20 === null || bias20 < 0)) || (instiAligned === 'sell' && bias20 !== null && bias20 < -3)) {
+                trendClassZh = '基本面轉弱／利多出盡';
+                trendClassEn = 'Weakening Fundamentals / Exhausted';
+            } else if (bias20 !== null && bias20 >= 0 && (isEtf || revTrend === 'accelerating' || revTrend === 'steady' || instiAligned === 'buy')) {
+                trendClassZh = '基本面轉強的起漲期';
+                trendClassEn = 'Strengthening Uptrend';
+            }
+
+            // 2. Final Buy Suitability Verdict (拒絕追高、重質不重量、右側確認分批切入)
+            let verdictLight = 'yellow';
+            let verdictBadge = isEn ? 'WAIT FOR PULLBACK' : '建議拉回再看（勿追高）';
+            let verdictSummary = '';
+
+            if (trendClassZh === '基本面轉弱／利多出盡') {
+                verdictLight = 'red';
+                verdictBadge = isEn ? 'STAY ON SIDELINES' : '暫先觀望避開';
+                verdictSummary = isEn
+                    ? 'Revenue momentum or institutional flows are weakening below moving averages. Avoid catching a falling knife.'
+                    : '營收動能轉弱或法人連續調節且位處均線下方，不符合穩健佈局條件，建議先觀望避開。';
+            } else if (bias20 !== null && bias20 > 8) {
+                verdictLight = 'yellow';
+                verdictBadge = isEn ? 'OVERHEATED — WAIT FOR PULLBACK' : '短線偏貴／拉回再看';
+                verdictSummary = isEn
+                    ? `Price is +${bias20.toFixed(1)}% above 20D MA. Per anti-chasing discipline, put on Watchlist and wait for a pullback.`
+                    : `現價高於月線 ${bias20.toFixed(1)}%，依「拒絕追高」紀律建議先放入觀察名單，待回測均線再評估。`;
+            } else if (peBand === 'high' && !isEtf) {
+                verdictLight = 'yellow';
+                verdictBadge = isEn ? 'RICH VALUATION — WAIT' : '估值偏高／耐心等回檔';
+                verdictSummary = isEn
+                    ? `P/E (${pe}x) sits in the upper 5Y quartile. Fundamentals may be sound, but margin of safety is thin.`
+                    : `目前本益比 ${pe} 倍落於近 5 年偏高區間，安全邊際較薄，建議等待修正拉回再分批評估。`;
+            } else if (
+                (bias20 !== null && bias20 >= -1 && bias20 <= 6 && (isEtf || revYoY === null || revYoY >= 0)) ||
+                (bias60 !== null && bias60 >= -2 && bias60 <= 5 && (isEtf || revYoY === null || revYoY >= 0))
+            ) {
+                verdictLight = 'green';
+                verdictBadge = isEn ? 'SUITABLE FOR STAGED ENTRY' : '適合分批切入觀察';
+                verdictSummary = isEn
+                    ? 'Price sits near MA20/MA60 support with healthy fundamentals and reasonable risk/reward for staged odd-lot entry.'
+                    : '價位貼近月線／季線支撐區間且體質穩健、沒有過熱追高風險，適合採零股分批觀察切入。';
+            } else {
+                verdictLight = 'yellow';
+                verdictBadge = isEn ? 'WATCH SUPPORT FIRST' : '回測整理／等待站穩';
+                verdictSummary = isEn
+                    ? 'Currently consolidating below MA20. Wait for volume-contracted support confirmation before committing capital.'
+                    : '目前處於均線下方整理階段，建議等量縮打底確認或站回月線後再分批切入。';
+            }
+
+            // Card 1: 現價與均線趨勢
+            const maParts = [];
+            if (m.ma20) maParts.push(`${isEn ? 'MA20' : '月線'} ${m.ma20} (${bias20 >= 0 ? '+' : ''}${bias20}%)`);
+            if (m.ma60) maParts.push(`${isEn ? 'MA60' : '季線'} ${m.ma60} (${bias60 >= 0 ? '+' : ''}${bias60}%)`);
+            if (m.volMultiplier) maParts.push(`${isEn ? '5D Vol' : '5日量比'} ${m.volMultiplier}x`);
+            let maDesc = '';
+            if (bias20 === null) {
+                maDesc = isEn ? 'Insufficient historical bars for MA calculation.' : '歷史交易日不足，暫無均線乖離資料。';
+            } else if (bias20 > 8) {
+                maDesc = isEn ? `Extended +${bias20.toFixed(1)}% above 20D MA — elevated pullback risk.` : `股價高於月線 ${bias20.toFixed(1)}%，短線乖離偏大，切忌追高。`;
+            } else if (bias20 >= 0) {
+                maDesc = isEn ? `Holding above 20D MA (+${bias20.toFixed(1)}%) with healthy structure.` : `站穩 20 日月線（乖離 +${bias20.toFixed(1)}%），中短期均線結構偏多。`;
+            } else if (bias60 !== null && bias60 >= -2) {
+                maDesc = isEn ? `Below MA20 but testing 60D MA support (${bias60.toFixed(1)}%).` : `跌破月線但貼近季線支撐（季線乖離 ${bias60 >= 0 ? '+' : ''}${bias60.toFixed(1)}%），觀察打底止穩。`;
+            } else {
+                maDesc = isEn ? `Trading below MA20 (${bias20.toFixed(1)}%) — wait for bottom confirmation.` : `位於月線下方 ${Math.abs(bias20).toFixed(1)}%，趨勢偏弱，宜等待站回月線。`;
+            }
+
+            // Card 2: 營收動能
+            let revStat = '';
+            let revDesc = '';
+            if (isEtf) {
+                revStat = m.yield !== null ? `${isEn ? 'Est. Dividend Yield' : '現金殖利率'} ${m.yield}%` : (isEn ? 'Index / Dividend ETF' : '市值／配息型 ETF');
+                revDesc = isEn
+                    ? 'ETFs track a basket of stocks rather than single-company monthly revenue. Focus on dividend consistency and MA support.'
+                    : 'ETF 為一籃子成分股標的，不適用單一公司月營收 YoY；建議以殖利率與月／季線位置評估分批累積時機。';
+            } else if (m.revYoY3m && m.revYoY3m.length > 0) {
+                revStat = m.revYoY3m.map(r => `${r.month.slice(2)}: ${r.yoy >= 0 ? '+' : ''}${r.yoy}%`).join(' ｜ ');
+                const trendMap = {
+                    accelerating: isEn ? 'Accelerating YoY growth — strong earnings tailwind.' : '近 3 月單月營收年增率呈「加速成長」，基本面動能強勁。',
+                    steady: isEn ? 'Steady positive YoY growth — fundamentals remain solid.' : '近 3 月營收維持正成長，基本面步調穩健。',
+                    slowing: isEn ? 'Growth is moderating/decelerating — watch upcoming monthly prints.' : '近月營收年增率出現「趨緩遞延」，需持續追蹤後續動能是否回溫。',
+                    declining: isEn ? 'Negative YoY revenue trend — fundamental headwind.' : '近期營收呈現年減衰退，基本面尚在調整期，宜嚴控部位。'
+                };
+                revDesc = trendMap[revTrend] || trendMap.steady;
+            } else {
+                revStat = isEn ? 'Monthly Revenue N/A' : '暫無最新月營收資料';
+                revDesc = isEn ? 'Revenue API temporarily unavailable; check official MOPS or StatementDog before entry.' : '目前查無近 3 月營收資料（或 API 暫時逾時），進場前建議至財報狗／公開資訊觀測站覆核。';
+            }
+
+            // Card 3: 估值位階與籌碼流向
+            const valParts = [];
+            if (!isEtf && pe !== null) {
+                const bandLabel = peBand === 'low' ? (isEn ? 'Low' : '偏低') : (peBand === 'high' ? (isEn ? 'High' : '偏高') : (isEn ? 'Fair' : '合理'));
+                const rangeNote = (m.pe5yLow && m.pe5yHigh) ? ` [${isEn ? '5Y' : '5年'} ${m.pe5yLow}~${m.pe5yHigh}x]` : '';
+                valParts.push(`P/E ${pe}x (${bandLabel})${rangeNote}`);
+            } else if (isEtf && m.yield !== null) {
+                valParts.push(`${isEn ? 'Yield' : '殖利率'} ${m.yield}%`);
+            }
+            if (m.roe !== null && !isEtf) valParts.push(`ROE ${m.roe}%`);
+
+            const f10 = m.foreignNet10d;
+            const t10 = m.trustNet10d;
+            let instiDesc = '';
+            if (f10 !== null && t10 !== null) {
+                const fStr = `${f10 >= 0 ? '+' : ''}${f10.toLocaleString()}`;
+                const tStr = `${t10 >= 0 ? '+' : ''}${t10.toLocaleString()}`;
+                const alignText = instiAligned === 'buy'
+                    ? (isEn ? 'Foreign & Trust aligned BUY' : '外資與投信近 10 日「方向一致偏多」')
+                    : (instiAligned === 'sell'
+                        ? (isEn ? 'Foreign & Trust aligned SELL' : '外資與投信近 10 日「同步調節賣超」')
+                        : (isEn ? 'Mixed institutional direction' : '外資與投信近 10 日「方向分歧」'));
+                instiDesc = isEn
+                    ? `10D Foreign ${fStr} / Trust ${tStr} lots — ${alignText}.`
+                    : `近 10 日外資 ${fStr} 張、投信 ${tStr} 張（${alignText}）。`;
+            } else {
+                instiDesc = isEn ? '10D institutional flow data currently unavailable.' : '近 10 日三大法人買賣超暫無完整資料。';
+            }
+
+            // Card 4: 風險提示
+            const risks = [];
+            if (bias20 !== null && bias20 > 8) {
+                risks.push(isEn ? `MA20 bias is +${bias20.toFixed(1)}% — high risk of short-term mean reversion.` : `月線正乖離達 +${bias20.toFixed(1)}%，短線追高易遭遇獲利了結回吐。`);
+            }
+            if (!isEtf && peBand === 'high') {
+                risks.push(isEn ? `P/E sits in the upper 5Y band (${pe}x) — valuation compression risk if growth slows.` : `本益比（${pe} 倍）處於近 5 年偏高區間，若成長不及預期易面臨估值修正。`);
+            }
+            if (instiAligned === 'sell') {
+                risks.push(isEn ? 'Both foreign investors and domestic funds have been net sellers over the past 10 sessions.' : '近 10 個交易日外資與投信同步賣超，籌碼承壓。');
+            }
+            if (bias20 !== null && bias20 < 0 && bias60 !== null && bias60 < 0) {
+                risks.push(isEn ? 'Below both MA20 and MA60 — set strict discipline stop-loss if holding.' : '同時跌破月線與季線，若持有須依紀律控管下檔風險。');
+            }
+            if (risks.length === 0) {
+                risks.push(isEn
+                    ? 'No acute technical overheat detected. Still keep single-stock position sizing disciplined and scale in gradually.'
+                    : '目前無明顯短線過熱或籌碼崩壞訊號；仍須嚴控單一持股資金佔比，分批操作拒絕一次重壓。');
+            }
+
+            return {
+                verdictLight,
+                verdictBadge,
+                verdictSummary,
+                trendClass: isEn ? trendClassEn : trendClassZh,
+                maStat: maParts.join(' · ') || (isEn ? 'MA N/A' : '均線資料計算中'),
+                maDesc,
+                revStat,
+                revDesc,
+                valStat: valParts.join(' · ') || (isEn ? 'Valuation N/A' : '估值指標參考官方公告'),
+                instiDesc,
+                riskText: risks.join(' ')
+            };
+        }
+
+        function renderHealthCheckModal(data) {
+            const contentEl = document.getElementById('health-modal-content');
+            if (!contentEl || !data) return;
+            const t = dict[state.lang];
+            const isEn = state.lang === 'en';
+            const r = evaluateHealthCheckReport(data);
+
+            const dayDiff = data.prevClose > 0 ? data.current - data.prevClose : 0;
+            const dayPct = data.prevClose > 0 ? ((dayDiff / data.prevClose) * 100).toFixed(2) : '0.00';
+            const dayCls = dayDiff >= 0 ? 'up' : 'down';
+            const dayStr = `${dayDiff >= 0 ? '▲' : '▼'}${Math.abs(dayPct)}%`;
+            const gfUrl = getGoogleFinanceUrl(data.symbol, data.type);
+            const yahooUrl = getStockQuoteUrl(data.symbol, data.type);
+            const inWatch = state.watchlist.includes(data.symbol);
+            const dotCls = r.verdictLight === 'green' ? 'advice-dot-green' : (r.verdictLight === 'red' ? 'advice-dot-red' : 'advice-dot-yellow');
+
+            contentEl.innerHTML = `
+                <div class="health-modal-header">
+                    <div>
+                        <div class="health-modal-title" id="health-modal-heading">[${data.symbol}] ${data.name}</div>
+                        <div class="health-modal-price-line">
+                            <span>${data.current.toFixed(2)}</span>
+                            <span class="${dayCls}">${dayStr}</span>
+                            <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" class="health-gf-link">Google Finance ↗</a>
+                            <a href="${yahooUrl}" target="_blank" rel="noopener noreferrer" class="health-gf-link">Yahoo ↗</a>
+                        </div>
+                    </div>
+                    <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('health-modal')" aria-label="Close">×</button>
+                </div>
+
+                <div class="health-verdict-box">
+                    <div class="health-verdict-top">
+                        <span class="health-verdict-badge"><span class="advice-dot ${dotCls}"></span>${r.verdictBadge}</span>
+                        <span class="health-trend-tag">${isEn ? 'CLASS:' : '趨勢分類：'}${r.trendClass}</span>
+                    </div>
+                    <div class="health-verdict-summary">${r.verdictSummary}</div>
+                </div>
+
+                <div class="health-grid">
+                    <div class="health-card-item">
+                        <div class="health-card-head"><span>1. ${isEn ? 'Price & MA Trend' : '現價與均線趨勢'}</span></div>
+                        <div class="health-card-body">
+                            <div class="health-card-stat">${r.maStat}</div>
+                            <div>${r.maDesc}</div>
+                        </div>
+                    </div>
+                    <div class="health-card-item">
+                        <div class="health-card-head"><span>2. ${isEn ? 'Revenue Momentum' : '營收動能'}</span></div>
+                        <div class="health-card-body">
+                            <div class="health-card-stat">${r.revStat}</div>
+                            <div>${r.revDesc}</div>
+                        </div>
+                    </div>
+                    <div class="health-card-item">
+                        <div class="health-card-head"><span>3. ${isEn ? 'Valuation & 10D Flows' : '估值位階與籌碼'}</span></div>
+                        <div class="health-card-body">
+                            <div class="health-card-stat">${r.valStat}</div>
+                            <div>${r.instiDesc}</div>
+                        </div>
+                    </div>
+                    <div class="health-card-item">
+                        <div class="health-card-head"><span>4. ${isEn ? 'Risk Reminder' : '風險提示'}</span></div>
+                        <div class="health-card-body">${r.riskText}</div>
+                    </div>
+                </div>
+
+                <div style="font-size:0.66rem; opacity:0.62; margin-bottom:10px;">
+                    ${isEn ? 'Data Source:' : '資料來源：'}${data.sourceLabel}（TWSE／TPEX／FinMind／Yahoo Finance）
+                </div>
+
+                <div class="health-modal-actions">
+                    <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; flex:1;" onclick="healthModalToggleWatch('${data.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                    <button type="button" class="nav-btn" style="margin-left:0; flex:1;" onclick="healthModalAddHolding('${data.symbol}', '${data.current}')">${t['add_to_holding']}</button>
+                    <button type="button" class="nav-btn" style="margin-left:0;" onclick="hideModal('health-modal')">${isEn ? 'CLOSE' : '關閉'}</button>
+                </div>
+            `;
+        }
+
+        function healthModalToggleWatch(sym) {
+            quickAddWatchlist(sym);
+            if (lastHealthCheckData && lastHealthCheckData.symbol === sym) {
+                renderHealthCheckModal(lastHealthCheckData);
+            }
+        }
+
+        function healthModalAddHolding(sym, price) {
+            hideModal('health-modal');
+            showAddModalForSymbol(sym, price);
         }
 
         function showEditHoldingModal(index) {
@@ -4813,7 +5662,7 @@
 
         function applyRouteFromHash() {
             const isHistory = window.location.hash === '#history';
-            const mainSectionIds = ['holdings-section', 'watchlist-section', 'ai-section', 'ai-report-section'];
+            const mainSectionIds = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section'];
             mainSectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', isHistory);
