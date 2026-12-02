@@ -23,7 +23,11 @@ const WATCH_CATEGORIES = {
     '權值與AI': ['2330', '2317', '2454', '2382', '3231', '2376', '2357', '2308', '2324', '3293'],
     '重電傳產': ['1503', '1513', '1514', '1519', '2603', '2609', '2615', '1504', '2618', '2610'],
     '熱門ETF': ['0050', '0056', '00878', '00919', '00929', '00713', '00915', '00918', '006208', '00922'],
-    '設備強勢': ['3131', '3583', '6187', '3443', '6643', '2360', '6805', '5443', '3551', '3680']
+    '設備強勢': ['3131', '3583', '6187', '3443', '6643', '2360', '6805', '5443', '3551', '3680'],
+    '記憶體面板': ['2408', '2344', '2337', '8299', '3260', '2409', '3481', '3034'],
+    '散熱PCB': ['3017', '3324', '3653', '2383', '2368', '6274', '3037', '3189'],
+    '網通光通訊': ['2345', '5388', '6285', '3363', '3450', '4979', '6442', '2412'],
+    '金融生技': ['2881', '2882', '2891', '2884', '2886', '2892', '6446', '6472']
 };
 
 // 中小型與高獲利成長型潛力股候選池（供「低基期潛力股觀察」嚴格篩選）
@@ -238,7 +242,10 @@ const SUBSECTOR_SYMBOL_OVERRIDES = {
     // Networking / Optical / CPO
     '2345': 'networking_optical', '5388': 'networking_optical', '3363': 'networking_optical',
     '3450': 'networking_optical', '4979': 'networking_optical', '6442': 'networking_optical',
-    '3163': 'networking_optical', '4908': 'networking_optical', '6285': 'networking_optical', '3596': 'networking_optical',
+    '3163': 'networking_optical', '4908': 'networking_optical', '6285': 'networking_optical', '3596': 'networking_optical', '2412': 'networking_optical',
+    // Finance & Biotech leaders
+    '2881': 'finance', '2882': 'finance', '2891': 'finance', '2884': 'finance', '2886': 'finance', '2892': 'finance',
+    '6446': 'biotech', '6472': 'biotech',
     // Passive Components & Electronic Components
     '2327': 'passive_comp', '2492': 'passive_comp', '2456': 'passive_comp', '6173': 'passive_comp',
     '2308': 'passive_comp', '3533': 'passive_comp', '3023': 'passive_comp',

@@ -689,6 +689,223 @@
             border-top: 2px dashed var(--main-color);
         }
 
+        /* Glossary Section & Neo-Brutalism Number Line Modal */
+        .glossary-card {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 16px 18px 18px;
+        }
+
+        .glossary-desc {
+            font-size: 0.78rem;
+            line-height: 1.55;
+            opacity: 0.82;
+            margin-bottom: 14px;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 10px;
+        }
+
+        .glossary-btn {
+            background: var(--bg-color);
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            padding: 10px 12px;
+            text-align: left;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .glossary-btn:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .glossary-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--main-color);
+        }
+
+        .glossary-btn-code {
+            font-size: 0.68rem;
+            font-weight: 800;
+            opacity: 0.72;
+            letter-spacing: 0.3px;
+        }
+
+        .glossary-btn-name {
+            font-size: 0.84rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .modal.glossary-modal {
+            width: 580px;
+            max-width: calc(100vw - 24px);
+            padding: 22px;
+        }
+
+        .glossary-block {
+            border: 2px solid var(--main-color);
+            background: var(--bg-color);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .glossary-block-label {
+            display: inline-block;
+            background: var(--main-color);
+            color: var(--bg-color);
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 2px 7px;
+            margin-bottom: 8px;
+        }
+
+        .glossary-analogy {
+            font-size: 0.82rem;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .number-line-wrap {
+            margin-top: 4px;
+        }
+
+        .number-line-bar {
+            display: flex;
+            width: 100%;
+            min-height: 48px;
+            border: 2px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            overflow: hidden;
+        }
+
+        .nl-seg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 4px;
+            text-align: center;
+            border-right: 2px solid var(--main-color);
+            font-size: 0.68rem;
+            font-weight: 900;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .nl-seg:last-child {
+            border-right: none;
+        }
+
+        .nl-seg-range {
+            font-size: 0.64rem;
+            font-weight: 800;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .nl-zone-sweet {
+            background: #34C759;
+            color: #0D0D0D;
+        }
+
+        .nl-zone-neutral {
+            background: #E8E8E4;
+            color: #0D0D0D;
+        }
+
+        [data-theme="dark"] .nl-zone-neutral {
+            background: #2E2E2B;
+            color: #F4F4F2;
+        }
+
+        .nl-zone-warn {
+            background: #FFCC00;
+            color: #0D0D0D;
+        }
+
+        .nl-zone-danger {
+            background: #FF3B30;
+            color: #FFFFFF;
+        }
+
+        .nl-ticks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            opacity: 0.85;
+            gap: 4px;
+        }
+
+        .nl-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--main-color);
+            font-size: 0.68rem;
+            font-weight: 800;
+        }
+
+        .nl-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nl-swatch {
+            width: 11px;
+            height: 11px;
+            border: 1.5px solid var(--main-color);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .glossary-takeaway {
+            border: 2px solid var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
+            background: var(--accent-color);
+            padding: 11px 14px;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            font-weight: 800;
+        }
+
+        .glossary-takeaway-tag {
+            display: inline-block;
+            background: var(--warning-color);
+            color: #0D0D0D;
+            border: 1.5px solid #0D0D0D;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 1px 6px;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .glossary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .nl-seg {
+                font-size: 0.62rem;
+                padding: 5px 3px;
+            }
+        }
+
         @media (max-width: 600px) {
             .health-grid {
                 grid-template-columns: 1fr;
@@ -2089,6 +2306,10 @@
                 <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2" style="margin-left: 0;">HEAVY ELEC SHIP</button>
                 <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3" style="margin-left: 0;">HOT ETF</button>
                 <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4" style="margin-left: 0;">SEMI EQUIP</button>
+                <button class="nav-btn" onclick="setAiTab('記憶體面板')" id="tab-cat6" style="margin-left: 0;">記憶體面板</button>
+                <button class="nav-btn" onclick="setAiTab('散熱PCB')" id="tab-cat7" style="margin-left: 0;">散熱PCB</button>
+                <button class="nav-btn" onclick="setAiTab('網通光通訊')" id="tab-cat8" style="margin-left: 0;">網通光通訊</button>
+                <button class="nav-btn" onclick="setAiTab('金融生技')" id="tab-cat9" style="margin-left: 0;">金融生技</button>
             </div>
             <!-- Dedicated Low-Base High-ROE Watchlist Section Card -->
             <div id="dark-horse-panel" class="dark-horse-panel">
@@ -2106,6 +2327,15 @@
                     </div>
                     <div id="ai-content">LOADING DATA STREAM...</div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Plain-Language Financial Glossary Section -->
+        <section id="glossary-section">
+            <h2 id="title-glossary">專有名詞解析</h2>
+            <div class="glossary-card">
+                <div class="glossary-desc" id="desc-glossary">點擊下方任一指標，透過白話比喻與視覺化數線圖，快速看懂黃金甜蜜區與實戰選股判讀重點。</div>
+                <div class="glossary-grid" id="glossary-grid"></div>
             </div>
         </section>
 
@@ -2154,6 +2384,7 @@
         <button type="button" class="quick-nav-btn" id="qnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
         <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
         <button type="button" class="quick-nav-btn" id="qnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
+        <button type="button" class="quick-nav-btn" id="qnav-glossary" onclick="jumpToSection('glossary-section')">專有名詞解析</button>
     </nav>
 
     <div class="floating-dock">
@@ -2172,6 +2403,7 @@
                 <button type="button" class="quick-nav-btn" id="mqnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-glossary" onclick="jumpToSection('glossary-section')">專有名詞解析</button>
             </nav>
             <button type="button" class="fab-nav-toggle" id="btn-mobile-nav" onclick="toggleMobileNav(event)" aria-expanded="false" aria-label="快速索引">☰</button>
             <div class="fab" onclick="showAddModal()" id="btn-fab-add" title="新增持股">+</div>
@@ -2230,6 +2462,10 @@
 
     <div id="health-modal" class="modal health-modal hidden" role="dialog" aria-modal="true" aria-labelledby="health-modal-heading">
         <div id="health-modal-content"></div>
+    </div>
+
+    <div id="glossary-modal" class="modal glossary-modal hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-heading">
+        <div id="glossary-modal-content"></div>
     </div>
 
     <div id="import-modal" class="modal hidden">
@@ -2370,6 +2606,10 @@
             '重電傳產': 'HEAVY ELEC SHIP',
             '熱門ETF': 'HOT ETF',
             '設備強勢': 'SEMI EQUIP',
+            '記憶體面板': 'MEMORY & PANEL',
+            '散熱PCB': 'COOLING & PCB',
+            '網通光通訊': 'NET & OPTICAL',
+            '金融生技': 'FINANCE & BIOTECH',
             '低基期潛力股觀察': 'LOW BASE ROE',
             '潛力候選池': 'CANDIDATE POOL',
             '系統通知': 'SYSTEM NOTICE'
@@ -2498,6 +2738,12 @@
                 'tab_cat3': '熱門ETF',
                 'tab_cat4': '設備強勢',
                 'tab_cat5': '低基期潛力股觀察',
+                'tab_cat6': '記憶體面板',
+                'tab_cat7': '散熱PCB',
+                'tab_cat8': '網通光通訊',
+                'tab_cat9': '金融生技',
+                'glossary_title': '專有名詞解析',
+                'glossary_desc': '點擊下方任一指標，透過白話比喻與視覺化數線圖，快速看懂黃金甜蜜區與實戰選股判讀重點。',
                 'tag_filter_title': '自訂選股條件（可複選）',
                 'ai_report_title': '今日精選深度診斷',
                 'ai_report_nav': '今日精選深度診斷',
@@ -2635,6 +2881,12 @@
                 'tab_cat3': 'HOT ETF',
                 'tab_cat4': 'SEMI EQUIP',
                 'tab_cat5': 'LOW BASE ROE',
+                'tab_cat6': 'MEMORY & PANEL',
+                'tab_cat7': 'COOLING & PCB',
+                'tab_cat8': 'NET & OPTICAL',
+                'tab_cat9': 'FINANCE & BIOTECH',
+                'glossary_title': 'METRIC GLOSSARY',
+                'glossary_desc': 'Click any indicator below for a plain-language analogy, visual sweet-spot number line, and actionable stock-picking tip.',
                 'tag_filter_title': 'CUSTOM STOCK FILTERS (MULTI-SELECT)',
                 'ai_report_title': "TODAY'S FEATURED DEEP ANALYSIS",
                 'ai_report_nav': 'DEEP ANALYSIS',
@@ -2845,6 +3097,18 @@
             document.getElementById('tab-cat3').innerText = t['tab_cat3'];
             document.getElementById('tab-cat4').innerText = t['tab_cat4'];
             document.getElementById('tab-cat5').innerText = t['tab_cat5'];
+            const tabCat6 = document.getElementById('tab-cat6');
+            const tabCat7 = document.getElementById('tab-cat7');
+            const tabCat8 = document.getElementById('tab-cat8');
+            const tabCat9 = document.getElementById('tab-cat9');
+            if (tabCat6) tabCat6.innerText = t['tab_cat6'];
+            if (tabCat7) tabCat7.innerText = t['tab_cat7'];
+            if (tabCat8) tabCat8.innerText = t['tab_cat8'];
+            if (tabCat9) tabCat9.innerText = t['tab_cat9'];
+            const titleGlossary = document.getElementById('title-glossary');
+            const descGlossary = document.getElementById('desc-glossary');
+            if (titleGlossary) titleGlossary.innerText = t['glossary_title'];
+            if (descGlossary) descGlossary.innerText = t['glossary_desc'];
             document.getElementById('title-dark-horse').innerText = t['tab_cat5'];
             document.getElementById('dark-horse-rules-badge').innerText = t['dark_horse_rules'];
             document.getElementById('title-tag-filter').innerText = t['tag_filter_title'];
@@ -2862,22 +3126,26 @@
             const qHealth = document.getElementById('qnav-health');
             const qAi = document.getElementById('qnav-ai');
             const qReport = document.getElementById('qnav-report');
+            const qGlossary = document.getElementById('qnav-glossary');
             if (qHoldings) qHoldings.innerText = t['my_holdings'];
             if (qWatchlist) qWatchlist.innerText = t['watchlist_radar'];
             if (qHealth) qHealth.innerText = t['health_check_title'];
             if (qAi) qAi.innerText = t['ai_signals'];
             if (qReport) qReport.innerText = t['ai_report_nav'];
+            if (qGlossary) qGlossary.innerText = t['glossary_title'];
 
             const mqHoldings = document.getElementById('mqnav-holdings');
             const mqWatchlist = document.getElementById('mqnav-watchlist');
             const mqHealth = document.getElementById('mqnav-health');
             const mqAi = document.getElementById('mqnav-ai');
             const mqReport = document.getElementById('mqnav-report');
+            const mqGlossary = document.getElementById('mqnav-glossary');
             if (mqHoldings) mqHoldings.innerText = t['my_holdings'];
             if (mqWatchlist) mqWatchlist.innerText = t['watchlist_radar'];
             if (mqHealth) mqHealth.innerText = t['health_check_title'];
             if (mqAi) mqAi.innerText = t['ai_signals'];
             if (mqReport) mqReport.innerText = t['ai_report_nav'];
+            if (mqGlossary) mqGlossary.innerText = t['glossary_title'];
 
             // Update content placeholder if it's currently showing loading
             const aiContent = document.getElementById('ai-content').innerText;
@@ -2902,6 +3170,11 @@
             const healthModalEl = document.getElementById('health-modal');
             if (lastHealthCheckData && healthModalEl && !healthModalEl.classList.contains('hidden')) {
                 renderHealthCheckModal(lastHealthCheckData);
+            }
+            renderGlossaryGrid();
+            const glossaryModalEl = document.getElementById('glossary-modal');
+            if (activeGlossaryId && glossaryModalEl && !glossaryModalEl.classList.contains('hidden')) {
+                openGlossaryModal(activeGlossaryId);
             }
         }
 
@@ -4380,6 +4653,11 @@
             if (lastHealthCheckData && healthModalEl && !healthModalEl.classList.contains('hidden')) {
                 renderHealthCheckModal(lastHealthCheckData);
             }
+            renderGlossaryGrid();
+            const glossaryModalEl = document.getElementById('glossary-modal');
+            if (activeGlossaryId && glossaryModalEl && !glossaryModalEl.classList.contains('hidden')) {
+                openGlossaryModal(activeGlossaryId);
+            }
         }
 
         function updateTotalPL() {
@@ -4421,7 +4699,7 @@
         let availableTagsData = [];
         let isSignalsMock = false;
 
-        const SECTOR_FOCUS_CATEGORIES = ['權值與AI', '設備強勢', '重電傳產', '熱門ETF'];
+        const SECTOR_FOCUS_CATEGORIES = ['權值與AI', '設備強勢', '重電傳產', '熱門ETF', '記憶體面板', '散熱PCB', '網通光通訊', '金融生技'];
 
         function computeTopFocusSectors(quotesMap) {
             const grouped = {};
@@ -4533,8 +4811,8 @@
         function setAiTab(tab) {
             activeAiTab = tab;
             // Update tab styles
-            const tabs = ['全部', '低基期潛力股觀察', '權值與AI', '重電傳產', '熱門ETF', '設備強勢'];
-            const tabIds = ['tab-all', 'tab-cat5', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4'];
+            const tabs = ['全部', '低基期潛力股觀察', '權值與AI', '重電傳產', '熱門ETF', '設備強勢', '記憶體面板', '散熱PCB', '網通光通訊', '金融生技'];
+            const tabIds = ['tab-all', 'tab-cat5', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4', 'tab-cat6', 'tab-cat7', 'tab-cat8', 'tab-cat9'];
             tabs.forEach((t, i) => {
                 const el = document.getElementById(tabIds[i]);
                 if (!el) return;
@@ -5086,7 +5364,8 @@
                 'watchlist-section': ['qnav-watchlist', 'mqnav-watchlist'],
                 'health-check-section': ['qnav-health', 'mqnav-health'],
                 'ai-section': ['qnav-ai', 'mqnav-ai'],
-                'ai-report-section': ['qnav-report', 'mqnav-report']
+                'ai-report-section': ['qnav-report', 'mqnav-report'],
+                'glossary-section': ['qnav-glossary', 'mqnav-glossary']
             };
             Object.entries(map).forEach(([secId, btnIds]) => {
                 btnIds.forEach(btnId => {
@@ -5097,7 +5376,7 @@
         }
 
         function updateQuickNavOnScroll() {
-            const sections = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section'];
+            const sections = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             const offset = 120;
             let current = sections[0];
             for (const id of sections) {
@@ -5154,8 +5433,11 @@
         }
 
         function hideModal(id) {
-            document.getElementById(id).classList.add('hidden');
-            document.getElementById('overlay').classList.add('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+            const ov = document.getElementById('overlay');
+            if (ov) ov.classList.add('hidden');
+            if (id === 'glossary-modal') activeGlossaryId = null;
         }
 
         function hideAllModals() {
@@ -5163,8 +5445,297 @@
             hideModal('edit-holding-modal');
             hideModal('sell-modal');
             hideModal('health-modal');
+            hideModal('glossary-modal');
             hideModal('import-modal');
             hideModal('account-modal');
+        }
+
+        // Global ESC key handler to close any open modal or mobile nav menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modalIds = ['health-modal', 'glossary-modal', 'add-modal', 'edit-holding-modal', 'sell-modal', 'import-modal', 'account-modal'];
+                const hasOpenModal = modalIds.some(id => {
+                    const el = document.getElementById(id);
+                    return el && !el.classList.contains('hidden');
+                });
+                if (hasOpenModal) {
+                    hideAllModals();
+                }
+                closeMobileNav();
+            }
+        });
+
+        // --- Plain-Language Financial Glossary & Visual Number Line Modal ---
+        let activeGlossaryId = null;
+        const GLOSSARY_ITEMS = [
+            {
+                id: 'pe',
+                code: 'PE',
+                zhTitle: '本益比（PE）',
+                enTitle: 'P/E Ratio (PE)',
+                zhAnalogy: '把買股票想成頂下一間飲料店：本益比就是「只靠這間店每年賺的錢，大概要幾年才能把本金賺回來」。本益比 15 倍代表大約 15 年回本；數字越低越便宜，越高代表市場給它很高的未來成長期待（但也越貴）。',
+                enAnalogy: 'Think of buying a stock like buying a bubble-tea shop: P/E tells you how many years of current profits it takes to earn your money back. A P/E of 15 means ~15 years; lower is cheaper, while higher prices in big growth expectations.',
+                ticks: ['0x', '10x', '20x', '30x+'],
+                segments: [
+                    { flex: 1, zone: 'warn', zhLabel: '超低／防衰退', enLabel: 'Very Low', range: '<10x' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 黃金甜蜜區', enLabel: '★ Sweet Spot', range: '10~20x' },
+                    { flex: 1, zone: 'neutral', zhLabel: '合理成長區', enLabel: 'Fair Growth', range: '20~30x' },
+                    { flex: 1, zone: 'danger', zhLabel: '偏高警戒區', enLabel: 'Expensive', range: '>30x' }
+                ],
+                zhTakeaway: '好公司落在 10～20 倍最容易撿到合理價；若超過 30 倍務必確認營收有高速成長撐腰，而低於 10 倍反而要小心是不是景氣見頂或獲利正在衰退。',
+                enTakeaway: '10–20x is often a comfortable zone for quality companies; above 30x demands rapid earnings growth, while below 10x can be a cyclical peak or earnings-decline trap.'
+            },
+            {
+                id: 'roe',
+                code: 'ROE',
+                zhTitle: '股東權益報酬率（ROE）',
+                enTitle: 'Return on Equity (ROE)',
+                zhAnalogy: '想像你跟朋友合資 100 萬開早餐店，年底淨賺 20 萬，那這家店的 ROE 就是 20%。它衡量公司「幫股東把錢變大的效率」——同樣拿 100 萬，ROE 越高的公司越會賺錢。',
+                enAnalogy: 'If you and friends put $100k into a cafe and clear $20k profit in a year, ROE is 20%. It measures how efficiently a company turns shareholders’ money into real profit.',
+                ticks: ['0%', '5%', '12%', '15%+'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '偏弱警戒區', enLabel: 'Weak', range: '<5%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '一般普通區', enLabel: 'Average', range: '5~12%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '穩健優良區', enLabel: 'Solid', range: '12~15%' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 黃金護城河', enLabel: '★ Sweet Spot', range: '>15%' }
+                ],
+                zhTakeaway: '長期穩定大於 15% 通常是巴菲特最愛的「高獲利護城河」好公司；若長期低於 5%，代表資金效率太差、不如定存或大盤 ETF。',
+                enTakeaway: 'Sustained ROE above 15% signals a strong competitive moat; below 5% means poor capital efficiency.'
+            },
+            {
+                id: 'gross_margin',
+                code: 'GROSS MARGIN',
+                zhTitle: '毛利率（Gross Margin）',
+                enTitle: 'Gross Margin',
+                zhAnalogy: '一杯成本 30 元的咖啡賣 100 元，還沒扣房租水電前就先賺 70 元，毛利率就是 70%。毛利率越高，代表商品越有定價權、別人越難靠殺價競爭搶走生意。',
+                enAnalogy: 'If a coffee costs $3 to make and sells for $10, gross margin is 70%. Higher margins mean stronger pricing power and better insulation from price wars.',
+                ticks: ['0%', '15%', '30%', '50%+'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '薄利警戒區', enLabel: 'Thin Margin', range: '<15%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '一般合理區', enLabel: 'Normal', range: '15~30%' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 黃金甜蜜區', enLabel: '★ Sweet Spot', range: '30~50%' },
+                    { flex: 1, zone: 'sweet', zhLabel: '★ 頂尖護城河', enLabel: '★ Elite Moat', range: '>50%' }
+                ],
+                zhTakeaway: '選股優先挑毛利率 > 30% 且逐季穩步走升的公司；若毛利率突然大幅下滑，通常是對手削價搶單或產品過氣的警訊。',
+                enTakeaway: 'Favor companies with gross margin above 30% that stays stable or rises; a sudden drop warns of fierce price competition.'
+            },
+            {
+                id: 'bias20',
+                code: 'MA20 BIAS',
+                zhTitle: '月線乖離率（MA20 Bias）',
+                enTitle: '20D MA Bias',
+                zhAnalogy: '把月線想像成主人、股價想像成綁著牽繩的小狗：乖離率就是「小狗跑離主人有多遠」。狗跑太遠（正乖離太大）遲早會被牽繩拉回休息，貼在腳邊剛起跑時反而最安全。',
+                enAnalogy: 'Think of the 20-day moving average as an owner walking a dog on a leash: bias measures how far price has sprinted away. Too far ahead risks a snapback.',
+                ticks: ['-10%', '-3%', '0%', '+6%', '+10%+'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '跌破偏弱', enLabel: 'Weak', range: '<-3%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '回測整理', enLabel: 'Pullback', range: '-3~0%' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 起漲甜蜜區', enLabel: '★ Sweet Spot', range: '0~+6%' },
+                    { flex: 0.9, zone: 'warn', zhLabel: '漸熱留意', enLabel: 'Warm', range: '+6~+10%' },
+                    { flex: 1, zone: 'danger', zhLabel: '過熱勿追', enLabel: 'Overheated', range: '>+10%' }
+                ],
+                zhTakeaway: '剛站上月線 0%～+6% 是最舒服的右側觀察區；一旦超過 +10% 就是短線過熱，切記不要情緒化追高，等回測月線再分批布局。',
+                enTakeaway: '0% to +6% above MA20 is the cleanest entry zone; above +10% is short-term overheated—avoid chasing and wait for a pullback.'
+            },
+            {
+                id: 'ma',
+                code: 'MA5 / MA20 / MA60',
+                zhTitle: '均線（MA5 / MA20 / MA60）',
+                enTitle: 'Moving Averages (MA5/20/60)',
+                zhAnalogy: '均線就是過去 5 天（週線）、20 天（月線）、60 天（季線）大家買這檔股票的「平均成本線」。股價站在均線上面代表最近買的人大多賺錢、氣氛偏多；跌破代表上面套牢的人變多、容易有賣壓。',
+                enAnalogy: 'Moving averages show the average cost of buyers over the last 5, 20, or 60 trading days. Price above them means recent buyers are in profit; below means overhead resistance.',
+                ticks: ['跌破季線', '季線 MA60', '月線 MA20', '多頭排列'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '空頭警戒區', enLabel: 'Bearish', range: '價 < MA60' },
+                    { flex: 1, zone: 'warn', zhLabel: '回測找支撐', enLabel: 'Testing Support', range: 'MA60~MA20' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 理想多頭區', enLabel: '★ Bullish Alignment', range: '價>MA5>MA20' }
+                ],
+                zhTakeaway: '月線（MA20）是波段防守線、季線（MA60）是生命線；好公司回測季線附近量縮止穩常是零股分批買點，但若連季線都帶量跌破就該嚴守停損紀律。',
+                enTakeaway: 'MA20 guards swing trends and MA60 acts as medium-term support; staged buying near MA60 works when fundamentals hold, while breaking below demands discipline.'
+            },
+            {
+                id: 'vol_ratio',
+                code: 'VOL RATIO',
+                zhTitle: '成交量比（Volume Multiplier）',
+                enTitle: 'Volume Ratio (vs 5D Avg)',
+                zhAnalogy: '把股票市場想成夜市攤位：量比就是「今天排隊的人潮是過去 5 天平均的幾倍」。1.1～2 倍代表開始有買氣聚集、熱度剛好；突然暴增到 3 倍以上反而要留意是不是人擠人準備散場。',
+                enAnalogy: 'Think of a night-market stall: volume ratio compares today’s crowd to the 5-day average. 1.1x–2.0x is healthy fresh demand; extreme spikes can signal a blow-off top.',
+                ticks: ['0x', '0.8x', '1.1x', '2.0x', '3.0x+'],
+                segments: [
+                    { flex: 1, zone: 'neutral', zhLabel: '量縮觀望', enLabel: 'Quiet', range: '<0.8x' },
+                    { flex: 0.9, zone: 'neutral', zhLabel: '一般平穩', enLabel: 'Normal', range: '0.8~1.1x' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 溫和放量區', enLabel: '★ Sweet Spot', range: '1.1~2.0x' },
+                    { flex: 1.1, zone: 'warn', zhLabel: '爆量防震盪', enLabel: 'Spike Risk', range: '>2.0x' }
+                ],
+                zhTakeaway: '上漲搭配 1.1～2.0 倍溫和放量最健康、不易假突破；若在高檔出現 3 倍以上巨量卻留長上影線或收黑，要提防主力趁機出貨。',
+                enTakeaway: '1.1x–2.0x volume on breakouts confirms healthy demand; huge >3x volume spikes after a big rally often warn of short-term exhaustion.'
+            },
+            {
+                id: 'rsi',
+                code: 'RSI (14)',
+                zhTitle: '相對強弱指標（RSI）',
+                enTitle: 'Relative Strength Index (RSI)',
+                zhAnalogy: '把股價想成跑馬拉松的選手，RSI（0～100 分）就是他的「心跳速度」。50～70 分代表跑得很有力又穩健；飆破 75 分代表快喘不過氣隨時可能停下來喘口氣，跌破 30 分則是過度恐慌、可能出現反彈。',
+                enAnalogy: 'RSI (0–100) is like a runner’s heart rate. 50–70 shows strong, steady momentum; above 75 means overheated and due for a breather; below 30 signals oversold panic.',
+                ticks: ['0', '30', '50', '70', '100'],
+                segments: [
+                    { flex: 1, zone: 'warn', zhLabel: '超賣留意', enLabel: 'Oversold', range: '<30' },
+                    { flex: 1, zone: 'neutral', zhLabel: '偏弱整理', enLabel: 'Weak', range: '30~50' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 健康多頭區', enLabel: '★ Sweet Spot', range: '50~70' },
+                    { flex: 1, zone: 'danger', zhLabel: '過熱警戒', enLabel: 'Overbought', range: '>70' }
+                ],
+                zhTakeaway: 'RSI 超過 70～75 切忌重倉追高，容易買在短線高點；低於 30 雖可能反彈，但也別急著接刀，等止跌站回短均線再看更穩。',
+                enTakeaway: 'Avoid heavy buying when RSI > 70–75; below 30 can bounce, but wait for price stabilization rather than catching a falling knife.'
+            },
+            {
+                id: 'fcf',
+                code: 'FCF',
+                zhTitle: '自由現金流（FCF）',
+                enTitle: 'Free Cash Flow (FCF)',
+                zhAnalogy: '你每個月領薪水扣掉房租、吃飯和必買裝備後，「真正能存進口袋、想發獎金或投資都能自由花用的現金」就是自由現金流。帳面賺錢但口袋沒現金的公司，遇到不景氣很容易周轉不靈。',
+                enAnalogy: 'Free cash flow is the real cash left in your pocket after paying all living expenses and equipment upgrades—money the business can freely use for dividends or growth.',
+                ticks: ['負值 (<0)', '0 億', '穩定正數 (>0)'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '燒錢警戒區', enLabel: 'Cash Burn', range: '長期 < 0' },
+                    { flex: 0.9, zone: 'warn', zhLabel: '觀察擴產期', enLabel: 'Break-even', range: '約 0 億' },
+                    { flex: 1.5, zone: 'sweet', zhLabel: '★ 現金牛甜蜜區', enLabel: '★ Cash Cow', range: '穩定 > 0' }
+                ],
+                zhTakeaway: '自由現金流長期為正代表公司「賺的是真鈔票」且配息有底氣；若長年為負，除非正在高效率擴廠，否則要小心過度舉債或增資稀釋股權。',
+                enTakeaway: 'Consistently positive FCF backs real earnings and reliable dividends; persistent negative FCF signals cash burn unless backed by high-return expansion.'
+            },
+            {
+                id: 'rev_yoy',
+                code: 'REV YoY',
+                zhTitle: '營收年增率（YoY）',
+                enTitle: 'Monthly Revenue YoY',
+                zhAnalogy: '拿今年 10 月跟「去年 10 月」的總營業額相比（避開過年、淡旺季影響）。就像開冷氣行不能拿冬天比夏天，要跟去年同月比才公平——正成長代表生意真的比去年更旺！',
+                enAnalogy: 'Compares this month’s sales to the same month last year to remove seasonal swings—like comparing summer ice-cream sales to last summer, not winter.',
+                ticks: ['<-10%', '0%', '+10%', '+30%+'],
+                segments: [
+                    { flex: 1, zone: 'danger', zhLabel: '衰退警戒區', enLabel: 'Declining', range: '<0%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '溫和持平', enLabel: 'Mild', range: '0~10%' },
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 穩健成長區', enLabel: '★ Sweet Spot', range: '+10~30%' },
+                    { flex: 1, zone: 'sweet', zhLabel: '★ 爆發成長', enLabel: '★ High Growth', range: '>+30%' }
+                ],
+                zhTakeaway: '不只看單月，更要看「近 3 個月是否加速成長」；若營收年增連月由正轉負、股價又跌破月線，往往是基本面轉弱的明確訊號。',
+                enTakeaway: 'Watch whether the 3-month YoY trend is accelerating; consecutive negative YoY alongside a broken MA20 is a clear red flag.'
+            },
+            {
+                id: 'insti',
+                code: 'INSTITUTIONAL',
+                zhTitle: '三大法人買賣超（外資／投信）',
+                enTitle: 'Institutional Flows (Foreign / Trust)',
+                zhAnalogy: '外資像資金龐大的國際大船、投信則是熟門熟路的本土專業基金經理人。看近 10 天他們是「一起上車買」還是「聯手下車賣」，就能知道聰明錢現在站在哪一邊。',
+                enAnalogy: 'Foreign investors are global giants and domestic trusts are local fund managers. Tracking their combined 10-day buying or selling reveals where smart money is leaning.',
+                ticks: ['同步連賣', '方向分歧', '同步買超'],
+                segments: [
+                    { flex: 1.1, zone: 'danger', zhLabel: '籌碼鬆動警戒', enLabel: 'Both Selling', range: '外資＆投信賣' },
+                    { flex: 1, zone: 'neutral', zhLabel: '土洋對作整理', enLabel: 'Mixed Flows', range: '方向分歧' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 籌碼順風甜蜜區', enLabel: '★ Both Buying', range: '外資＆投信買' }
+                ],
+                zhTakeaway: '外資與投信近 10 日「同步買超」代表籌碼最集中、上攻阻力小；若兩者聯手連續調節，就算利多新聞滿天飛也要提高警覺。',
+                enTakeaway: 'Aligned buying by both foreign and domestic funds gives the strongest tailwind; synchronized selling warrants caution even on good headlines.'
+            },
+            {
+                id: 'yield',
+                code: 'DIV YIELD',
+                zhTitle: '現金殖利率（Dividend Yield）',
+                enTitle: 'Cash Dividend Yield',
+                zhAnalogy: '把股票想成買房收租：花 100 萬買進、一年領到 6 萬現金股息，殖利率就是 6%。殖利率越高，領息就像當房東一樣有感，但也要注意房價（股價）會不會跟著跌。',
+                enAnalogy: 'Like rental yield on an apartment: investing $100k and collecting $6k cash dividends a year is a 6% yield—just be sure the underlying business stays healthy.',
+                ticks: ['0%', '3%', '5%', '8%+'],
+                segments: [
+                    { flex: 0.9, zone: 'neutral', zhLabel: '成長型為主', enLabel: 'Growth Focus', range: '<3%' },
+                    { flex: 1, zone: 'neutral', zhLabel: '一般合理區', enLabel: 'Moderate', range: '3~5%' },
+                    { flex: 1.4, zone: 'sweet', zhLabel: '★ 穩健配息區', enLabel: '★ Sweet Spot', range: '5~8%' },
+                    { flex: 1, zone: 'warn', zhLabel: '防一次性／貼息', enLabel: 'Check Sustainability', range: '>8%' }
+                ],
+                zhTakeaway: '存股與高股息 ETF 落在 5%～8% 且「連續 5 年穩定配息」最安心；若殖利率突然飆到 10% 以上，常是景氣循環高點或一次性賣地配息，小心賺股息賠價差。',
+                enTakeaway: '5%–8% backed by 5+ years of steady payouts is ideal for income; sudden >10% yields often reflect cyclical peaks or one-off payouts.'
+            },
+            {
+                id: 'pe_band',
+                code: '5Y PE BAND',
+                zhTitle: '5 年本益比河流位階',
+                enTitle: '5-Year P/E Valuation Band',
+                zhAnalogy: '每家公司天生體質不同（台積電跟傳產不能用同一把尺），所以拿「自己過去 5 年的本益比高低點」當尺最準：落在河流下緣代表比平常打折，衝到上緣代表市場正在搶購溢價。',
+                enAnalogy: 'Instead of comparing apples to oranges across industries, this compares a stock’s current P/E to its own 5-year range—near the bottom means on sale, near the top means priced for perfection.',
+                ticks: ['5年低緣', '5年中位數', '5年高緣'],
+                segments: [
+                    { flex: 1.3, zone: 'sweet', zhLabel: '★ 偏低甜蜜區', enLabel: '★ Lower Band', range: '低於中位' },
+                    { flex: 1.1, zone: 'neutral', zhLabel: '一般合理區', enLabel: 'Mid Band', range: '近中位數' },
+                    { flex: 1.1, zone: 'danger', zhLabel: '偏高警戒區', enLabel: 'Upper Band', range: '近 5 年高緣' }
+                ],
+                zhTakeaway: '基本面成長＋位階在「偏低～合理區」最容易賺到獲利與估值雙升；若已處於 5 年偏高區間，一旦成長放緩很容易面臨估值下修。',
+                enTakeaway: 'Growing fundamentals in the lower-to-mid band offer the best risk/reward; upper-band valuations risk sharp multiple compression if growth slows.'
+            }
+        ];
+
+        function renderGlossaryGrid() {
+            const grid = document.getElementById('glossary-grid');
+            if (!grid) return;
+            const isEn = state.lang === 'en';
+            grid.innerHTML = GLOSSARY_ITEMS.map(item => `
+                <button type="button" class="glossary-btn" onclick="openGlossaryModal('${item.id}')">
+                    <span class="glossary-btn-code">${item.code}</span>
+                    <span class="glossary-btn-name">${isEn ? item.enTitle : item.zhTitle}</span>
+                </button>
+            `).join('');
+        }
+
+        function openGlossaryModal(id) {
+            const item = GLOSSARY_ITEMS.find(x => x.id === id);
+            const modal = document.getElementById('glossary-modal');
+            const contentEl = document.getElementById('glossary-modal-content');
+            const overlay = document.getElementById('overlay');
+            if (!item || !modal || !contentEl) return;
+
+            activeGlossaryId = id;
+            const isEn = state.lang === 'en';
+            const segsHtml = item.segments.map(seg => `
+                <div class="nl-seg nl-zone-${seg.zone}" style="flex:${seg.flex};">
+                    <span>${isEn ? seg.enLabel : seg.zhLabel}</span>
+                    <span class="nl-seg-range">${seg.range}</span>
+                </div>
+            `).join('');
+            const ticksHtml = item.ticks.map(tk => `<span>${tk}</span>`).join('');
+
+            contentEl.innerHTML = `
+                <div class="health-modal-header">
+                    <div>
+                        <div style="font-size:0.7rem; font-weight:800; opacity:0.65; margin-bottom:2px;">${item.code}</div>
+                        <div class="health-modal-title" id="glossary-modal-heading">${isEn ? item.enTitle : item.zhTitle}</div>
+                    </div>
+                    <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('glossary-modal')" aria-label="Close">×</button>
+                </div>
+
+                <div class="glossary-block">
+                    <span class="glossary-block-label">${isEn ? '1. PLAIN ANALOGY' : '1. 白話定義與生活比喻'}</span>
+                    <div class="glossary-analogy">${isEn ? item.enAnalogy : item.zhAnalogy}</div>
+                </div>
+
+                <div class="glossary-block">
+                    <span class="glossary-block-label">${isEn ? '2. VISUAL NUMBER LINE' : '2. 視覺化數線圖（黃金甜蜜區一眼看懂）'}</span>
+                    <div class="number-line-wrap">
+                        <div class="number-line-bar">${segsHtml}</div>
+                        <div class="nl-ticks">${ticksHtml}</div>
+                        <div class="nl-legend">
+                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-sweet"></span>${isEn ? 'Ideal Sweet Spot' : '理想／黃金甜蜜區'}</span>
+                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-neutral"></span>${isEn ? 'Reasonable Zone' : '一般合理區'}</span>
+                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-warn"></span>${isEn ? 'Watch / Caution' : '留意警戒區'}</span>
+                            <span class="nl-legend-item"><span class="nl-swatch nl-zone-danger"></span>${isEn ? 'Weak / Overheated' : '偏弱／過熱警戒區'}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glossary-takeaway">
+                    <span class="glossary-takeaway-tag">${isEn ? '3. PRACTICAL TIP' : '3. 實戰判讀一句話'}</span>
+                    ${isEn ? item.enTakeaway : item.zhTakeaway}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            if (overlay) overlay.classList.remove('hidden');
         }
 
         // --- Instant Stock Health Check Engine (GEMINI.md §2 & §3) ---
@@ -5556,7 +6127,6 @@
                 <div class="health-modal-actions">
                     <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; flex:1;" onclick="healthModalToggleWatch('${data.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                     <button type="button" class="nav-btn" style="margin-left:0; flex:1;" onclick="healthModalAddHolding('${data.symbol}', '${data.current}')">${t['add_to_holding']}</button>
-                    <button type="button" class="nav-btn" style="margin-left:0;" onclick="hideModal('health-modal')">${isEn ? 'CLOSE' : '關閉'}</button>
                 </div>
             `;
         }
