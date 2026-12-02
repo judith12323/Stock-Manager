@@ -1632,6 +1632,11 @@
             border-color: #C7C2D6;
             color: #3C3747;
         }
+        .tag-badge.tag-wind {
+            background: #DCE7E4;
+            border-color: #B4CCC6;
+            color: #28423C;
+        }
 
         [data-theme="dark"] .tag-badge,
         .ai-terminal .tag-badge {
@@ -1671,6 +1676,12 @@
             border-color: #514C61;
             color: #E7E3F0;
         }
+        [data-theme="dark"] .tag-badge.tag-wind,
+        .ai-terminal .tag-badge.tag-wind {
+            background: #253532;
+            border-color: #415F59;
+            color: #DCEEE9;
+        }
 
         .filter-panel {
             background: var(--accent-color);
@@ -1704,7 +1715,7 @@
         .tag-filter-btn {
             background: var(--accent-color);
             color: var(--main-color);
-            border: 1.5px solid var(--main-color);
+            border: 2px solid var(--main-color);
             border-radius: 999px;
             box-shadow: 2px 2px 0px var(--main-color);
             padding: 4px 12px;
@@ -2319,6 +2330,14 @@
                 zh: '高配息（殖利率逾 6%）',
                 en: 'High Yield > 6%',
                 cls: 'tag-etf'
+            },
+            {
+                id: 'gooaye_tailwind',
+                raw: ['股癌看好產業'],
+                zh: '股癌看好產業',
+                en: 'Gooaye Tailwind Sector',
+                cls: 'tag-wind',
+                alwaysShow: true
             }
         ];
 
@@ -4006,6 +4025,32 @@
             return `https://www.google.com/finance/quote/${clean}:${ex}`;
         }
 
+        function resolveIndustryWindVaneForSymbol(sym, cachedMetrics = null, stockName = '') {
+            const clean = String(sym || '').trim().toUpperCase();
+            const m = cachedMetrics || {};
+            let gooaye = (m.windVane && m.windVane.note) ? m.windVane : null;
+            let news = (m.newsWindVane && m.newsWindVane.note) ? m.newsWindVane : null;
+            let industryName = m.industryName || null;
+
+            const iv = window.industryWindVane;
+            const pv = window.podcastWindVane;
+            let themeKey = m.industryTheme || (iv && iv.symbolThemes && iv.symbolThemes[clean]) || null;
+            if (!themeKey && isTaiwanEtf(clean, stockName)) {
+                themeKey = ['0050', '006208', '00922'].includes(clean) ? 'semiconductor_ai' : 'etf_macro';
+            }
+
+            if (themeKey && iv && iv.themes && iv.themes[themeKey]) {
+                const entry = iv.themes[themeKey];
+                if (!industryName && entry.label) industryName = entry.label;
+                if (!gooaye && entry.gooaye && entry.gooaye.note) gooaye = entry.gooaye;
+                if (!news && entry.news && entry.news.note) news = entry.news;
+            } else if (themeKey && pv && pv.themes && pv.themes[themeKey] && !gooaye) {
+                gooaye = pv.themes[themeKey];
+            }
+
+            return { themeKey, industryName, gooaye, news };
+        }
+
         function buildDailyAdviceForHolding(holding, currentPrice, stockName = '') {
             const sym = String(holding && holding.symbol || '').trim().toUpperCase();
             const q = window.cachedQuotes && window.cachedQuotes[sym];
@@ -4040,7 +4085,14 @@
                 ? `latest revenue YoY ${revYoY >= 0 ? '+' : ''}${revYoY}%`
                 : (isEtf && m.yield ? `yield ~${m.yield}%` : 'fundamentals intact');
 
-            const windNote = (!isEn && m.windVane && m.windVane.note) ? ` ${m.windVane.note}` : '';
+            const resolvedWind = resolveIndustryWindVaneForSymbol(sym, m, stockName);
+            const windNotes = [];
+            if (!isEn && resolvedWind.gooaye && resolvedWind.gooaye.note) windNotes.push(resolvedWind.gooaye.note);
+            if (!isEn && resolvedWind.news && resolvedWind.news.note) windNotes.push(resolvedWind.news.note);
+            const windNote = windNotes.length > 0 ? ` ${windNotes.join(' ')}` : '';
+            const cautionNewsNote = (!isEn && resolvedWind.news && resolvedWind.news.sentiment === 'caution' && resolvedWind.news.note)
+                ? ` ${resolvedWind.news.note}`
+                : '';
             if (liveBias20 !== null && liveBias20 > 10) {
                 return {
                     badge: isEn ? 'Overheated / Consider Staged Trim' : '短線過熱／留意分批停利',
@@ -4056,7 +4108,7 @@
                     light: 'red',
                     summary: isEn
                         ? `Below key moving average with weakening momentum (${revTextEn}); monitor risk closely.`
-                        : `跌破關鍵均線且${!isEtf && revYoY !== null ? `營收年增 ${revYoY}%` : '動能轉弱'}，建議依紀律檢視風險。`
+                        : `跌破關鍵均線且${!isEtf && revYoY !== null ? `營收年增 ${revYoY}%` : '動能轉弱'}，建議依紀律檢視風險。${cautionNewsNote}`
                 };
             }
             if (liveBias60 !== null && liveBias60 >= -3 && liveBias60 <= 4 && (liveBias20 === null || liveBias20 <= 2) && isFundamentalSolid) {
@@ -4673,7 +4725,10 @@
             const orderedGroupIds = [
                 ...FRIENDLY_TAG_GROUPS.map(g => g.id),
                 ...Object.keys(totalGroupCountMap).filter(id => !findTagGroupById(id))
-            ].filter(id => (totalGroupCountMap[id] || 0) > 0 || activeTagFilters.includes(id));
+            ].filter(id => {
+                const g = findTagGroupById(id);
+                return (g && g.alwaysShow) || (totalGroupCountMap[id] || 0) > 0 || activeTagFilters.includes(id);
+            });
 
             bar.innerHTML = '';
 
@@ -4793,6 +4848,8 @@
                 latestSignalsData = data.signals || [];
                 latestDarkHorseData = Array.isArray(data.dark_horse_watchlist) ? data.dark_horse_watchlist : [];
                 availableTagsData = data.availableTags || [];
+                window.industryWindVane = data.industry_wind_vane || null;
+                window.podcastWindVane = data.podcast_wind_vane || null;
                 window.cachedQuotes = data.quotes || {};
                 hydrateCachedQuotesMa20(window.cachedQuotes);
                 updateGlobalSyncTime(data.timestamp || null, false);
@@ -5205,6 +5262,8 @@
             const bias20 = (ma20 && ma20 > 0) ? Number((((current - ma20) / ma20) * 100).toFixed(2)) : pick(lm.bias20, cm.bias20);
             const bias60 = (ma60 && ma60 > 0) ? Number((((current - ma60) / ma60) * 100).toFixed(2)) : pick(lm.bias60, cm.bias60);
 
+            const resolvedWind = resolveIndustryWindVaneForSymbol(sym, cm, name);
+
             return {
                 symbol: sym,
                 name,
@@ -5235,7 +5294,10 @@
                     foreignNet10d: pick(lm.foreignNet10d, cm.foreignNet10d !== undefined ? cm.foreignNet10d : cm.foreignNet5d),
                     trustNet10d: pick(lm.trustNet10d, cm.trustNet10d !== undefined ? cm.trustNet10d : cm.trustNet5d),
                     instiAligned: pick(lm.instiAligned, cm.instiAligned),
-                    windVane: pick(null, cm.windVane)
+                    industryTheme: resolvedWind.themeKey || null,
+                    industryName: resolvedWind.industryName || null,
+                    windVane: resolvedWind.gooaye || null,
+                    newsWindVane: resolvedWind.news || null
                 }
             };
         }
@@ -5392,14 +5454,22 @@
                     : '目前無明顯短線過熱或籌碼崩壞訊號；仍須嚴控單一持股資金佔比，分批操作拒絕一次重壓。');
             }
 
-            const windVane = (m.windVane && m.windVane.note && trendClassZh !== '基本面轉弱／利多出盡')
-                ? m.windVane
-                : null;
-            const windVaneText = windVane
-                ? (isEn
-                    ? `Sector Wind-Vane Ref: Recent Gooaye episode(s) (${(windVane.matchedEpisodes || []).join(', ')}) noted supportive demand/inventory trends in ${(windVane.matchedKeywords || []).join(' / ')}.`
-                    : windVane.note)
-                : '';
+            const windParts = [];
+            const isWeak = trendClassZh === '基本面轉弱／利多出盡';
+            if (m.windVane && m.windVane.note && !isWeak) {
+                windParts.push(isEn
+                    ? `Gooaye Sector Ref: Recent episode(s) (${(m.windVane.matchedEpisodes || []).join(', ')}) noted supportive demand/inventory tailwinds in ${(m.windVane.matchedKeywords || []).join(' / ')}.`
+                    : m.windVane.note);
+            }
+            if (m.newsWindVane && m.newsWindVane.note) {
+                const isNewsCaution = m.newsWindVane.sentiment === 'caution';
+                if (!isWeak || isNewsCaution) {
+                    windParts.push(isEn
+                        ? `Industry News Ref (${(m.newsWindVane.sources || []).join(', ')}): ${isNewsCaution ? 'Caution on' : 'Improving'} demand/pricing outlook in ${(m.newsWindVane.matchedKeywords || []).join(' / ')}.`
+                        : m.newsWindVane.note);
+                }
+            }
+            const windVaneText = windParts.join(' ');
 
             return {
                 verdictLight,

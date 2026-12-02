@@ -125,57 +125,413 @@ function httpsGetText(url, headers = {}, timeoutMs = 8000) {
 }
 
 /**
- * Sector Wind-Vane Reference from Gooaye Transcript Archive (https://whatmkreallysaid.com/)
- * Strictly follows GEMINI.md §5:
- * - Only extracts supply-chain demand & inventory-cycle signals for sector themes (never single-stock tips)
- * - Silent skip on network failure, timeout, or no clear positive sector signal
+ * Full-Market Taiwan Stock Industry Taxonomy (GEMINI.md §5)
+ * Covers all TWSE / TPEx industries (Semiconductors, Memory, Panel, Cooling, PCB/CCL,
+ * Networking/Optical, Passive Components, ODM/Server, Power Grid, Shipping/Aviation,
+ * Finance, Biotech, Materials/Traditional, Auto/Machinery, Consumer/Domestic, ETF/Macro)
  */
-const GOOAYE_SECTOR_THEMES = {
+const INDUSTRY_THEMES = {
     semiconductor_ai: {
-        label: '半導體／AI 伺服器與先進封裝',
-        keywords: ['半導體', 'AI 伺服器', 'AI伺服器', '先進封裝', 'CoWoS', '算力', '晶圓代工', 'GPU', 'ASIC', '光通訊', 'CPO', '散熱', 'AI 晶片', 'AI晶片', '先進製程']
+        label: '半導體／AI 晶片與先進封裝',
+        keywords: ['半導體', 'AI 伺服器', 'AI伺服器', '先進封裝', 'CoWoS', '算力', '晶圓代工', 'GPU', 'ASIC', 'AI 晶片', 'AI晶片', '先進製程', 'IC設計', 'IC 設計', '半導體設備', '探針卡', '先進封測', '晶圓']
+    },
+    memory: {
+        label: '記憶體（DRAM／NAND／HBM）',
+        keywords: ['記憶體', 'DRAM', 'NAND', 'Flash', 'HBM', 'DDR5', 'DDR4', '快閃記憶體', '記憶體報價', '記憶體模組', '利基型記憶體', 'SSD']
+    },
+    panel_opto: {
+        label: '面板與光電',
+        keywords: ['面板', 'LCD', 'OLED', 'Micro LED', 'Mini LED', '電視面板', 'TV面板', '面板報價', '驅動IC', '偏光板', '車用面板', '光電']
+    },
+    cooling: {
+        label: '散熱與液冷',
+        keywords: ['散熱', '液冷', '水冷', '氣冷', '均熱片', '熱管', '冷板', 'CDU', '快接頭', 'AI 散熱', 'AI散熱']
+    },
+    pcb_ccl: {
+        label: 'PCB／銅箔基板／載板',
+        keywords: ['PCB', '載板', 'ABF', 'BT載板', '銅箔基板', 'CCL', '印刷電路板', 'HDI', '銅箔', '玻纖布', '高階板']
+    },
+    networking_optical: {
+        label: '網通與光通訊',
+        keywords: ['網通', '光通訊', 'CPO', '矽光子', '光收發模組', '800G', '1.6T', 'Wi-Fi 7', 'WiFi 7', '低軌衛星', '交換器', '基地台', '5G']
+    },
+    passive_comp: {
+        label: '被動元件與電子零組件',
+        keywords: ['被動元件', 'MLCC', '電感', '電阻', '電容', '鉭質電容', '連接器', '電源供應器', '機殼', '軸承', '電子零組件']
+    },
+    odm_server: {
+        label: 'AI 伺服器代工與電腦週邊',
+        keywords: ['伺服器代工', 'GB200', 'GB300', 'B200', 'AI 伺服器', 'AI伺服器', 'AI PC', 'AIPC', '筆電', '工業電腦', 'IPC', '機櫃', '組裝廠']
     },
     power_grid: {
-        label: '重電／電網與 AI 電力需求',
-        keywords: ['重電', '電網', 'AI 電力', 'AI電力', '電力需求', '變壓器', '配電', '能源基礎建設', '核電', '電力設備', '儲能', '資料中心用電']
+        label: '重電／電網與儲能',
+        keywords: ['重電', '電網', 'AI 電力', 'AI電力', '電力需求', '變壓器', '配電', '能源基礎建設', '核電', '電力設備', '儲能', '資料中心用電', '強韌電網', '綠能']
     },
-    shipping: {
-        label: '航運／運價與貨櫃拉貨需求',
-        keywords: ['航運', '運價', '貨櫃', '海運', '航空', '塞港', '紅海', '拉貨']
+    shipping_aviation: {
+        label: '航運與航空',
+        keywords: ['航運', '運價', '貨櫃', '海運', '航空', '塞港', '紅海', '散裝', 'SCFI', 'BDI', '貨運', '客運']
     },
-    dividend_macro: {
-        label: 'AI 與權值供應鏈景氣循環',
-        keywords: ['庫存回補', '景氣循環', 'AI 需求', 'AI需求', '半導體', '降息']
+    finance: {
+        label: '金融與壽險',
+        keywords: ['金融', '金控', '銀行', '壽險', '證券', '利差', '放款', '財富管理', '手續費收入', '壽險匯兌']
+    },
+    biotech: {
+        label: '生技醫療與製藥',
+        keywords: ['生技', '新藥', '製藥', 'CDMO', '醫材', '臨床', '藥證', 'FDA', '授權金', '學名藥', '生技醫療']
+    },
+    materials_trad: {
+        label: '傳產原物料（鋼鐵／塑化／水泥／紡織）',
+        keywords: ['鋼鐵', '鋼價', '塑化', '石化', '油價', '水泥', '紡織', '成衣', '製鞋', '造紙', '原物料', '銅價', '不鏽鋼', '橡膠', '化工']
+    },
+    auto_machinery: {
+        label: '汽車／工具機與機器人',
+        keywords: ['電動車', '車用', '汽車', '工具機', '自動化', '機器人', '人形機器人', '航太', '軍工', '無人機', '自行車']
+    },
+    consumer_domestic: {
+        label: '內需消費／營建／觀光',
+        keywords: ['食品', '營建', '房市', '建案', '觀光', '餐飲', '飯店', '百貨', '零售', '內需', '居家生活', '運動休閒']
+    },
+    etf_macro: {
+        label: '市值／高股息 ETF 與景氣循環',
+        keywords: ['高股息', '市值型', '景氣燈號', '景氣循環', '庫存回補', 'AI 需求', 'AI需求', '降息', '外資回補']
     }
 };
 
+// Official TWSE / TPEx industry code names & theme mapping (36 official codes)
+const TWSE_INDUSTRY_CODE_NAME = {
+    '01': '水泥工業', '02': '食品工業', '03': '塑膠工業', '04': '紡織纖維',
+    '05': '電機機械', '06': '電器電纜', '08': '玻璃陶瓷', '09': '造紙工業',
+    '10': '鋼鐵工業', '11': '橡膠工業', '12': '汽車工業', '13': '電子工業',
+    '14': '建材營造業', '15': '航運業', '16': '觀光餐旅', '17': '金融保險業',
+    '18': '貿易百貨業', '19': '綜合', '20': '其他業', '21': '化學工業',
+    '22': '生技醫療業', '23': '油電燃氣業', '24': '半導體業', '25': '電腦及週邊設備業',
+    '26': '光電業', '27': '通信網路業', '28': '電子零組件業', '29': '電子通路業',
+    '30': '資訊服務業', '31': '其他電子業', '32': '文化創意業', '33': '農業科技業',
+    '35': '綠能環保', '36': '數位雲端', '37': '運動休閒', '38': '居家生活'
+};
+
+const TWSE_INDUSTRY_CODE_TO_THEME = {
+    '01': 'materials_trad', '02': 'consumer_domestic', '03': 'materials_trad', '04': 'materials_trad',
+    '05': 'auto_machinery', '06': 'power_grid', '08': 'materials_trad', '09': 'materials_trad',
+    '10': 'materials_trad', '11': 'materials_trad', '12': 'auto_machinery', '13': 'semiconductor_ai',
+    '14': 'consumer_domestic', '15': 'shipping_aviation', '16': 'consumer_domestic', '17': 'finance',
+    '18': 'consumer_domestic', '19': 'consumer_domestic', '20': 'consumer_domestic', '21': 'materials_trad',
+    '22': 'biotech', '23': 'materials_trad', '24': 'semiconductor_ai', '25': 'odm_server',
+    '26': 'panel_opto', '27': 'networking_optical', '28': 'passive_comp', '29': 'semiconductor_ai',
+    '30': 'semiconductor_ai', '31': 'semiconductor_ai', '32': 'consumer_domestic', '33': 'consumer_domestic',
+    '35': 'power_grid', '36': 'semiconductor_ai', '37': 'consumer_domestic', '38': 'consumer_domestic'
+};
+
+// High-precision sub-sector overrides for major Taiwan stocks whose sub-industry is finer than broad TWSE code
+const SUBSECTOR_SYMBOL_OVERRIDES = {
+    // Memory (DRAM / NAND / Flash / Modules)
+    '2408': 'memory', '2344': 'memory', '2337': 'memory', '8299': 'memory', '3260': 'memory',
+    '4967': 'memory', '8271': 'memory', '5289': 'memory', '2451': 'memory', '3006': 'memory', '6531': 'memory',
+    // Panel & Opto
+    '2409': 'panel_opto', '3481': 'panel_opto', '6116': 'panel_opto', '3034': 'panel_opto', '8069': 'panel_opto',
+    // Cooling / Liquid Cooling
+    '3017': 'cooling', '3324': 'cooling', '3653': 'cooling', '6805': 'cooling', '2421': 'cooling',
+    '3483': 'cooling', '6230': 'cooling', '8996': 'cooling',
+    // PCB / CCL / ABF Substrates
+    '2383': 'pcb_ccl', '2368': 'pcb_ccl', '6274': 'pcb_ccl', '3037': 'pcb_ccl', '3189': 'pcb_ccl',
+    '8046': 'pcb_ccl', '2313': 'pcb_ccl', '4958': 'pcb_ccl', '6191': 'pcb_ccl', '5469': 'pcb_ccl', '8358': 'pcb_ccl', '1815': 'pcb_ccl',
+    // Networking / Optical / CPO
+    '2345': 'networking_optical', '5388': 'networking_optical', '3363': 'networking_optical',
+    '3450': 'networking_optical', '4979': 'networking_optical', '6442': 'networking_optical',
+    '3163': 'networking_optical', '4908': 'networking_optical', '6285': 'networking_optical', '3596': 'networking_optical',
+    // Passive Components & Electronic Components
+    '2327': 'passive_comp', '2492': 'passive_comp', '2456': 'passive_comp', '6173': 'passive_comp',
+    '2308': 'passive_comp', '3533': 'passive_comp', '3023': 'passive_comp',
+    // ODM / AI Server Assembly
+    '2317': 'odm_server', '2382': 'odm_server', '3231': 'odm_server', '6669': 'odm_server',
+    '2376': 'odm_server', '2357': 'odm_server', '2324': 'odm_server', '2356': 'odm_server', '4938': 'odm_server',
+    // Power Grid / Heavy Electrical / Energy
+    '1503': 'power_grid', '1504': 'power_grid', '1513': 'power_grid', '1514': 'power_grid', '1519': 'power_grid',
+    '1605': 'power_grid', '1609': 'power_grid', '6806': 'power_grid', '9958': 'power_grid',
+    // Shipping / Aviation
+    '2603': 'shipping_aviation', '2609': 'shipping_aviation', '2615': 'shipping_aviation',
+    '2618': 'shipping_aviation', '2610': 'shipping_aviation', '2606': 'shipping_aviation',
+    // Market-cap tech ETFs
+    '0050': 'semiconductor_ai', '006208': 'semiconductor_ai', '00922': 'semiconductor_ai'
+};
+
 const GOOAYE_POSITIVE_TERMS = [
-    '需求強', '需求仍', '需求很好', '需求不墜', '需求持續', '需求爆發', '需求看增', '需求不錯',
-    '訂單滿', '拉貨', '庫存回補', '庫存回溫', '庫存去化完成', '庫存見底', '供不應求',
-    '產能滿載', '能見度高', '基本面強', '支撐', '上修', '成長', '受惠', '強勁', '看旺', '正向', '回溫', '轉強'
+    '需求回溫', '需求強', '需求仍', '需求很好', '需求不墜', '需求持續', '需求爆發', '需求看增', '需求不錯',
+    '訂單滿', '訂單能見度高', '能見度高', '能見度', '拉貨', '庫存回補', '庫存回溫', '庫存去化完成', '庫存去化', '庫存見底',
+    '順風循環', '順風', '供不應求', '產能滿載', '報價回溫', '報價上漲', '基本面強', '支撐', '上修', '成長', '受惠', '強勁', '看旺', '正向', '回溫', '轉強'
 ];
 
 const GOOAYE_CAUTION_TERMS = [
     '需求轉弱', '需求不如預期', '需求下滑', '庫存過高', '砍單', '下修',
-    '雜音', '過熱', '泡沫', '利多出盡', '衰退', '風險高'
+    '雜音', '過熱', '泡沫', '利多出盡', '衰退', '風險高', '逆風'
 ];
 
-function getSectorThemeForSymbol(symbol) {
-    const sym = String(symbol || '').trim().toUpperCase();
-    const powerSymbols = ['1503', '1513', '1514', '1519', '1504'];
-    const shippingSymbols = ['2603', '2609', '2615', '2618', '2610'];
-    const techMarketEtfs = ['0050', '006208', '00922'];
+// Financial News RSS anti-noise & substantive-signal filters (GEMINI.md §5)
+const NEWS_NOISE_TERMS = [
+    '漲停', '亮燈', '飆股', '飆漲', '飆翻', '明牌', '喊買', '喊進', '主力點名', '主力偷買',
+    '目標價喊', '分析師', '名師', '盤中快訊', '盤中焦點', '熱門股', '概念股嗨', '搶反彈',
+    '爆大量', '狂飆', '噴出', '看這檔', '這幾檔', '大戶偷買', '題材點火', '強攻漲停'
+];
 
-    if (powerSymbols.includes(sym)) return 'power_grid';
-    if (shippingSymbols.includes(sym)) return 'shipping';
-    if (techMarketEtfs.includes(sym)) return 'semiconductor_ai';
-    if (isEtfSymbol(sym)) return 'dividend_macro';
+const NEWS_FUNDAMENTAL_TERMS = [
+    '法說', '展望', '報價', '漲價', '合約價', '現貨價', '產能', '稼動率', '庫存', '去化',
+    '拉貨', '訂單', '能見度', '資本支出', '出貨', '需求', '毛利率', '市況', '景氣', '回溫',
+    '供不應求', '擴產', '放量', '成長', '上修', '營收', '獲利', '接單'
+];
+
+const NEWS_POSITIVE_TERMS = [
+    '回溫', '成長', '看旺', '強勁', '供不應求', '漲價', '上揚', '走揚', '拉貨', '去化完成',
+    '見底', '滿載', '能見度高', '上修', '暢旺', '受惠', '擴大', '增溫', '正向', '轉強', '穩健', '優於預期', '創高'
+];
+
+const NEWS_CAUTION_TERMS = [
+    '衰退', '下滑', '砍單', '下修', '庫存過高', '需求疲軟', '報價下跌', '走跌', '承壓', '萎縮', '保守', '修正', '逆風', '不如預期'
+];
+
+function decodeXmlEntities(str) {
+    return String(str || '')
+        .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function parseRssItems(xmlText, sourceName) {
+    if (!xmlText || typeof xmlText !== 'string') return [];
+    const items = [];
+    const itemRegex = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
+    let match;
+    while ((match = itemRegex.exec(xmlText)) !== null) {
+        const block = match[1];
+        const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        const descMatch = block.match(/<description[^>]*>([\s\S]*?)<\/description>/i);
+        const title = decodeXmlEntities(titleMatch ? titleMatch[1] : '');
+        const desc = decodeXmlEntities(descMatch ? descMatch[1] : '');
+        if (title) {
+            items.push({ source: sourceName, title, text: `${title}。${desc}` });
+        }
+    }
+    return items;
+}
+
+/**
+ * Fetch official TWSE + TPEx company industry directory (for all listed & OTC Taiwan stocks)
+ */
+async function fetchOfficialIndustryDirectory() {
+    const dir = {};
+    try {
+        const [twseRes, tpexRes] = await Promise.all([
+            httpsGetJson('https://openapi.twse.com.tw/v1/opendata/t187ap03_L', {}, 8000),
+            httpsGetJson('https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O', {}, 8000)
+        ]);
+
+        if (twseRes.data && Array.isArray(twseRes.data)) {
+            for (const row of twseRes.data) {
+                const code = String(row['公司代號'] || '').trim().toUpperCase();
+                const indCode = String(row['產業別'] || '').trim().padStart(2, '0');
+                if (!code || !indCode) continue;
+                const themeKey = SUBSECTOR_SYMBOL_OVERRIDES[code] || TWSE_INDUSTRY_CODE_TO_THEME[indCode] || null;
+                if (themeKey) {
+                    dir[code] = {
+                        themeKey,
+                        industryCode: indCode,
+                        industryName: TWSE_INDUSTRY_CODE_NAME[indCode] || INDUSTRY_THEMES[themeKey].label
+                    };
+                }
+            }
+        }
+
+        if (tpexRes.data && Array.isArray(tpexRes.data)) {
+            for (const row of tpexRes.data) {
+                const code = String(row.SecuritiesCompanyCode || row['公司代號'] || '').trim().toUpperCase();
+                const rawInd = String(row.SecuritiesIndustryCode || row['產業別'] || '').trim();
+                const indCode = /^\d+$/.test(rawInd) ? rawInd.padStart(2, '0') : '';
+                if (!code) continue;
+                const themeKey = SUBSECTOR_SYMBOL_OVERRIDES[code] || (indCode ? TWSE_INDUSTRY_CODE_TO_THEME[indCode] : null);
+                if (themeKey) {
+                    dir[code] = {
+                        themeKey,
+                        industryCode: indCode || null,
+                        industryName: (indCode && TWSE_INDUSTRY_CODE_NAME[indCode]) || INDUSTRY_THEMES[themeKey].label
+                    };
+                }
+            }
+        }
+        console.log(`Loaded official TWSE/TPEx industry directory for ${Object.keys(dir).length} stocks.`);
+    } catch (err) {
+        // Silent fallback to curated overrides & category defaults
+    }
+    return dir;
+}
+
+function getSectorThemeForSymbol(symbol, industryDir = null) {
+    const sym = String(symbol || '').trim().toUpperCase();
+    if (!sym) return null;
+    if (SUBSECTOR_SYMBOL_OVERRIDES[sym]) return SUBSECTOR_SYMBOL_OVERRIDES[sym];
+    if (industryDir && industryDir[sym] && industryDir[sym].themeKey) return industryDir[sym].themeKey;
+    if (isEtfSymbol(sym)) return 'etf_macro';
 
     const cat = symbolToCategory[sym];
     if (cat === '權值與AI' || cat === '設備強勢' || cat === '潛力候選池') return 'semiconductor_ai';
+    if (cat === '重電傳產') return 'power_grid';
     return null;
 }
 
+/**
+ * Fetch Public Financial News RSS / APIs across ALL Taiwan Stock Industries (GEMINI.md §5)
+ * Sources: MoneyDJ Industry RSS, Anue (鉅亨網) TW Stock API, UDN Money RSS, Yahoo TW Market RSS
+ * Strictly filters out hype/limit-up chatter and retains only substantive fundamental industry signals.
+ */
+async function fetchFinancialNewsWindVane() {
+    try {
+        const [mdjStockRes, mdjIndRes, anueRes, udnRes, yahooRes] = await Promise.all([
+            httpsGetText('https://www.moneydj.com/KMDJ/RssCenter.aspx?svc=NR&fno=1&arg=MB010000', {}, 8000),
+            httpsGetText('https://www.moneydj.com/KMDJ/RssCenter.aspx?svc=NR&fno=1&arg=MB070100', {}, 8000),
+            httpsGetJson('https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?page=1&limit=40', {}, 8000),
+            httpsGetText('https://money.udn.com/rssfeed/news/1001/5591/5612?ch=money', {}, 8000),
+            httpsGetText('https://tw.stock.yahoo.com/rss?category=tw-market', {}, 8000)
+        ]);
+
+        const articles = [];
+        const activeSources = new Set();
+
+        const mdjItems = [
+            ...parseRssItems(mdjStockRes.text, 'MoneyDJ'),
+            ...parseRssItems(mdjIndRes.text, 'MoneyDJ')
+        ];
+        if (mdjItems.length > 0) {
+            activeSources.add('MoneyDJ');
+            articles.push(...mdjItems);
+        }
+
+        const anueRaw = anueRes.data && anueRes.data.items && Array.isArray(anueRes.data.items.data)
+            ? anueRes.data.items.data
+            : (anueRes.data && Array.isArray(anueRes.data.data) ? anueRes.data.data : []);
+        if (anueRaw.length > 0) {
+            activeSources.add('鉅亨網');
+            for (const item of anueRaw) {
+                const title = decodeXmlEntities(item.title || '');
+                const summary = decodeXmlEntities(item.summary || '');
+                if (title) {
+                    articles.push({ source: '鉅亨網', title, text: `${title}。${summary}` });
+                }
+            }
+        }
+
+        const udnItems = parseRssItems(udnRes.text, '經濟日報');
+        if (udnItems.length > 0) {
+            activeSources.add('經濟日報');
+            articles.push(...udnItems);
+        }
+
+        const yahooItems = parseRssItems(yahooRes.text, 'Yahoo財經');
+        if (yahooItems.length > 0) {
+            activeSources.add('Yahoo財經');
+            articles.push(...yahooItems);
+        }
+
+        if (articles.length === 0) return null;
+
+        // Deduplicate by title and apply strict anti-noise + fundamental-only filter
+        const seenTitles = new Set();
+        const substantiveArticles = [];
+        for (const art of articles) {
+            if (!art.title || seenTitles.has(art.title)) continue;
+            seenTitles.add(art.title);
+            if (NEWS_NOISE_TERMS.some(w => art.title.includes(w))) continue;
+            if (!NEWS_FUNDAMENTAL_TERMS.some(w => art.text.includes(w))) continue;
+            substantiveArticles.push(art);
+        }
+
+        const themeSignals = {};
+        for (const [themeKey, cfg] of Object.entries(INDUSTRY_THEMES)) {
+            let positiveHits = 0;
+            let cautionHits = 0;
+            const matchedKeywordsSet = new Set();
+            const matchedSourcesSet = new Set();
+            const headlines = [];
+
+            for (const art of substantiveArticles) {
+                const lowerText = art.text.toLowerCase();
+                const hitKeywords = cfg.keywords.filter(kw => lowerText.includes(kw.toLowerCase()));
+                if (hitKeywords.length === 0) continue;
+
+                const hasCaution = NEWS_CAUTION_TERMS.some(w => art.text.includes(w));
+                const hasPositive = NEWS_POSITIVE_TERMS.some(w => art.text.includes(w));
+
+                if (hasPositive && !hasCaution) {
+                    positiveHits++;
+                    hitKeywords.forEach(kw => matchedKeywordsSet.add(kw));
+                    matchedSourcesSet.add(art.source);
+                    if (headlines.length < 2) headlines.push(art.title);
+                } else if (hasCaution && !hasPositive) {
+                    cautionHits++;
+                    hitKeywords.forEach(kw => matchedKeywordsSet.add(kw));
+                    matchedSourcesSet.add(art.source);
+                    if (headlines.length < 2) headlines.push(art.title);
+                }
+            }
+
+            if (positiveHits >= 1 && positiveHits >= cautionHits) {
+                const matchedKeywords = [...matchedKeywordsSet].slice(0, 3);
+                const sources = [...matchedSourcesSet];
+                const kwText = matchedKeywords.length > 0 ? matchedKeywords.join('／') : cfg.label;
+                const srcText = sources.length > 0 ? `（${sources.join('、')}）` : '';
+                themeSignals[themeKey] = {
+                    themeKey,
+                    label: cfg.label,
+                    sentiment: 'positive',
+                    sources,
+                    matchedKeywords,
+                    headlines,
+                    positiveHits,
+                    cautionHits,
+                    note: `產業報導參考：近期財經報導${srcText}指出 ${kwText} 需求、報價或訂單展望回溫。`
+                };
+            } else if (cautionHits >= 2 && cautionHits > positiveHits) {
+                const matchedKeywords = [...matchedKeywordsSet].slice(0, 3);
+                const sources = [...matchedSourcesSet];
+                const kwText = matchedKeywords.length > 0 ? matchedKeywords.join('／') : cfg.label;
+                const srcText = sources.length > 0 ? `（${sources.join('、')}）` : '';
+                themeSignals[themeKey] = {
+                    themeKey,
+                    label: cfg.label,
+                    sentiment: 'caution',
+                    sources,
+                    matchedKeywords,
+                    headlines,
+                    positiveHits,
+                    cautionHits,
+                    note: `產業報導提醒：近期財經報導${srcText}留意 ${kwText} 報價或需求仍有調整壓力。`
+                };
+            }
+        }
+
+        const activeThemes = Object.keys(themeSignals);
+        console.log(`Loaded financial news wind-vane from [${[...activeSources].join(', ')}] (${substantiveArticles.length}/${articles.length} substantive articles); matched industries: ${activeThemes.length > 0 ? activeThemes.join(', ') : 'none'}.`);
+        return {
+            sources: [...activeSources],
+            articleCount: substantiveArticles.length,
+            themes: themeSignals
+        };
+    } catch (err) {
+        // Silent skip per GEMINI.md §4 fallback rule
+        return null;
+    }
+}
+
+/**
+ * Sector Wind-Vane Reference from Gooaye Transcript Archive (https://whatmkreallysaid.com/)
+ * Strictly follows GEMINI.md §5:
+ * - Scans ALL Taiwan stock industry themes (not limited to 4 categories)
+ * - Only extracts supply-chain demand & inventory-cycle signals (never single-stock tips)
+ * - Silent skip on network failure, timeout, or no clear positive sector signal
+ */
 async function fetchGooayeSectorWindVane() {
     try {
         const indexRes = await httpsGetJson('https://whatmkreallysaid.com/episodes.json', {}, 8000);
@@ -203,7 +559,7 @@ async function fetchGooayeSectorWindVane() {
         }));
 
         const themeSignals = {};
-        for (const [themeKey, cfg] of Object.entries(GOOAYE_SECTOR_THEMES)) {
+        for (const [themeKey, cfg] of Object.entries(INDUSTRY_THEMES)) {
             let positiveHits = 0;
             let cautionHits = 0;
             const matchedKeywordsSet = new Set();
@@ -244,7 +600,7 @@ async function fetchGooayeSectorWindVane() {
                     positiveHits,
                     cautionHits,
                     scoreBonus: 5,
-                    note: `產業風向參考：近期股癌節目${epText}提及 ${kwText} 需求或庫存回溫仍具支撐。`
+                    note: `產業風向參考：近期股癌節目${epText}提及 ${kwText} 需求回溫或庫存／訂單具順風支撐。`
                 };
             }
         }
@@ -263,11 +619,45 @@ async function fetchGooayeSectorWindVane() {
     }
 }
 
-function getSymbolWindVane(symbol, windVaneData) {
-    if (!windVaneData || !windVaneData.themes) return null;
-    const themeKey = getSectorThemeForSymbol(symbol);
+function getSymbolWindVane(symbol, industryDir, gooayeWindVane, newsWindVane) {
+    const themeKey = getSectorThemeForSymbol(symbol, industryDir);
     if (!themeKey) return null;
-    return windVaneData.themes[themeKey] || null;
+
+    const gooaye = (gooayeWindVane && gooayeWindVane.themes && gooayeWindVane.themes[themeKey]) || null;
+    const news = (newsWindVane && newsWindVane.themes && newsWindVane.themes[themeKey]) || null;
+    const indInfo = (industryDir && industryDir[symbol]) || null;
+    const industryName = (indInfo && indInfo.industryName) || (INDUSTRY_THEMES[themeKey] && INDUSTRY_THEMES[themeKey].label) || null;
+
+    if (!gooaye && !news) {
+        return {
+            themeKey,
+            industryName,
+            gooaye: null,
+            news: null,
+            isGooayeTailwind: false,
+            scoreBonus: 0,
+            note: ''
+        };
+    }
+
+    const notes = [];
+    if (gooaye && gooaye.note) notes.push(gooaye.note);
+    if (news && news.note) notes.push(news.note);
+
+    const newsBonus = (news && news.sentiment === 'positive') ? 3 : 0;
+    const gooayeBonus = gooaye ? (Number(gooaye.scoreBonus) || 5) : 0;
+
+    return {
+        themeKey,
+        industryName,
+        gooaye,
+        news,
+        isGooayeTailwind: Boolean(gooaye),
+        matchedEpisodes: gooaye ? gooaye.matchedEpisodes : [],
+        matchedKeywords: gooaye ? gooaye.matchedKeywords : (news ? news.matchedKeywords : []),
+        scoreBonus: gooayeBonus + newsBonus,
+        note: notes.join(' ')
+    };
 }
 
 /**
@@ -869,10 +1259,13 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo, wind
         ? `近月營收年增 ${revYoY >= 0 ? '+' : ''}${revYoY}%`
         : (etf && valuation && valuation.yield ? `殖利率約 ${valuation.yield}%` : '基本面維持穩健');
 
-    // Auxiliary reference note & bonus from Gooaye transcript (never applied to weak/declining stocks)
+    // Auxiliary reference note & bonus from Gooaye transcript + Financial News RSS (never apply positive bias to weak/declining stocks)
     const canAttachWindVane = Boolean(windVane && windVane.note && trendClass !== '基本面轉弱／利多出盡');
     const windSuffix = canAttachWindVane ? ` ${windVane.note}` : '';
-    const windBonus = canAttachWindVane ? (Number(windVane.scoreBonus) || 5) : 0;
+    const windBonus = canAttachWindVane ? (Number(windVane.scoreBonus) || 0) : 0;
+    const cautionNewsSuffix = (windVane && windVane.news && windVane.news.sentiment === 'caution' && windVane.news.note)
+        ? ` ${windVane.news.note}`
+        : '';
 
     // 1. Short-term overheated
     if (bias20 !== null && bias20 > 10) {
@@ -895,7 +1288,7 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo, wind
             light: 'red',
             trendClass: '基本面轉弱／利多出盡',
             windVaneBonus: 0,
-            summary: `${maNote}且${!etf && revYoY !== null ? `營收年增 ${revYoY}%` : '籌碼偏空'}，建議先觀望並檢視部位風險。`
+            summary: `${maNote}且${!etf && revYoY !== null ? `營收年增 ${revYoY}%` : '籌碼偏空'}，建議先觀望並檢視部位風險。${cautionNewsSuffix}`
         };
     }
 
@@ -950,7 +1343,7 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo, wind
  * - 多頭趨勢中：收盤價站上月線且短均/月線呈多頭支撐
  * - 同時套用三大法人與均線動能標籤（外資最近常常買、投信近期布局、短中期均線多頭、低基期帶量轉強）
  */
-function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, divInfo) {
+function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, divInfo, windVane = null) {
     const tags = [];
     const etf = isEtfSymbol(symbol);
     const price = indicators ? indicators.price : null;
@@ -1006,6 +1399,11 @@ function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, di
         (indicators && indicators.typeDesc === '趨勢多頭');
     if (!isBullishTrend && indicators && indicators.price >= indicators.sma20 && indicators.bias20 !== null && indicators.bias20 >= 0 && indicators.bias20 < 6 && indicators.volMultiplier > 1.1) {
         tags.push('低基期帶量轉強');
+    }
+
+    // 8. 股癌看好產業：近期股癌節目逐字稿提及所屬產業／供應鏈處於需求回溫、庫存去化或訂單順風循環
+    if (windVane && windVane.isGooayeTailwind) {
+        tags.push('股癌看好產業');
     }
 
     return [...new Set(tags)];
@@ -1307,12 +1705,14 @@ async function run() {
     const lowBaseCandidates = [];
     const quotes = {};
 
-    console.log('Fetching live MIS quotes, official quotes, valuation (PE/PB/ROE/Yield), TWSE/TPEX institutional data, and Gooaye transcript wind-vane...');
-    const [misQuotes, dailyOfficial, officialValuation, officialInstiMap, gooayeWindVane] = await Promise.all([
+    console.log('Fetching live MIS quotes, official quotes, valuation, TWSE/TPEX institutional data, official industry directory, financial news RSS, and Gooaye transcripts...');
+    const [misQuotes, dailyOfficial, officialValuation, officialInstiMap, industryDir, newsWindVane, gooayeWindVane] = await Promise.all([
         fetchTwseMisQuotes(WATCH_SYMBOLS),
         fetchDailyOfficial(),
         fetchOfficialValuation(),
         fetchOfficialInstitutionalDaily(),
+        fetchOfficialIndustryDirectory(),
+        fetchFinancialNewsWindVane(),
         fetchGooayeSectorWindVane()
     ]);
 
@@ -1403,13 +1803,13 @@ async function run() {
                 validatedIndicators = calculateIndicators(historyClone);
             }
 
-            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, finInfo, divInfo);
+            const symWindVane = getSymbolWindVane(sym, industryDir, gooayeWindVane, newsWindVane);
+
+            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, finInfo, divInfo, symWindVane);
 
             const etfYield = (isEtfSymbol(sym) && divInfo && divInfo.ttmDiv > 0 && finalPrice > 0)
                 ? Number(((divInfo.ttmDiv / finalPrice) * 100).toFixed(2))
                 : null;
-
-            const symWindVane = getSymbolWindVane(sym, gooayeWindVane);
 
             const metrics = {
                 pe: valuation ? valuation.pe : null,
@@ -1441,11 +1841,19 @@ async function run() {
                 pe5yLow: peBandInfo ? peBandInfo.pe5yLow : null,
                 pe5yMid: peBandInfo ? peBandInfo.pe5yMid : null,
                 pe5yHigh: peBandInfo ? peBandInfo.pe5yHigh : null,
-                windVane: symWindVane ? {
-                    matchedEpisodes: symWindVane.matchedEpisodes,
-                    matchedKeywords: symWindVane.matchedKeywords,
-                    scoreBonus: symWindVane.scoreBonus,
-                    note: symWindVane.note
+                industryTheme: symWindVane ? symWindVane.themeKey : null,
+                industryName: symWindVane ? symWindVane.industryName : null,
+                windVane: (symWindVane && symWindVane.gooaye) ? {
+                    matchedEpisodes: symWindVane.gooaye.matchedEpisodes,
+                    matchedKeywords: symWindVane.gooaye.matchedKeywords,
+                    scoreBonus: symWindVane.gooaye.scoreBonus,
+                    note: symWindVane.gooaye.note
+                } : null,
+                newsWindVane: (symWindVane && symWindVane.news) ? {
+                    sentiment: symWindVane.news.sentiment,
+                    sources: symWindVane.news.sources,
+                    matchedKeywords: symWindVane.news.matchedKeywords,
+                    note: symWindVane.news.note
                 } : null,
                 divYears: divInfo ? divInfo.divYears : 0
             };
@@ -1612,9 +2020,49 @@ async function run() {
         }
     }
 
+    // Build full-market industry wind-vane map for frontend arbitrary-symbol Stock Health Check
+    const combinedThemes = {};
+    for (const [themeKey, cfg] of Object.entries(INDUSTRY_THEMES)) {
+        const gSig = (gooayeWindVane && gooayeWindVane.themes && gooayeWindVane.themes[themeKey]) || null;
+        const nSig = (newsWindVane && newsWindVane.themes && newsWindVane.themes[themeKey]) || null;
+        if (gSig || nSig) {
+            combinedThemes[themeKey] = {
+                label: cfg.label,
+                gooaye: gSig ? {
+                    matchedEpisodes: gSig.matchedEpisodes,
+                    matchedKeywords: gSig.matchedKeywords,
+                    scoreBonus: gSig.scoreBonus,
+                    note: gSig.note
+                } : null,
+                news: nSig ? {
+                    sentiment: nSig.sentiment,
+                    sources: nSig.sources,
+                    matchedKeywords: nSig.matchedKeywords,
+                    note: nSig.note
+                } : null
+            };
+        }
+    }
+
+    const compactSymbolThemes = {};
+    for (const [sym, info] of Object.entries(industryDir || {})) {
+        if (info && info.themeKey) compactSymbolThemes[sym] = info.themeKey;
+    }
+    for (const [sym, themeKey] of Object.entries(SUBSECTOR_SYMBOL_OVERRIDES)) {
+        compactSymbolThemes[sym] = themeKey;
+    }
+
+    const industryWindVane = {
+        newsSources: newsWindVane ? newsWindVane.sources : [],
+        gooayeEpisodes: gooayeWindVane ? gooayeWindVane.checkedEpisodes : [],
+        themes: combinedThemes,
+        symbolThemes: compactSymbolThemes
+    };
+
     const output = {
         timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
         podcast_wind_vane: gooayeWindVane || null,
+        industry_wind_vane: industryWindVane,
         availableTags: Object.entries(tagCounts)
             .sort((a, b) => b[1] - a[1])
             .map(([tag, count]) => ({ tag, count })),
