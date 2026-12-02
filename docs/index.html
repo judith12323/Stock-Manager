@@ -1727,6 +1727,11 @@
             box-shadow: 2px 2px 0px var(--main-color);
         }
 
+        .tag-filter-btn.tag-filter-zero {
+            opacity: 0.45;
+            box-shadow: none;
+        }
+
         .filter-matches-box {
             margin-top: 12px;
             padding-top: 12px;
@@ -2083,9 +2088,10 @@
                 <div id="dark-horse-content"></div>
             </div>
             <div id="ai-signals-container">
-                <div class="ai-terminal">
-                    <div class="terminal-header">
-                        <span id="system-status">SYSTEM STATUS: OK</span>
+                <div class="dark-horse-panel">
+                    <div class="dark-horse-header">
+                        <span style="font-weight: 900; font-size: 0.95rem;" id="ai-signals-panel-title">精選趨勢標的</span>
+                        <span class="dark-horse-badge" id="system-status">系統狀態：正常</span>
                     </div>
                     <div id="ai-content">LOADING DATA STREAM...</div>
                 </div>
@@ -4619,29 +4625,55 @@
             if (!bar) return;
             const t = dict[state.lang];
 
-            // Build deduplicated counts per friendly tag group
-            const groupCountMap = {};
+            // Build candidate items list for stable group ordering and dynamic faceted counts
             const quoteEntries = Object.entries(window.cachedQuotes || {});
-            if (quoteEntries.length > 0) {
-                quoteEntries.forEach(([sym, q]) => {
-                    const friendly = getCanonicalFriendlyTags(q.tags || [], sym);
-                    friendly.forEach(f => {
-                        groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
-                    });
+            const allItems = quoteEntries.length > 0
+                ? quoteEntries.map(([sym, q]) => {
+                    const rawTags = q.tags || [];
+                    const friendly = getCanonicalFriendlyTags(rawTags, sym);
+                    return {
+                        sym,
+                        rawTags,
+                        signalType: '',
+                        category: q.category || '',
+                        friendlyIds: new Set(friendly.map(f => f.id))
+                    };
+                })
+                : latestSignalsData.map(s => {
+                    const rawTags = s.tags || [];
+                    const friendly = getCanonicalFriendlyTags(rawTags, s.symbol, s.type);
+                    return {
+                        sym: s.symbol,
+                        rawTags,
+                        signalType: s.type || '',
+                        category: s.category || '',
+                        friendlyIds: new Set(friendly.map(f => f.id))
+                    };
                 });
-            } else {
-                latestSignalsData.forEach(s => {
-                    const friendly = getCanonicalFriendlyTags(s.tags || [], s.symbol, s.type);
-                    friendly.forEach(f => {
-                        groupCountMap[f.id] = (groupCountMap[f.id] || 0) + 1;
-                    });
+
+            // Total counts (used only to keep the button list order stable)
+            const totalGroupCountMap = {};
+            allItems.forEach(item => {
+                item.friendlyIds.forEach(id => {
+                    totalGroupCountMap[id] = (totalGroupCountMap[id] || 0) + 1;
                 });
-            }
+            });
+
+            // Dynamic faceted counts: intersection of currently active filters with each tag option
+            const baseMatchedItems = allItems.filter(item =>
+                matchesActiveFilters(item.rawTags, item.sym, item.signalType, item.category)
+            );
+            const dynamicGroupCountMap = {};
+            baseMatchedItems.forEach(item => {
+                item.friendlyIds.forEach(id => {
+                    dynamicGroupCountMap[id] = (dynamicGroupCountMap[id] || 0) + 1;
+                });
+            });
 
             const orderedGroupIds = [
                 ...FRIENDLY_TAG_GROUPS.map(g => g.id),
-                ...Object.keys(groupCountMap).filter(id => !findTagGroupById(id))
-            ].filter(id => (groupCountMap[id] || 0) > 0 || activeTagFilters.includes(id));
+                ...Object.keys(totalGroupCountMap).filter(id => !findTagGroupById(id))
+            ].filter(id => (totalGroupCountMap[id] || 0) > 0 || activeTagFilters.includes(id));
 
             bar.innerHTML = '';
 
@@ -4669,10 +4701,11 @@
             });
 
             orderedGroupIds.forEach(groupId => {
-                const count = groupCountMap[groupId] || 0;
+                const count = dynamicGroupCountMap[groupId] || 0;
                 const btn = document.createElement('button');
                 const isActive = activeTagFilters.includes(groupId);
-                btn.className = `tag-filter-btn ${isActive ? 'active' : ''}`;
+                const zeroCls = (!isActive && count === 0) ? ' tag-filter-zero' : '';
+                btn.className = `tag-filter-btn ${isActive ? 'active' : ''}${zeroCls}`;
                 btn.innerText = `${translateTagGroup(groupId)} (${count})`;
                 btn.onclick = () => toggleTagFilter(groupId);
                 bar.appendChild(btn);
@@ -4803,133 +4836,151 @@
 
         function renderSignalContent(signals, isMock) {
             const t = dict[state.lang];
+            const isEn = state.lang === 'en';
             const content = document.getElementById('ai-content');
+            const panelTitleEl = document.getElementById('ai-signals-panel-title');
+            if (panelTitleEl) {
+                panelTitleEl.innerText = activeAiTab === '全部'
+                    ? (isEn ? 'FEATURED TREND PICKS' : '精選趨勢標的')
+                    : translateCategory(activeAiTab);
+            }
             content.innerHTML = '';
-            
+
             if (isMock) {
                 const warning = document.createElement('div');
                 warning.style.color = '#000';
                 warning.style.background = 'var(--warning-color)';
-                warning.style.padding = '5px 10px';
-                warning.style.marginBottom = '15px';
-                warning.style.fontWeight = 'bold';
+                warning.style.border = '1.5px solid #000';
+                warning.style.padding = '6px 10px';
+                warning.style.marginBottom = '12px';
+                warning.style.fontWeight = '800';
                 warning.style.fontSize = '0.8rem';
                 warning.innerText = t['offline_warning'];
                 content.appendChild(warning);
             }
 
-            let filteredSignals = signals;
+            let filteredSignals = Array.isArray(signals) ? signals : [];
             if (activeAiTab !== '全部') {
                 filteredSignals = filteredSignals.filter(s => s.category === activeAiTab);
             }
 
-            if (filteredSignals && filteredSignals.length > 0) {
-                filteredSignals.forEach((s, sigIdx) => {
-                    const hasSymbol = Boolean(s.symbol && s.symbol.trim());
-                    const isOwned = hasSymbol && state.holdings.some(h => h.symbol === s.symbol);
-                    const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:0 3px; font-weight:bold; margin-left:10px;">[${t['owned']}]</span>` : '';
-                    
-                    const quoteInfo = hasSymbol && window.cachedQuotes && window.cachedQuotes[s.symbol];
-                    const quoteUrl = hasSymbol ? getStockQuoteUrl(s.symbol, quoteInfo && quoteInfo.type) : '#';
-                    const sTags = hasSymbol ? getSymbolTags(s.symbol, s.tags, s.type) : [];
-                    const tagsHtml = sTags.length > 0 ? `<div style="padding-left: 15px; margin-top: 6px;">${renderTagBadges(sTags, s.symbol, s.type)}</div>` : '';
+            if (filteredSignals.length === 0) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'dark-horse-empty';
+                emptyDiv.innerText = t['no_signals'];
+                content.appendChild(emptyDiv);
+                return;
+            }
 
-                    const analysisObj = (s.analysis && typeof s.analysis === 'object')
-                        ? s.analysis
-                        : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
+            const cardsHtml = filteredSignals.map((s) => {
+                const hasSymbol = Boolean(s.symbol && s.symbol.trim());
+                const analysisObj = (s.analysis && typeof s.analysis === 'object')
+                    ? s.analysis
+                    : { reason: typeof s.analysis === 'string' ? s.analysis : '', entry_zone: '', stop_loss: '', risk_warning: '' };
 
-                    const m = s.metrics || (quoteInfo && quoteInfo.metrics) || null;
-                    const curr = (hasSymbol && quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined)
-                        ? Number(quoteInfo.current)
-                        : null;
-                    const liveBias20 = computeLiveBias20(curr, analysisObj.reason, m);
-                    const priceStatus = evaluatePriceStatus(curr, analysisObj.entry_zone, liveBias20);
-
-                    let metricsHtml = '';
-                    if (hasSymbol && m) {
-                        const plainLines = buildPlainConclusions(m, priceStatus, liveBias20);
-                        const mItems = [];
-                        if (m.roe !== null && m.roe !== undefined) mItems.push(`ROE: ${m.roe}%`);
-                        if (m.grossMargin !== null && m.grossMargin !== undefined) mItems.push(`${t['lbl_gross_margin']}: ${m.grossMargin}%`);
-                        if (m.pe !== null && m.pe !== undefined) mItems.push(`${t['lbl_pe_short']}: ${m.pe}x`);
-                        if (liveBias20 !== null && liveBias20 !== undefined) mItems.push(`${t['lbl_bias20_short']}: ${liveBias20}%`);
-                        if (m.volMultiplier !== null && m.volMultiplier !== undefined) mItems.push(`${t['lbl_vol_short']}: ${m.volMultiplier}x`);
-
-                        const rawBoxId = `raw-metrics-${s.symbol}-${sigIdx}`;
-                        const plainHtml = plainLines.length > 0
-                            ? `<div class="plain-summary-box">${plainLines.map(line => `<div class="plain-summary-line">• ${line}</div>`).join('')}</div>`
-                            : '';
-                        const rawToggleHtml = mItems.length > 0
-                            ? `<button type="button" class="raw-metrics-toggle" onclick="toggleRawMetrics('${rawBoxId}', this)">${t['show_raw_metrics']}</button>
-                               <div id="${rawBoxId}" class="metrics-strip hidden">${mItems.map(x => `<span>${x}</span>`).join('')}</div>`
-                            : '';
-
-                        if (plainHtml || rawToggleHtml) {
-                            metricsHtml = `<div style="padding-left: 15px;">${plainHtml}${rawToggleHtml}</div>`;
-                        }
-                    }
-
-                    const titleHtml = hasSymbol
-                        ? `<a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${s.symbol} ${s.name || ''}</a>
-                           ${ownedTag}`
-                        : `<span>[${translateCategory(s.category || '系統通知')}] ${translateSignalType(s.type || '建議觀望')}</span>`;
-
-                    let priceBadgeHtml = '';
-                    let trafficLightHtml = '';
-                    if (curr !== null) {
-                        const prev = quoteInfo.prevClose !== null && quoteInfo.prevClose !== undefined ? Number(quoteInfo.prevClose) : null;
-                        const diff = prev !== null ? curr - prev : null;
-                        const pct = (diff !== null && prev) ? ((diff / prev) * 100).toFixed(2) : null;
-                        const changeHtml = pct !== null
-                            ? `<span class="${diff >= 0 ? 'up' : 'down'}" style="font-size:0.8rem; margin-left:6px;">${diff >= 0 ? '▲' : '▼'}${Math.abs(pct)}%</span>`
-                            : '';
-                        priceBadgeHtml = `<span style="font-weight:900; font-size:0.95rem; color:#FFF; white-space:nowrap;">${t['lbl_price']} ${curr.toFixed(2)}${changeHtml}</span>`;
-                        trafficLightHtml = renderPriceTrafficLight(curr, analysisObj.entry_zone);
-                    }
-
-                    const typeBg = s.category === '低基期潛力股觀察' && hasSymbol ? 'background:#FFCC00; color:#000;' : (hasSymbol ? 'background:#0F0; color:#000;' : 'background:#888; color:#000;');
-                    const inWatch = hasSymbol && state.watchlist.includes(s.symbol);
-                    const priceArg = curr !== null ? curr : '';
-                    const actionsHtml = hasSymbol
-                        ? `<span class="terminal-action-group">
-                                <button type="button" class="terminal-action-btn ${inWatch ? 'watch-active' : ''}" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
-                                <button type="button" class="terminal-action-btn" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
-                           </span>`
-                        : '';
-
-                    const div = document.createElement('div');
-                    div.style.marginBottom = '18px';
-                    div.style.paddingBottom = '12px';
-                    div.style.borderBottom = '1px dashed rgba(0,255,0,0.25)';
-                    div.innerHTML = `
-                        <div style="color: #FFF; font-weight: bold; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <span>> ${titleHtml}</span>
-                            <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
-                                ${priceBadgeHtml}
-                                ${trafficLightHtml}
-                            </span>
-                        </div>
-                        <div style="padding-left: 15px; margin-top: 6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <span>
-                                <span style="${typeBg} padding:0 4px; font-weight:bold;">${translateSignalType(s.type)}</span> 
-                                ${s.category ? '<span style="background:#444; color:#FFF; padding:0 4px; margin-left:5px;">' + translateCategory(s.category) + '</span>' : ''}
-                            </span>
-                            ${actionsHtml}
-                        </div>
-                        ${tagsHtml}
-                        ${metricsHtml}
-                        <div style="padding-left: 15px; opacity:0.9; margin-top: 10px; line-height: 1.6; color: #FFF; font-size: 0.85rem;">
-                            ${analysisObj.entry_zone ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_entry_zone']}:</span> ${analysisObj.entry_zone}</div>` : ''}
-                            ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div style="margin-bottom: 3px;"><span style="color:#AAA;">${t['lbl_stop_loss']}:</span> ${analysisObj.stop_loss}</div>` : ''}
-                            ${analysisObj.reason ? `<div style="margin-bottom: 5px;"><span style="color:#AAA;">${t['lbl_analysis_reason']}:</span> ${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type, curr)}</div>` : ''}
-                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border: 1px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
+                if (!hasSymbol) {
+                    return `
+                        <div class="dark-horse-empty">
+                            <div style="margin-bottom:4px;">${translateCategory(s.category || '系統通知')} · ${translateSignalType(s.type || '建議觀望')}</div>
+                            ${analysisObj.reason ? `<div style="font-size:0.8rem; font-weight:600; opacity:0.85;">${analysisObj.reason}</div>` : ''}
                         </div>
                     `;
-                    content.appendChild(div);
-                });
-            } else {
-                content.innerText = t['no_signals'];
-            }
+                }
+
+                const quoteInfo = window.cachedQuotes && window.cachedQuotes[s.symbol];
+                const marketType = (s.marketType === 'otc' || (quoteInfo && quoteInfo.type === 'otc')) ? 'otc' : 'tse';
+                const quoteUrl = getStockQuoteUrl(s.symbol, marketType);
+                const isOwned = state.holdings.some(h => h.symbol === s.symbol);
+                const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:1px 5px; font-size:0.7rem; font-weight:900; border:1px solid #000; margin-left:6px;">[${t['owned']}]</span>` : '';
+                const catTag = (activeAiTab === '全部' && s.category)
+                    ? `<span style="background:var(--accent-color); color:var(--main-color); padding:1px 6px; font-size:0.68rem; font-weight:800; border:1.5px solid var(--main-color); margin-left:6px;">${translateCategory(s.category)}</span>`
+                    : '';
+
+                const sTags = getSymbolTags(s.symbol, s.tags, s.type);
+                const m = s.metrics || (quoteInfo && quoteInfo.metrics) || {};
+                const curr = (quoteInfo && quoteInfo.current !== null && quoteInfo.current !== undefined)
+                    ? Number(quoteInfo.current)
+                    : ((s.current !== null && s.current !== undefined) ? Number(s.current) : null);
+                const priceDisplay = curr !== null ? curr.toFixed(2) : 'N/A';
+
+                let changeHtml = '';
+                if (curr !== null && quoteInfo && quoteInfo.prevClose !== null && quoteInfo.prevClose !== undefined && Number(quoteInfo.prevClose) > 0) {
+                    const prev = Number(quoteInfo.prevClose);
+                    const diff = curr - prev;
+                    const pct = ((diff / prev) * 100).toFixed(2);
+                    changeHtml = `<span class="${diff >= 0 ? 'up' : 'down'}" style="font-size:0.8rem; margin-left:5px;">${diff >= 0 ? '▲' : '▼'}${Math.abs(pct)}%</span>`;
+                }
+
+                const liveBias20 = computeLiveBias20(curr, analysisObj.reason, m);
+                const trafficLightHtml = renderPriceTrafficLight(curr, analysisObj.entry_zone);
+                const inWatch = state.watchlist.includes(s.symbol);
+                const priceArg = curr !== null ? curr : '';
+                const isEtf = isTaiwanEtf(s.symbol, s.name) || s.category === '熱門ETF';
+
+                let gridCellsHtml = '';
+                if (isEtf) {
+                    const yieldVal = (m.yield !== null && m.yield !== undefined) ? `${m.yield}%` : 'N/A';
+                    const divYVal = (m.divYears !== null && m.divYears !== undefined && m.divYears > 0)
+                        ? (isEn ? `${m.divYears}Y` : `${m.divYears} 年`)
+                        : 'N/A';
+                    gridCellsHtml = `
+                        <div class="buffett-cell"><div class="label">${isEn ? 'Yield' : '殖利率'}</div><div class="value">${yieldVal}</div></div>
+                        <div class="buffett-cell"><div class="label">${isEn ? 'Div Streak' : '連續配息'}</div><div class="value">${divYVal}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_bias20']}</div><div class="value">${liveBias20 !== null && liveBias20 !== undefined ? liveBias20 + '%' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_vol_ratio']}</div><div class="value">${m.volMultiplier !== null && m.volMultiplier !== undefined ? m.volMultiplier + 'x' : 'N/A'}</div></div>
+                    `;
+                } else {
+                    const hasFcf = m.fcfBillion !== null && m.fcfBillion !== undefined;
+                    const hasRev = m.revYoYLatest !== null && m.revYoYLatest !== undefined;
+                    const fourthCell = hasFcf
+                        ? `<div class="buffett-cell"><div class="label">${t['lbl_fcf']}</div><div class="value">${m.fcfBillion}${t['unit_billion']}</div></div>`
+                        : (hasRev
+                            ? `<div class="buffett-cell"><div class="label">${isEn ? 'Rev YoY' : '近月營收年增'}</div><div class="value ${m.revYoYLatest >= 0 ? 'up' : 'down'}">${m.revYoYLatest >= 0 ? '+' : ''}${m.revYoYLatest}%</div></div>`
+                            : `<div class="buffett-cell"><div class="label">${t['lbl_fcf']}</div><div class="value">N/A</div></div>`);
+                    gridCellsHtml = `
+                        <div class="buffett-cell"><div class="label">ROE</div><div class="value">${m.roe !== null && m.roe !== undefined ? m.roe + '%' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${m.pe !== null && m.pe !== undefined ? m.pe + 'x' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_gross_margin']}</div><div class="value">${m.grossMargin !== null && m.grossMargin !== undefined ? m.grossMargin + '%' : 'N/A'}</div></div>
+                        ${fourthCell}
+                        <div class="buffett-cell"><div class="label">${t['lbl_bias20']}</div><div class="value">${liveBias20 !== null && liveBias20 !== undefined ? liveBias20 + '%' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_vol_ratio']}</div><div class="value">${m.volMultiplier !== null && m.volMultiplier !== undefined ? m.volMultiplier + 'x' : 'N/A'}</div></div>
+                    `;
+                }
+
+                return `
+                    <div class="dark-horse-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <div style="font-weight:900; font-size:1.1rem; display:flex; align-items:center; flex-wrap:wrap;">
+                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${s.symbol} ${s.name || ''}</a>
+                                ${catTag}
+                                ${ownedTag}
+                            </div>
+                            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+                                <span style="font-weight:900; font-size:1.05rem;">${t['lbl_price']} ${priceDisplay}${changeHtml}</span>
+                                ${trafficLightHtml}
+                            </div>
+                        </div>
+                        ${renderTagBadges(sTags, s.symbol, s.type)}
+                        <div class="buffett-grid">
+                            ${gridCellsHtml}
+                        </div>
+                        <div style="font-size:0.83rem; line-height:1.6;">
+                            ${analysisObj.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${analysisObj.entry_zone}</div>` : ''}
+                            ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div><strong>${t['lbl_stop_loss']}：</strong>${analysisObj.stop_loss}</div>` : ''}
+                            ${analysisObj.reason ? `<div><strong>${t['lbl_analysis_reason']}：</strong>${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type, curr)}</div>` : ''}
+                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${t['lbl_risk_warning']}：${analysisObj.risk_warning}</div>` : ''}
+                        </div>
+                        <div class="dark-horse-actions">
+                            <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
+                            <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = cardsHtml;
+            content.appendChild(wrapper);
         }
 
         // --- Quick Index Navigation ---
@@ -5430,10 +5481,6 @@
                         <div class="health-card-head"><span>4. ${isEn ? 'Risk Reminder' : '風險提示'}</span></div>
                         <div class="health-card-body">${r.riskText}</div>
                     </div>
-                </div>
-
-                <div style="font-size:0.66rem; opacity:0.62; margin-bottom:10px;">
-                    ${isEn ? 'Data Source:' : '資料來源：'}${data.sourceLabel}（TWSE／TPEX／FinMind／Yahoo Finance）
                 </div>
 
                 <div class="health-modal-actions">
