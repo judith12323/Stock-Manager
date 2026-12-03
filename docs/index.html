@@ -6857,7 +6857,7 @@
 
         function applyRouteFromHash() {
             const isHistory = window.location.hash === '#history';
-            const mainSectionIds = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section'];
+            const mainSectionIds = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             mainSectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', isHistory);
