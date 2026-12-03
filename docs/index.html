@@ -769,15 +769,27 @@
             text-shadow: 0.45px 0 0 currentColor, -0.2px 0 0 currentColor;
         }
 
-        /* Balanced 5x2 Grid for Featured Deep Analysis Tabs */
-        .ai-tabs-grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+        /* Balanced Tabs for Featured Deep Analysis: 3 Primary Tabs + 4x2 Sector Grid */
+        .ai-tabs-wrap {
+            display: flex;
+            flex-direction: column;
             gap: 7px;
             margin-bottom: 15px;
         }
 
-        .ai-tabs-grid .nav-btn {
+        .ai-tabs-primary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .ai-tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .ai-tabs-wrap .nav-btn {
             margin-left: 0;
             width: 100%;
             text-align: center;
@@ -787,7 +799,20 @@
             text-overflow: ellipsis;
         }
 
+        .hot-sector-banner {
+            border: 2px solid var(--main-color);
+            background: var(--bg-color);
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            line-height: 1.5;
+        }
+
         @media (max-width: 720px) {
+            .ai-tabs-primary {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
             .ai-tabs-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -1838,6 +1863,11 @@
             border-color: #B4CCC6;
             color: #28423C;
         }
+        .tag-badge.tag-darkhorse {
+            background: #EAE4D3;
+            border-color: #CFC3A3;
+            color: #423921;
+        }
 
         [data-theme="dark"] .tag-badge,
         .ai-terminal .tag-badge {
@@ -1882,6 +1912,12 @@
             background: #253532;
             border-color: #415F59;
             color: #DCEEE9;
+        }
+        [data-theme="dark"] .tag-badge.tag-darkhorse,
+        .ai-terminal .tag-badge.tag-darkhorse {
+            background: #363225;
+            border-color: #5C543B;
+            color: #F0E9D4;
         }
 
         .filter-panel {
@@ -2137,9 +2173,112 @@
             letter-spacing: 0.3px;
             opacity: 0.9;
         }
+
+        /* Neo-Brutalism Initial App Loading Overlay */
+        #app-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 1900;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.18s ease, visibility 0.18s ease;
+        }
+
+        #app-loader.loader-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-box {
+            width: 340px;
+            max-width: 100%;
+            background: var(--accent-color);
+            border: 3px solid var(--main-color);
+            box-shadow: 8px 8px 0px var(--main-color);
+            padding: 22px 20px 18px;
+        }
+
+        .loader-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--main-color);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .loader-brand-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .loader-badge {
+            font-size: 0.66rem;
+            font-weight: 900;
+            background: var(--main-color);
+            color: var(--bg-color);
+            padding: 2px 7px;
+        }
+
+        .loader-track {
+            width: 100%;
+            height: 16px;
+            border: 2px solid var(--main-color);
+            background: var(--bg-color);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .loader-bar {
+            position: absolute;
+            top: 0;
+            left: -45%;
+            width: 45%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--main-color) 0px,
+                var(--main-color) 10px,
+                transparent 10px,
+                transparent 14px
+            );
+            animation: loader-slide 1.05s steps(14, end) infinite;
+        }
+
+        @keyframes loader-slide {
+            0% { left: -45%; }
+            100% { left: 100%; }
+        }
+
+        .loader-status {
+            font-size: 0.74rem;
+            font-weight: 800;
+            opacity: 0.8;
+            letter-spacing: 0.2px;
+        }
     </style>
 </head>
 <body>
+    <div id="app-loader" role="status" aria-live="polite">
+        <div class="loader-box">
+            <div class="loader-brand">
+                <span class="loader-brand-title">STOCKMANAGER</span>
+                <span class="loader-badge">SYNC</span>
+            </div>
+            <div class="loader-track">
+                <div class="loader-bar"></div>
+            </div>
+            <div class="loader-status" id="app-loader-status">載入市場資料與報價中...</div>
+        </div>
+    </div>
     <header>
         <div class="header-left">
             <div class="logo">
@@ -2233,7 +2372,6 @@
         <section id="health-check-section">
             <h2 id="title-health-check">股票健檢</h2>
             <div class="health-check-card">
-                <div class="health-check-desc" id="desc-health-check">輸入任意台股或 ETF 代號，即時依據均線趨勢、營收動能、估值位階與風險門檻產生健檢報告。</div>
                 <form class="health-input-row" onsubmit="event.preventDefault(); runStockHealthCheck();">
                     <input type="text" id="health-symbol-input" placeholder="輸入股票代號（例如 1513、2330、00878）" autocomplete="off">
                     <button type="submit" class="health-run-btn" id="btn-health-run">開始健檢</button>
@@ -2283,17 +2421,22 @@
         <!-- Featured Deep Analysis Section -->
         <section id="ai-report-section">
             <h2 id="title-ai-report">今日精選深度診斷</h2>
-            <div id="ai-tabs" class="ai-tabs-grid">
-                <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
-                <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5">LOW BASE ROE</button>
-                <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1">TECH AI</button>
-                <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2">HEAVY ELEC SHIP</button>
-                <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3">HOT ETF</button>
-                <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4">SEMI EQUIP</button>
-                <button class="nav-btn" onclick="setAiTab('記憶體面板')" id="tab-cat6">記憶體面板</button>
-                <button class="nav-btn" onclick="setAiTab('散熱PCB')" id="tab-cat7">散熱PCB</button>
-                <button class="nav-btn" onclick="setAiTab('網通光通訊')" id="tab-cat8">網通光通訊</button>
-                <button class="nav-btn" onclick="setAiTab('金融生技')" id="tab-cat9">金融生技</button>
+            <div id="ai-tabs" class="ai-tabs-wrap">
+                <div class="ai-tabs-primary">
+                    <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
+                    <button class="nav-btn" onclick="setAiTab('熱門產業')" id="tab-hot">熱門產業</button>
+                    <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5">LOW BASE ROE</button>
+                </div>
+                <div class="ai-tabs-grid">
+                    <button class="nav-btn" onclick="setAiTab('權值與AI')" id="tab-cat1">TECH AI</button>
+                    <button class="nav-btn" onclick="setAiTab('重電傳產')" id="tab-cat2">HEAVY ELEC SHIP</button>
+                    <button class="nav-btn" onclick="setAiTab('熱門ETF')" id="tab-cat3">HOT ETF</button>
+                    <button class="nav-btn" onclick="setAiTab('設備強勢')" id="tab-cat4">SEMI EQUIP</button>
+                    <button class="nav-btn" onclick="setAiTab('記憶體面板')" id="tab-cat6">記憶體面板</button>
+                    <button class="nav-btn" onclick="setAiTab('散熱PCB')" id="tab-cat7">散熱PCB</button>
+                    <button class="nav-btn" onclick="setAiTab('網通光通訊')" id="tab-cat8">網通光通訊</button>
+                    <button class="nav-btn" onclick="setAiTab('金融生技')" id="tab-cat9">金融生技</button>
+                </div>
             </div>
             <!-- Dedicated Low-Base High-ROE Watchlist Section Card -->
             <div id="dark-horse-panel" class="dark-horse-panel">
@@ -2557,6 +2700,14 @@
                 en: 'Gooaye Tailwind Sector',
                 cls: 'tag-wind',
                 alwaysShow: true
+            },
+            {
+                id: 'other_dark_horse',
+                raw: ['其他產業黑馬'],
+                zh: '其他產業黑馬',
+                en: 'Other Sector Dark Horse',
+                cls: 'tag-darkhorse',
+                alwaysShow: true
             }
         ];
 
@@ -2594,7 +2745,9 @@
             '網通光通訊': 'NET & OPTICAL',
             '金融生技': 'FINANCE & BIOTECH',
             '低基期潛力股觀察': 'LOW BASE ROE',
+            '熱門產業': 'HOT SECTORS',
             '潛力候選池': 'CANDIDATE POOL',
+            '全市場海選黑馬': 'MARKET DISCOVERY',
             '系統通知': 'SYSTEM NOTICE'
         };
 
@@ -2716,6 +2869,7 @@
                 'ph_target_tp': '目標停利報酬率 %（選填，預設 15）',
                 'fetch_price': '帶入現價',
                 'tab_all': '全部',
+                'tab_hot': '熱門產業',
                 'tab_cat1': '權值與AI',
                 'tab_cat2': '重電傳產',
                 'tab_cat3': '熱門ETF',
@@ -2732,7 +2886,7 @@
                 'ai_report_nav': '今日精選深度診斷',
                 'clear_tags': '清除條件',
                 'all_tags': '不限條件',
-                'no_tag_matches': '目前無符合所選白話條件之標的',
+                'no_tag_matches': '目前無符合所選條件',
                 'matched_stocks_title': '符合條件之追蹤標的',
                 'add_to_watch': '+觀察',
                 'add_to_holding': '+新增持股',
@@ -2859,6 +3013,7 @@
                 'ph_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15)',
                 'fetch_price': 'FETCH',
                 'tab_all': 'ALL',
+                'tab_hot': 'HOT SECTORS',
                 'tab_cat1': 'TECH AI',
                 'tab_cat2': 'HEAVY ELEC SHIP',
                 'tab_cat3': 'HOT ETF',
@@ -3075,6 +3230,8 @@
             if (titleRealized) titleRealized.innerText = t['realized_title'];
 
             document.getElementById('tab-all').innerText = t['tab_all'];
+            const tabHot = document.getElementById('tab-hot');
+            if (tabHot) tabHot.innerText = t['tab_hot'];
             document.getElementById('tab-cat1').innerText = t['tab_cat1'];
             document.getElementById('tab-cat2').innerText = t['tab_cat2'];
             document.getElementById('tab-cat3').innerText = t['tab_cat3'];
@@ -3471,6 +3628,7 @@
             }
 
             const userInput = document.getElementById('user-input');
+            hideAppLoader();
             document.getElementById('lock-screen').classList.remove('hidden');
             setTimeout(() => {
                 if (userInput) userInput.focus();
@@ -3825,6 +3983,49 @@
             return LIVE_QUOTE_PROXY_URL;
         }
 
+        // Full-market Taiwan symbol -> Chinese company name dictionary (loaded from tw_symbols.json)
+        window.twSymbolNames = window.twSymbolNames || {};
+        let twSymbolNamesPromise = null;
+
+        function hasChineseChars(str) {
+            return /[\u4e00-\u9fff]/.test(String(str || ''));
+        }
+
+        function resolveStockName(symbol, candidateName = '') {
+            const sym = String(symbol || '').trim().toUpperCase();
+            if (!sym) return String(candidateName || '').trim();
+            const cleanCand = String(candidateName || '').trim();
+            const cachedName = (window.cachedQuotes && window.cachedQuotes[sym] && window.cachedQuotes[sym].name)
+                ? String(window.cachedQuotes[sym].name).trim()
+                : '';
+            const dictName = (window.twSymbolNames && window.twSymbolNames[sym])
+                ? String(window.twSymbolNames[sym]).trim()
+                : '';
+
+            // Prefer official Chinese company name over ticker / English fallback
+            if (cleanCand && hasChineseChars(cleanCand)) return cleanCand;
+            if (dictName) return dictName;
+            if (cachedName && cachedName !== sym && !/\.TWO?$/i.test(cachedName)) return cachedName;
+            if (cleanCand && cleanCand !== sym && !/\.TWO?$/i.test(cleanCand)) return cleanCand;
+            return sym;
+        }
+
+        async function loadTwSymbolNames() {
+            if (Object.keys(window.twSymbolNames || {}).length > 100) return window.twSymbolNames;
+            if (!twSymbolNamesPromise) {
+                twSymbolNamesPromise = fetch('tw_symbols.json?t=' + Date.now(), { cache: 'no-store' })
+                    .then(res => (res.ok ? res.json() : null))
+                    .then(map => {
+                        if (map && typeof map === 'object') {
+                            window.twSymbolNames = { ...window.twSymbolNames, ...map };
+                        }
+                        return window.twSymbolNames;
+                    })
+                    .catch(() => window.twSymbolNames);
+            }
+            return twSymbolNamesPromise;
+        }
+
         async function fetchLiveQuotes(symbols) {
             const endpoint = getLiveQuoteEndpoint();
             if (!endpoint || !Array.isArray(symbols) || symbols.length === 0) return false;
@@ -3849,7 +4050,7 @@
                         ...existing,
                         current: live.current,
                         prevClose: live.prevClose ?? existing.prevClose,
-                        name: existing.name || live.name || sym,
+                        name: resolveStockName(sym, existing.name || live.name),
                         type: live.type || existing.type || 'tse',
                         confidence: live.confidence || 'LIVE (TWSE 即時)'
                     };
@@ -3867,12 +4068,13 @@
 
         // --- Stock Price Logic ---
         async function fetchPrice(symbol) {
-            const fallback = window.cachedQuotes && window.cachedQuotes[symbol];
+            const sym = String(symbol || '').trim().toUpperCase();
+            const fallback = window.cachedQuotes && window.cachedQuotes[sym];
             if (fallback && fallback.current !== null && fallback.current !== undefined) {
                 return {
                     current: fallback.current,
                     prevClose: fallback.prevClose,
-                    name: fallback.name,
+                    name: resolveStockName(sym, fallback.name),
                     type: fallback.type || 'tse',
                     confidence: fallback.confidence
                 };
@@ -3880,7 +4082,7 @@
             return {
                 current: null,
                 prevClose: null,
-                name: symbol,
+                name: resolveStockName(sym, sym),
                 type: 'tse',
                 confidence: dict[state.lang]['pending_sync']
             };
@@ -4105,8 +4307,9 @@
             const sig = (latestSignalsData || []).find(s => s.symbol === sym && s.analysis && s.analysis.entry_zone)
                 || (latestDarkHorseData || []).find(d => d.symbol === sym && d.analysis && d.analysis.entry_zone);
             const curr = (q.current !== null && q.current !== undefined && !isNaN(q.current)) ? Number(q.current) : null;
-            if (sig && curr !== null) {
-                const light = renderPriceTrafficLight(curr, sig.analysis.entry_zone);
+            const entryZone = (sig && sig.analysis && sig.analysis.entry_zone) || (q && q.entry_zone) || null;
+            if (entryZone && curr !== null) {
+                const light = renderPriceTrafficLight(curr, entryZone);
                 if (light) return light;
             }
             const m = q.metrics || {};
@@ -4484,7 +4687,7 @@
             });
 
             sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, costBasis, dayDiff, dayPercentNum }) => {
-                const stockName = price && price.name ? price.name : h.symbol;
+                const stockName = resolveStockName(h.symbol, price && price.name);
                 const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
@@ -4509,7 +4712,7 @@
                         <button type="button" class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:136px;">
-                        <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
+                        <a href="#health-${h.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${h.symbol}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
                             <span class="stock-code-line">${h.symbol}</span>
                             <span class="stock-name-line">${stockName}</span>
                         </a>
@@ -4565,7 +4768,7 @@
                 const price = state.prices[sym] || null;
                 const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 
-                const stockName = price && price.name ? price.name : sym;
+                const stockName = resolveStockName(sym, price && price.name);
                 const quoteUrl = getStockQuoteUrl(sym, price && price.type);
                 const tagsHtml = renderTagBadges(getSymbolTags(sym));
 
@@ -4586,7 +4789,7 @@
                 card.innerHTML = `
                     <button class="card-close-btn" onclick="removeWatchlist('${sym}')" aria-label="Remove">×</button>
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding-right:24px;">
-                        <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link stock-title-stack" title="${t['gf_label']}">
+                        <a href="#health-${sym}" onclick="event.preventDefault(); runStockHealthCheck('${sym}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
                             <span class="stock-code-line">${sym}</span>
                             <span class="stock-name-line">${stockName}</span>
                         </a>
@@ -4678,6 +4881,7 @@
         let activeTagFilters = [];
         let latestSignalsData = [];
         let latestDarkHorseData = [];
+        let latestHotSectorsData = null;
         let availableTagsData = [];
         let isSignalsMock = false;
 
@@ -4793,8 +4997,8 @@
         function setAiTab(tab) {
             activeAiTab = tab;
             // Update tab styles
-            const tabs = ['全部', '低基期潛力股觀察', '權值與AI', '重電傳產', '熱門ETF', '設備強勢', '記憶體面板', '散熱PCB', '網通光通訊', '金融生技'];
-            const tabIds = ['tab-all', 'tab-cat5', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4', 'tab-cat6', 'tab-cat7', 'tab-cat8', 'tab-cat9'];
+            const tabs = ['全部', '熱門產業', '低基期潛力股觀察', '權值與AI', '重電傳產', '熱門ETF', '設備強勢', '記憶體面板', '散熱PCB', '網通光通訊', '金融生技'];
+            const tabIds = ['tab-all', 'tab-hot', 'tab-cat5', 'tab-cat1', 'tab-cat2', 'tab-cat3', 'tab-cat4', 'tab-cat6', 'tab-cat7', 'tab-cat8', 'tab-cat9'];
             tabs.forEach((t, i) => {
                 const el = document.getElementById(tabIds[i]);
                 if (!el) return;
@@ -5079,7 +5283,7 @@
                     <div class="filter-match-item">
                         <div style="flex:1; min-width:200px;">
                             <div style="font-weight:900; font-size:0.9rem;">
-                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${sym} ${q.name || sym}</a>
+                                <a href="#health-${sym}" onclick="event.preventDefault(); runStockHealthCheck('${sym}');" class="stock-link" title="${t['health_check_title']}">${sym} ${resolveStockName(sym, q.name)}</a>
                                 <span style="font-size:0.7rem; font-weight:normal; margin-left:6px; opacity:0.7;">[${translateCategory(q.category || '')}]</span>
                             </div>
                             ${lightRow}
@@ -5105,11 +5309,18 @@
         async function loadSignals() {
             const t = dict[state.lang];
             try {
-                const res = await fetch('signals.json?t=' + Date.now(), { cache: 'no-store' });
+                const [res] = await Promise.all([
+                    fetch('signals.json?t=' + Date.now(), { cache: 'no-store' }),
+                    loadTwSymbolNames()
+                ]);
                 if (!res.ok) throw new Error('Fetch failed with status ' + res.status);
                 const data = await res.json();
+                if (data.symbolNames && typeof data.symbolNames === 'object') {
+                    window.twSymbolNames = { ...data.symbolNames, ...window.twSymbolNames };
+                }
                 latestSignalsData = data.signals || [];
                 latestDarkHorseData = Array.isArray(data.dark_horse_watchlist) ? data.dark_horse_watchlist : [];
+                latestHotSectorsData = data.hot_sectors || null;
                 availableTagsData = data.availableTags || [];
                 window.industryWindVane = data.industry_wind_vane || null;
                 window.podcastWindVane = data.podcast_wind_vane || null;
@@ -5180,8 +5391,44 @@
             }
 
             let filteredSignals = Array.isArray(signals) ? signals : [];
-            if (activeAiTab !== '全部') {
+            let hotSectorBannerText = '';
+
+            if (activeAiTab === '熱門產業') {
+                if (latestHotSectorsData && Array.isArray(latestHotSectorsData.leaders) && latestHotSectorsData.leaders.length > 0) {
+                    filteredSignals = latestHotSectorsData.leaders;
+                    if (isEn && Array.isArray(latestHotSectorsData.topSectors) && latestHotSectorsData.topSectors.length > 0) {
+                        hotSectorBannerText = `Today's Hot Sectors: ${latestHotSectorsData.topSectors.map(s => `${s.industryName} (avg ${s.avgChangePct >= 0 ? '+' : ''}${Number(s.avgChangePct).toFixed(2)}%)`).join(', ')}`;
+                    } else {
+                        hotSectorBannerText = latestHotSectorsData.summaryText || '';
+                    }
+                } else {
+                    // Graceful live fallback before the next scheduled signals.json run populates hot_sectors
+                    const top2 = computeTopFocusSectors(window.cachedQuotes || {});
+                    const topCats = top2.map(x => x.category);
+                    hotSectorBannerText = top2.length > 0
+                        ? (isEn
+                            ? `Today's Hot Sectors: ${top2.map(s => `${translateCategory(s.category)} (avg ${s.avgChangePct >= 0 ? '+' : ''}${s.avgChangePct.toFixed(2)}%)`).join(', ')}`
+                            : `今日資金聚焦熱門產業：${top2.map(s => `${s.category}（平均 ${s.avgChangePct >= 0 ? '+' : ''}${s.avgChangePct.toFixed(2)}%）`).join('、')}`)
+                        : '';
+                    const fallbackLeaders = [];
+                    for (const cat of topCats) {
+                        const catPicks = (Array.isArray(signals) ? signals : [])
+                            .filter(s => s.symbol && s.category === cat)
+                            .slice(0, 2)
+                            .map(s => ({ ...s, category: `熱門產業｜${cat}` }));
+                        fallbackLeaders.push(...catPicks);
+                    }
+                    filteredSignals = fallbackLeaders;
+                }
+            } else if (activeAiTab !== '全部') {
                 filteredSignals = filteredSignals.filter(s => s.category === activeAiTab);
+            }
+
+            if (hotSectorBannerText) {
+                const bannerDiv = document.createElement('div');
+                bannerDiv.className = 'hot-sector-banner';
+                bannerDiv.innerText = hotSectorBannerText;
+                content.appendChild(bannerDiv);
             }
 
             if (filteredSignals.length === 0) {
@@ -5212,7 +5459,7 @@
                 const quoteUrl = getStockQuoteUrl(s.symbol, marketType);
                 const isOwned = state.holdings.some(h => h.symbol === s.symbol);
                 const ownedTag = isOwned ? `<span style="background:var(--warning-color); color:#000; padding:1px 5px; font-size:0.7rem; font-weight:900; border:1px solid #000; margin-left:6px;">[${t['owned']}]</span>` : '';
-                const catTag = (activeAiTab === '全部' && s.category)
+                const catTag = ((activeAiTab === '全部' || activeAiTab === '熱門產業') && s.category)
                     ? `<span style="background:var(--accent-color); color:var(--main-color); padding:1px 6px; font-size:0.68rem; font-weight:800; border:1.5px solid var(--main-color); margin-left:6px;">${translateCategory(s.category)}</span>`
                     : '';
 
@@ -5232,6 +5479,11 @@
                 }
 
                 const liveBias20 = computeLiveBias20(curr, analysisObj.reason, m);
+                const riskWarningText = (liveBias20 !== null && liveBias20 > 8 && !(analysisObj.risk_warning || '').includes('追高'))
+                    ? (isEn
+                        ? `MA20 bias reached +${liveBias20.toFixed(1)}% — do not chase; wait for pullback.`
+                        : `月線正乖離達 +${liveBias20.toFixed(1)}% 偏大，切忌追高，建議等回測支撐。`)
+                    : (analysisObj.risk_warning || '');
                 const trafficLightHtml = renderPriceTrafficLight(curr, analysisObj.entry_zone);
                 const inWatch = state.watchlist.includes(s.symbol);
                 const priceArg = curr !== null ? curr : '';
@@ -5288,7 +5540,7 @@
                             ${analysisObj.entry_zone ? `<div><strong>${t['lbl_entry_zone']}：</strong>${analysisObj.entry_zone}</div>` : ''}
                             ${analysisObj.stop_loss && analysisObj.stop_loss !== 'N/A' ? `<div><strong>${t['lbl_stop_loss']}：</strong>${analysisObj.stop_loss}</div>` : ''}
                             ${analysisObj.reason ? `<div><strong>${t['lbl_analysis_reason']}：</strong>${rewriteLegacyTagsInText(analysisObj.reason, s.symbol, s.type, curr)}</div>` : ''}
-                            ${analysisObj.risk_warning ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${analysisObj.risk_warning}</div>` : ''}
+                            ${riskWarningText ? `<div style="margin-top:8px; background:var(--warning-color); color:#000; padding:4px 8px; font-weight:bold; display:inline-block; border:1.5px solid #000;">⚠️ ${riskWarningText}</div>` : ''}
                         </div>
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
@@ -5985,9 +6237,11 @@
             const overlay = document.getElementById('overlay');
             if (!modal || !contentEl) return;
 
+            const quickName = resolveStockName(sym);
+            const quickTitle = quickName && quickName !== sym ? `${sym} ${quickName}` : sym;
             contentEl.innerHTML = `
                 <div class="health-modal-header">
-                    <div class="health-modal-title" id="health-modal-heading">${isEn ? `ANALYZING ${sym}...` : `正在健檢 ${sym}...`}</div>
+                    <div class="health-modal-title" id="health-modal-heading">${isEn ? `ANALYZING ${quickTitle}...` : `正在健檢 ${quickTitle}...`}</div>
                     <button type="button" class="card-close-btn" style="position:static;" onclick="hideModal('health-modal')" aria-label="Close">×</button>
                 </div>
                 <div style="padding: 24px 10px; text-align: center; font-size: 0.84rem; font-weight: 800; border: 1.5px dashed var(--main-color); background: var(--bg-color);">
@@ -5999,6 +6253,7 @@
 
             const cached = (window.cachedQuotes && window.cachedQuotes[sym]) ? window.cachedQuotes[sym] : null;
             let livePayload = null;
+            const symDictTask = loadTwSymbolNames();
 
             // Fetch via CORS-enabled Cloudflare Worker (works on static GitHub Pages for ANY Taiwan symbol)
             try {
@@ -6019,6 +6274,7 @@
                 console.warn('Live health-check proxy fallback to local database:', err.message);
             }
 
+            await symDictTask;
             // Merge live Worker data with local signals.json cache (fallback when offline or partial source timeout)
             const merged = mergeHealthCheckSources(sym, livePayload, cached);
             if (!merged) {
@@ -6050,7 +6306,8 @@
             const current = pick(live && live.current, cached && cached.current);
             if (current === null) return null;
             const prevClose = pick(live && live.prevClose, cached && cached.prevClose) ?? current;
-            const name = (live && live.name && live.name !== sym) ? live.name : ((cached && cached.name) || (live && live.name) || sym);
+            const rawName = (live && live.name && live.name !== sym) ? live.name : ((cached && cached.name) || (live && live.name) || sym);
+            const name = resolveStockName(sym, rawName);
             const marketType = (live && live.type) || (cached && cached.type) || 'tse';
             const isEtf = Boolean((live && live.isEtf) || isTaiwanEtf(sym, name));
 
@@ -6713,7 +6970,7 @@
                     <tr>
                         <td style="white-space:nowrap; font-weight:700;">${item.date}</td>
                         <td style="font-weight:900;">
-                            <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || item.symbol}</a>
+                            <a href="#health-${item.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${item.symbol}');" class="stock-link" title="${t['health_check_title']}">${item.symbol} ${resolveStockName(item.symbol, item.name)}</a>
                         </td>
                         <td class="history-num">${Number(item.shares).toLocaleString()}</td>
                         <td class="history-num">${Number(item.buyPrice).toFixed(2)}</td>
@@ -6860,7 +7117,7 @@
                         <div class="realized-item-top">
                             <div class="realized-item-title">
                                 <span class="realized-date">${item.date}</span>
-                                <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || item.symbol}</a>
+                                <a href="#health-${item.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${item.symbol}');" class="stock-link" title="${t['health_check_title']}">${item.symbol} ${resolveStockName(item.symbol, item.name)}</a>
                             </div>
                             <div class="realized-item-pl-wrap">
                                 <span class="realized-item-pl ${plCls}">${plSign}$ ${Math.round(pl).toLocaleString()} (${roiSign}${roi}%)</span>
@@ -6985,12 +7242,34 @@
         window.addEventListener('hashchange', applyRouteFromHash);
         window.addEventListener('popstate', applyRouteFromHash);
 
+        // --- App Loading Splash Control ---
+        let appLoaderFailsafe = null;
+        function showAppLoader(statusText = null) {
+            const el = document.getElementById('app-loader');
+            const st = document.getElementById('app-loader-status');
+            if (st && statusText) st.innerText = statusText;
+            if (el) el.classList.remove('loader-done');
+            clearTimeout(appLoaderFailsafe);
+            appLoaderFailsafe = setTimeout(hideAppLoader, 4500);
+        }
+
+        function hideAppLoader() {
+            clearTimeout(appLoaderFailsafe);
+            const el = document.getElementById('app-loader');
+            if (el) el.classList.add('loader-done');
+        }
+
         // --- Init ---
         async function initApp() {
             loadState();
+            showAppLoader(state.lang === 'en' ? 'SYNCING MARKET DATA...' : '載入市場資料與報價中...');
             applyRouteFromHash();
-            await pullCloudState();
-            await loadSignals();
+            try {
+                await pullCloudState();
+                await loadSignals();
+            } finally {
+                hideAppLoader();
+            }
             await refreshAll(true);
             applyRouteFromHash();
         }

@@ -18,6 +18,7 @@ const path = require('path');
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const FINMIND_TOKEN = process.env.FINMIND_TOKEN || '';
 const SIGNALS_FILE = path.join(__dirname, 'docs', 'signals.json');
+const TW_SYMBOLS_FILE = path.join(__dirname, 'docs', 'tw_symbols.json');
 
 const WATCH_CATEGORIES = {
     '權值與AI': ['2330', '2317', '2454', '2382', '3231', '2376', '2357', '2308', '2324', '3293'],
@@ -341,10 +342,12 @@ async function fetchOfficialIndustryDirectory() {
             for (const row of twseRes.data) {
                 const code = String(row['公司代號'] || '').trim().toUpperCase();
                 const indCode = String(row['產業別'] || '').trim().padStart(2, '0');
+                const shortName = String(row['公司簡稱'] || '').trim();
                 if (!code || !indCode) continue;
                 const themeKey = SUBSECTOR_SYMBOL_OVERRIDES[code] || TWSE_INDUSTRY_CODE_TO_THEME[indCode] || null;
                 if (themeKey) {
                     dir[code] = {
+                        name: shortName || null,
                         themeKey,
                         industryCode: indCode,
                         industryName: TWSE_INDUSTRY_CODE_NAME[indCode] || INDUSTRY_THEMES[themeKey].label
@@ -357,11 +360,13 @@ async function fetchOfficialIndustryDirectory() {
             for (const row of tpexRes.data) {
                 const code = String(row.SecuritiesCompanyCode || row['公司代號'] || '').trim().toUpperCase();
                 const rawInd = String(row.SecuritiesIndustryCode || row['產業別'] || '').trim();
+                const shortName = String(row.CompanyAbbreviation || row.CompanyName || row['公司簡稱'] || '').trim();
                 const indCode = /^\d+$/.test(rawInd) ? rawInd.padStart(2, '0') : '';
                 if (!code) continue;
                 const themeKey = SUBSECTOR_SYMBOL_OVERRIDES[code] || (indCode ? TWSE_INDUSTRY_CODE_TO_THEME[indCode] : null);
                 if (themeKey) {
                     dir[code] = {
+                        name: shortName || null,
                         themeKey,
                         industryCode: indCode || null,
                         industryName: (indCode && TWSE_INDUSTRY_CODE_NAME[indCode]) || INDUSTRY_THEMES[themeKey].label
@@ -1350,7 +1355,7 @@ function generateDailyAdvice(symbol, indicators, valuation, insti, revInfo, wind
  * - 多頭趨勢中：收盤價站上月線且短均/月線呈多頭支撐
  * - 同時套用三大法人與均線動能標籤（外資最近常常買、投信近期布局、短中期均線多頭、低基期帶量轉強）
  */
-function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, divInfo, windVane = null) {
+function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, divInfo, windVane = null, isDynamicOtherDarkHorse = false) {
     const tags = [];
     const etf = isEtfSymbol(symbol);
     const price = indicators ? indicators.price : null;
@@ -1411,6 +1416,11 @@ function generatePlainTextTags(symbol, indicators, valuation, insti, finInfo, di
     // 8. 股癌看好產業：近期股癌節目逐字稿提及所屬產業／供應鏈處於需求回溫、庫存去化或訂單順風循環
     if (windVane && windVane.isGooayeTailwind) {
         tags.push('股癌看好產業');
+    }
+
+    // 9. 其他產業黑馬：全台股兩階段海選撈出之非固定分類高 ROE／合理 PE／法人買超且站上月線個股
+    if (isDynamicOtherDarkHorse && indicators && indicators.price >= indicators.sma20) {
+        tags.push('其他產業黑馬');
     }
 
     return [...new Set(tags)];
@@ -1587,17 +1597,33 @@ async function fetchDailyOfficial() {
 
     if (twseRes.data && Array.isArray(twseRes.data)) {
         for (const row of twseRes.data) {
-            let p = parseFloat(row.ClosingPrice);
+            const code = String(row.Code || '').trim().toUpperCase();
+            if (!code) continue;
+            let p = parseFloat(String(row.ClosingPrice || '').replace(/,/g, ''));
             if (isNaN(p)) p = null;
-            info[row.Code] = { price: p, name: row.Name, type: 'tse' };
+            let chg = parseFloat(String(row.Change || '').replace(/,/g, ''));
+            if (isNaN(chg)) chg = 0;
+            const prev = (p !== null && p - chg > 0) ? (p - chg) : null;
+            const changePct = (prev && prev > 0) ? Number(((chg / prev) * 100).toFixed(2)) : null;
+            const volume = parseIntComma(row.TradeVolume);
+            const tradeValue = parseIntComma(row.TradeValue);
+            info[code] = { price: p, prevClose: prev, change: chg, changePct, volume, tradeValue, name: row.Name, type: 'tse' };
         }
     }
 
     if (tpexRes.data && Array.isArray(tpexRes.data)) {
         for (const row of tpexRes.data) {
-            let p = parseFloat(row.Close);
+            const code = String(row.SecuritiesCompanyCode || '').trim().toUpperCase();
+            if (!code) continue;
+            let p = parseFloat(String(row.Close || '').replace(/,/g, ''));
             if (isNaN(p)) p = null;
-            info[row.SecuritiesCompanyCode] = { price: p, name: row.CompanyName, type: 'otc' };
+            let chg = parseFloat(String(row.Change || '').replace(/,/g, ''));
+            if (isNaN(chg)) chg = 0;
+            const prev = (p !== null && p - chg > 0) ? (p - chg) : null;
+            const changePct = (prev && prev > 0) ? Number(((chg / prev) * 100).toFixed(2)) : null;
+            const volume = parseIntComma(row.TradingShares);
+            const tradeValue = parseIntComma(row.TransactionAmount);
+            info[code] = { price: p, prevClose: prev, change: chg, changePct, volume, tradeValue, name: row.CompanyName, type: 'otc' };
         }
     }
 
@@ -1704,6 +1730,145 @@ async function fetchTwseMisQuotes(symbols) {
 }
 
 /**
+ * Stage 1 Full-Market Funnel Discovery (in-memory, 0 extra API calls)
+ * Screens all ~1,800+ TWSE & TPEx listed stocks using already-fetched official tables:
+ * - Standard 4-digit non-ETF stock (excludes WATCH_SYMBOLS)
+ * - Estimated ROE > 15%
+ * - P/E between 8 and 20
+ * - Latest session foreign OR domestic trust net buy > 300 lots (張)
+ * Ranked by ROE + institutional buying intensity -> returns Top 15 candidates for Stage 2 deep check.
+ */
+function discoverStage1DarkHorseCandidates(dailyOfficial, officialValuation, officialInstiMap, limit = 15) {
+    const presetSet = new Set(WATCH_SYMBOLS);
+    const candidates = [];
+
+    for (const [rawCode, val] of Object.entries(officialValuation || {})) {
+        const sym = String(rawCode || '').trim().toUpperCase();
+        if (!/^[1-9]\d{3}$/.test(sym)) continue;
+        if (isEtfSymbol(sym) || presetSet.has(sym)) continue;
+
+        const offInfo = dailyOfficial && dailyOfficial[sym];
+        if (!offInfo || offInfo.price === null || offInfo.price <= 0) continue;
+
+        if (!val || val.roe === null || val.roe <= 15) continue;
+        if (val.pe === null || val.pe < 8 || val.pe > 20) continue;
+
+        const insti = officialInstiMap && officialInstiMap[sym];
+        if (!insti) continue;
+        const foreignNet = Number(insti.foreignLatestNet) || 0;
+        const trustNet = Number(insti.trustLatestNet) || 0;
+        if (foreignNet <= 300 && trustNet <= 300) continue;
+
+        const instiBuyStrength = Math.max(0, foreignNet) + Math.max(0, trustNet) * 1.5;
+        const stage1Score = val.roe * 2 + Math.min(80, Math.log10(instiBuyStrength + 1) * 20);
+        candidates.push({
+            sym,
+            name: offInfo.name || sym,
+            roe: val.roe,
+            pe: val.pe,
+            foreignLatestNet: foreignNet,
+            trustLatestNet: trustNet,
+            stage1Score
+        });
+    }
+
+    candidates.sort((a, b) => b.stage1Score - a.stage1Score);
+    return candidates.slice(0, limit);
+}
+
+/**
+ * Discover Top 2 Daily Hottest Official TWSE/TPEx Industries (in-memory, 0 extra API calls)
+ * Uses official STOCK_DAY_ALL + tpex_mainboard_quotes + official industry directory:
+ * - Aggregates trade value (成交金額) & average daily change % per official industry
+ * - Picks Top 2 hottest mainstream industries and extracts top volume/turnover leader candidates
+ *   (to be verified against MA20 in Stage 2 -> 2 MA20-standing leaders per industry, 3~4 total)
+ */
+function discoverDailyHotSectors(dailyOfficial, industryDir, topSectorCount = 2, candidatesPerSector = 4) {
+    const groups = {};
+    for (const [rawCode, off] of Object.entries(dailyOfficial || {})) {
+        const sym = String(rawCode || '').trim().toUpperCase();
+        if (!/^[1-9]\d{3}$/.test(sym) || isEtfSymbol(sym)) continue;
+        if (!off || off.price === null || off.price <= 0) continue;
+
+        const dirInfo = industryDir && industryDir[sym];
+        const indName = dirInfo && dirInfo.industryName ? String(dirInfo.industryName).trim() : null;
+        if (!indName || indName === '其他業' || indName === '綜合') continue;
+
+        if (!groups[indName]) {
+            groups[indName] = { industryName: indName, stocks: [], totalTradeValue: 0, changeSum: 0, changeCount: 0, upCount: 0 };
+        }
+        const g = groups[indName];
+        const tv = Number(off.tradeValue) || 0;
+        const vol = Number(off.volume) || 0;
+        g.totalTradeValue += tv;
+        if (off.changePct !== null && Number.isFinite(off.changePct) && Math.abs(off.changePct) <= 10.5) {
+            g.changeSum += off.changePct;
+            g.changeCount++;
+            if (off.changePct > 0) g.upCount++;
+        }
+        g.stocks.push({ sym, name: off.name || sym, price: off.price, changePct: off.changePct, volume: vol, tradeValue: tv });
+    }
+
+    const stats = Object.values(groups)
+        .filter(g => g.stocks.length >= 6 && g.changeCount >= 5 && g.totalTradeValue > 0)
+        .map(g => {
+            const avgChangePct = Number((g.changeSum / g.changeCount).toFixed(2));
+            const totalTradeValueBillion = Number((g.totalTradeValue / 1e8).toFixed(2));
+            const upRatio = g.upCount / g.changeCount;
+            // Composite heat score: balances capital concentration (trade value) with strong daily gain & breadth
+            const capitalScore = Math.log10(Math.max(1, totalTradeValueBillion) + 1) * 18;
+            const gainScore = avgChangePct * 14;
+            const breadthScore = upRatio * 20;
+            const heatScore = capitalScore + gainScore + breadthScore;
+            const leaderCandidates = [...g.stocks]
+                .sort((a, b) => (b.volume - a.volume) || (b.tradeValue - a.tradeValue))
+                .slice(0, candidatesPerSector);
+            return {
+                industryName: g.industryName,
+                stockCount: g.stocks.length,
+                avgChangePct,
+                totalTradeValueBillion,
+                upRatio: Number((upRatio * 100).toFixed(1)),
+                heatScore,
+                leaderCandidates
+            };
+        });
+
+    stats.sort((a, b) => b.heatScore - a.heatScore);
+    const topSectors = stats.slice(0, topSectorCount);
+    const candidateSymbols = [];
+    for (const sec of topSectors) {
+        for (const c of sec.leaderCandidates) {
+            if (!candidateSymbols.includes(c.sym)) candidateSymbols.push(c.sym);
+        }
+    }
+    return { topSectors, candidateSymbols };
+}
+
+/**
+ * Build lightweight full-market { symbol: ChineseName } dictionary from official TWSE/TPEx tables
+ */
+function buildTwSymbolNamesDictionary(dailyOfficial, industryDir, quotes) {
+    const map = {};
+    for (const [code, info] of Object.entries(industryDir || {})) {
+        const clean = String(code || '').trim().toUpperCase();
+        const nm = info && info.name ? String(info.name).trim() : '';
+        if (clean && nm && nm !== clean) map[clean] = nm;
+    }
+    for (const [code, info] of Object.entries(dailyOfficial || {})) {
+        const clean = String(code || '').trim().toUpperCase();
+        const nm = info && info.name ? String(info.name).trim() : '';
+        if (clean && nm && nm !== clean) map[clean] = nm;
+    }
+    for (const [code, q] of Object.entries(quotes || {})) {
+        const clean = String(code || '').trim().toUpperCase();
+        const nm = q && q.name ? String(q.name).trim() : '';
+        if (clean && nm && nm !== clean && !map[clean]) map[clean] = nm;
+    }
+    return map;
+}
+
+/**
  * Main Runner
  */
 async function run() {
@@ -1723,7 +1888,34 @@ async function run() {
         fetchGooayeSectorWindVane()
     ]);
 
-    for (const sym of WATCH_SYMBOLS) {
+    // Stage 1: Full-market instant in-memory dark-horse screening (Top 15 dynamic candidates)
+    const stage1Discovered = discoverStage1DarkHorseCandidates(dailyOfficial, officialValuation, officialInstiMap, 15);
+    const dynamicDarkHorseSymbols = stage1Discovered.map(c => c.sym);
+    const dynamicDarkHorseSet = new Set(dynamicDarkHorseSymbols);
+    const activeDarkHorseSet = new Set([...DARK_HORSE_POOL, ...dynamicDarkHorseSymbols]);
+    if (stage1Discovered.length > 0) {
+        console.log(`Stage-1 full-market funnel discovered ${stage1Discovered.length} dynamic dark-horse candidates: ${stage1Discovered.map(c => `${c.sym}(${c.name} ROE:${c.roe}% PE:${c.pe})`).join(', ')}`);
+    } else {
+        console.log('Stage-1 full-market funnel discovered 0 extra candidates matching ROE>15%, PE 8~20, insti>300 lots.');
+    }
+
+    // Daily Hottest Official Industries Discovery (Top 2 industries + top 4 volume leaders each for MA20 check)
+    const dailyHotSectors = discoverDailyHotSectors(dailyOfficial, industryDir, 2, 4);
+    if (dailyHotSectors.topSectors.length > 0) {
+        console.log(`Daily Top-2 hottest official industries: ${dailyHotSectors.topSectors.map(s => `${s.industryName} (avg ${s.avgChangePct >= 0 ? '+' : ''}${s.avgChangePct}%, ${s.totalTradeValueBillion}億)`).join(' | ')}`);
+    }
+
+    const extraSymbols = [...new Set([...dynamicDarkHorseSymbols, ...dailyHotSectors.candidateSymbols])]
+        .filter(sym => !WATCH_SYMBOLS.includes(sym));
+    if (extraSymbols.length > 0) {
+        const extraMis = await fetchTwseMisQuotes(extraSymbols);
+        Object.assign(misQuotes, extraMis);
+    }
+
+    const allTargetSymbols = [...new Set([...WATCH_SYMBOLS, ...extraSymbols])];
+    const processedMap = {};
+
+    for (const sym of allTargetSymbols) {
         try {
             const misInfo = misQuotes[sym] || null;
             const offInfo = dailyOfficial[sym] || {};
@@ -1731,7 +1923,7 @@ async function run() {
             const preferredType = (misInfo && misInfo.type) || offInfo.type || (valuation ? valuation.type : 'tse');
             const officialInsti = officialInstiMap[sym] || null;
 
-            const needCashFlow = DARK_HORSE_POOL.includes(sym) ||
+            const needCashFlow = activeDarkHorseSet.has(sym) ||
                 (valuation && valuation.roe !== null && valuation.roe > 12 && valuation.pe !== null && valuation.pe > 0 && valuation.pe < 22);
 
             const [data, gfData, insti, finInfo, cashFlowInfo, revInfo, peBandInfo] = await Promise.all([
@@ -1811,8 +2003,9 @@ async function run() {
             }
 
             const symWindVane = getSymbolWindVane(sym, industryDir, gooayeWindVane, newsWindVane);
+            const isDynamicOtherDarkHorse = dynamicDarkHorseSet.has(sym) && !symbolToCategory[sym];
 
-            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, finInfo, divInfo, symWindVane);
+            const tags = generatePlainTextTags(sym, validatedIndicators, valuation, insti, finInfo, divInfo, symWindVane, isDynamicOtherDarkHorse);
 
             const etfYield = (isEtfSymbol(sym) && divInfo && divInfo.ttmDiv > 0 && finalPrice > 0)
                 ? Number(((divInfo.ttmDiv / finalPrice) * 100).toFixed(2))
@@ -1867,16 +2060,46 @@ async function run() {
 
             const dailyAdvice = generateDailyAdvice(sym, validatedIndicators, valuation, insti, revInfo, symWindVane);
 
+            const officialIndustryLabel = (industryDir && industryDir[sym] && industryDir[sym].industryName)
+                || (symWindVane && symWindVane.industryName)
+                || '其他產業黑馬';
+            const quickEntryZone = validatedIndicators
+                ? (() => {
+                    const rawLow = Math.min(validatedIndicators.sma5, validatedIndicators.sma10);
+                    const rawHigh = Math.max(validatedIndicators.sma5, validatedIndicators.sma10);
+                    const eLow = Math.max(validatedIndicators.sma20, rawLow);
+                    const eHigh = Math.max(eLow, rawHigh, Number(((validatedIndicators.sma20 + validatedIndicators.price) / 2).toFixed(2)));
+                    return `${eLow.toFixed(2)} ~ ${eHigh.toFixed(2)}`;
+                })()
+                : null;
+
             quotes[sym] = {
                 current: finalPrice,
                 prevClose: finalPrevClose,
                 name: stockName,
-                category: symbolToCategory[sym],
+                category: symbolToCategory[sym] || officialIndustryLabel,
+                industryName: officialIndustryLabel,
                 confidence: confidence,
                 type: stockType,
                 tags: tags,
+                entry_zone: quickEntryZone,
                 metrics: metrics,
                 dailyAdvice: dailyAdvice
+            };
+
+            processedMap[sym] = {
+                sym,
+                price: finalPrice,
+                stockType,
+                indicators: validatedIndicators,
+                name: stockName,
+                valuation,
+                finInfo,
+                cashFlowInfo,
+                insti,
+                tags,
+                metrics,
+                windVane: symWindVane
             };
 
             const fcfLog = metrics.fcfBillion !== null ? ` FCF=${metrics.fcfBillion}億` : '';
@@ -1884,7 +2107,7 @@ async function run() {
                 `[${sym} ${stockName}] 價=${finalPrice} | PE=${metrics.pe ?? '-'} ROE=${metrics.roe ?? '-'}% 毛利=${metrics.grossMargin ?? '-'}%${fcfLog} 乖離=${metrics.bias20 ?? '-'}% 量比=${metrics.volMultiplier ?? '-'}x | tags: ${tags.length > 0 ? tags.map(t => `[${t}]`).join(' ') : '(無)'}`
             );
 
-            if (validatedIndicators && validatedIndicators.isBullish) {
+            if (validatedIndicators && validatedIndicators.isBullish && symbolToCategory[sym]) {
                 const effectiveScore = validatedIndicators.score + (symWindVane ? symWindVane.scoreBonus : 0);
                 allSignals.push({
                     sym,
@@ -1901,6 +2124,10 @@ async function run() {
             }
 
             if (checkLowBaseHighRoe(sym, validatedIndicators, valuation)) {
+                const revBonus = (revInfo && revInfo.revYoYLatest !== null)
+                    ? (revInfo.revYoYLatest >= 15 ? 12 : (revInfo.revYoYLatest > 0 ? 6 : (revInfo.revYoYLatest < -10 ? -8 : 0)))
+                    : 0;
+                const revAccelBonus = (revInfo && revInfo.revTrend === 'accelerating') ? 5 : 0;
                 const compositeStrength =
                     validatedIndicators.score +
                     (valuation.roe || 0) +
@@ -1908,6 +2135,8 @@ async function run() {
                     (cashFlowInfo && cashFlowInfo.fcfBillion > 0 ? 10 : 0) +
                     (insti && insti.foreignNet5d > 0 ? 5 : 0) +
                     (insti && insti.trustLatestNet > 0 ? 5 : 0) +
+                    revBonus +
+                    revAccelBonus +
                     (symWindVane ? symWindVane.scoreBonus : 0);
                 lowBaseCandidates.push({
                     sym,
@@ -1922,11 +2151,12 @@ async function run() {
                     tags,
                     metrics,
                     windVane: symWindVane,
+                    isDynamicDiscovery: !symbolToCategory[sym],
                     compositeStrength
                 });
             }
 
-            await sleep(250 + Math.random() * 200);
+            await sleep(260 + Math.random() * 200);
         } catch (e) {
             console.error(`Error processing ${sym}:`, e.message);
         }
@@ -1982,10 +2212,10 @@ async function run() {
         }
     }
 
-    // 2. Strict "低基期潛力股觀察" (dark_horse_watchlist, max 2 stocks, strictly [] if none pass)
+    // 2. Strict "低基期潛力股觀察" (dark_horse_watchlist, Top 2-3 best stocks from static + full-market Stage-1 funnel)
     const selectedLowBase = lowBaseCandidates
         .sort((a, b) => b.compositeStrength - a.compositeStrength)
-        .slice(0, 2);
+        .slice(0, 3);
 
     const darkHorseWatchlist = [];
     for (const s of selectedLowBase) {
@@ -2019,6 +2249,60 @@ async function run() {
             timestamp: new Date().toISOString()
         });
     }
+
+    // 3. Daily Top-2 Hottest Official Industries Leaders (2 MA20-standing volume leaders per industry, 3~4 total)
+    const hotSectorLeaders = [];
+    const seenHotSyms = new Set();
+    for (const sec of dailyHotSectors.topSectors) {
+        let pickedForSec = 0;
+        for (const cand of sec.leaderCandidates) {
+            if (pickedForSec >= 2) break;
+            if (seenHotSyms.has(cand.sym)) continue;
+            const info = processedMap[cand.sym];
+            if (!info || !info.indicators) continue;
+            if (info.indicators.price < info.indicators.sma20) continue;
+
+            const analysis = await getAIAnalysis(info.sym, info.indicators, {
+                name: info.name,
+                valuation: info.valuation,
+                finInfo: info.finInfo,
+                cashFlowInfo: info.cashFlowInfo,
+                insti: info.insti,
+                tags: info.tags,
+                isLowBase: false,
+                windVane: info.windVane
+            });
+            hotSectorLeaders.push({
+                category: `熱門產業｜${sec.industryName}`,
+                hotIndustryName: sec.industryName,
+                symbol: info.sym,
+                name: info.name,
+                current: info.price,
+                marketType: info.stockType,
+                type: '熱門產業領頭股',
+                tags: info.tags,
+                metrics: info.metrics,
+                analysis: analysis,
+                timestamp: new Date().toISOString()
+            });
+            seenHotSyms.add(cand.sym);
+            pickedForSec++;
+        }
+    }
+
+    const hotSectorsOutput = {
+        summaryText: dailyHotSectors.topSectors.length > 0
+            ? `今日資金聚焦熱門產業：${dailyHotSectors.topSectors.map(s => `${s.industryName}（平均 ${s.avgChangePct >= 0 ? '+' : ''}${s.avgChangePct.toFixed(2)}%）`).join('、')}`
+            : '',
+        topSectors: dailyHotSectors.topSectors.map(s => ({
+            industryName: s.industryName,
+            avgChangePct: s.avgChangePct,
+            totalTradeValueBillion: s.totalTradeValueBillion,
+            stockCount: s.stockCount,
+            upRatio: s.upRatio
+        })),
+        leaders: hotSectorLeaders
+    };
 
     const tagCounts = {};
     for (const q of Object.values(quotes)) {
@@ -2070,6 +2354,7 @@ async function run() {
         timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
         podcast_wind_vane: gooayeWindVane || null,
         industry_wind_vane: industryWindVane,
+        hot_sectors: hotSectorsOutput,
         availableTags: Object.entries(tagCounts)
             .sort((a, b) => b[1] - a[1])
             .map(([tag, count]) => ({ tag, count })),
@@ -2082,6 +2367,10 @@ async function run() {
     if (!fs.existsSync(docsDir)) {
         fs.mkdirSync(docsDir);
     }
+
+    const twSymbolNames = buildTwSymbolNamesDictionary(dailyOfficial, industryDir, quotes);
+    fs.writeFileSync(TW_SYMBOLS_FILE, JSON.stringify(twSymbolNames));
+    console.log(`Saved full-market Chinese symbol dictionary (${Object.keys(twSymbolNames).length} symbols) to ${TW_SYMBOLS_FILE}`);
 
     fs.writeFileSync(SIGNALS_FILE, JSON.stringify(output, null, 2));
 
