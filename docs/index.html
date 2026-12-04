@@ -19,6 +19,7 @@
             --down-color: #34C759;
             --warning-color: #FFCC00;
             --shadow: 4px 4px 0px #0D0D0D;
+            --active-yellow-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px var(--main-color);
             --border: 2px solid #0D0D0D;
             --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
         }
@@ -169,16 +170,24 @@
             -webkit-backdrop-filter: blur(8px);
             border: 1.5px solid var(--main-color);
             border-radius: 999px;
+            box-shadow: 2px 2px 0px var(--main-color);
             cursor: pointer;
             max-width: 220px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            transition: opacity 0.15s ease;
+            transition: opacity 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .user-badge:hover {
-            opacity: 0.8;
+            opacity: 0.85;
+        }
+
+        .user-badge:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .stock-link {
@@ -329,6 +338,35 @@
         .card-sell-btn:active {
             transform: translate(1px, 1px);
             box-shadow: 0px 0px 0px var(--main-color);
+        }
+
+        .holding-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            padding-right: 192px;
+        }
+
+        .trade-cost-sub {
+            font-size: 0.66rem;
+            opacity: 0.72;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .card-top-actions {
+                gap: 4px;
+                right: 8px;
+            }
+            .card-sell-btn {
+                font-size: 0.64rem;
+                padding: 2px 6px;
+            }
+            .holding-card-head {
+                padding-right: 164px;
+            }
         }
 
         /* Holdings Mini Sort Switcher */
@@ -1316,6 +1354,89 @@
             margin-top: 6px;
             font-size: 0.68rem;
             opacity: 0.75;
+        }
+
+        .modal.trade-modal {
+            width: 430px;
+            max-width: calc(100vw - 24px);
+        }
+
+        .modal-field-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .modal-field-head .label {
+            margin-bottom: 0;
+        }
+
+        .modal-mini-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .modal-mini-btn {
+            background: var(--bg-color);
+            color: var(--main-color);
+            border: 1px solid var(--main-color);
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 1px 5px;
+            cursor: pointer;
+            line-height: 1.3;
+        }
+
+        .modal-mini-btn:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .modal-fee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .modal-fee-grid input {
+            margin-bottom: 12px;
+        }
+
+        .sell-preview-divider {
+            border-top: 1px dashed rgba(128, 128, 128, 0.5);
+            margin: 5px 0;
+        }
+
+        .sell-preview-highlight {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 0.78rem;
+        }
+
+        .realized-cost-chip {
+            width: 100%;
+            margin-top: 4px;
+            padding: 4px 8px;
+            border: 1px dashed var(--main-color);
+            background: var(--bg-color);
+            font-size: 0.69rem;
+            font-weight: 700;
+            opacity: 0.92;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 440px) {
+            .modal-fee-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
         }
 
         .stock-row {
@@ -2537,19 +2658,42 @@
     </div>
 
     <!-- Modals -->
-    <div id="add-modal" class="modal hidden">
-        <h3 style="margin-bottom: 15px;" id="modal-add-title">ADD NEW ASSET</h3>
-        <input type="text" id="add-symbol" placeholder="SYMBOL (e.g. 2330)">
-        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-            <input type="number" id="add-price" placeholder="BUY PRICE" style="flex: 2; margin-bottom: 0;">
-            <button class="nav-btn" style="flex: 1; padding: 0 5px;" onclick="fetchCurrentPriceForModal()" id="btn-fetch-price">FETCH</button>
-        </div>
-        <input type="number" id="add-shares" placeholder="SHARES">
-        <input type="number" id="add-target-tp" min="1" step="0.5" placeholder="目標停利報酬率 %（選填，預設 15）">
-        <div style="display: flex; gap: 10px;">
-            <button class="nav-btn" style="flex: 1;" onclick="addStock()" id="btn-add-confirm">CONFIRM</button>
-            <button class="nav-btn" style="flex: 1;" onclick="hideModal('add-modal')" id="btn-add-cancel">CANCEL</button>
-        </div>
+    <div id="add-modal" class="modal trade-modal hidden">
+        <h3 style="margin-bottom: 10px;" id="modal-add-title">新增持股 · 交易明細確認</h3>
+        <div id="add-existing-info" class="sell-info-strip hidden"></div>
+        <form novalidate onsubmit="event.preventDefault(); addStock();">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-add-symbol">股票代號</div>
+            <input type="text" id="add-symbol" placeholder="股票代號（如 0050、2330）" oninput="onAddModalFieldChange('symbol')">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-add-price">成交單價</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="number" id="add-price" min="0.01" step="0.01" placeholder="成交單價" style="flex: 2; margin-bottom: 0;" oninput="onAddModalFieldChange('price')">
+                <button type="button" class="nav-btn" style="flex: 1; padding: 0 5px; margin-left: 0;" onclick="fetchCurrentPriceForModal()" id="btn-fetch-price">帶入現價</button>
+            </div>
+            <div class="modal-fee-grid">
+                <div>
+                    <div class="label" style="margin-bottom: 4px;" id="lbl-add-shares">買進股數</div>
+                    <input type="number" id="add-shares" min="1" step="1" placeholder="1張請填 1000" oninput="onAddModalFieldChange('shares')">
+                </div>
+                <div>
+                    <div class="modal-field-head">
+                        <span class="label" id="lbl-add-buy-fee">買進手續費（元）</span>
+                        <span class="modal-mini-actions">
+                            <button type="button" class="modal-mini-btn" id="btn-add-fee-auto" onclick="resetAddBuyFeeAuto()" title="以 0.1425% × 2.8折 自動試算">2.8折</button>
+                            <button type="button" class="modal-mini-btn" id="btn-add-fee-zero" onclick="setAddBuyFeeZero()" title="填 0 進入免手續費測試模式">填0</button>
+                        </span>
+                    </div>
+                    <input type="number" id="add-buy-fee" min="0" step="1" placeholder="自動試算（可填 0）" oninput="onAddModalFieldChange('fee')">
+                </div>
+            </div>
+            <div class="label" style="margin-bottom: 4px;" id="lbl-add-target-tp">目標停利報酬率 %（選填，預設 15%）</div>
+            <input type="number" id="add-target-tp" min="1" step="0.5" placeholder="目標停利報酬率 %（選填，預設 15）">
+            <div id="add-preview" class="sell-preview-box"></div>
+            <div id="add-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="nav-btn" style="flex: 1; margin-left: 0;" id="btn-add-confirm">確認買進</button>
+                <button type="button" class="nav-btn" style="flex: 1; margin-left: 0;" onclick="hideModal('add-modal')" id="btn-add-cancel">取消</button>
+            </div>
+        </form>
     </div>
 
     <div id="edit-holding-modal" class="modal hidden">
@@ -2569,14 +2713,42 @@
         </form>
     </div>
 
-    <div id="sell-modal" class="modal hidden">
-        <h3 style="margin-bottom: 10px;" id="modal-sell-title">賣出持股</h3>
+    <div id="sell-modal" class="modal trade-modal hidden">
+        <h3 style="margin-bottom: 10px;" id="modal-sell-title">賣出持股 · 交易明細確認</h3>
         <div id="sell-holding-info" class="sell-info-strip"></div>
-        <form onsubmit="event.preventDefault(); confirmSell();">
-            <div class="label" style="margin-bottom: 4px;" id="lbl-sell-shares">賣出股數</div>
-            <input type="number" id="sell-shares" min="1" step="1" placeholder="賣出股數" oninput="updateSellPreview()">
-            <div class="label" style="margin-bottom: 4px;" id="lbl-sell-price">賣出成交價</div>
-            <input type="number" id="sell-price" min="0.01" step="0.01" placeholder="賣出成交價" oninput="updateSellPreview()">
+        <form novalidate onsubmit="event.preventDefault(); confirmSell();">
+            <div class="modal-fee-grid">
+                <div>
+                    <div class="label" style="margin-bottom: 4px;" id="lbl-sell-price">賣出單價</div>
+                    <input type="number" id="sell-price" min="0.01" step="0.01" placeholder="賣出單價" oninput="onSellModalFieldChange('price')">
+                </div>
+                <div>
+                    <div class="label" style="margin-bottom: 4px;" id="lbl-sell-shares">賣出股數</div>
+                    <input type="number" id="sell-shares" min="1" step="1" placeholder="賣出股數" oninput="onSellModalFieldChange('shares')">
+                </div>
+            </div>
+            <div class="modal-fee-grid">
+                <div>
+                    <div class="modal-field-head">
+                        <span class="label" id="lbl-sell-fee-input">賣出手續費（元）</span>
+                        <span class="modal-mini-actions">
+                            <button type="button" class="modal-mini-btn" id="btn-sell-fee-auto" onclick="resetSellFeeAuto()" title="以 0.1425% × 2.8折 自動試算">2.8折</button>
+                            <button type="button" class="modal-mini-btn" id="btn-sell-fee-zero" onclick="setSellFeeZero()" title="填 0">0</button>
+                        </span>
+                    </div>
+                    <input type="number" id="sell-fee-input" min="0" step="1" placeholder="自動試算（可修改）" oninput="onSellModalFieldChange('fee')">
+                </div>
+                <div>
+                    <div class="modal-field-head">
+                        <span class="label" id="lbl-sell-tax-input">證交稅（元）</span>
+                        <span class="modal-mini-actions">
+                            <button type="button" class="modal-mini-btn" id="btn-sell-tax-auto" onclick="resetSellTaxAuto()" title="依個股 0.3% / ETF 0.1% 自動試算">重算</button>
+                            <button type="button" class="modal-mini-btn" id="btn-sell-tax-zero" onclick="setSellTaxZero()" title="填 0">0</button>
+                        </span>
+                    </div>
+                    <input type="number" id="sell-tax-input" min="0" step="1" placeholder="自動試算（可修改）" oninput="onSellModalFieldChange('tax')">
+                </div>
+            </div>
             <div id="sell-preview" class="sell-preview-box"></div>
             <div id="sell-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -2852,9 +3024,10 @@
                 'lang_btn': 'EN',
                 'toggle': '自動重整',
                 'sync': '立即同步',
-                'add_asset': '新增持股',
+                'add_asset': '新增持股 · 交易明細確認',
+                'add_more_asset': '加碼持股 · 交易明細確認',
                 'import_data': '匯入資料',
-                'confirm': '確認',
+                'confirm': '確認買進',
                 'cancel': '取消',
                 'load': '載入',
                 'lbl_price': '現價',
@@ -2863,10 +3036,34 @@
                 'lbl_cost_basis': '投入成本',
                 'lbl_market_value': '目前市值',
                 'lbl_unrealized_pl': '個股帳面損益',
+                'lbl_add_symbol': '股票代號',
+                'lbl_add_price': '成交單價',
+                'lbl_add_shares': '買進股數',
+                'lbl_add_buy_fee': '買進手續費（元）',
+                'lbl_add_target_tp': '目標停利報酬率 %（選填，預設 15%）',
                 'ph_symbol': '股票代號（如 0050、2330）',
-                'ph_price': '買進均價（填寫券商成交均價）',
-                'ph_shares': '持有股數（1張請填 1000）',
+                'ph_price': '成交單價',
+                'ph_shares': '買進股數（1張填 1000）',
+                'ph_buy_fee': '自動試算（可填 0）',
+                'ph_sell_fee': '自動試算（可修改）',
+                'ph_sell_tax': '自動試算（可修改）',
                 'ph_target_tp': '目標停利報酬率 %（選填，預設 15）',
+                'btn_fee_auto': '2.8折',
+                'btn_fee_zero': '填0',
+                'btn_tax_auto': '重算',
+                'title_fee_auto': '以 0.1425% × 2.8折 自動試算',
+                'title_fee_zero': '填 0 進入免手續費測試模式',
+                'title_tax_auto': '依個股 0.3% / ETF 0.1% 自動試算',
+                'title_tax_zero': '填 0',
+                'buy_gross': '買進成交金額',
+                'buy_fee': '買進手續費',
+                'buy_total_cost': '實際總投入成本',
+                'buy_eff_avg': '攤提後買進均價',
+                'buy_err_symbol': '請輸入股票代號（如 2330、00878）',
+                'buy_err_price': '請輸入大於 0 的成交單價',
+                'buy_err_shares': '請輸入大於 0 的買進股數',
+                'buy_err_fee': '買進手續費須為 0 或正整數',
+                'buy_preview_hint': '輸入成交單價與買進股數，自動以 0.1425% × 2.8折試算手續費',
                 'fetch_price': '帶入現價',
                 'tab_all': '全部',
                 'tab_hot': '熱門產業',
@@ -2916,26 +3113,32 @@
                 'lbl_analysis_reason': '分析理由',
                 'lbl_risk_warning': '風險警示',
                 'confirm_delete': '確定要刪除此筆持股嗎？',
+                'btn_add_more': '+加碼',
                 'btn_sell': '賣出',
                 'btn_edit': '編輯',
                 'edit_modal_title': '編輯持股設定',
                 'lbl_edit_target_tp': '目標停利報酬率 %（預設 15%）',
                 'btn_save': '儲存',
-                'sell_modal_title': '賣出持股',
+                'sell_modal_title': '賣出持股 · 交易明細確認',
                 'lbl_sell_shares': '賣出股數',
-                'lbl_sell_price': '賣出成交價',
+                'lbl_sell_price': '賣出單價',
+                'lbl_sell_fee_input': '賣出手續費（元）',
+                'lbl_sell_tax_input': '證交稅（元）',
                 'btn_sell_confirm': '確認賣出',
-                'sell_gross': '賣出總金額',
-                'sell_fee': '賣出手續費（0.1425% × 3折）',
+                'sell_gross': '賣出成交金額',
+                'sell_fee': '賣出手續費',
                 'sell_tax_etf': '證交稅（ETF 0.1%）',
                 'sell_tax_stock': '證交稅（個股 0.3%）',
-                'sell_net': '賣出淨收入',
-                'sell_est_pl': '本次已實現損益',
+                'sell_net': '實際淨入帳金額',
+                'sell_cost_basis': '對應投入成本',
+                'sell_total_trade_cost': '總交易成本（含買賣費與稅）',
+                'sell_est_pl': '本筆淨實現損益',
                 'sell_note_full': '全部賣出：確認後將從「我的庫存」移除此卡片',
                 'sell_note_partial_pre': '部分減碼：剩餘 ',
-                'sell_note_partial_mid': ' 股，買進均價維持 ',
+                'sell_note_partial_mid': ' 股，攤提均價維持 ',
                 'sell_err_shares': '請輸入有效賣出股數（1 ～ 持有股數）',
-                'sell_err_price': '請輸入大於 0 的賣出成交價',
+                'sell_err_price': '請輸入大於 0 的賣出單價',
+                'sell_err_fee': '賣出手續費與證交稅須為 0 或正整數',
                 'realized_title': '[已實現總損益 & 賣出歷史紀錄]',
                 'realized_empty': '尚無已實現賣出紀錄（點擊庫存卡片右上角「賣出」即可記錄）',
                 'realized_count_unit': '筆',
@@ -2996,9 +3199,10 @@
                 'lang_btn': '中文',
                 'toggle': 'TOGGLE',
                 'sync': 'SYNC NOW',
-                'add_asset': 'ADD NEW ASSET',
+                'add_asset': 'BUY ASSET · TRADE DETAILS',
+                'add_more_asset': 'ADD SHARES · TRADE DETAILS',
                 'import_data': 'IMPORT DATA',
-                'confirm': 'CONFIRM',
+                'confirm': 'CONFIRM BUY',
                 'cancel': 'CANCEL',
                 'load': 'LOAD',
                 'lbl_price': 'PRICE',
@@ -3007,10 +3211,34 @@
                 'lbl_cost_basis': 'COST BASIS',
                 'lbl_market_value': 'MARKET VALUE',
                 'lbl_unrealized_pl': 'UNREALIZED P/L',
+                'lbl_add_symbol': 'SYMBOL',
+                'lbl_add_price': 'EXECUTION PRICE',
+                'lbl_add_shares': 'BUY SHARES',
+                'lbl_add_buy_fee': 'BUY FEE (TWD)',
+                'lbl_add_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15%)',
                 'ph_symbol': 'SYMBOL (e.g. 2330)',
-                'ph_price': 'BUY PRICE',
-                'ph_shares': 'SHARES',
+                'ph_price': 'EXECUTION PRICE',
+                'ph_shares': 'BUY SHARES',
+                'ph_buy_fee': 'AUTO-EST (OR 0)',
+                'ph_sell_fee': 'AUTO-EST (EDITABLE)',
+                'ph_sell_tax': 'AUTO-EST (EDITABLE)',
                 'ph_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15)',
+                'btn_fee_auto': '28%',
+                'btn_fee_zero': '0',
+                'btn_tax_auto': 'AUTO',
+                'title_fee_auto': 'Auto-estimate at 0.1425% × 0.28',
+                'title_fee_zero': 'Set to 0 (fee-free test mode)',
+                'title_tax_auto': 'Auto-estimate (Stock 0.3% / ETF 0.1%)',
+                'title_tax_zero': 'Set to 0',
+                'buy_gross': 'Buy Trade Amount',
+                'buy_fee': 'Buy Broker Fee',
+                'buy_total_cost': 'Actual Total Cost',
+                'buy_eff_avg': 'Amortized Avg Cost',
+                'buy_err_symbol': 'Enter a valid stock symbol (e.g. 2330, 00878)',
+                'buy_err_price': 'Enter an execution price greater than 0',
+                'buy_err_shares': 'Enter buy shares greater than 0',
+                'buy_err_fee': 'Buy fee must be 0 or a positive integer',
+                'buy_preview_hint': 'Enter price & shares to auto-estimate fee (0.1425% × 0.28)',
                 'fetch_price': 'FETCH',
                 'tab_all': 'ALL',
                 'tab_hot': 'HOT SECTORS',
@@ -3060,26 +3288,32 @@
                 'lbl_analysis_reason': 'Analysis',
                 'lbl_risk_warning': 'Risk Warning',
                 'confirm_delete': 'CONFIRM DELETE ASSET?',
+                'btn_add_more': '+BUY',
                 'btn_sell': 'SELL',
                 'btn_edit': 'EDIT',
                 'edit_modal_title': 'EDIT HOLDING',
                 'lbl_edit_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15%)',
                 'btn_save': 'SAVE',
-                'sell_modal_title': 'SELL ASSET',
+                'sell_modal_title': 'SELL ASSET · TRADE DETAILS',
                 'lbl_sell_shares': 'SELL SHARES',
                 'lbl_sell_price': 'SELL PRICE',
+                'lbl_sell_fee_input': 'SELL FEE (TWD)',
+                'lbl_sell_tax_input': 'SEC TAX (TWD)',
                 'btn_sell_confirm': 'CONFIRM SELL',
-                'sell_gross': 'Gross Proceeds',
-                'sell_fee': 'Broker Fee (0.1425% × 0.3)',
+                'sell_gross': 'Gross Sell Amount',
+                'sell_fee': 'Sell Broker Fee',
                 'sell_tax_etf': 'Securities Tax (ETF 0.1%)',
                 'sell_tax_stock': 'Securities Tax (Stock 0.3%)',
                 'sell_net': 'Net Proceeds',
-                'sell_est_pl': 'Realized P/L',
+                'sell_cost_basis': 'Allocated Cost Basis',
+                'sell_total_trade_cost': 'Total Trade Costs (Fees + Tax)',
+                'sell_est_pl': 'Net Realized P/L',
                 'sell_note_full': 'Full exit: card will be removed from My Holdings',
                 'sell_note_partial_pre': 'Partial sell: ',
-                'sell_note_partial_mid': ' shares left, avg cost stays ',
+                'sell_note_partial_mid': ' shares left, amortized avg stays ',
                 'sell_err_shares': 'Enter valid shares (1 to held shares)',
                 'sell_err_price': 'Enter a sell price greater than 0',
+                'sell_err_fee': 'Sell fee and tax must be 0 or positive integers',
                 'realized_title': '[REALIZED P/L & SELL HISTORY]',
                 'realized_empty': 'No realized sell records yet (click SELL on any holding card)',
                 'realized_count_unit': 'trades',
@@ -3192,11 +3426,33 @@
             document.getElementById('modal-add-title').innerText = t['add_asset'];
             document.getElementById('btn-add-confirm').innerText = t['confirm'];
             document.getElementById('btn-add-cancel').innerText = t['cancel'];
+            const lblAddSym = document.getElementById('lbl-add-symbol');
+            const lblAddPrice = document.getElementById('lbl-add-price');
+            const lblAddShares = document.getElementById('lbl-add-shares');
+            const lblAddBuyFee = document.getElementById('lbl-add-buy-fee');
+            const lblAddTargetTp = document.getElementById('lbl-add-target-tp');
+            if (lblAddSym) lblAddSym.innerText = t['lbl_add_symbol'];
+            if (lblAddPrice) lblAddPrice.innerText = t['lbl_add_price'];
+            if (lblAddShares) lblAddShares.innerText = t['lbl_add_shares'];
+            if (lblAddBuyFee) lblAddBuyFee.innerText = t['lbl_add_buy_fee'];
+            if (lblAddTargetTp) lblAddTargetTp.innerText = t['lbl_add_target_tp'];
             document.getElementById('add-symbol').placeholder = t['ph_symbol'];
             document.getElementById('add-price').placeholder = t['ph_price'];
             document.getElementById('add-shares').placeholder = t['ph_shares'];
+            const addBuyFeeEl = document.getElementById('add-buy-fee');
+            if (addBuyFeeEl) addBuyFeeEl.placeholder = t['ph_buy_fee'];
             const addTargetTp = document.getElementById('add-target-tp');
             if (addTargetTp) addTargetTp.placeholder = t['ph_target_tp'];
+            const btnAddFeeAuto = document.getElementById('btn-add-fee-auto');
+            const btnAddFeeZero = document.getElementById('btn-add-fee-zero');
+            if (btnAddFeeAuto) {
+                btnAddFeeAuto.innerText = t['btn_fee_auto'];
+                btnAddFeeAuto.title = t['title_fee_auto'];
+            }
+            if (btnAddFeeZero) {
+                btnAddFeeZero.innerText = t['btn_fee_zero'];
+                btnAddFeeZero.title = t['title_fee_zero'];
+            }
             document.getElementById('btn-fetch-price').innerText = t['fetch_price'];
 
             const editTitleEl = document.getElementById('modal-edit-title');
@@ -3218,10 +3474,32 @@
             if (lblSellShares) lblSellShares.innerText = t['lbl_sell_shares'];
             const lblSellPrice = document.getElementById('lbl-sell-price');
             if (lblSellPrice) lblSellPrice.innerText = t['lbl_sell_price'];
+            const lblSellFeeInput = document.getElementById('lbl-sell-fee-input');
+            if (lblSellFeeInput) lblSellFeeInput.innerText = t['lbl_sell_fee_input'];
+            const lblSellTaxInput = document.getElementById('lbl-sell-tax-input');
+            if (lblSellTaxInput) lblSellTaxInput.innerText = t['lbl_sell_tax_input'];
+            const btnSellFeeAuto = document.getElementById('btn-sell-fee-auto');
+            const btnSellFeeZero = document.getElementById('btn-sell-fee-zero');
+            const btnSellTaxAuto = document.getElementById('btn-sell-tax-auto');
+            const btnSellTaxZero = document.getElementById('btn-sell-tax-zero');
+            if (btnSellFeeAuto) {
+                btnSellFeeAuto.innerText = t['btn_fee_auto'];
+                btnSellFeeAuto.title = t['title_fee_auto'];
+            }
+            if (btnSellFeeZero) btnSellFeeZero.title = t['title_fee_zero'];
+            if (btnSellTaxAuto) {
+                btnSellTaxAuto.innerText = t['btn_tax_auto'];
+                btnSellTaxAuto.title = t['title_tax_auto'];
+            }
+            if (btnSellTaxZero) btnSellTaxZero.title = t['title_tax_zero'];
             const sellSharesInput = document.getElementById('sell-shares');
             if (sellSharesInput) sellSharesInput.placeholder = t['lbl_sell_shares'];
             const sellPriceInput = document.getElementById('sell-price');
             if (sellPriceInput) sellPriceInput.placeholder = t['lbl_sell_price'];
+            const sellFeeInput = document.getElementById('sell-fee-input');
+            if (sellFeeInput) sellFeeInput.placeholder = t['ph_sell_fee'];
+            const sellTaxInput = document.getElementById('sell-tax-input');
+            if (sellTaxInput) sellTaxInput.placeholder = t['ph_sell_tax'];
             const btnSellConfirm = document.getElementById('btn-sell-confirm');
             if (btnSellConfirm) btnSellConfirm.innerText = t['btn_sell_confirm'];
             const btnSellCancel = document.getElementById('btn-sell-cancel');
@@ -3704,6 +3982,45 @@
         }
 
         // --- Data Logic ---
+        const BROKER_FEE_RATE = 0.001425;
+        const BROKER_FEE_DISCOUNT = 0.28;
+
+        function calculateDefaultBrokerFee(grossAmount) {
+            const amt = Number(grossAmount);
+            if (!Number.isFinite(amt) || amt <= 0) return 0;
+            return Math.max(1, Math.floor(amt * BROKER_FEE_RATE * BROKER_FEE_DISCOUNT));
+        }
+
+        function calculateDefaultSecuritiesTax(grossAmount, taxRate) {
+            const amt = Number(grossAmount);
+            const rate = Number(taxRate);
+            if (!Number.isFinite(amt) || amt <= 0 || !Number.isFinite(rate) || rate <= 0) return 0;
+            return Math.floor(amt * rate);
+        }
+
+        function getHoldingTotalCost(h) {
+            if (!h || typeof h !== 'object') return 0;
+            const tc = Number(h.totalCost);
+            if (Number.isFinite(tc) && tc > 0) return tc;
+            const bp = Number(h.buyPrice) || 0;
+            const sh = Number(h.shares) || 0;
+            return bp > 0 && sh > 0 ? bp * sh : 0;
+        }
+
+        function getHoldingBuyFee(h) {
+            if (!h || typeof h !== 'object') return 0;
+            const bf = Number(h.buyFee);
+            return Number.isFinite(bf) && bf >= 0 ? Math.round(bf) : 0;
+        }
+
+        function getHoldingEffectiveAvgPrice(h) {
+            if (!h || typeof h !== 'object') return 0;
+            const sh = Number(h.shares) || 0;
+            if (sh <= 0) return Number(h.buyPrice) || 0;
+            const tc = getHoldingTotalCost(h);
+            return tc > 0 ? tc / sh : (Number(h.buyPrice) || 0);
+        }
+
         function sanitizeRealizedLogs(list) {
             if (!Array.isArray(list)) return [];
             const out = [];
@@ -3721,19 +4038,30 @@
                 const date = String(item.date || '').trim().slice(0, 20) || getTodayTaipeiDate();
                 const isEtf = isTaiwanEtf(symbol, name);
                 const taxRate = (item.taxRate === 0.001 || item.taxRate === 0.003) ? item.taxRate : (isEtf ? 0.001 : 0.003);
-                const gross = sellPrice * shares;
-                const fee = Number.isFinite(Number(item.fee)) && Number(item.fee) >= 0
-                    ? Math.round(Number(item.fee))
-                    : Math.max(1, Math.floor(gross * 0.001425 * 0.3));
-                const tax = Number.isFinite(Number(item.tax)) && Number(item.tax) >= 0
+                const rawGross = sellPrice * shares;
+                const grossProceeds = Number.isFinite(Number(item.grossProceeds)) && Number(item.grossProceeds) > 0
+                    ? Number(Number(item.grossProceeds).toFixed(2))
+                    : Number(rawGross.toFixed(2));
+                const rawSellFee = item.sellFee !== undefined ? item.sellFee : item.fee;
+                const fee = (rawSellFee !== undefined && rawSellFee !== null && rawSellFee !== '' && Number.isFinite(Number(rawSellFee)) && Number(rawSellFee) >= 0)
+                    ? Math.round(Number(rawSellFee))
+                    : calculateDefaultBrokerFee(grossProceeds);
+                const buyFee = (item.buyFee !== undefined && item.buyFee !== null && item.buyFee !== '' && Number.isFinite(Number(item.buyFee)) && Number(item.buyFee) >= 0)
+                    ? Math.round(Number(item.buyFee))
+                    : 0;
+                const tax = (item.tax !== undefined && item.tax !== null && item.tax !== '' && Number.isFinite(Number(item.tax)) && Number(item.tax) >= 0)
                     ? Math.round(Number(item.tax))
-                    : Math.floor(gross * taxRate);
+                    : calculateDefaultSecuritiesTax(grossProceeds, taxRate);
+                const costBasis = Number.isFinite(Number(item.costBasis)) && Number(item.costBasis) > 0
+                    ? Number(Number(item.costBasis).toFixed(2))
+                    : Number((buyPrice * shares).toFixed(2));
                 const netProceeds = Number.isFinite(Number(item.netProceeds))
                     ? Number(Number(item.netProceeds).toFixed(2))
-                    : Number((gross - fee - tax).toFixed(2));
+                    : Number((grossProceeds - fee - tax).toFixed(2));
                 const realizedPL = Number.isFinite(Number(item.realizedPL))
                     ? Number(Number(item.realizedPL).toFixed(2))
-                    : Number((netProceeds - (buyPrice * shares)).toFixed(2));
+                    : Number((netProceeds - costBasis).toFixed(2));
+                const totalTradeCost = buyFee + fee + tax;
                 const id = String(item.id || `${date}-${symbol}-${shares}-${sellPrice}-${out.length}`).slice(0, 64);
                 if (seen.has(id)) continue;
                 seen.add(id);
@@ -3745,9 +4073,14 @@
                     shares,
                     buyPrice: Number(buyPrice.toFixed(2)),
                     sellPrice: Number(sellPrice.toFixed(2)),
+                    grossProceeds,
+                    buyFee,
                     fee,
+                    sellFee: fee,
                     tax,
                     taxRate,
+                    totalTradeCost,
+                    costBasis,
                     netProceeds,
                     realizedPL
                 });
@@ -3781,22 +4114,51 @@
             return false;
         }
 
-        function calculateSellBreakdown(symbol, name, buyPrice, sellPrice, sellShares) {
+        function calculateSellBreakdown(symbol, name, holdingOrBuyPrice, sellPrice, sellShares, overrides = null) {
             const grossProceeds = sellPrice * sellShares;
             const isEtf = isTaiwanEtf(symbol, name);
             const taxRate = isEtf ? 0.001 : 0.003;
-            const fee = grossProceeds > 0 ? Math.max(1, Math.floor(grossProceeds * 0.001425 * 0.3)) : 0;
-            const tax = grossProceeds > 0 ? Math.floor(grossProceeds * taxRate) : 0;
+            const defaultFee = calculateDefaultBrokerFee(grossProceeds);
+            const defaultTax = calculateDefaultSecuritiesTax(grossProceeds, taxRate);
+            const hasFeeOverride = overrides && overrides.sellFee !== null && overrides.sellFee !== undefined && Number.isFinite(Number(overrides.sellFee)) && Number(overrides.sellFee) >= 0;
+            const hasTaxOverride = overrides && overrides.tax !== null && overrides.tax !== undefined && Number.isFinite(Number(overrides.tax)) && Number(overrides.tax) >= 0;
+            const fee = hasFeeOverride ? Math.round(Number(overrides.sellFee)) : defaultFee;
+            const tax = hasTaxOverride ? Math.round(Number(overrides.tax)) : defaultTax;
             const netProceeds = grossProceeds - fee - tax;
-            const costBasis = buyPrice * sellShares;
+
+            let costBasis = 0;
+            let allocatedBuyFee = 0;
+            if (holdingOrBuyPrice && typeof holdingOrBuyPrice === 'object') {
+                const totalHoldingCost = getHoldingTotalCost(holdingOrBuyPrice);
+                const totalHoldingBuyFee = getHoldingBuyFee(holdingOrBuyPrice);
+                const heldShares = Number(holdingOrBuyPrice.shares) || 0;
+                if (heldShares > 0 && sellShares >= heldShares) {
+                    costBasis = totalHoldingCost;
+                    allocatedBuyFee = totalHoldingBuyFee;
+                } else if (heldShares > 0) {
+                    const ratio = sellShares / heldShares;
+                    costBasis = Number((totalHoldingCost * ratio).toFixed(2));
+                    allocatedBuyFee = Math.round(totalHoldingBuyFee * ratio);
+                }
+            } else {
+                costBasis = (Number(holdingOrBuyPrice) || 0) * sellShares;
+                allocatedBuyFee = 0;
+            }
+
+            const totalTradeCost = allocatedBuyFee + fee + tax;
             const realizedPL = netProceeds - costBasis;
             const roiPercent = costBasis > 0 ? (realizedPL / costBasis) * 100 : 0;
             return {
                 isEtf,
                 taxRate,
                 grossProceeds,
+                defaultFee,
+                defaultTax,
                 fee,
+                sellFee: fee,
                 tax,
+                allocatedBuyFee,
+                totalTradeCost,
                 netProceeds,
                 costBasis,
                 realizedPL,
@@ -3876,8 +4238,9 @@
             const alerts = [];
             const isEn = state.lang === 'en';
             const targetTP = getHoldingTargetTP(holding);
-            const calc = calculateSellBreakdown(holding.symbol, stockName, holding.buyPrice, currentPrice, holding.shares);
-            const plPercentNum = ((currentPrice - holding.buyPrice) / holding.buyPrice) * 100;
+            const calc = calculateSellBreakdown(holding.symbol, stockName, holding, currentPrice, holding.shares);
+            const effectiveAvg = getHoldingEffectiveAvgPrice(holding);
+            const plPercentNum = effectiveAvg > 0 ? ((currentPrice - effectiveAvg) / effectiveAvg) * 100 : 0;
             const liveBias20 = getHoldingLiveBias20(holding.symbol, currentPrice);
             const isEtf = isTaiwanEtf(holding.symbol, stockName);
 
@@ -3931,19 +4294,34 @@
             (Array.isArray(list) ? list : []).forEach(item => {
                 if (!item || !item.symbol) return;
                 const sym = String(item.symbol).trim().toUpperCase();
-                const shares = Number(item.shares) || 0;
+                const shares = Math.floor(Number(item.shares)) || 0;
                 const buyPrice = Number(item.buyPrice) || 0;
                 const customTP = parseOptionalTargetTP(item.targetProfitPct);
                 if (!sym || shares <= 0 || buyPrice <= 0) return;
+
+                const hasBuyFee = item.buyFee !== undefined && item.buyFee !== null && item.buyFee !== '' && Number.isFinite(Number(item.buyFee)) && Number(item.buyFee) >= 0;
+                const itemBuyFee = hasBuyFee ? Math.round(Number(item.buyFee)) : 0;
+                const hasTotalCost = item.totalCost !== undefined && item.totalCost !== null && item.totalCost !== '' && Number.isFinite(Number(item.totalCost)) && Number(item.totalCost) > 0;
+                const itemTotalCost = hasTotalCost ? Number(Number(item.totalCost).toFixed(2)) : Number((buyPrice * shares).toFixed(2));
+
                 if (map.has(sym)) {
                     const prev = map.get(sym);
                     const totalShares = prev.shares + shares;
-                    const weightedAvg = ((prev.buyPrice * prev.shares) + (buyPrice * shares)) / totalShares;
+                    const mergedCost = Number((getHoldingTotalCost(prev) + itemTotalCost).toFixed(2));
+                    const mergedBuyFee = getHoldingBuyFee(prev) + itemBuyFee;
                     prev.shares = totalShares;
-                    prev.buyPrice = Number(weightedAvg.toFixed(2));
+                    prev.buyPrice = Number((mergedCost / totalShares).toFixed(2));
+                    if (mergedBuyFee > 0 || prev.buyFee !== undefined || hasBuyFee) {
+                        prev.buyFee = mergedBuyFee;
+                    }
+                    if (mergedBuyFee > 0 || prev.totalCost !== undefined || hasTotalCost) {
+                        prev.totalCost = mergedCost;
+                    }
                     if (customTP !== null) prev.targetProfitPct = customTP;
                 } else {
-                    const entry = { symbol: sym, buyPrice: Number(buyPrice.toFixed(2)), shares };
+                    const entry = { symbol: sym, buyPrice: Number((itemTotalCost / shares).toFixed(2)), shares };
+                    if (hasBuyFee) entry.buyFee = itemBuyFee;
+                    if (hasTotalCost) entry.totalCost = itemTotalCost;
                     if (customTP !== null) entry.targetProfitPct = customTP;
                     map.set(sym, entry);
                 }
@@ -4097,6 +4475,7 @@
                 const price = await fetchPrice(symbol);
                 if (price && price.current) {
                     document.getElementById('add-price').value = price.current;
+                    onAddModalFieldChange('price');
                 } else {
                     alert('無最新快取報價，請手動輸入，稍後將由排程更新');
                 }
@@ -4598,7 +4977,8 @@
                 };
             }
             // Fallback for symbols outside tracked signals.json
-            const plPct = (currentPrice > 0 && holding.buyPrice > 0) ? ((currentPrice - holding.buyPrice) / holding.buyPrice) * 100 : null;
+            const effectiveAvg = getHoldingEffectiveAvgPrice(holding);
+            const plPct = (currentPrice > 0 && effectiveAvg > 0) ? ((currentPrice - effectiveAvg) / effectiveAvg) * 100 : null;
             if (plPct === null) return null;
             return {
                 badge: isEn ? 'Tracked Live / Use Health Check' : '已同步報價／可用健檢深查',
@@ -4660,12 +5040,13 @@
                 const isLoaded = price !== null && price.current !== undefined && price.current !== null;
                 const currentPrice = isLoaded ? Number(price.current) : 0;
                 const prevClose = isLoaded ? Number(price.prevClose) : 0;
-                const costBasis = h.buyPrice * h.shares;
+                const costBasis = getHoldingTotalCost(h);
+                const effectiveAvg = getHoldingEffectiveAvgPrice(h);
                 const marketValueNum = isLoaded ? currentPrice * h.shares : costBasis;
                 const dayDiff = isLoaded ? currentPrice - prevClose : 0;
                 const dayPercentNum = (isLoaded && prevClose > 0) ? ((dayDiff / prevClose) * 100) : null;
-                const plPercentNum = (isLoaded && h.buyPrice > 0) ? (((currentPrice - h.buyPrice) / h.buyPrice) * 100) : null;
-                return { h, index, price, isLoaded, currentPrice, prevClose, costBasis, marketValueNum, dayDiff, dayPercentNum, plPercentNum };
+                const plPercentNum = (isLoaded && costBasis > 0) ? (((marketValueNum - costBasis) / costBasis) * 100) : null;
+                return { h, index, price, isLoaded, currentPrice, prevClose, costBasis, effectiveAvg, marketValueNum, dayDiff, dayPercentNum, plPercentNum };
             }).sort((a, b) => {
                 if (sortMode === 'roi') {
                     if (a.plPercentNum === null && b.plPercentNum === null) return b.marketValueNum - a.marketValueNum;
@@ -4686,17 +5067,21 @@
                 return a.index - b.index;
             });
 
-            sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, costBasis, dayDiff, dayPercentNum }) => {
+            sortedHoldings.forEach(({ h, index, price, isLoaded, currentPrice, prevClose, costBasis, effectiveAvg, dayDiff, dayPercentNum }) => {
                 const stockName = resolveStockName(h.symbol, price && price.name);
                 const quoteUrl = getStockQuoteUrl(h.symbol, price && price.type);
                 const tagsHtml = renderTagBadges(getSymbolTags(h.symbol));
 
                 const marketValue = isLoaded ? currentPrice * h.shares : null;
-                const diff = isLoaded ? currentPrice - h.buyPrice : 0;
-                const pl = diff * h.shares;
-                const plPercent = isLoaded && h.buyPrice ? ((diff / h.buyPrice) * 100).toFixed(2) : '0.00';
+                const pl = isLoaded ? (marketValue - costBasis) : 0;
+                const plPercent = isLoaded && costBasis > 0 ? ((pl / costBasis) * 100).toFixed(2) : '0.00';
                 const dayPercent = dayPercentNum !== null ? dayPercentNum.toFixed(2) : '0.00';
                 const isWarning = isLoaded && (Number(dayPercent) <= -6);
+                const buyFee = getHoldingBuyFee(h);
+                const buyFeeSubHtml = buyFee > 0
+                    ? `<div class="trade-cost-sub">${state.lang === 'en' ? `incl. fee $${buyFee.toLocaleString()}` : `含買進手續費 $${buyFee.toLocaleString()}`}</div>`
+                    : '';
+                const addMorePriceArg = isLoaded ? currentPrice : effectiveAvg.toFixed(2);
                 
                 const displayPrice = isLoaded ? currentPrice.toFixed(2) : t['pending_sync'];
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
@@ -4707,11 +5092,12 @@
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
                     <div class="card-top-actions">
+                        <button type="button" class="card-sell-btn" onclick="showAddModalForSymbol('${h.symbol}', '${addMorePriceArg}')">${t['btn_add_more']}</button>
                         <button type="button" class="card-sell-btn" onclick="showEditHoldingModal(${index})">${t['btn_edit']}</button>
                         <button type="button" class="card-sell-btn" onclick="showSellModal(${index})">${t['btn_sell']}</button>
                         <button type="button" class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; padding-right:136px;">
+                    <div class="holding-card-head">
                         <a href="#health-${h.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${h.symbol}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
                             <span class="stock-code-line">${h.symbol}</span>
                             <span class="stock-name-line">${stockName}</span>
@@ -4725,7 +5111,7 @@
                         </div>
                         <div>
                             <div class="label">${t['lbl_avg_cost']}</div>
-                            <div class="value">${h.buyPrice.toFixed(2)}</div>
+                            <div class="value">${effectiveAvg.toFixed(2)}</div>
                         </div>
                         <div>
                             <div class="label">${t['lbl_shares']}</div>
@@ -4736,6 +5122,7 @@
                         <div>
                             <div class="label">${t['lbl_cost_basis']}</div>
                             <div class="value">$ ${Math.round(costBasis).toLocaleString()}</div>
+                            ${buyFeeSubHtml}
                         </div>
                         <div>
                             <div class="label">${t['lbl_market_value']}</div>
@@ -4850,7 +5237,7 @@
             let totalValue = 0;
             let totalPL = 0;
             state.holdings.forEach(h => {
-                const cost = h.buyPrice * h.shares;
+                const cost = getHoldingTotalCost(h);
                 totalCost += cost;
                 const price = state.prices[h.symbol]?.current;
                 if (price !== undefined && price !== null) {
@@ -5639,29 +6026,151 @@
             document.body.setAttribute('data-theme', state.theme);
         }
 
+        let addBuyFeeManual = false;
+
+        function resetAddBuyFeeAuto() {
+            addBuyFeeManual = false;
+            onAddModalFieldChange('recalc');
+        }
+
+        function setAddBuyFeeZero() {
+            addBuyFeeManual = true;
+            const feeEl = document.getElementById('add-buy-fee');
+            if (feeEl) feeEl.value = '0';
+            updateAddPreview();
+        }
+
+        function onAddModalFieldChange(source = '') {
+            if (source === 'fee') {
+                addBuyFeeManual = true;
+            }
+            const price = parseFloat((document.getElementById('add-price') || {}).value);
+            const shares = Math.floor(Number((document.getElementById('add-shares') || {}).value));
+            const feeEl = document.getElementById('add-buy-fee');
+            if (feeEl && !addBuyFeeManual) {
+                if (Number.isFinite(price) && price > 0 && Number.isFinite(shares) && shares > 0) {
+                    feeEl.value = String(calculateDefaultBrokerFee(price * shares));
+                } else {
+                    feeEl.value = '';
+                }
+            }
+            updateAddPreview();
+        }
+
+        function updateAddPreview() {
+            const t = dict[state.lang];
+            const isEn = state.lang === 'en';
+            const sym = String((document.getElementById('add-symbol') || {}).value || '').trim().toUpperCase();
+            const price = parseFloat((document.getElementById('add-price') || {}).value);
+            const shares = Math.floor(Number((document.getElementById('add-shares') || {}).value));
+            const feeInput = document.getElementById('add-buy-fee');
+            const rawFeeStr = feeInput ? String(feeInput.value).trim() : '';
+            const previewEl = document.getElementById('add-preview');
+            const infoEl = document.getElementById('add-existing-info');
+            const titleEl = document.getElementById('modal-add-title');
+            const errEl = document.getElementById('add-error');
+
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.innerText = '';
+            }
+
+            const existing = sym ? state.holdings.find(h => h.symbol.toUpperCase() === sym) : null;
+            if (titleEl) {
+                titleEl.innerText = existing ? t['add_more_asset'] : t['add_asset'];
+            }
+            if (infoEl) {
+                if (existing) {
+                    const existName = resolveStockName(existing.symbol, (state.prices[existing.symbol] || {}).name);
+                    const existAvg = getHoldingEffectiveAvgPrice(existing);
+                    const existFee = getHoldingBuyFee(existing);
+                    infoEl.innerText = isEn
+                        ? `Held: ${existing.symbol} ${existName} · ${existing.shares.toLocaleString()} sh · Avg ${existAvg.toFixed(2)}${existFee > 0 ? ` (Buy Fee $${existFee.toLocaleString()})` : ''}`
+                        : `目前持有：${existing.symbol} ${existName} · ${existing.shares.toLocaleString()} 股 · 均價 ${existAvg.toFixed(2)}${existFee > 0 ? `（含買進費 $${existFee.toLocaleString()}）` : ''}`;
+                    infoEl.classList.remove('hidden');
+                } else {
+                    infoEl.classList.add('hidden');
+                    infoEl.innerText = '';
+                }
+            }
+
+            if (!previewEl) return;
+            if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(shares) || shares <= 0) {
+                previewEl.innerHTML = `<div style="opacity:0.72;">${t['buy_preview_hint']}</div>`;
+                return;
+            }
+
+            const grossBuy = price * shares;
+            const autoFee = calculateDefaultBrokerFee(grossBuy);
+            const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
+            if (!Number.isFinite(buyFee) || buyFee < 0) {
+                previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee']}</div>`;
+                return;
+            }
+
+            const actualTotalCost = grossBuy + buyFee;
+            const effectiveAvg = actualTotalCost / shares;
+            const feeModeNote = buyFee === 0
+                ? (isEn ? ' (Test Mode $0)' : '（免手續費模式）')
+                : (!addBuyFeeManual || buyFee === autoFee
+                    ? (isEn ? ' (0.1425% × 0.28)' : '（0.1425% × 2.8折）')
+                    : (isEn ? ' (Manual)' : '（手動修改）'));
+
+            let mergeNoteHtml = '';
+            if (existing) {
+                const mergedShares = existing.shares + shares;
+                const mergedTotalCost = getHoldingTotalCost(existing) + actualTotalCost;
+                const mergedAvg = mergedTotalCost / mergedShares;
+                mergeNoteHtml = `<div class="sell-action-note">${
+                    isEn
+                        ? `After adding: ${mergedShares.toLocaleString()} sh · Total Cost $ ${Math.round(mergedTotalCost).toLocaleString()} · Weighted Avg ${mergedAvg.toFixed(2)}`
+                        : `加碼合併後：共 ${mergedShares.toLocaleString()} 股 · 總投入成本 $ ${Math.round(mergedTotalCost).toLocaleString()} · 加權均價 ${mergedAvg.toFixed(2)}`
+                }</div>`;
+            }
+
+            previewEl.innerHTML = `
+                <div class="sell-preview-row"><span>${t['buy_gross']}</span><span>$ ${Math.round(grossBuy).toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${t['buy_fee']}${feeModeNote}</span><span>+$ ${buyFee.toLocaleString()}</span></div>
+                <div class="sell-preview-total">
+                    <span>${t['buy_total_cost']}</span>
+                    <span>$ ${Math.round(actualTotalCost).toLocaleString()}</span>
+                </div>
+                <div class="sell-preview-row" style="margin-top:4px; opacity:0.86;"><span>${t['buy_eff_avg']}</span><span>${effectiveAvg.toFixed(2)}</span></div>
+                ${mergeNoteHtml}
+            `;
+        }
+
         function showAddModal() {
+            addBuyFeeManual = false;
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
             if (symInput) symInput.value = '';
             if (priceInput) priceInput.value = '';
             if (sharesInput) sharesInput.value = '';
+            if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
+            updateAddPreview();
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
             setTimeout(() => { if (symInput) symInput.focus(); }, 30);
         }
 
         function showAddModalForSymbol(sym, currentPrice = '') {
+            addBuyFeeManual = false;
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
             if (symInput) symInput.value = String(sym || '').trim().toUpperCase();
             if (priceInput) priceInput.value = currentPrice !== '' && !isNaN(Number(currentPrice)) ? Number(currentPrice) : '';
             if (sharesInput) sharesInput.value = '';
+            if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
+            updateAddPreview();
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
             setTimeout(() => {
@@ -5674,6 +6183,13 @@
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
             if (id === 'glossary-modal') activeGlossaryId = null;
+            if (id === 'add-modal') addBuyFeeManual = false;
+            if (id === 'edit-holding-modal') activeEditIndex = -1;
+            if (id === 'sell-modal') {
+                activeSellIndex = -1;
+                sellFeeManual = false;
+                sellTaxManual = false;
+            }
             const modalIds = ['add-modal', 'edit-holding-modal', 'sell-modal', 'health-modal', 'glossary-modal', 'import-modal', 'account-modal'];
             const stillOpen = modalIds.some(mid => {
                 const mel = document.getElementById(mid);
@@ -6632,14 +7148,15 @@
             if (!h) return;
             activeEditIndex = index;
             const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
-            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
+            const effectiveAvg = Number(getHoldingEffectiveAvgPrice(h).toFixed(2));
             const infoEl = document.getElementById('edit-holding-info');
             const priceEl = document.getElementById('edit-price');
             const sharesEl = document.getElementById('edit-shares');
             const tpEl = document.getElementById('edit-target-tp');
 
             if (infoEl) infoEl.innerText = `${h.symbol} ${stockName}`;
-            if (priceEl) priceEl.value = h.buyPrice;
+            if (priceEl) priceEl.value = effectiveAvg;
             if (sharesEl) sharesEl.value = h.shares;
             if (tpEl) tpEl.value = getHoldingTargetTP(h);
 
@@ -6656,14 +7173,21 @@
             const tpEl = document.getElementById('edit-target-tp');
 
             const newPrice = parseFloat(priceEl.value);
-            const newShares = parseInt(sharesEl.value, 10);
+            const newShares = Math.floor(Number(sharesEl.value));
             const newTP = parseOptionalTargetTP(tpEl.value);
 
-            if (!(newPrice > 0)) { priceEl.focus(); return; }
-            if (!(newShares > 0)) { sharesEl.focus(); return; }
+            if (!Number.isFinite(newPrice) || !(newPrice > 0)) { priceEl.focus(); return; }
+            if (!Number.isFinite(newShares) || !(newShares > 0)) { sharesEl.focus(); return; }
 
-            h.buyPrice = Number(newPrice.toFixed(2));
+            const prevEffectiveAvg = Number(getHoldingEffectiveAvgPrice(h).toFixed(2));
+            const roundedPrice = Number(newPrice.toFixed(2));
+            const priceOrSharesChanged = roundedPrice !== prevEffectiveAvg || newShares !== Number(h.shares);
+            h.buyPrice = roundedPrice;
             h.shares = newShares;
+            if (priceOrSharesChanged) {
+                h.totalCost = Number((roundedPrice * newShares).toFixed(2));
+                delete h.buyFee;
+            }
             if (newTP !== null && newTP !== 15) {
                 h.targetProfitPct = newTP;
             } else {
@@ -6677,27 +7201,95 @@
             updateTotalPL();
         }
 
+        let sellFeeManual = false;
+        let sellTaxManual = false;
+
+        function resetSellFeeAuto() {
+            sellFeeManual = false;
+            onSellModalFieldChange('recalc_fee');
+        }
+
+        function setSellFeeZero() {
+            sellFeeManual = true;
+            const feeEl = document.getElementById('sell-fee-input');
+            if (feeEl) feeEl.value = '0';
+            updateSellPreview();
+        }
+
+        function resetSellTaxAuto() {
+            sellTaxManual = false;
+            onSellModalFieldChange('recalc_tax');
+        }
+
+        function setSellTaxZero() {
+            sellTaxManual = true;
+            const taxEl = document.getElementById('sell-tax-input');
+            if (taxEl) taxEl.value = '0';
+            updateSellPreview();
+        }
+
+        function onSellModalFieldChange(source = '') {
+            if (source === 'fee') sellFeeManual = true;
+            if (source === 'tax') sellTaxManual = true;
+            const h = state.holdings[activeSellIndex];
+            if (!h) {
+                updateSellPreview();
+                return;
+            }
+            const shares = Math.floor(Number((document.getElementById('sell-shares') || {}).value));
+            const sellPrice = parseFloat((document.getElementById('sell-price') || {}).value);
+            const feeEl = document.getElementById('sell-fee-input');
+            const taxEl = document.getElementById('sell-tax-input');
+            const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
+            const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
+            const isEtf = isTaiwanEtf(h.symbol, stockName);
+            const taxRate = isEtf ? 0.001 : 0.003;
+
+            const validGross = Number.isFinite(shares) && shares > 0 && shares <= h.shares && Number.isFinite(sellPrice) && sellPrice > 0
+                ? sellPrice * shares
+                : 0;
+
+            if (feeEl && !sellFeeManual) {
+                feeEl.value = validGross > 0 ? String(calculateDefaultBrokerFee(validGross)) : '';
+            }
+            if (taxEl && !sellTaxManual) {
+                taxEl.value = validGross > 0 ? String(calculateDefaultSecuritiesTax(validGross, taxRate)) : '';
+            }
+            updateSellPreview();
+        }
+
         function showSellModal(index) {
             const h = state.holdings[index];
             if (!h) return;
             activeSellIndex = index;
+            sellFeeManual = false;
+            sellTaxManual = false;
             const t = dict[state.lang];
+            const isEn = state.lang === 'en';
             const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
-            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
+            const effectiveAvg = getHoldingEffectiveAvgPrice(h);
             const livePrice = (priceObj && priceObj.current !== null && priceObj.current !== undefined && Number(priceObj.current) > 0)
                 ? Number(priceObj.current)
-                : h.buyPrice;
+                : effectiveAvg;
+            const isEtf = isTaiwanEtf(h.symbol, stockName);
+            const heldBuyFee = getHoldingBuyFee(h);
 
             const infoEl = document.getElementById('sell-holding-info');
             const sharesEl = document.getElementById('sell-shares');
             const priceEl = document.getElementById('sell-price');
+            const taxLblEl = document.getElementById('lbl-sell-tax-input');
             const errEl = document.getElementById('sell-error');
 
             if (infoEl) {
-                const isEn = state.lang === 'en';
                 infoEl.innerText = isEn
-                    ? `${h.symbol} ${stockName} · Held ${h.shares.toLocaleString()} sh · Avg ${h.buyPrice.toFixed(2)}`
-                    : `${h.symbol} ${stockName} · 持有 ${h.shares.toLocaleString()} 股 · 均價 ${h.buyPrice.toFixed(2)}`;
+                    ? `${h.symbol} ${stockName} · Held ${h.shares.toLocaleString()} sh · Avg ${effectiveAvg.toFixed(2)}${heldBuyFee > 0 ? ` (Buy Fee $${heldBuyFee.toLocaleString()})` : ''}`
+                    : `${h.symbol} ${stockName} · 持有 ${h.shares.toLocaleString()} 股 · 均價 ${effectiveAvg.toFixed(2)}${heldBuyFee > 0 ? `（含買進費 $${heldBuyFee.toLocaleString()}）` : ''}`;
+            }
+            if (taxLblEl) {
+                taxLblEl.innerText = isEtf
+                    ? (isEn ? 'SEC TAX (ETF 0.1%)' : '證交稅（ETF 0.1%）')
+                    : (isEn ? 'SEC TAX (0.3%)' : '證交稅（個股 0.3%）');
             }
             if (sharesEl) {
                 sharesEl.max = h.shares;
@@ -6711,10 +7303,19 @@
                 errEl.innerText = '';
             }
 
-            updateSellPreview();
+            onSellModalFieldChange('init');
             document.getElementById('sell-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
             setTimeout(() => { if (priceEl) priceEl.focus(); }, 30);
+        }
+
+        function parseSellFeeAndTaxInputs() {
+            const feeRaw = String((document.getElementById('sell-fee-input') || {}).value || '').trim();
+            const taxRaw = String((document.getElementById('sell-tax-input') || {}).value || '').trim();
+            const sellFee = feeRaw === '' ? 0 : Math.floor(Number(feeRaw));
+            const tax = taxRaw === '' ? 0 : Math.floor(Number(taxRaw));
+            const valid = Number.isFinite(sellFee) && sellFee >= 0 && Number.isFinite(tax) && tax >= 0;
+            return { sellFee, tax, valid };
         }
 
         function updateSellPreview() {
@@ -6727,10 +7328,12 @@
                 return;
             }
             const t = dict[state.lang];
+            const isEn = state.lang === 'en';
             const shares = Math.floor(Number(document.getElementById('sell-shares').value));
             const sellPrice = parseFloat(document.getElementById('sell-price').value);
             const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
-            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
+            const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
+            const feeTax = parseSellFeeAndTaxInputs();
 
             if (errEl) {
                 errEl.classList.add('hidden');
@@ -6744,22 +7347,46 @@
                 previewEl.innerHTML = `<div style="opacity:0.75;">${msg}</div>`;
                 return;
             }
+            if (!feeTax.valid) {
+                previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['sell_err_fee']}</div>`;
+                return;
+            }
 
-            const calc = calculateSellBreakdown(h.symbol, stockName, h.buyPrice, sellPrice, shares);
+            const calc = calculateSellBreakdown(h.symbol, stockName, h, sellPrice, shares, {
+                sellFee: feeTax.sellFee,
+                tax: feeTax.tax
+            });
             const taxLabel = calc.isEtf ? t['sell_tax_etf'] : t['sell_tax_stock'];
+            const feeNote = calc.fee === 0
+                ? (isEn ? ' (Test Mode $0)' : '（免手續費模式）')
+                : (!sellFeeManual || calc.fee === calc.defaultFee
+                    ? (isEn ? ' (0.1425% × 0.28)' : '（2.8折）')
+                    : (isEn ? ' (Manual)' : '（手動修改）'));
+            const taxNote = (calc.tax === 0 && calc.defaultTax > 0)
+                ? (isEn ? ' (Test $0)' : '（免稅測試）')
+                : (sellTaxManual && calc.tax !== calc.defaultTax
+                    ? (isEn ? ' (Manual)' : '（手動修改）')
+                    : '');
             const plSign = calc.realizedPL > 0 ? '+' : '';
             const roiStr = `${calc.roiPercent > 0 ? '+' : ''}${calc.roiPercent.toFixed(2)}%`;
             const plCls = calc.realizedPL >= 0 ? 'up' : 'down';
             const remainShares = h.shares - shares;
+            const effectiveAvg = getHoldingEffectiveAvgPrice(h);
             const actionNote = remainShares === 0
                 ? t['sell_note_full']
-                : `${t['sell_note_partial_pre']}${remainShares.toLocaleString()}${t['sell_note_partial_mid']}${h.buyPrice.toFixed(2)}`;
+                : `${t['sell_note_partial_pre']}${remainShares.toLocaleString()}${t['sell_note_partial_mid']}${effectiveAvg.toFixed(2)}`;
+            const costNote = calc.allocatedBuyFee > 0
+                ? (isEn ? ` (incl. buy fee $${calc.allocatedBuyFee.toLocaleString()})` : `（含買進費 $${calc.allocatedBuyFee.toLocaleString()}）`)
+                : '';
 
             previewEl.innerHTML = `
                 <div class="sell-preview-row"><span>${t['sell_gross']}</span><span>$ ${Math.round(calc.grossProceeds).toLocaleString()}</span></div>
-                <div class="sell-preview-row"><span>${t['sell_fee']}</span><span>-$ ${calc.fee.toLocaleString()}</span></div>
-                <div class="sell-preview-row"><span>${taxLabel}</span><span>-$ ${calc.tax.toLocaleString()}</span></div>
-                <div class="sell-preview-row"><span>${t['sell_net']}</span><span>$ ${Math.round(calc.netProceeds).toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${t['sell_fee']}${feeNote}</span><span>-$ ${calc.fee.toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${taxLabel}${taxNote}</span><span>-$ ${calc.tax.toLocaleString()}</span></div>
+                <div class="sell-preview-divider"></div>
+                <div class="sell-preview-highlight"><span>${t['sell_net']}</span><span>$ ${Math.round(calc.netProceeds).toLocaleString()}</span></div>
+                <div class="sell-preview-row" style="margin-top:3px; opacity:0.86;"><span>${t['sell_cost_basis']}${costNote}</span><span>$ ${Math.round(calc.costBasis).toLocaleString()}</span></div>
+                <div class="sell-preview-row" style="opacity:0.82;"><span>${t['sell_total_trade_cost']}</span><span>$ ${calc.totalTradeCost.toLocaleString()}</span></div>
                 <div class="sell-preview-total">
                     <span>${t['sell_est_pl']}</span>
                     <span class="${plCls}">${plSign}$ ${Math.round(calc.realizedPL).toLocaleString()} (${roiStr})</span>
@@ -6774,6 +7401,7 @@
             const t = dict[state.lang];
             const shares = Math.floor(Number(document.getElementById('sell-shares').value));
             const sellPrice = parseFloat(document.getElementById('sell-price').value);
+            const feeTax = parseSellFeeAndTaxInputs();
             const errEl = document.getElementById('sell-error');
 
             if (!Number.isFinite(shares) || shares <= 0 || shares > h.shares) {
@@ -6790,10 +7418,21 @@
                 }
                 return;
             }
+            if (!feeTax.valid) {
+                if (errEl) {
+                    errEl.innerText = t['sell_err_fee'];
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
 
             const priceObj = state.prices[h.symbol] || (window.cachedQuotes && window.cachedQuotes[h.symbol]) || null;
-            const stockName = (priceObj && priceObj.name) ? priceObj.name : h.symbol;
-            const calc = calculateSellBreakdown(h.symbol, stockName, h.buyPrice, sellPrice, shares);
+            const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
+            const effectiveAvg = getHoldingEffectiveAvgPrice(h);
+            const calc = calculateSellBreakdown(h.symbol, stockName, h, sellPrice, shares, {
+                sellFee: feeTax.sellFee,
+                tax: feeTax.tax
+            });
 
             const entry = {
                 id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -6801,11 +7440,16 @@
                 symbol: h.symbol,
                 name: stockName,
                 shares,
-                buyPrice: Number(h.buyPrice.toFixed(2)),
+                buyPrice: Number(effectiveAvg.toFixed(2)),
                 sellPrice: Number(sellPrice.toFixed(2)),
+                grossProceeds: Number(calc.grossProceeds.toFixed(2)),
+                buyFee: calc.allocatedBuyFee,
                 fee: calc.fee,
+                sellFee: calc.fee,
                 tax: calc.tax,
                 taxRate: calc.taxRate,
+                totalTradeCost: calc.totalTradeCost,
+                costBasis: Number(calc.costBasis.toFixed(2)),
                 netProceeds: Number(calc.netProceeds.toFixed(2)),
                 realizedPL: Number(calc.realizedPL.toFixed(2))
             };
@@ -6816,7 +7460,17 @@
             if (isFullSell) {
                 state.holdings.splice(activeSellIndex, 1);
             } else {
-                h.shares = h.shares - shares;
+                const remainShares = h.shares - shares;
+                const remainTotalCost = Math.max(0, Number((getHoldingTotalCost(h) - calc.costBasis).toFixed(2)));
+                const remainBuyFee = Math.max(0, getHoldingBuyFee(h) - calc.allocatedBuyFee);
+                h.shares = remainShares;
+                if (remainTotalCost > 0) {
+                    h.totalCost = remainTotalCost;
+                    h.buyPrice = Number((remainTotalCost / remainShares).toFixed(2));
+                }
+                if (h.buyFee !== undefined || remainBuyFee > 0) {
+                    h.buyFee = remainBuyFee;
+                }
             }
 
             activeSellIndex = -1;
@@ -6951,20 +7605,22 @@
 
             const rowsHtml = filtered.map(item => {
                 const pl = Number(item.realizedPL) || 0;
-                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const cost = (Number(item.costBasis) > 0)
+                    ? Number(item.costBasis)
+                    : (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
                 const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
                 const plSign = pl > 0 ? '+' : '';
                 const roiSign = Number(roi) > 0 ? '+' : '';
                 const plCls = pl >= 0 ? 'up' : 'down';
-                const quoteUrl = getStockQuoteUrl(item.symbol);
-                const fee = Math.round(Number(item.fee) || 0);
+                const buyFee = Math.round(Number(item.buyFee) || 0);
+                const sellFee = Math.round(Number(item.sellFee !== undefined ? item.sellFee : item.fee) || 0);
                 const tax = Math.round(Number(item.tax) || 0);
-                const totalFees = fee + tax;
+                const totalFees = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
                 const safeId = String(item.id).replace(/'/g, '');
                 const feeSub = isEn
-                    ? `Fee $${fee.toLocaleString()} · Tax $${tax.toLocaleString()} (${taxPct})`
-                    : `手續費 $${fee.toLocaleString()} · 稅 $${tax.toLocaleString()} (${taxPct})`;
+                    ? `Buy $${buyFee.toLocaleString()} · Sell $${sellFee.toLocaleString()} · Tax $${tax.toLocaleString()} (${taxPct})`
+                    : `買進費 $${buyFee.toLocaleString()} · 賣出費 $${sellFee.toLocaleString()} · 稅 $${tax.toLocaleString()} (${taxPct})`;
 
                 return `
                     <tr>
@@ -7012,8 +7668,8 @@
             const logs = getFilteredRealizedLogs();
             const isEn = state.lang === 'en';
             const headers = isEn
-                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Broker Fee', 'Securities Tax', 'Tax Rate', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
-                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出成交價', '賣出手續費', '證交稅', '稅率', '賣出淨收入', '已實現淨損益', '報酬率(%)'];
+                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Buy Fee', 'Sell Fee', 'Securities Tax', 'Tax Rate', 'Total Trade Cost', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
+                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出單價', '買進手續費', '賣出手續費', '證交稅', '稅率', '總交易成本', '實際淨入帳', '已實現淨損益', '報酬率(%)'];
             const esc = (v) => {
                 const s = String(v ?? '');
                 return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -7021,8 +7677,14 @@
             const lines = [headers.map(esc).join(',')];
             logs.forEach(item => {
                 const pl = Number(item.realizedPL) || 0;
-                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const cost = (Number(item.costBasis) > 0)
+                    ? Number(item.costBasis)
+                    : (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
                 const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
+                const buyFee = Math.round(Number(item.buyFee) || 0);
+                const sellFee = Math.round(Number(item.sellFee !== undefined ? item.sellFee : item.fee) || 0);
+                const tax = Math.round(Number(item.tax) || 0);
+                const totalTradeCost = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
                 lines.push([
                     item.date,
@@ -7031,9 +7693,11 @@
                     item.shares,
                     Number(item.buyPrice).toFixed(2),
                     Number(item.sellPrice).toFixed(2),
-                    Math.round(Number(item.fee) || 0),
-                    Math.round(Number(item.tax) || 0),
+                    buyFee,
+                    sellFee,
+                    tax,
                     taxPct,
+                    totalTradeCost,
                     Math.round(Number(item.netProceeds) || 0),
                     Math.round(pl),
                     roi
@@ -7096,21 +7760,29 @@
             const recentLogs = logs.slice(0, 10);
             const itemsHtml = recentLogs.map(item => {
                 const pl = Number(item.realizedPL) || 0;
-                const cost = (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const cost = (Number(item.costBasis) > 0)
+                    ? Number(item.costBasis)
+                    : (Number(item.buyPrice) || 0) * (Number(item.shares) || 0);
+                const gross = (Number(item.grossProceeds) > 0)
+                    ? Number(item.grossProceeds)
+                    : (Number(item.sellPrice) || 0) * (Number(item.shares) || 0);
                 const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
                 const plSign = pl > 0 ? '+' : '';
                 const roiSign = Number(roi) > 0 ? '+' : '';
                 const plCls = pl >= 0 ? 'up' : 'down';
-                const quoteUrl = getStockQuoteUrl(item.symbol);
+                const buyFee = Math.round(Number(item.buyFee) || 0);
+                const sellFee = Math.round(Number(item.sellFee !== undefined ? item.sellFee : item.fee) || 0);
+                const tax = Math.round(Number(item.tax) || 0);
+                const totalTradeCost = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
                 const safeId = String(item.id).replace(/'/g, '');
                 const metaHtml = isEn
                     ? `<span>Sold ${Number(item.shares).toLocaleString()} sh @ ${Number(item.sellPrice).toFixed(2)} (Avg ${Number(item.buyPrice).toFixed(2)})</span>
-                       <span>Net $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <span>Fee $ ${Math.round(Number(item.fee) || 0).toLocaleString()} · Tax $ ${Math.round(Number(item.tax) || 0).toLocaleString()} (${taxPct})</span>`
-                    : `<span>賣出 ${Number(item.shares).toLocaleString()} 股 @ ${Number(item.sellPrice).toFixed(2)}（均價 ${Number(item.buyPrice).toFixed(2)}）</span>
-                       <span>淨收入 $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <span>手續費 $ ${Math.round(Number(item.fee) || 0).toLocaleString()} · 證交稅 $ ${Math.round(Number(item.tax) || 0).toLocaleString()} (${taxPct})</span>`;
+                       <span>Gross $ ${Math.round(gross).toLocaleString()} → Net $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
+                       <div class="realized-cost-chip">Trade Costs $ ${totalTradeCost.toLocaleString()} · Buy Fee $ ${buyFee.toLocaleString()} · Sell Fee $ ${sellFee.toLocaleString()} · Tax $ ${tax.toLocaleString()} (${taxPct})</div>`
+                    : `<span>賣出 ${Number(item.shares).toLocaleString()} 股 @ ${Number(item.sellPrice).toFixed(2)}（攤提均價 ${Number(item.buyPrice).toFixed(2)}）</span>
+                       <span>賣出成交 $ ${Math.round(gross).toLocaleString()} → 實際淨入帳 $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
+                       <div class="realized-cost-chip">交易成本合計 $ ${totalTradeCost.toLocaleString()}：買進手續費 $ ${buyFee.toLocaleString()} · 賣出手續費 $ ${sellFee.toLocaleString()} · 證交稅 $ ${tax.toLocaleString()} (${taxPct})</div>`;
 
                 return `
                     <div class="realized-item">
@@ -7137,35 +7809,67 @@
         }
 
         function addStock() {
+            const t = dict[state.lang];
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
+            const errEl = document.getElementById('add-error');
+
             const symbol = symInput.value.trim().toUpperCase();
             const price = parseFloat(priceInput.value);
-            const shares = parseInt(sharesInput.value, 10);
+            const shares = Math.floor(Number(sharesInput.value));
+            const rawFeeStr = feeInput ? String(feeInput.value).trim() : '';
+            const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
             const customTP = parseOptionalTargetTP(tpInput ? tpInput.value : null);
 
-            if (!symbol) { symInput.focus(); return; }
-            if (!(price > 0)) { priceInput.focus(); return; }
-            if (!(shares > 0)) { sharesInput.focus(); return; }
+            const showAddError = (msg, focusEl) => {
+                if (errEl) {
+                    errEl.innerText = msg;
+                    errEl.classList.remove('hidden');
+                }
+                if (focusEl) focusEl.focus();
+            };
 
+            if (errEl) {
+                errEl.classList.add('hidden');
+                errEl.innerText = '';
+            }
+
+            if (!symbol) { showAddError(t['buy_err_symbol'], symInput); return; }
+            if (!Number.isFinite(price) || !(price > 0)) { showAddError(t['buy_err_price'], priceInput); return; }
+            if (!Number.isFinite(shares) || !(shares > 0)) { showAddError(t['buy_err_shares'], sharesInput); return; }
+            if (!Number.isFinite(buyFee) || buyFee < 0) { showAddError(t['buy_err_fee'], feeInput); return; }
+
+            const batchTotalCost = Number(((price * shares) + buyFee).toFixed(2));
             const existing = state.holdings.find(h => h.symbol.toUpperCase() === symbol);
             if (existing) {
                 const totalShares = existing.shares + shares;
-                const weightedAvg = ((existing.buyPrice * existing.shares) + (price * shares)) / totalShares;
+                const newTotalCost = Number((getHoldingTotalCost(existing) + batchTotalCost).toFixed(2));
+                const newBuyFee = getHoldingBuyFee(existing) + buyFee;
                 existing.shares = totalShares;
-                existing.buyPrice = Number(weightedAvg.toFixed(2));
+                existing.totalCost = newTotalCost;
+                existing.buyFee = newBuyFee;
+                existing.buyPrice = Number((newTotalCost / totalShares).toFixed(2));
                 if (customTP !== null) existing.targetProfitPct = customTP;
             } else {
-                const newEntry = { symbol, buyPrice: Number(price.toFixed(2)), shares };
+                const newEntry = {
+                    symbol,
+                    buyPrice: Number((batchTotalCost / shares).toFixed(2)),
+                    shares,
+                    buyFee,
+                    totalCost: batchTotalCost
+                };
                 if (customTP !== null && customTP !== 15) newEntry.targetProfitPct = customTP;
                 state.holdings.push(newEntry);
             }
             saveState();
+            addBuyFeeManual = false;
             symInput.value = '';
             priceInput.value = '';
             sharesInput.value = '';
+            if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
             hideModal('add-modal');
             renderHoldings();

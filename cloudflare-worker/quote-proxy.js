@@ -54,6 +54,16 @@ function sanitizeSyncPayload(body) {
     const shares = Math.floor(Number(item?.shares));
     if (symbol && Number.isFinite(buyPrice) && buyPrice > 0 && Number.isFinite(shares) && shares > 0) {
       const entry = { symbol, buyPrice: Number(buyPrice.toFixed(2)), shares };
+      const hasBuyFee = item?.buyFee !== undefined && item?.buyFee !== null && item?.buyFee !== '';
+      const buyFee = Number(item?.buyFee);
+      if (hasBuyFee && Number.isFinite(buyFee) && buyFee >= 0 && buyFee <= 100000000) {
+        entry.buyFee = Math.round(buyFee);
+      }
+      const hasTotalCost = item?.totalCost !== undefined && item?.totalCost !== null && item?.totalCost !== '';
+      const totalCost = Number(item?.totalCost);
+      if (hasTotalCost && Number.isFinite(totalCost) && totalCost > 0) {
+        entry.totalCost = Number(totalCost.toFixed(2));
+      }
       const tp = Number(item?.targetProfitPct);
       if (Number.isFinite(tp) && tp > 0 && tp <= 1000) {
         entry.targetProfitPct = Number(tp.toFixed(1));
@@ -87,19 +97,30 @@ function sanitizeSyncPayload(body) {
     const date = String(item?.date || '').trim().slice(0, 20);
     const name = String(item?.name || symbol).trim().slice(0, 40);
     const taxRate = item?.taxRate === 0.001 ? 0.001 : 0.003;
-    const gross = sellPrice * shares;
-    const fee = Number.isFinite(Number(item?.fee)) && Number(item?.fee) >= 0
-      ? Math.round(Number(item.fee))
-      : Math.max(1, Math.floor(gross * 0.001425 * 0.3));
-    const tax = Number.isFinite(Number(item?.tax)) && Number(item?.tax) >= 0
+    const rawGross = sellPrice * shares;
+    const grossProceeds = Number.isFinite(Number(item?.grossProceeds)) && Number(item?.grossProceeds) > 0
+      ? Number(Number(item.grossProceeds).toFixed(2))
+      : Number(rawGross.toFixed(2));
+    const rawSellFee = item?.sellFee !== undefined ? item.sellFee : item?.fee;
+    const fee = (rawSellFee !== undefined && rawSellFee !== null && rawSellFee !== '' && Number.isFinite(Number(rawSellFee)) && Number(rawSellFee) >= 0)
+      ? Math.round(Number(rawSellFee))
+      : Math.max(1, Math.floor(grossProceeds * 0.001425 * 0.28));
+    const buyFee = (item?.buyFee !== undefined && item?.buyFee !== null && item?.buyFee !== '' && Number.isFinite(Number(item?.buyFee)) && Number(item.buyFee) >= 0)
+      ? Math.round(Number(item.buyFee))
+      : 0;
+    const tax = (item?.tax !== undefined && item?.tax !== null && item?.tax !== '' && Number.isFinite(Number(item?.tax)) && Number(item.tax) >= 0)
       ? Math.round(Number(item.tax))
-      : Math.floor(gross * taxRate);
+      : Math.floor(grossProceeds * taxRate);
+    const costBasis = Number.isFinite(Number(item?.costBasis)) && Number(item?.costBasis) > 0
+      ? Number(Number(item.costBasis).toFixed(2))
+      : Number((buyPrice * shares).toFixed(2));
     const netProceeds = Number.isFinite(Number(item?.netProceeds))
       ? Number(Number(item.netProceeds).toFixed(2))
-      : Number((gross - fee - tax).toFixed(2));
+      : Number((grossProceeds - fee - tax).toFixed(2));
     const realizedPL = Number.isFinite(Number(item?.realizedPL))
       ? Number(Number(item.realizedPL).toFixed(2))
-      : Number((netProceeds - (buyPrice * shares)).toFixed(2));
+      : Number((netProceeds - costBasis).toFixed(2));
+    const totalTradeCost = buyFee + fee + tax;
     realizedLogs.push({
       id,
       date,
@@ -108,9 +129,14 @@ function sanitizeSyncPayload(body) {
       shares,
       buyPrice: Number(buyPrice.toFixed(2)),
       sellPrice: Number(sellPrice.toFixed(2)),
+      grossProceeds,
+      buyFee,
       fee,
+      sellFee: fee,
       tax,
       taxRate,
+      totalTradeCost,
+      costBasis,
       netProceeds,
       realizedPL,
     });
