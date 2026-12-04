@@ -45,6 +45,13 @@ function authenticateInviteCode(request, env) {
   return null;
 }
 
+function parseOptionalFeeRatePct(val) {
+  if (val === undefined || val === null || String(val).trim() === '') return null;
+  const n = Number(val);
+  if (!Number.isFinite(n) || n < 0 || n > 10) return null;
+  return Number(n.toFixed(4));
+}
+
 function sanitizeSyncPayload(body) {
   const rawHoldings = Array.isArray(body?.holdings) ? body.holdings : [];
   const holdings = [];
@@ -58,6 +65,10 @@ function sanitizeSyncPayload(body) {
       const buyFee = Number(item?.buyFee);
       if (hasBuyFee && Number.isFinite(buyFee) && buyFee >= 0 && buyFee <= 100000000) {
         entry.buyFee = Math.round(buyFee);
+      }
+      const buyFeeRate = parseOptionalFeeRatePct(item?.buyFeeRate);
+      if (buyFeeRate !== null) {
+        entry.buyFeeRate = buyFeeRate;
       }
       const hasTotalCost = item?.totalCost !== undefined && item?.totalCost !== null && item?.totalCost !== '';
       const totalCost = Number(item?.totalCost);
@@ -101,16 +112,18 @@ function sanitizeSyncPayload(body) {
     const grossProceeds = Number.isFinite(Number(item?.grossProceeds)) && Number(item?.grossProceeds) > 0
       ? Number(Number(item.grossProceeds).toFixed(2))
       : Number(rawGross.toFixed(2));
+    const buyFeeRate = parseOptionalFeeRatePct(item?.buyFeeRate);
+    const sellFeeRate = parseOptionalFeeRatePct(item?.sellFeeRate);
     const rawSellFee = item?.sellFee !== undefined ? item.sellFee : item?.fee;
     const fee = (rawSellFee !== undefined && rawSellFee !== null && rawSellFee !== '' && Number.isFinite(Number(rawSellFee)) && Number(rawSellFee) >= 0)
       ? Math.round(Number(rawSellFee))
-      : Math.max(1, Math.floor(grossProceeds * 0.001425 * 0.28));
+      : Math.max(1, Math.floor(grossProceeds * 0.001425 * 0.28 + 1e-9));
     const buyFee = (item?.buyFee !== undefined && item?.buyFee !== null && item?.buyFee !== '' && Number.isFinite(Number(item?.buyFee)) && Number(item.buyFee) >= 0)
       ? Math.round(Number(item.buyFee))
       : 0;
     const tax = (item?.tax !== undefined && item?.tax !== null && item?.tax !== '' && Number.isFinite(Number(item?.tax)) && Number(item.tax) >= 0)
       ? Math.round(Number(item.tax))
-      : Math.floor(grossProceeds * taxRate);
+      : Math.floor(grossProceeds * taxRate + 1e-9);
     const costBasis = Number.isFinite(Number(item?.costBasis)) && Number(item?.costBasis) > 0
       ? Number(Number(item.costBasis).toFixed(2))
       : Number((buyPrice * shares).toFixed(2));
@@ -121,7 +134,7 @@ function sanitizeSyncPayload(body) {
       ? Number(Number(item.realizedPL).toFixed(2))
       : Number((netProceeds - costBasis).toFixed(2));
     const totalTradeCost = buyFee + fee + tax;
-    realizedLogs.push({
+    const logEntry = {
       id,
       date,
       symbol,
@@ -139,14 +152,18 @@ function sanitizeSyncPayload(body) {
       costBasis,
       netProceeds,
       realizedPL,
-    });
+    };
+    if (buyFeeRate !== null) logEntry.buyFeeRate = buyFeeRate;
+    if (sellFeeRate !== null) logEntry.sellFeeRate = sellFeeRate;
+    realizedLogs.push(logEntry);
   }
 
+  const feeRatePct = parseOptionalFeeRatePct(body?.feeRatePct);
   const theme = body?.theme === 'dark' ? 'dark' : 'light';
   const lang = body?.lang === 'en' ? 'en' : 'zh';
   const username = String(body?.username || '').trim().slice(0, 40);
 
-  return {
+  const result = {
     holdings,
     watchlist,
     realizedLogs,
@@ -155,6 +172,8 @@ function sanitizeSyncPayload(body) {
     username,
     updatedAt: Date.now(),
   };
+  if (feeRatePct !== null) result.feeRatePct = feeRatePct;
+  return result;
 }
 
 async function handleSync(request, env, corsHeaders) {

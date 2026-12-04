@@ -237,11 +237,18 @@
             text-transform: uppercase;
             font-size: 0.8rem;
             margin-left: 10px;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .nav-btn:active,
+        .nav-btn.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .nav-btn:active {
-            box-shadow: 0px 0px 0px var(--main-color);
-            transform: translate(2px, 2px);
+            transform: translate(1px, 1px);
         }
 
         /* Container */
@@ -277,7 +284,7 @@
         .card {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             padding: 20px;
             margin-bottom: 20px;
             position: relative;
@@ -336,8 +343,10 @@
         }
 
         .card-sell-btn:active {
+            background: var(--main-color);
+            color: var(--bg-color);
             transform: translate(1px, 1px);
-            box-shadow: 0px 0px 0px var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .holding-card-head {
@@ -393,13 +402,16 @@
         }
 
         .sort-chip:active {
+            background: var(--main-color);
+            color: var(--bg-color);
             transform: translate(1px, 1px);
-            box-shadow: 0px 0px 0px var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .sort-chip.active {
             background: var(--main-color);
             color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         /* Conditional Sell Alert Banners (Hidden by default, shown only when triggered) */
@@ -413,7 +425,7 @@
         .holding-alert-banner {
             border: 2px solid var(--main-color);
             border-left-width: 5px;
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             padding: 8px 11px;
             font-size: 0.78rem;
             font-weight: 800;
@@ -451,7 +463,7 @@
             padding: 8px 11px;
             background: var(--bg-color);
             border: 1.5px solid var(--main-color);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             font-size: 0.76rem;
             line-height: 1.5;
         }
@@ -506,7 +518,7 @@
         .health-check-card {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             padding: 18px 18px 16px;
         }
 
@@ -542,7 +554,7 @@
             background: var(--main-color);
             color: var(--bg-color);
             border: var(--border);
-            box-shadow: none;
+            box-shadow: 2px 2px 0px var(--main-color);
             padding: 0 18px;
             display: inline-flex;
             align-items: center;
@@ -554,7 +566,7 @@
             cursor: pointer;
             white-space: nowrap;
             box-sizing: border-box;
-            transition: transform 0.08s ease, opacity 0.08s ease;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
         }
 
         .health-run-btn:hover {
@@ -562,7 +574,8 @@
         }
 
         .health-run-btn:active {
-            transform: translateY(1px);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .health-quick-chips {
@@ -578,16 +591,25 @@
             background: var(--bg-color);
             color: var(--main-color);
             border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
             padding: 2px 8px;
             font-family: var(--font-mono);
             font-size: 0.7rem;
             font-weight: 800;
             cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .health-chip:hover {
             background: var(--main-color);
             color: var(--bg-color);
+        }
+
+        .health-chip:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         /* Instant Stock Health Check Modal (Strict Neo-Brutalism) */
@@ -642,7 +664,7 @@
 
         .health-verdict-box {
             border: 2px solid var(--main-color);
-            box-shadow: 4px 4px 0px var(--main-color);
+            box-shadow: none;
             padding: 11px 13px;
             margin-bottom: 14px;
             background: var(--bg-color);
@@ -692,7 +714,7 @@
 
         .health-card-item {
             border: 1.5px solid var(--main-color);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             padding: 10px 11px;
             background: var(--accent-color);
         }
@@ -731,7 +753,7 @@
         .glossary-card {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             padding: 16px 18px 18px;
         }
 
@@ -769,8 +791,10 @@
         }
 
         .glossary-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--main-color);
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .glossary-btn-code {
@@ -888,7 +912,7 @@
             width: 100%;
             min-height: 48px;
             border: 2px solid var(--main-color);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             overflow: hidden;
         }
 
@@ -1003,7 +1027,7 @@
         .realized-panel {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: 4px 4px 0px var(--main-color);
+            box-shadow: none;
             margin-bottom: 20px;
         }
 
@@ -1070,7 +1094,7 @@
         .realized-item {
             background: var(--accent-color);
             border: 1.5px solid var(--main-color);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             padding: 10px 12px;
             margin-bottom: 10px;
         }
@@ -1155,8 +1179,10 @@
         }
 
         .realized-more-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 0px 0px 0px var(--main-color);
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         /* Dedicated #history Full Trade History View */
@@ -1173,7 +1199,7 @@
             background: var(--main-color);
             color: var(--bg-color);
             border: var(--border);
-            box-shadow: 4px 4px 0px var(--accent-color), 6px 6px 0px var(--main-color);
+            box-shadow: 3px 3px 0px var(--main-color);
             padding: 7px 14px;
             font-family: var(--font-mono);
             font-size: 0.82rem;
@@ -1183,8 +1209,8 @@
         }
 
         .history-back-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--main-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .history-controls {
@@ -1212,17 +1238,26 @@
             font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .history-filter-btn:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .history-filter-btn.active {
             background: var(--main-color);
             color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .history-table-wrap {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -1286,16 +1321,25 @@
             background: var(--accent-color);
             color: var(--main-color);
             border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
             font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 900;
             padding: 2px 7px;
             cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .history-del-btn:hover {
             background: var(--main-color);
             color: var(--bg-color);
+        }
+
+        .history-del-btn:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         body.history-mode main {
@@ -1384,17 +1428,30 @@
             background: var(--bg-color);
             color: var(--main-color);
             border: 1px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
             font-family: var(--font-mono);
             font-size: 0.62rem;
             font-weight: 800;
             padding: 1px 5px;
             cursor: pointer;
             line-height: 1.3;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .modal-mini-btn:hover {
             background: var(--main-color);
             color: var(--bg-color);
+        }
+
+        .modal-mini-btn:active,
+        .modal-mini-btn.active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
+        }
+
+        .modal-mini-btn:active {
+            transform: translate(1px, 1px);
         }
 
         .modal-fee-grid {
@@ -1531,14 +1588,16 @@
         }
 
         .scenario-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--main-color);
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .scenario-btn.active {
             background: var(--main-color);
             color: var(--bg-color);
-            box-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .scenario-btn-title {
@@ -1583,16 +1642,23 @@
             background: transparent;
             color: #9EE493;
             border: 1px solid rgba(158, 228, 147, 0.45);
+            box-shadow: 2px 2px 0px rgba(255, 255, 255, 0.28);
             border-radius: 5px;
             padding: 2px 8px;
             font-family: var(--font-mono);
             font-size: 0.7rem;
             font-weight: 700;
             cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .raw-metrics-toggle:hover {
             background: rgba(158, 228, 147, 0.14);
+        }
+
+        .raw-metrics-toggle:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px rgba(255, 255, 255, 0.45);
         }
 
         /* Entry Price Traffic Light (unified with .holding-advice-badge Neo-Brutalism style) */
@@ -1627,7 +1693,7 @@
             padding: 15px;
             font-size: 0.85rem;
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             line-height: 1.4;
         }
 
@@ -1692,7 +1758,7 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: var(--border);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             border-radius: 10px;
         }
 
@@ -1701,9 +1767,10 @@
         }
 
         .quick-nav-btn {
-            background: transparent;
+            background: var(--accent-color);
             color: var(--main-color);
-            border: 1.5px solid transparent;
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
             border-radius: 6px;
             padding: 4px 10px;
             font-family: var(--font-mono);
@@ -1712,7 +1779,7 @@
             cursor: pointer;
             text-align: right;
             white-space: nowrap;
-            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease, box-shadow 0.08s ease;
         }
 
         .quick-nav-btn:hover {
@@ -1720,10 +1787,19 @@
             background: var(--accent-color);
         }
 
+        .quick-nav-btn:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            border-color: var(--main-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
+        }
+
         .quick-nav-btn.active {
             background: var(--main-color);
             color: var(--bg-color);
             border-color: var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         /* Floating Bottom-Right Dock (Sync Controls + FAB Stack) */
@@ -1749,7 +1825,7 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: var(--border);
-            box-shadow: 4px 4px 0px var(--main-color);
+            box-shadow: none;
             border-radius: 10px;
             white-space: nowrap;
             min-width: 0;
@@ -1808,6 +1884,12 @@
             line-height: 1;
             cursor: pointer;
             user-select: none;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .fab:active {
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .fab-nav-toggle {
@@ -1827,11 +1909,18 @@
             line-height: 1;
             cursor: pointer;
             padding: 0;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
+        .fab-nav-toggle:active,
         .fab-nav-toggle.active {
             background: var(--main-color);
             color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
+        }
+
+        .fab-nav-toggle:active {
+            transform: translate(1px, 1px);
         }
 
         .mobile-nav-menu {
@@ -2044,7 +2133,7 @@
         .filter-panel {
             background: var(--accent-color);
             border: var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: none;
             padding: 14px 15px;
             margin-bottom: 16px;
         }
@@ -2081,19 +2170,21 @@
             font-size: 0.75rem;
             font-weight: 800;
             cursor: pointer;
-            transition: transform 0.08s;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
         }
 
         .tag-filter-btn:active {
+            background: var(--main-color);
+            color: var(--bg-color);
             transform: translate(1px, 1px);
-            box-shadow: 0px 0px 0px var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .tag-filter-btn.active {
             background: var(--main-color);
             color: var(--bg-color);
             border-color: var(--main-color);
-            box-shadow: 2px 2px 0px var(--main-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .tag-filter-btn.tag-filter-zero {
@@ -2135,7 +2226,7 @@
         .dark-horse-panel {
             background: var(--accent-color);
             border: 3px solid var(--main-color);
-            box-shadow: 6px 6px 0px var(--main-color);
+            box-shadow: none;
             padding: 16px;
             margin-bottom: 20px;
         }
@@ -2163,7 +2254,7 @@
         .dark-horse-card {
             background: var(--bg-color);
             border: 2px solid var(--main-color);
-            box-shadow: 3px 3px 0px var(--main-color);
+            box-shadow: none;
             padding: 14px;
             margin-bottom: 12px;
         }
@@ -2227,8 +2318,10 @@
         }
 
         .terminal-action-btn:active:not(:disabled) {
+            background: #0D0D0D;
+            color: #FFFFFF;
             transform: translate(1px, 1px);
-            box-shadow: none;
+            box-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px rgba(255, 255, 255, 0.45);
         }
 
         .terminal-action-btn:disabled {
@@ -2240,11 +2333,13 @@
         .nav-btn.watch-active {
             background: var(--main-color);
             color: var(--bg-color);
+            box-shadow: var(--active-yellow-shadow);
         }
 
         .terminal-action-btn.watch-active {
             background: #FFFFFF;
             color: #000000;
+            box-shadow: 2px 2px 0px var(--warning-color), 4px 4px 0px rgba(255, 255, 255, 0.45);
         }
 
         .terminal-action-btn.watch-active:hover {
@@ -2544,7 +2639,7 @@
             <h2 id="title-ai-report">今日精選深度診斷</h2>
             <div id="ai-tabs" class="ai-tabs-wrap">
                 <div class="ai-tabs-primary">
-                    <button class="nav-btn" onclick="setAiTab('全部')" id="tab-all" style="background: var(--main-color); color: var(--bg-color);">ALL</button>
+                    <button class="nav-btn active" onclick="setAiTab('全部')" id="tab-all">ALL</button>
                     <button class="nav-btn" onclick="setAiTab('熱門產業')" id="tab-hot">熱門產業</button>
                     <button class="nav-btn" onclick="setAiTab('低基期潛力股觀察')" id="tab-cat5">LOW BASE ROE</button>
                 </div>
@@ -2675,18 +2770,28 @@
                     <input type="number" id="add-shares" min="1" step="1" placeholder="1張請填 1000" oninput="onAddModalFieldChange('shares')">
                 </div>
                 <div>
-                    <div class="modal-field-head">
-                        <span class="label" id="lbl-add-buy-fee">買進手續費（元）</span>
-                        <span class="modal-mini-actions">
-                            <button type="button" class="modal-mini-btn" id="btn-add-fee-auto" onclick="resetAddBuyFeeAuto()" title="以 0.1425% × 2.8折 自動試算">2.8折</button>
-                            <button type="button" class="modal-mini-btn" id="btn-add-fee-zero" onclick="setAddBuyFeeZero()" title="填 0 進入免手續費測試模式">填0</button>
-                        </span>
-                    </div>
-                    <input type="number" id="add-buy-fee" min="0" step="1" placeholder="自動試算（可填 0）" oninput="onAddModalFieldChange('fee')">
+                    <div class="label" style="margin-bottom: 4px;" id="lbl-add-target-tp">目標停利 %（預設 15%）</div>
+                    <input type="number" id="add-target-tp" min="1" step="0.5" placeholder="選填，預設 15">
                 </div>
             </div>
-            <div class="label" style="margin-bottom: 4px;" id="lbl-add-target-tp">目標停利報酬率 %（選填，預設 15%）</div>
-            <input type="number" id="add-target-tp" min="1" step="0.5" placeholder="目標停利報酬率 %（選填，預設 15）">
+            <div class="modal-field-head">
+                <span class="label" id="lbl-add-fee-rate">交易手續費趴數（%）</span>
+                <span class="modal-mini-actions">
+                    <button type="button" class="modal-mini-btn add-rate-preset" data-rate="0.0399" id="btn-add-rate-28" onclick="setAddBuyFeeRatePreset(0.0399)" title="0.1425% × 2.8折 = 0.0399%">2.8折</button>
+                    <button type="button" class="modal-mini-btn add-rate-preset" data-rate="0.0855" id="btn-add-rate-60" onclick="setAddBuyFeeRatePreset(0.0855)" title="0.1425% × 6折 = 0.0855%">6折</button>
+                    <button type="button" class="modal-mini-btn add-rate-preset" data-rate="0.1425" id="btn-add-rate-full" onclick="setAddBuyFeeRatePreset(0.1425)" title="法定牌告手續費率 0.1425%">原價</button>
+                    <button type="button" class="modal-mini-btn add-rate-preset" data-rate="0" id="btn-add-rate-zero" onclick="setAddBuyFeeRatePreset(0)" title="0% 免手續費">0%</button>
+                </span>
+            </div>
+            <input type="number" id="add-buy-fee-rate" min="0" max="10" step="0.0001" placeholder="如 0.0399（2.8折）或 0.1425" oninput="onAddModalFieldChange('rate')">
+            <div class="modal-field-head">
+                <span class="label" id="lbl-add-buy-fee">買進手續費（元）</span>
+                <span class="modal-mini-actions">
+                    <button type="button" class="modal-mini-btn" id="btn-add-fee-auto" onclick="resetAddBuyFeeAuto()" title="依目前手續費趴數重新試算">重算</button>
+                    <button type="button" class="modal-mini-btn" id="btn-add-fee-zero" onclick="setAddBuyFeeZero()" title="填 0 進入免手續費測試模式">填0</button>
+                </span>
+            </div>
+            <input type="number" id="add-buy-fee" min="0" step="1" placeholder="自動試算（可填 0）" oninput="onAddModalFieldChange('fee')">
             <div id="add-preview" class="sell-preview-box"></div>
             <div id="add-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -2727,12 +2832,22 @@
                     <input type="number" id="sell-shares" min="1" step="1" placeholder="賣出股數" oninput="onSellModalFieldChange('shares')">
                 </div>
             </div>
+            <div class="modal-field-head">
+                <span class="label" id="lbl-sell-fee-rate">交易手續費趴數（%）</span>
+                <span class="modal-mini-actions">
+                    <button type="button" class="modal-mini-btn sell-rate-preset" data-rate="0.0399" id="btn-sell-rate-28" onclick="setSellFeeRatePreset(0.0399)" title="0.1425% × 2.8折 = 0.0399%">2.8折</button>
+                    <button type="button" class="modal-mini-btn sell-rate-preset" data-rate="0.0855" id="btn-sell-rate-60" onclick="setSellFeeRatePreset(0.0855)" title="0.1425% × 6折 = 0.0855%">6折</button>
+                    <button type="button" class="modal-mini-btn sell-rate-preset" data-rate="0.1425" id="btn-sell-rate-full" onclick="setSellFeeRatePreset(0.1425)" title="法定牌告手續費率 0.1425%">原價</button>
+                    <button type="button" class="modal-mini-btn sell-rate-preset" data-rate="0" id="btn-sell-rate-zero" onclick="setSellFeeRatePreset(0)" title="0% 免手續費">0%</button>
+                </span>
+            </div>
+            <input type="number" id="sell-fee-rate-input" min="0" max="10" step="0.0001" placeholder="如 0.0399（2.8折）或 0.1425" oninput="onSellModalFieldChange('rate')">
             <div class="modal-fee-grid">
                 <div>
                     <div class="modal-field-head">
                         <span class="label" id="lbl-sell-fee-input">賣出手續費（元）</span>
                         <span class="modal-mini-actions">
-                            <button type="button" class="modal-mini-btn" id="btn-sell-fee-auto" onclick="resetSellFeeAuto()" title="以 0.1425% × 2.8折 自動試算">2.8折</button>
+                            <button type="button" class="modal-mini-btn" id="btn-sell-fee-auto" onclick="resetSellFeeAuto()" title="依目前手續費趴數重新試算">重算</button>
                             <button type="button" class="modal-mini-btn" id="btn-sell-fee-zero" onclick="setSellFeeZero()" title="填 0">0</button>
                         </span>
                     </div>
@@ -2802,6 +2917,7 @@
             realizedLogs: [],
             realizedExpanded: false,
             holdingsSort: 'value',
+            feeRatePct: 0.0399,
             prices: {},
             lastPrices: {},
             theme: 'light',
@@ -3039,19 +3155,25 @@
                 'lbl_add_symbol': '股票代號',
                 'lbl_add_price': '成交單價',
                 'lbl_add_shares': '買進股數',
+                'lbl_add_fee_rate': '交易手續費趴數（%）',
                 'lbl_add_buy_fee': '買進手續費（元）',
-                'lbl_add_target_tp': '目標停利報酬率 %（選填，預設 15%）',
+                'lbl_add_target_tp': '目標停利 %（預設 15%）',
                 'ph_symbol': '股票代號（如 0050、2330）',
                 'ph_price': '成交單價',
                 'ph_shares': '買進股數（1張填 1000）',
+                'ph_fee_rate': '如 0.0399（2.8折）或 0.1425',
                 'ph_buy_fee': '自動試算（可填 0）',
                 'ph_sell_fee': '自動試算（可修改）',
                 'ph_sell_tax': '自動試算（可修改）',
-                'ph_target_tp': '目標停利報酬率 %（選填，預設 15）',
-                'btn_fee_auto': '2.8折',
+                'ph_target_tp': '選填，預設 15',
+                'btn_fee_auto': '重算',
                 'btn_fee_zero': '填0',
                 'btn_tax_auto': '重算',
-                'title_fee_auto': '以 0.1425% × 2.8折 自動試算',
+                'btn_rate_28': '2.8折',
+                'btn_rate_60': '6折',
+                'btn_rate_full': '原價',
+                'btn_rate_zero': '0%',
+                'title_fee_auto': '依目前手續費趴數重新試算',
                 'title_fee_zero': '填 0 進入免手續費測試模式',
                 'title_tax_auto': '依個股 0.3% / ETF 0.1% 自動試算',
                 'title_tax_zero': '填 0',
@@ -3062,8 +3184,9 @@
                 'buy_err_symbol': '請輸入股票代號（如 2330、00878）',
                 'buy_err_price': '請輸入大於 0 的成交單價',
                 'buy_err_shares': '請輸入大於 0 的買進股數',
+                'buy_err_fee_rate': '手續費趴數須介於 0% ～ 10%',
                 'buy_err_fee': '買進手續費須為 0 或正整數',
-                'buy_preview_hint': '輸入成交單價與買進股數，自動以 0.1425% × 2.8折試算手續費',
+                'buy_preview_hint': '輸入成交單價與買進股數，將依手續費趴數自動試算手續費',
                 'fetch_price': '帶入現價',
                 'tab_all': '全部',
                 'tab_hot': '熱門產業',
@@ -3214,19 +3337,25 @@
                 'lbl_add_symbol': 'SYMBOL',
                 'lbl_add_price': 'EXECUTION PRICE',
                 'lbl_add_shares': 'BUY SHARES',
+                'lbl_add_fee_rate': 'BROKER FEE RATE (%)',
                 'lbl_add_buy_fee': 'BUY FEE (TWD)',
-                'lbl_add_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15%)',
+                'lbl_add_target_tp': 'TARGET TP % (DEFAULT 15%)',
                 'ph_symbol': 'SYMBOL (e.g. 2330)',
                 'ph_price': 'EXECUTION PRICE',
                 'ph_shares': 'BUY SHARES',
+                'ph_fee_rate': 'e.g. 0.0399 (28% disc.) or 0.1425',
                 'ph_buy_fee': 'AUTO-EST (OR 0)',
                 'ph_sell_fee': 'AUTO-EST (EDITABLE)',
                 'ph_sell_tax': 'AUTO-EST (EDITABLE)',
-                'ph_target_tp': 'TARGET TAKE-PROFIT % (DEFAULT 15)',
-                'btn_fee_auto': '28%',
+                'ph_target_tp': 'OPTIONAL, DEFAULT 15',
+                'btn_fee_auto': 'AUTO',
                 'btn_fee_zero': '0',
                 'btn_tax_auto': 'AUTO',
-                'title_fee_auto': 'Auto-estimate at 0.1425% × 0.28',
+                'btn_rate_28': '28%',
+                'btn_rate_60': '60%',
+                'btn_rate_full': '0.1425',
+                'btn_rate_zero': '0%',
+                'title_fee_auto': 'Recalculate from current fee rate %',
                 'title_fee_zero': 'Set to 0 (fee-free test mode)',
                 'title_tax_auto': 'Auto-estimate (Stock 0.3% / ETF 0.1%)',
                 'title_tax_zero': 'Set to 0',
@@ -3237,8 +3366,9 @@
                 'buy_err_symbol': 'Enter a valid stock symbol (e.g. 2330, 00878)',
                 'buy_err_price': 'Enter an execution price greater than 0',
                 'buy_err_shares': 'Enter buy shares greater than 0',
+                'buy_err_fee_rate': 'Broker fee rate must be between 0% and 10%',
                 'buy_err_fee': 'Buy fee must be 0 or a positive integer',
-                'buy_preview_hint': 'Enter price & shares to auto-estimate fee (0.1425% × 0.28)',
+                'buy_preview_hint': 'Enter price & shares to auto-estimate fee from your fee rate %',
                 'fetch_price': 'FETCH',
                 'tab_all': 'ALL',
                 'tab_hot': 'HOT SECTORS',
@@ -3429,20 +3559,32 @@
             const lblAddSym = document.getElementById('lbl-add-symbol');
             const lblAddPrice = document.getElementById('lbl-add-price');
             const lblAddShares = document.getElementById('lbl-add-shares');
+            const lblAddFeeRate = document.getElementById('lbl-add-fee-rate');
             const lblAddBuyFee = document.getElementById('lbl-add-buy-fee');
             const lblAddTargetTp = document.getElementById('lbl-add-target-tp');
             if (lblAddSym) lblAddSym.innerText = t['lbl_add_symbol'];
             if (lblAddPrice) lblAddPrice.innerText = t['lbl_add_price'];
             if (lblAddShares) lblAddShares.innerText = t['lbl_add_shares'];
+            if (lblAddFeeRate) lblAddFeeRate.innerText = t['lbl_add_fee_rate'];
             if (lblAddBuyFee) lblAddBuyFee.innerText = t['lbl_add_buy_fee'];
             if (lblAddTargetTp) lblAddTargetTp.innerText = t['lbl_add_target_tp'];
             document.getElementById('add-symbol').placeholder = t['ph_symbol'];
             document.getElementById('add-price').placeholder = t['ph_price'];
             document.getElementById('add-shares').placeholder = t['ph_shares'];
+            const addFeeRateEl = document.getElementById('add-buy-fee-rate');
+            if (addFeeRateEl) addFeeRateEl.placeholder = t['ph_fee_rate'];
             const addBuyFeeEl = document.getElementById('add-buy-fee');
             if (addBuyFeeEl) addBuyFeeEl.placeholder = t['ph_buy_fee'];
             const addTargetTp = document.getElementById('add-target-tp');
             if (addTargetTp) addTargetTp.placeholder = t['ph_target_tp'];
+            const btnAddRate28 = document.getElementById('btn-add-rate-28');
+            const btnAddRate60 = document.getElementById('btn-add-rate-60');
+            const btnAddRateFull = document.getElementById('btn-add-rate-full');
+            const btnAddRateZero = document.getElementById('btn-add-rate-zero');
+            if (btnAddRate28) btnAddRate28.innerText = t['btn_rate_28'];
+            if (btnAddRate60) btnAddRate60.innerText = t['btn_rate_60'];
+            if (btnAddRateFull) btnAddRateFull.innerText = t['btn_rate_full'];
+            if (btnAddRateZero) btnAddRateZero.innerText = t['btn_rate_zero'];
             const btnAddFeeAuto = document.getElementById('btn-add-fee-auto');
             const btnAddFeeZero = document.getElementById('btn-add-fee-zero');
             if (btnAddFeeAuto) {
@@ -3474,6 +3616,18 @@
             if (lblSellShares) lblSellShares.innerText = t['lbl_sell_shares'];
             const lblSellPrice = document.getElementById('lbl-sell-price');
             if (lblSellPrice) lblSellPrice.innerText = t['lbl_sell_price'];
+            const lblSellFeeRate = document.getElementById('lbl-sell-fee-rate');
+            if (lblSellFeeRate) lblSellFeeRate.innerText = t['lbl_add_fee_rate'];
+            const sellFeeRateInput = document.getElementById('sell-fee-rate-input');
+            if (sellFeeRateInput) sellFeeRateInput.placeholder = t['ph_fee_rate'];
+            const btnSellRate28 = document.getElementById('btn-sell-rate-28');
+            const btnSellRate60 = document.getElementById('btn-sell-rate-60');
+            const btnSellRateFull = document.getElementById('btn-sell-rate-full');
+            const btnSellRateZero = document.getElementById('btn-sell-rate-zero');
+            if (btnSellRate28) btnSellRate28.innerText = t['btn_rate_28'];
+            if (btnSellRate60) btnSellRate60.innerText = t['btn_rate_60'];
+            if (btnSellRateFull) btnSellRateFull.innerText = t['btn_rate_full'];
+            if (btnSellRateZero) btnSellRateZero.innerText = t['btn_rate_zero'];
             const lblSellFeeInput = document.getElementById('lbl-sell-fee-input');
             if (lblSellFeeInput) lblSellFeeInput.innerText = t['lbl_sell_fee_input'];
             const lblSellTaxInput = document.getElementById('lbl-sell-tax-input');
@@ -3661,6 +3815,7 @@
                         holdings: state.holdings,
                         watchlist: state.watchlist,
                         realizedLogs: state.realizedLogs,
+                        feeRatePct: getPreferredFeeRatePct(),
                         theme: state.theme,
                         lang: state.lang,
                         username: state.username || localStorage.getItem('sm_user') || ''
@@ -3732,6 +3887,10 @@
                 if (Array.isArray(cloudData.realizedLogs)) {
                     state.realizedLogs = sanitizeRealizedLogs(cloudData.realizedLogs);
                 }
+                const cloudFeeRate = parseFeeRatePct(cloudData.feeRatePct, null);
+                if (cloudFeeRate !== null) {
+                    state.feeRatePct = cloudFeeRate;
+                }
                 if (cloudData.theme === 'dark' || cloudData.theme === 'light') {
                     state.theme = cloudData.theme;
                 }
@@ -3746,6 +3905,7 @@
                     holdings: state.holdings,
                     watchlist: state.watchlist,
                     realizedLogs: state.realizedLogs,
+                    feeRatePct: getPreferredFeeRatePct(),
                     theme: state.theme,
                     lang: state.lang
                 }));
@@ -3984,18 +4144,45 @@
         // --- Data Logic ---
         const BROKER_FEE_RATE = 0.001425;
         const BROKER_FEE_DISCOUNT = 0.28;
+        const DEFAULT_FEE_RATE_PCT = 0.0399; // 0.1425% × 2.8折
 
-        function calculateDefaultBrokerFee(grossAmount) {
+        function parseFeeRatePct(val, fallback = null) {
+            if (val === null || val === undefined || String(val).trim() === '') return fallback;
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 0 || n > 10) return null;
+            return Number(n.toFixed(4));
+        }
+
+        function formatFeeRatePct(ratePct) {
+            const n = Number(ratePct);
+            if (!Number.isFinite(n) || n < 0) return `${DEFAULT_FEE_RATE_PCT}%`;
+            if (n === 0) return '0%';
+            return `${Number(n.toFixed(4))}%`;
+        }
+
+        function getPreferredFeeRatePct() {
+            const parsed = (typeof state !== 'undefined' && state) ? parseFeeRatePct(state.feeRatePct, null) : null;
+            return parsed !== null ? parsed : DEFAULT_FEE_RATE_PCT;
+        }
+
+        function calculateFeeByRatePct(grossAmount, feeRatePct = null) {
             const amt = Number(grossAmount);
             if (!Number.isFinite(amt) || amt <= 0) return 0;
-            return Math.max(1, Math.floor(amt * BROKER_FEE_RATE * BROKER_FEE_DISCOUNT));
+            const parsedRate = parseFeeRatePct(feeRatePct, null);
+            const ratePct = parsedRate !== null ? parsedRate : getPreferredFeeRatePct();
+            if (ratePct <= 0) return 0;
+            return Math.max(1, Math.floor((amt * ratePct) / 100 + 1e-9));
+        }
+
+        function calculateDefaultBrokerFee(grossAmount, feeRatePct = null) {
+            return calculateFeeByRatePct(grossAmount, feeRatePct);
         }
 
         function calculateDefaultSecuritiesTax(grossAmount, taxRate) {
             const amt = Number(grossAmount);
             const rate = Number(taxRate);
             if (!Number.isFinite(amt) || amt <= 0 || !Number.isFinite(rate) || rate <= 0) return 0;
-            return Math.floor(amt * rate);
+            return Math.floor(amt * rate + 1e-9);
         }
 
         function getHoldingTotalCost(h) {
@@ -4011,6 +4198,11 @@
             if (!h || typeof h !== 'object') return 0;
             const bf = Number(h.buyFee);
             return Number.isFinite(bf) && bf >= 0 ? Math.round(bf) : 0;
+        }
+
+        function getHoldingBuyFeeRate(h) {
+            if (!h || typeof h !== 'object') return null;
+            return parseFeeRatePct(h.buyFeeRate, null);
         }
 
         function getHoldingEffectiveAvgPrice(h) {
@@ -4042,10 +4234,12 @@
                 const grossProceeds = Number.isFinite(Number(item.grossProceeds)) && Number(item.grossProceeds) > 0
                     ? Number(Number(item.grossProceeds).toFixed(2))
                     : Number(rawGross.toFixed(2));
+                const buyFeeRate = parseFeeRatePct(item.buyFeeRate, null);
+                const sellFeeRate = parseFeeRatePct(item.sellFeeRate, null);
                 const rawSellFee = item.sellFee !== undefined ? item.sellFee : item.fee;
                 const fee = (rawSellFee !== undefined && rawSellFee !== null && rawSellFee !== '' && Number.isFinite(Number(rawSellFee)) && Number(rawSellFee) >= 0)
                     ? Math.round(Number(rawSellFee))
-                    : calculateDefaultBrokerFee(grossProceeds);
+                    : calculateDefaultBrokerFee(grossProceeds, sellFeeRate);
                 const buyFee = (item.buyFee !== undefined && item.buyFee !== null && item.buyFee !== '' && Number.isFinite(Number(item.buyFee)) && Number(item.buyFee) >= 0)
                     ? Math.round(Number(item.buyFee))
                     : 0;
@@ -4065,7 +4259,7 @@
                 const id = String(item.id || `${date}-${symbol}-${shares}-${sellPrice}-${out.length}`).slice(0, 64);
                 if (seen.has(id)) continue;
                 seen.add(id);
-                out.push({
+                const logEntry = {
                     id,
                     date,
                     symbol,
@@ -4083,7 +4277,10 @@
                     costBasis,
                     netProceeds,
                     realizedPL
-                });
+                };
+                if (buyFeeRate !== null) logEntry.buyFeeRate = buyFeeRate;
+                if (sellFeeRate !== null) logEntry.sellFeeRate = sellFeeRate;
+                out.push(logEntry);
             }
             return out;
         }
@@ -4118,7 +4315,9 @@
             const grossProceeds = sellPrice * sellShares;
             const isEtf = isTaiwanEtf(symbol, name);
             const taxRate = isEtf ? 0.001 : 0.003;
-            const defaultFee = calculateDefaultBrokerFee(grossProceeds);
+            const overrideRatePct = overrides ? parseFeeRatePct(overrides.sellFeeRate, null) : null;
+            const effectiveSellFeeRate = overrideRatePct !== null ? overrideRatePct : getPreferredFeeRatePct();
+            const defaultFee = calculateFeeByRatePct(grossProceeds, effectiveSellFeeRate);
             const defaultTax = calculateDefaultSecuritiesTax(grossProceeds, taxRate);
             const hasFeeOverride = overrides && overrides.sellFee !== null && overrides.sellFee !== undefined && Number.isFinite(Number(overrides.sellFee)) && Number(overrides.sellFee) >= 0;
             const hasTaxOverride = overrides && overrides.tax !== null && overrides.tax !== undefined && Number.isFinite(Number(overrides.tax)) && Number(overrides.tax) >= 0;
@@ -4151,6 +4350,7 @@
             return {
                 isEtf,
                 taxRate,
+                sellFeeRate: effectiveSellFeeRate,
                 grossProceeds,
                 defaultFee,
                 defaultTax,
@@ -4171,6 +4371,7 @@
                 holdings: state.holdings,
                 watchlist: state.watchlist,
                 realizedLogs: state.realizedLogs,
+                feeRatePct: getPreferredFeeRatePct(),
                 theme: state.theme,
                 lang: state.lang
             }));
@@ -4301,6 +4502,7 @@
 
                 const hasBuyFee = item.buyFee !== undefined && item.buyFee !== null && item.buyFee !== '' && Number.isFinite(Number(item.buyFee)) && Number(item.buyFee) >= 0;
                 const itemBuyFee = hasBuyFee ? Math.round(Number(item.buyFee)) : 0;
+                const itemBuyFeeRate = parseFeeRatePct(item.buyFeeRate, null);
                 const hasTotalCost = item.totalCost !== undefined && item.totalCost !== null && item.totalCost !== '' && Number.isFinite(Number(item.totalCost)) && Number(item.totalCost) > 0;
                 const itemTotalCost = hasTotalCost ? Number(Number(item.totalCost).toFixed(2)) : Number((buyPrice * shares).toFixed(2));
 
@@ -4314,6 +4516,9 @@
                     if (mergedBuyFee > 0 || prev.buyFee !== undefined || hasBuyFee) {
                         prev.buyFee = mergedBuyFee;
                     }
+                    if (itemBuyFeeRate !== null) {
+                        prev.buyFeeRate = itemBuyFeeRate;
+                    }
                     if (mergedBuyFee > 0 || prev.totalCost !== undefined || hasTotalCost) {
                         prev.totalCost = mergedCost;
                     }
@@ -4321,6 +4526,7 @@
                 } else {
                     const entry = { symbol: sym, buyPrice: Number((itemTotalCost / shares).toFixed(2)), shares };
                     if (hasBuyFee) entry.buyFee = itemBuyFee;
+                    if (itemBuyFeeRate !== null) entry.buyFeeRate = itemBuyFeeRate;
                     if (hasTotalCost) entry.totalCost = itemTotalCost;
                     if (customTP !== null) entry.targetProfitPct = customTP;
                     map.set(sym, entry);
@@ -4336,6 +4542,8 @@
                 state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
                 state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : ['2330', '0050'];
                 state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs || []);
+                const savedFeeRate = parseFeeRatePct(parsed.feeRatePct, null);
+                state.feeRatePct = savedFeeRate !== null ? savedFeeRate : DEFAULT_FEE_RATE_PCT;
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
                 applyTheme();
@@ -4343,6 +4551,7 @@
             } else {
                 state.watchlist = ['2330', '0050'];
                 state.realizedLogs = [];
+                state.feeRatePct = DEFAULT_FEE_RATE_PCT;
                 renderLanguage();
             }
         }
@@ -5078,8 +5287,10 @@
                 const dayPercent = dayPercentNum !== null ? dayPercentNum.toFixed(2) : '0.00';
                 const isWarning = isLoaded && (Number(dayPercent) <= -6);
                 const buyFee = getHoldingBuyFee(h);
+                const buyFeeRate = getHoldingBuyFeeRate(h);
+                const buyFeeRateSuffix = buyFeeRate !== null ? ` · ${formatFeeRatePct(buyFeeRate)}` : '';
                 const buyFeeSubHtml = buyFee > 0
-                    ? `<div class="trade-cost-sub">${state.lang === 'en' ? `incl. fee $${buyFee.toLocaleString()}` : `含買進手續費 $${buyFee.toLocaleString()}`}</div>`
+                    ? `<div class="trade-cost-sub">${state.lang === 'en' ? `incl. fee $${buyFee.toLocaleString()}${buyFeeRateSuffix}` : `含買進手續費 $${buyFee.toLocaleString()}${buyFeeRateSuffix}`}</div>`
                     : '';
                 const addMorePriceArg = isLoaded ? currentPrice : effectiveAvg.toFixed(2);
                 
@@ -5389,13 +5600,10 @@
             tabs.forEach((t, i) => {
                 const el = document.getElementById(tabIds[i]);
                 if (!el) return;
-                if (t === tab) {
-                    el.style.background = 'var(--main-color)';
-                    el.style.color = 'var(--bg-color)';
-                } else {
-                    el.style.background = 'var(--accent-color)';
-                    el.style.color = 'var(--main-color)';
-                }
+                const isSelected = t === tab;
+                el.classList.toggle('active', isSelected);
+                el.style.background = '';
+                el.style.color = '';
             });
             renderDarkHorseSection();
             renderSignalContent(latestSignalsData, isSignalsMock);
@@ -6028,6 +6236,22 @@
 
         let addBuyFeeManual = false;
 
+        function syncRatePresetButtons(selector, rateVal) {
+            const parsed = parseFeeRatePct(rateVal, null);
+            document.querySelectorAll(selector).forEach(btn => {
+                const target = Number(btn.getAttribute('data-rate'));
+                const matched = parsed !== null && Number.isFinite(target) && Math.abs(parsed - target) < 0.00005;
+                btn.classList.toggle('active', matched);
+            });
+        }
+
+        function setAddBuyFeeRatePreset(ratePct) {
+            addBuyFeeManual = false;
+            const rateEl = document.getElementById('add-buy-fee-rate');
+            if (rateEl) rateEl.value = String(ratePct);
+            onAddModalFieldChange('rate');
+        }
+
         function resetAddBuyFeeAuto() {
             addBuyFeeManual = false;
             onAddModalFieldChange('recalc');
@@ -6043,13 +6267,20 @@
         function onAddModalFieldChange(source = '') {
             if (source === 'fee') {
                 addBuyFeeManual = true;
+            } else if (source === 'rate') {
+                addBuyFeeManual = false;
             }
             const price = parseFloat((document.getElementById('add-price') || {}).value);
             const shares = Math.floor(Number((document.getElementById('add-shares') || {}).value));
+            const rateEl = document.getElementById('add-buy-fee-rate');
             const feeEl = document.getElementById('add-buy-fee');
+            const rateRaw = rateEl ? String(rateEl.value).trim() : '';
+            const feeRatePct = rateRaw === '' ? getPreferredFeeRatePct() : parseFeeRatePct(rateRaw, null);
+            syncRatePresetButtons('.add-rate-preset', feeRatePct);
+
             if (feeEl && !addBuyFeeManual) {
-                if (Number.isFinite(price) && price > 0 && Number.isFinite(shares) && shares > 0) {
-                    feeEl.value = String(calculateDefaultBrokerFee(price * shares));
+                if (Number.isFinite(price) && price > 0 && Number.isFinite(shares) && shares > 0 && feeRatePct !== null) {
+                    feeEl.value = String(calculateFeeByRatePct(price * shares, feeRatePct));
                 } else {
                     feeEl.value = '';
                 }
@@ -6063,12 +6294,17 @@
             const sym = String((document.getElementById('add-symbol') || {}).value || '').trim().toUpperCase();
             const price = parseFloat((document.getElementById('add-price') || {}).value);
             const shares = Math.floor(Number((document.getElementById('add-shares') || {}).value));
+            const rateInput = document.getElementById('add-buy-fee-rate');
+            const rawRateStr = rateInput ? String(rateInput.value).trim() : '';
+            const feeRatePct = rawRateStr === '' ? getPreferredFeeRatePct() : parseFeeRatePct(rawRateStr, null);
             const feeInput = document.getElementById('add-buy-fee');
             const rawFeeStr = feeInput ? String(feeInput.value).trim() : '';
             const previewEl = document.getElementById('add-preview');
             const infoEl = document.getElementById('add-existing-info');
             const titleEl = document.getElementById('modal-add-title');
             const errEl = document.getElementById('add-error');
+
+            syncRatePresetButtons('.add-rate-preset', feeRatePct);
 
             if (errEl) {
                 errEl.classList.add('hidden');
@@ -6095,13 +6331,17 @@
             }
 
             if (!previewEl) return;
+            if (feeRatePct === null) {
+                previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee_rate']}</div>`;
+                return;
+            }
             if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(shares) || shares <= 0) {
-                previewEl.innerHTML = `<div style="opacity:0.72;">${t['buy_preview_hint']}</div>`;
+                previewEl.innerHTML = `<div style="opacity:0.72;">${t['buy_preview_hint']}（${formatFeeRatePct(feeRatePct)}）</div>`;
                 return;
             }
 
             const grossBuy = price * shares;
-            const autoFee = calculateDefaultBrokerFee(grossBuy);
+            const autoFee = calculateFeeByRatePct(grossBuy, feeRatePct);
             const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
             if (!Number.isFinite(buyFee) || buyFee < 0) {
                 previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee']}</div>`;
@@ -6110,10 +6350,11 @@
 
             const actualTotalCost = grossBuy + buyFee;
             const effectiveAvg = actualTotalCost / shares;
+            const rateLabel = formatFeeRatePct(feeRatePct);
             const feeModeNote = buyFee === 0
-                ? (isEn ? ' (Test Mode $0)' : '（免手續費模式）')
+                ? (isEn ? ' (0% Free Mode)' : '（0% 免手續費）')
                 : (!addBuyFeeManual || buyFee === autoFee
-                    ? (isEn ? ' (0.1425% × 0.28)' : '（0.1425% × 2.8折）')
+                    ? (isEn ? ` (${rateLabel})` : `（${rateLabel}）`)
                     : (isEn ? ' (Manual)' : '（手動修改）'));
 
             let mergeNoteHtml = '';
@@ -6145,11 +6386,13 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
             if (symInput) symInput.value = '';
             if (priceInput) priceInput.value = '';
             if (sharesInput) sharesInput.value = '';
+            if (rateInput) rateInput.value = String(getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
             updateAddPreview();
@@ -6163,11 +6406,16 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
-            if (symInput) symInput.value = String(sym || '').trim().toUpperCase();
+            const cleanSym = String(sym || '').trim().toUpperCase();
+            const existing = cleanSym ? state.holdings.find(h => h.symbol.toUpperCase() === cleanSym) : null;
+            const existingRate = existing ? getHoldingBuyFeeRate(existing) : null;
+            if (symInput) symInput.value = cleanSym;
             if (priceInput) priceInput.value = currentPrice !== '' && !isNaN(Number(currentPrice)) ? Number(currentPrice) : '';
             if (sharesInput) sharesInput.value = '';
+            if (rateInput) rateInput.value = String(existingRate !== null ? existingRate : getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
             updateAddPreview();
@@ -7187,6 +7435,7 @@
             if (priceOrSharesChanged) {
                 h.totalCost = Number((roundedPrice * newShares).toFixed(2));
                 delete h.buyFee;
+                delete h.buyFeeRate;
             }
             if (newTP !== null && newTP !== 15) {
                 h.targetProfitPct = newTP;
@@ -7203,6 +7452,13 @@
 
         let sellFeeManual = false;
         let sellTaxManual = false;
+
+        function setSellFeeRatePreset(ratePct) {
+            sellFeeManual = false;
+            const rateEl = document.getElementById('sell-fee-rate-input');
+            if (rateEl) rateEl.value = String(ratePct);
+            onSellModalFieldChange('rate');
+        }
 
         function resetSellFeeAuto() {
             sellFeeManual = false;
@@ -7230,8 +7486,14 @@
 
         function onSellModalFieldChange(source = '') {
             if (source === 'fee') sellFeeManual = true;
+            if (source === 'rate') sellFeeManual = false;
             if (source === 'tax') sellTaxManual = true;
             const h = state.holdings[activeSellIndex];
+            const rateEl = document.getElementById('sell-fee-rate-input');
+            const rateRaw = rateEl ? String(rateEl.value).trim() : '';
+            const feeRatePct = rateRaw === '' ? getPreferredFeeRatePct() : parseFeeRatePct(rateRaw, null);
+            syncRatePresetButtons('.sell-rate-preset', feeRatePct);
+
             if (!h) {
                 updateSellPreview();
                 return;
@@ -7250,7 +7512,9 @@
                 : 0;
 
             if (feeEl && !sellFeeManual) {
-                feeEl.value = validGross > 0 ? String(calculateDefaultBrokerFee(validGross)) : '';
+                feeEl.value = (validGross > 0 && feeRatePct !== null)
+                    ? String(calculateFeeByRatePct(validGross, feeRatePct))
+                    : '';
             }
             if (taxEl && !sellTaxManual) {
                 taxEl.value = validGross > 0 ? String(calculateDefaultSecuritiesTax(validGross, taxRate)) : '';
@@ -7274,10 +7538,12 @@
                 : effectiveAvg;
             const isEtf = isTaiwanEtf(h.symbol, stockName);
             const heldBuyFee = getHoldingBuyFee(h);
+            const holdingFeeRate = getHoldingBuyFeeRate(h);
 
             const infoEl = document.getElementById('sell-holding-info');
             const sharesEl = document.getElementById('sell-shares');
             const priceEl = document.getElementById('sell-price');
+            const rateEl = document.getElementById('sell-fee-rate-input');
             const taxLblEl = document.getElementById('lbl-sell-tax-input');
             const errEl = document.getElementById('sell-error');
 
@@ -7298,6 +7564,9 @@
             if (priceEl) {
                 priceEl.value = Number(livePrice).toFixed(2);
             }
+            if (rateEl) {
+                rateEl.value = String(holdingFeeRate !== null ? holdingFeeRate : getPreferredFeeRatePct());
+            }
             if (errEl) {
                 errEl.classList.add('hidden');
                 errEl.innerText = '';
@@ -7310,12 +7579,15 @@
         }
 
         function parseSellFeeAndTaxInputs() {
+            const rateRaw = String((document.getElementById('sell-fee-rate-input') || {}).value || '').trim();
+            const sellFeeRate = rateRaw === '' ? getPreferredFeeRatePct() : parseFeeRatePct(rateRaw, null);
             const feeRaw = String((document.getElementById('sell-fee-input') || {}).value || '').trim();
             const taxRaw = String((document.getElementById('sell-tax-input') || {}).value || '').trim();
             const sellFee = feeRaw === '' ? 0 : Math.floor(Number(feeRaw));
             const tax = taxRaw === '' ? 0 : Math.floor(Number(taxRaw));
-            const valid = Number.isFinite(sellFee) && sellFee >= 0 && Number.isFinite(tax) && tax >= 0;
-            return { sellFee, tax, valid };
+            const rateValid = sellFeeRate !== null;
+            const valid = rateValid && Number.isFinite(sellFee) && sellFee >= 0 && Number.isFinite(tax) && tax >= 0;
+            return { sellFeeRate, sellFee, tax, rateValid, valid };
         }
 
         function updateSellPreview() {
@@ -7335,11 +7607,17 @@
             const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
             const feeTax = parseSellFeeAndTaxInputs();
 
+            syncRatePresetButtons('.sell-rate-preset', feeTax.sellFeeRate);
+
             if (errEl) {
                 errEl.classList.add('hidden');
                 errEl.innerText = '';
             }
 
+            if (!feeTax.rateValid) {
+                previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee_rate']}</div>`;
+                return;
+            }
             if (!Number.isFinite(shares) || shares <= 0 || shares > h.shares || !Number.isFinite(sellPrice) || sellPrice <= 0) {
                 const msg = (!Number.isFinite(shares) || shares <= 0 || shares > h.shares)
                     ? t['sell_err_shares']
@@ -7353,14 +7631,16 @@
             }
 
             const calc = calculateSellBreakdown(h.symbol, stockName, h, sellPrice, shares, {
+                sellFeeRate: feeTax.sellFeeRate,
                 sellFee: feeTax.sellFee,
                 tax: feeTax.tax
             });
             const taxLabel = calc.isEtf ? t['sell_tax_etf'] : t['sell_tax_stock'];
+            const sellRateLabel = formatFeeRatePct(feeTax.sellFeeRate);
             const feeNote = calc.fee === 0
-                ? (isEn ? ' (Test Mode $0)' : '（免手續費模式）')
+                ? (isEn ? ' (0% Free Mode)' : '（0% 免手續費）')
                 : (!sellFeeManual || calc.fee === calc.defaultFee
-                    ? (isEn ? ' (0.1425% × 0.28)' : '（2.8折）')
+                    ? (isEn ? ` (${sellRateLabel})` : `（${sellRateLabel}）`)
                     : (isEn ? ' (Manual)' : '（手動修改）'));
             const taxNote = (calc.tax === 0 && calc.defaultTax > 0)
                 ? (isEn ? ' (Test $0)' : '（免稅測試）')
@@ -7404,6 +7684,13 @@
             const feeTax = parseSellFeeAndTaxInputs();
             const errEl = document.getElementById('sell-error');
 
+            if (!feeTax.rateValid) {
+                if (errEl) {
+                    errEl.innerText = t['buy_err_fee_rate'];
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
             if (!Number.isFinite(shares) || shares <= 0 || shares > h.shares) {
                 if (errEl) {
                     errEl.innerText = t['sell_err_shares'];
@@ -7430,9 +7717,11 @@
             const stockName = resolveStockName(h.symbol, priceObj && priceObj.name);
             const effectiveAvg = getHoldingEffectiveAvgPrice(h);
             const calc = calculateSellBreakdown(h.symbol, stockName, h, sellPrice, shares, {
+                sellFeeRate: feeTax.sellFeeRate,
                 sellFee: feeTax.sellFee,
                 tax: feeTax.tax
             });
+            const heldBuyFeeRate = getHoldingBuyFeeRate(h);
 
             const entry = {
                 id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -7446,6 +7735,7 @@
                 buyFee: calc.allocatedBuyFee,
                 fee: calc.fee,
                 sellFee: calc.fee,
+                sellFeeRate: feeTax.sellFeeRate,
                 tax: calc.tax,
                 taxRate: calc.taxRate,
                 totalTradeCost: calc.totalTradeCost,
@@ -7453,6 +7743,13 @@
                 netProceeds: Number(calc.netProceeds.toFixed(2)),
                 realizedPL: Number(calc.realizedPL.toFixed(2))
             };
+            if (heldBuyFeeRate !== null) {
+                entry.buyFeeRate = heldBuyFeeRate;
+            }
+
+            if (feeTax.sellFeeRate !== null) {
+                state.feeRatePct = feeTax.sellFeeRate;
+            }
 
             state.realizedLogs = [entry, ...(Array.isArray(state.realizedLogs) ? state.realizedLogs : [])];
 
@@ -7617,10 +7914,12 @@
                 const tax = Math.round(Number(item.tax) || 0);
                 const totalFees = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
+                const buyRateTag = parseFeeRatePct(item.buyFeeRate, null) !== null ? ` (${formatFeeRatePct(item.buyFeeRate)})` : '';
+                const sellRateTag = parseFeeRatePct(item.sellFeeRate, null) !== null ? ` (${formatFeeRatePct(item.sellFeeRate)})` : '';
                 const safeId = String(item.id).replace(/'/g, '');
                 const feeSub = isEn
-                    ? `Buy $${buyFee.toLocaleString()} · Sell $${sellFee.toLocaleString()} · Tax $${tax.toLocaleString()} (${taxPct})`
-                    : `買進費 $${buyFee.toLocaleString()} · 賣出費 $${sellFee.toLocaleString()} · 稅 $${tax.toLocaleString()} (${taxPct})`;
+                    ? `Buy $${buyFee.toLocaleString()}${buyRateTag} · Sell $${sellFee.toLocaleString()}${sellRateTag} · Tax $${tax.toLocaleString()} (${taxPct})`
+                    : `買進費 $${buyFee.toLocaleString()}${buyRateTag} · 賣出費 $${sellFee.toLocaleString()}${sellRateTag} · 稅 $${tax.toLocaleString()} (${taxPct})`;
 
                 return `
                     <tr>
@@ -7668,8 +7967,8 @@
             const logs = getFilteredRealizedLogs();
             const isEn = state.lang === 'en';
             const headers = isEn
-                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Buy Fee', 'Sell Fee', 'Securities Tax', 'Tax Rate', 'Total Trade Cost', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
-                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出單價', '買進手續費', '賣出手續費', '證交稅', '稅率', '總交易成本', '實際淨入帳', '已實現淨損益', '報酬率(%)'];
+                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Buy Fee Rate (%)', 'Buy Fee', 'Sell Fee Rate (%)', 'Sell Fee', 'Securities Tax', 'Tax Rate', 'Total Trade Cost', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
+                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出單價', '買進手續費率(%)', '買進手續費', '賣出手續費率(%)', '賣出手續費', '證交稅', '稅率', '總交易成本', '實際淨入帳', '已實現淨損益', '報酬率(%)'];
             const esc = (v) => {
                 const s = String(v ?? '');
                 return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -7683,6 +7982,8 @@
                 const roi = cost > 0 ? ((pl / cost) * 100).toFixed(2) : '0.00';
                 const buyFee = Math.round(Number(item.buyFee) || 0);
                 const sellFee = Math.round(Number(item.sellFee !== undefined ? item.sellFee : item.fee) || 0);
+                const buyRateStr = parseFeeRatePct(item.buyFeeRate, null) !== null ? formatFeeRatePct(item.buyFeeRate) : '';
+                const sellRateStr = parseFeeRatePct(item.sellFeeRate, null) !== null ? formatFeeRatePct(item.sellFeeRate) : '';
                 const tax = Math.round(Number(item.tax) || 0);
                 const totalTradeCost = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
@@ -7693,7 +7994,9 @@
                     item.shares,
                     Number(item.buyPrice).toFixed(2),
                     Number(item.sellPrice).toFixed(2),
+                    buyRateStr,
                     buyFee,
+                    sellRateStr,
                     sellFee,
                     tax,
                     taxPct,
@@ -7775,14 +8078,16 @@
                 const tax = Math.round(Number(item.tax) || 0);
                 const totalTradeCost = buyFee + sellFee + tax;
                 const taxPct = item.taxRate === 0.001 ? '0.1%' : '0.3%';
+                const buyRateTag = parseFeeRatePct(item.buyFeeRate, null) !== null ? ` (${formatFeeRatePct(item.buyFeeRate)})` : '';
+                const sellRateTag = parseFeeRatePct(item.sellFeeRate, null) !== null ? ` (${formatFeeRatePct(item.sellFeeRate)})` : '';
                 const safeId = String(item.id).replace(/'/g, '');
                 const metaHtml = isEn
                     ? `<span>Sold ${Number(item.shares).toLocaleString()} sh @ ${Number(item.sellPrice).toFixed(2)} (Avg ${Number(item.buyPrice).toFixed(2)})</span>
                        <span>Gross $ ${Math.round(gross).toLocaleString()} → Net $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <div class="realized-cost-chip">Trade Costs $ ${totalTradeCost.toLocaleString()} · Buy Fee $ ${buyFee.toLocaleString()} · Sell Fee $ ${sellFee.toLocaleString()} · Tax $ ${tax.toLocaleString()} (${taxPct})</div>`
+                       <div class="realized-cost-chip">Trade Costs $ ${totalTradeCost.toLocaleString()} · Buy Fee $ ${buyFee.toLocaleString()}${buyRateTag} · Sell Fee $ ${sellFee.toLocaleString()}${sellRateTag} · Tax $ ${tax.toLocaleString()} (${taxPct})</div>`
                     : `<span>賣出 ${Number(item.shares).toLocaleString()} 股 @ ${Number(item.sellPrice).toFixed(2)}（攤提均價 ${Number(item.buyPrice).toFixed(2)}）</span>
                        <span>賣出成交 $ ${Math.round(gross).toLocaleString()} → 實際淨入帳 $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <div class="realized-cost-chip">交易成本合計 $ ${totalTradeCost.toLocaleString()}：買進手續費 $ ${buyFee.toLocaleString()} · 賣出手續費 $ ${sellFee.toLocaleString()} · 證交稅 $ ${tax.toLocaleString()} (${taxPct})</div>`;
+                       <div class="realized-cost-chip">交易成本合計 $ ${totalTradeCost.toLocaleString()}：買進手續費 $ ${buyFee.toLocaleString()}${buyRateTag} · 賣出手續費 $ ${sellFee.toLocaleString()}${sellRateTag} · 證交稅 $ ${tax.toLocaleString()} (${taxPct})</div>`;
 
                 return `
                     <div class="realized-item">
@@ -7813,6 +8118,7 @@
             const symInput = document.getElementById('add-symbol');
             const priceInput = document.getElementById('add-price');
             const sharesInput = document.getElementById('add-shares');
+            const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
             const errEl = document.getElementById('add-error');
@@ -7820,6 +8126,8 @@
             const symbol = symInput.value.trim().toUpperCase();
             const price = parseFloat(priceInput.value);
             const shares = Math.floor(Number(sharesInput.value));
+            const rawRateStr = rateInput ? String(rateInput.value).trim() : '';
+            const buyFeeRate = rawRateStr === '' ? getPreferredFeeRatePct() : parseFeeRatePct(rawRateStr, null);
             const rawFeeStr = feeInput ? String(feeInput.value).trim() : '';
             const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
             const customTP = parseOptionalTargetTP(tpInput ? tpInput.value : null);
@@ -7840,8 +8148,10 @@
             if (!symbol) { showAddError(t['buy_err_symbol'], symInput); return; }
             if (!Number.isFinite(price) || !(price > 0)) { showAddError(t['buy_err_price'], priceInput); return; }
             if (!Number.isFinite(shares) || !(shares > 0)) { showAddError(t['buy_err_shares'], sharesInput); return; }
+            if (buyFeeRate === null) { showAddError(t['buy_err_fee_rate'], rateInput); return; }
             if (!Number.isFinite(buyFee) || buyFee < 0) { showAddError(t['buy_err_fee'], feeInput); return; }
 
+            state.feeRatePct = buyFeeRate;
             const batchTotalCost = Number(((price * shares) + buyFee).toFixed(2));
             const existing = state.holdings.find(h => h.symbol.toUpperCase() === symbol);
             if (existing) {
@@ -7851,6 +8161,7 @@
                 existing.shares = totalShares;
                 existing.totalCost = newTotalCost;
                 existing.buyFee = newBuyFee;
+                existing.buyFeeRate = buyFeeRate;
                 existing.buyPrice = Number((newTotalCost / totalShares).toFixed(2));
                 if (customTP !== null) existing.targetProfitPct = customTP;
             } else {
@@ -7859,6 +8170,7 @@
                     buyPrice: Number((batchTotalCost / shares).toFixed(2)),
                     shares,
                     buyFee,
+                    buyFeeRate,
                     totalCost: batchTotalCost
                 };
                 if (customTP !== null && customTP !== 15) newEntry.targetProfitPct = customTP;
@@ -7869,6 +8181,7 @@
             symInput.value = '';
             priceInput.value = '';
             sharesInput.value = '';
+            if (rateInput) rateInput.value = String(getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
             hideModal('add-modal');
@@ -7905,6 +8218,7 @@
                 holdings: state.holdings,
                 watchlist: state.watchlist,
                 realizedLogs: state.realizedLogs,
+                feeRatePct: getPreferredFeeRatePct(),
                 theme: state.theme,
                 lang: state.lang
             });
@@ -7929,6 +8243,10 @@
                 state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : [];
                 if (Array.isArray(parsed.realizedLogs)) {
                     state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs);
+                }
+                const importedFeeRate = parseFeeRatePct(parsed.feeRatePct, null);
+                if (importedFeeRate !== null) {
+                    state.feeRatePct = importedFeeRate;
                 }
                 saveState();
                 hideModal('import-modal');
