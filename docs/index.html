@@ -1410,7 +1410,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 4px;
+            margin-top: 2px;
+            margin-bottom: 10px;
         }
 
         .modal-field-head .label {
@@ -1420,7 +1421,7 @@
         .modal-mini-actions {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -1432,7 +1433,7 @@
             font-family: var(--font-mono);
             font-size: 0.62rem;
             font-weight: 800;
-            padding: 1px 5px;
+            padding: 2px 6px;
             cursor: pointer;
             line-height: 1.3;
             transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
@@ -1461,7 +1462,7 @@
         }
 
         .modal-fee-grid input {
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .sell-preview-divider {
@@ -6335,30 +6336,28 @@
                 previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee_rate']}</div>`;
                 return;
             }
-            if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(shares) || shares <= 0) {
-                previewEl.innerHTML = `<div style="opacity:0.72;">${t['buy_preview_hint']}（${formatFeeRatePct(feeRatePct)}）</div>`;
-                return;
-            }
 
-            const grossBuy = price * shares;
-            const autoFee = calculateFeeByRatePct(grossBuy, feeRatePct);
-            const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
+            const hasValidTrade = Number.isFinite(price) && price > 0 && Number.isFinite(shares) && shares > 0;
+            const grossBuy = hasValidTrade ? (price * shares) : 0;
+            const autoFee = hasValidTrade ? calculateFeeByRatePct(grossBuy, feeRatePct) : 0;
+            const buyFee = rawFeeStr === '' ? (hasValidTrade ? 0 : 0) : Math.floor(Number(rawFeeStr));
             if (!Number.isFinite(buyFee) || buyFee < 0) {
                 previewEl.innerHTML = `<div style="color:var(--up-color); font-weight:800;">${t['buy_err_fee']}</div>`;
                 return;
             }
 
-            const actualTotalCost = grossBuy + buyFee;
-            const effectiveAvg = actualTotalCost / shares;
+            const effectiveBuyFee = hasValidTrade ? buyFee : (addBuyFeeManual ? buyFee : 0);
+            const actualTotalCost = grossBuy + effectiveBuyFee;
+            const effectiveAvg = hasValidTrade ? (actualTotalCost / shares) : 0;
             const rateLabel = formatFeeRatePct(feeRatePct);
-            const feeModeNote = buyFee === 0
+            const feeModeNote = (feeRatePct === 0 || (hasValidTrade && effectiveBuyFee === 0))
                 ? (isEn ? ' (0% Free Mode)' : '（0% 免手續費）')
-                : (!addBuyFeeManual || buyFee === autoFee
+                : (!addBuyFeeManual || effectiveBuyFee === autoFee
                     ? (isEn ? ` (${rateLabel})` : `（${rateLabel}）`)
                     : (isEn ? ' (Manual)' : '（手動修改）'));
 
             let mergeNoteHtml = '';
-            if (existing) {
+            if (existing && hasValidTrade) {
                 const mergedShares = existing.shares + shares;
                 const mergedTotalCost = getHoldingTotalCost(existing) + actualTotalCost;
                 const mergedAvg = mergedTotalCost / mergedShares;
@@ -6371,7 +6370,7 @@
 
             previewEl.innerHTML = `
                 <div class="sell-preview-row"><span>${t['buy_gross']}</span><span>$ ${Math.round(grossBuy).toLocaleString()}</span></div>
-                <div class="sell-preview-row"><span>${t['buy_fee']}${feeModeNote}</span><span>+$ ${buyFee.toLocaleString()}</span></div>
+                <div class="sell-preview-row"><span>${t['buy_fee']}${feeModeNote}</span><span>+$ ${effectiveBuyFee.toLocaleString()}</span></div>
                 <div class="sell-preview-total">
                     <span>${t['buy_total_cost']}</span>
                     <span>$ ${Math.round(actualTotalCost).toLocaleString()}</span>
@@ -7652,9 +7651,9 @@
             const plCls = calc.realizedPL >= 0 ? 'up' : 'down';
             const remainShares = h.shares - shares;
             const effectiveAvg = getHoldingEffectiveAvgPrice(h);
-            const actionNote = remainShares === 0
-                ? t['sell_note_full']
-                : `${t['sell_note_partial_pre']}${remainShares.toLocaleString()}${t['sell_note_partial_mid']}${effectiveAvg.toFixed(2)}`;
+            const actionNoteHtml = remainShares > 0
+                ? `<div class="sell-action-note">${t['sell_note_partial_pre']}${remainShares.toLocaleString()}${t['sell_note_partial_mid']}${effectiveAvg.toFixed(2)}</div>`
+                : '';
             const costNote = calc.allocatedBuyFee > 0
                 ? (isEn ? ` (incl. buy fee $${calc.allocatedBuyFee.toLocaleString()})` : `（含買進費 $${calc.allocatedBuyFee.toLocaleString()}）`)
                 : '';
@@ -7671,7 +7670,7 @@
                     <span>${t['sell_est_pl']}</span>
                     <span class="${plCls}">${plSign}$ ${Math.round(calc.realizedPL).toLocaleString()} (${roiStr})</span>
                 </div>
-                <div class="sell-action-note">${actionNote}</div>
+                ${actionNoteHtml}
             `;
         }
 
