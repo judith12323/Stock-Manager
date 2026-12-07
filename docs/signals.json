@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/7 下午10:57:41",
+  "timestamp": "2026/12/8 上午4:00:15",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -70,13 +70,15 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         }
       },
       "panel_opto": {
@@ -2218,10 +2220,10 @@
           "fcfBillion": null,
           "fcfDate": null,
           "yield": 1.64,
-          "ma20": 113.73,
-          "ma60": 93,
-          "bias20": 7.27,
-          "bias60": 31.18,
+          "ma20": 112.28,
+          "ma60": 91.63,
+          "bias20": 8.65,
+          "bias60": 33.15,
           "volMultiplier": 1.75,
           "latestEps": null,
           "prevEps": null,
@@ -2252,23 +2254,25 @@
           "newsWindVane": {
             "sentiment": "positive",
             "sources": [
-              "鉅亨網"
+              "鉅亨網",
+              "Yahoo財經"
             ],
             "matchedKeywords": [
               "算力",
-              "GPU"
+              "GPU",
+              "ASIC"
             ],
-            "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
           },
           "divYears": 4
         },
         "analysis": {
-          "reason": "技術面依據：參考價 122.00 站上月線 113.73（乖離 7.27%），成交量為 5 日均量 1.75 倍；近5日外資 -226張 / 近日投信 +0張；具備【股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-          "entry_zone": "124.55 ~ 133.30（貼近月線/短均回測觀察區間）",
-          "stop_loss": "113.73（跌破 20 日月線嚴格停損）",
-          "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+          "reason": "技術面依據：參考價 122.00 站上月線 112.28（乖離 8.65%），成交量為 5 日均量 1.75 倍；近5日外資 -226張 / 近日投信 +0張；具備【股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+          "entry_zone": "122.45 ~ 130.40（貼近月線/短均回測觀察區間）",
+          "stop_loss": "112.28（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 8.65% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-07T14:57:41.820Z"
+        "timestamp": "2026-12-07T20:00:15.434Z"
       },
       {
         "category": "熱門產業｜數位雲端",
@@ -2292,11 +2296,11 @@
           "fcfBillion": null,
           "fcfDate": null,
           "yield": 2.98,
-          "ma20": 212.95,
-          "ma60": 191.78,
-          "bias20": 42.05,
-          "bias60": 57.73,
-          "volMultiplier": 4.42,
+          "ma20": 208.22,
+          "ma60": 189.81,
+          "bias20": 45.28,
+          "bias60": 59.37,
+          "volMultiplier": 0.25,
           "latestEps": null,
           "prevEps": null,
           "revYoYLatest": null,
@@ -2326,23 +2330,25 @@
           "newsWindVane": {
             "sentiment": "positive",
             "sources": [
-              "鉅亨網"
+              "鉅亨網",
+              "Yahoo財經"
             ],
             "matchedKeywords": [
               "算力",
-              "GPU"
+              "GPU",
+              "ASIC"
             ],
-            "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
           },
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 302.50 站上月線 212.95（乖離 42.05%），成交量為 5 日均量 4.42 倍；近5日外資 +643張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-          "entry_zone": "229.20 ~ 259.50（貼近月線/短均回測觀察區間）",
-          "stop_loss": "212.95（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 42.05% 偏大，切忌追高，須防獲利了結回吐"
+          "reason": "技術面依據：參考價 302.50 站上月線 208.22（乖離 45.28%），成交量為 5 日均量 0.25 倍；近5日外資 +643張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+          "entry_zone": "219.30 ~ 255.36（貼近月線/短均回測觀察區間）",
+          "stop_loss": "208.22（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 45.28% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-07T14:57:41.886Z"
+        "timestamp": "2026-12-07T20:00:15.511Z"
       }
     ]
   },
@@ -2361,7 +2367,7 @@
     },
     {
       "tag": "高獲利護城河",
-      "count": 27
+      "count": 26
     },
     {
       "tag": "股癌看好產業",
@@ -2376,91 +2382,19 @@
       "count": 8
     },
     {
+      "tag": "短中期均線多頭",
+      "count": 7
+    },
+    {
       "tag": "其他產業黑馬",
       "count": 6
     },
     {
       "tag": "近一季由虧轉盈",
-      "count": 5
-    },
-    {
-      "tag": "短中期均線多頭",
-      "count": 3
+      "count": 4
     }
   ],
-  "dark_horse_watchlist": [
-    {
-      "category": "低基期潛力股觀察",
-      "symbol": "2548",
-      "name": "華固",
-      "current": 97.7,
-      "marketType": "tse",
-      "type": "低基期高ROE轉強",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "投信近期布局",
-        "短中期均線多頭",
-        "其他產業黑馬"
-      ],
-      "buffett": {
-        "roe": 18.75,
-        "pe": 8.32,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null
-      },
-      "metrics": {
-        "pe": 8.32,
-        "pb": 1.56,
-        "roe": 18.75,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 8.66,
-        "ma20": 93.86,
-        "ma60": 92.82,
-        "bias20": 4.09,
-        "bias60": 5.25,
-        "volMultiplier": 1.2,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 428,
-        "foreignLatestNet": 428,
-        "trustLatestNet": 53,
-        "trustNet5d": 53,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "consumer_domestic",
-        "industryName": "建材營造業",
-        "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網"
-          ],
-          "matchedKeywords": [
-            "建案"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "基本面與 ROE 依據：ROE 18.75% (>12%)、本益比 8.32 倍 (<22倍)；技術面依據：參考價 97.70 站上月線 93.86（乖離 4.09%），成交量為 5 日均量 1.2 倍；近5日外資 +428張 / 近日投信 +53張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭、其他產業黑馬】特徵；產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。",
-        "entry_zone": "94.61 ~ 96.36（貼近月線/短均回測觀察區間）",
-        "stop_loss": "91.04 ~ 91.98（嚴格設在 20 日月線 93.86 下方 2%~3%）",
-        "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（91.04）或量能急縮，必須果斷執行停損"
-      },
-      "timestamp": "2026-12-07T14:57:41.763Z"
-    }
-  ],
+  "dark_horse_watchlist": [],
   "signals": [
     {
       "category": "權值與AI",
@@ -2480,11 +2414,11 @@
         "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
         "yield": 4.49,
-        "ma20": 788,
-        "ma60": 773.5,
-        "bias20": 1.78,
-        "bias60": 3.68,
-        "volMultiplier": 0.6,
+        "ma20": 785.3,
+        "ma60": 771.95,
+        "bias20": 2.13,
+        "bias60": 3.89,
+        "volMultiplier": 0.89,
         "latestEps": 12.46,
         "prevEps": 11.59,
         "revYoYLatest": 20.4,
@@ -2531,98 +2465,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 802.00 站上月線 788.00（乖離 1.78%），成交量為 5 日均量 0.6 倍；最新季毛利率 97.6%；近5日外資 -122張 / 近日投信 +41張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。",
-        "entry_zone": "799.00 ~ 810.80（貼近月線/短均回測觀察區間）",
-        "stop_loss": "788.00（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.6 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 802.00 站上月線 785.30（乖離 2.13%），成交量為 5 日均量 0.89 倍；最新季毛利率 97.6%；近5日外資 -122張 / 近日投信 +41張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。",
+        "entry_zone": "794.40 ~ 812.60（貼近月線/短均回測觀察區間）",
+        "stop_loss": "785.30（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:40.402Z"
-    },
-    {
-      "category": "權值與AI",
-      "symbol": "2330",
-      "name": "台積電",
-      "type": "回測支撐觀察",
-      "tags": [
-        "長期現金分紅",
-        "高獲利護城河",
-        "股癌看好產業"
-      ],
-      "metrics": {
-        "pe": 23,
-        "pb": 8.38,
-        "roe": 36.43,
-        "grossMargin": 66.41,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 0.97,
-        "ma20": 2217.5,
-        "ma60": 2356.33,
-        "bias20": -3.49,
-        "bias60": -9.18,
-        "volMultiplier": 0.99,
-        "latestEps": 29.43,
-        "prevEps": 27.25,
-        "revYoYLatest": 59.7,
-        "revYoYAvg3m": 55.9,
-        "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 53.3
-          },
-          {
-            "month": "2026-09",
-            "yoy": 54.6
-          },
-          {
-            "month": "2026-10",
-            "yoy": 59.7
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": -6453,
-        "foreignNet10d": -60704,
-        "foreignLatestNet": -3972,
-        "trustLatestNet": -3044,
-        "trustNet5d": -4664,
-        "trustNet10d": 4427,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 16.7,
-        "pe5yMid": 23.1,
-        "pe5yHigh": 27.5,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網"
-          ],
-          "matchedKeywords": [
-            "算力",
-            "GPU"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 6
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 2140.00 站上月線 2217.50（乖離 -3.49%），成交量為 5 日均量 0.99 倍；最新季毛利率 66.41%；近5日外資 -6453張 / 近日投信 -3044張；具備【長期現金分紅、高獲利護城河、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "2229.00 ~ 2261.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "2217.50（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.99 倍，動能偏弱須防假突破"
-      },
-      "timestamp": "2026-12-07T14:57:40.524Z"
+      "timestamp": "2026-12-07T20:00:13.620Z"
     },
     {
       "category": "權值與AI",
@@ -2643,11 +2491,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.39,
-        "ma20": 3842.5,
-        "ma60": 4236.42,
-        "bias20": -3.06,
-        "bias60": -12.07,
-        "volMultiplier": 0.87,
+        "ma20": 3836.25,
+        "ma60": 4250.75,
+        "bias20": -2.9,
+        "bias60": -12.37,
+        "volMultiplier": 0.99,
         "latestEps": 17.5,
         "prevEps": 15.28,
         "revYoYLatest": 5.8,
@@ -2693,23 +2541,92 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 3725.00 站上月線 3842.50（乖離 -3.06%），成交量為 5 日均量 0.87 倍；最新季毛利率 46.32%；近5日外資 -7張 / 近日投信 -34張；具備【長期現金分紅、高獲利護城河、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "3873.00 ~ 3931.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "3842.50（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.87 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 3725.00 站上月線 3836.25（乖離 -2.9%），成交量為 5 日均量 0.99 倍；最新季毛利率 46.32%；近5日外資 -7張 / 近日投信 -34張；具備【長期現金分紅、高獲利護城河、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+        "entry_zone": "3856.50 ~ 3960.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "3836.25（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.99 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:40.590Z"
+      "timestamp": "2026-12-07T20:00:13.740Z"
+    },
+    {
+      "category": "權值與AI",
+      "symbol": "2308",
+      "name": "台達電",
+      "type": "回測支撐觀察",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "外資最近常常買"
+      ],
+      "metrics": {
+        "pe": 36.04,
+        "pb": 9.8,
+        "roe": 27.19,
+        "grossMargin": 34.08,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.97,
+        "ma20": 1124.5,
+        "ma60": 1492.25,
+        "bias20": -3.96,
+        "bias60": -27.63,
+        "volMultiplier": 1.4,
+        "latestEps": 9.04,
+        "prevEps": 9.68,
+        "revYoYLatest": 30.1,
+        "revYoYAvg3m": 26.5,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 34.9
+          },
+          {
+            "month": "2026-09",
+            "yoy": 14.6
+          },
+          {
+            "month": "2026-10",
+            "yoy": 30.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 2409,
+        "foreignNet10d": -7424,
+        "foreignLatestNet": 1255,
+        "trustLatestNet": -414,
+        "trustNet5d": -1181,
+        "trustNet10d": 1902,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 24.5,
+        "pe5yMid": 26.9,
+        "pe5yHigh": 37.2,
+        "industryTheme": "passive_comp",
+        "industryName": "電子零組件業",
+        "windVane": null,
+        "newsWindVane": null,
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 1080.00 站上月線 1124.50（乖離 -3.96%），成交量為 5 日均量 1.4 倍；最新季毛利率 34.08%；近5日外資 +2409張 / 近日投信 -414張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵。",
+        "entry_zone": "1124.50 ~ 1154.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1124.50（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+      },
+      "timestamp": "2026-12-07T20:00:13.840Z"
     },
     {
       "category": "重電傳產",
@@ -2728,11 +2645,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.18,
-        "ma20": 491.63,
-        "ma60": 595.35,
-        "bias20": 4.14,
-        "bias60": -14,
-        "volMultiplier": 0.49,
+        "ma20": 488.98,
+        "ma60": 598.32,
+        "bias20": 4.71,
+        "bias60": -14.43,
+        "volMultiplier": 0.78,
         "latestEps": 4.55,
         "prevEps": 3.23,
         "revYoYLatest": -15.4,
@@ -2770,12 +2687,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 512.00 站上月線 491.63（乖離 4.14%），成交量為 5 日均量 0.49 倍；最新季毛利率 45%；近5日外資 -138張 / 近日投信 -6張；具備【長期現金分紅、高獲利護城河】特徵。",
-        "entry_zone": "509.65 ~ 540.80（貼近月線/短均回測觀察區間）",
-        "stop_loss": "491.63（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.49 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 512.00 站上月線 488.98（乖離 4.71%），成交量為 5 日均量 0.78 倍；最新季毛利率 45%；近5日外資 -138張 / 近日投信 -6張；具備【長期現金分紅、高獲利護城河】特徵。",
+        "entry_zone": "497.15 ~ 537.20（貼近月線/短均回測觀察區間）",
+        "stop_loss": "488.98（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.78 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:40.653Z"
+      "timestamp": "2026-12-07T20:00:13.931Z"
     },
     {
       "category": "重電傳產",
@@ -2785,7 +2702,8 @@
       "tags": [
         "長期現金分紅",
         "外資最近常常買",
-        "投信近期布局"
+        "投信近期布局",
+        "短中期均線多頭"
       ],
       "metrics": {
         "pe": 7.26,
@@ -2795,11 +2713,11 @@
         "fcfBillion": 869.36,
         "fcfDate": "2026-09-30",
         "yield": 6,
-        "ma20": 254.03,
-        "ma60": 250.93,
-        "bias20": 2.35,
-        "bias60": 3.62,
-        "volMultiplier": 0.28,
+        "ma20": 252.97,
+        "ma60": 250.3,
+        "bias20": 2.78,
+        "bias60": 3.88,
+        "volMultiplier": 0.32,
         "latestEps": 21.53,
         "prevEps": 7.41,
         "revYoYLatest": 96.1,
@@ -2837,79 +2755,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 260.00 站上月線 254.03（乖離 2.35%），成交量為 5 日均量 0.28 倍；最新季毛利率 38.47%；近5日外資 +41129張 / 近日投信 +333張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "257.30 ~ 261.20（貼近月線/短均回測觀察區間）",
-        "stop_loss": "254.03（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.28 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 260.00 站上月線 252.97（乖離 2.78%），成交量為 5 日均量 0.32 倍；最新季毛利率 38.47%；近5日外資 +41129張 / 近日投信 +333張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+        "entry_zone": "254.10 ~ 258.80（貼近月線/短均回測觀察區間）",
+        "stop_loss": "252.97（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.32 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:40.723Z"
-    },
-    {
-      "category": "重電傳產",
-      "symbol": "1513",
-      "name": "中興電",
-      "type": "回測支撐觀察",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "投信近期布局"
-      ],
-      "metrics": {
-        "pe": 15.11,
-        "pb": 3.14,
-        "roe": 20.78,
-        "grossMargin": 27.6,
-        "fcfBillion": 38.47,
-        "fcfDate": "2026-09-30",
-        "yield": 4.32,
-        "ma20": 140.25,
-        "ma60": 154.43,
-        "bias20": -3.74,
-        "bias60": -12.58,
-        "volMultiplier": 1.15,
-        "latestEps": 2.61,
-        "prevEps": 2.56,
-        "revYoYLatest": 18.2,
-        "revYoYAvg3m": 12.8,
-        "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 8.9
-          },
-          {
-            "month": "2026-09",
-            "yoy": 11.3
-          },
-          {
-            "month": "2026-10",
-            "yoy": 18.2
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": 30,
-        "foreignNet10d": -645,
-        "foreignLatestNet": 107,
-        "trustLatestNet": 137,
-        "trustNet5d": 104,
-        "trustNet10d": 284,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 16.3,
-        "pe5yMid": 20.3,
-        "pe5yHigh": 23.8,
-        "industryTheme": "power_grid",
-        "industryName": "電機機械",
-        "windVane": null,
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 135.00 站上月線 140.25（乖離 -3.74%），成交量為 5 日均量 1.15 倍；最新季毛利率 27.6%；近5日外資 +30張 / 近日投信 +137張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "140.25 ~ 140.25（貼近月線/短均回測觀察區間）",
-        "stop_loss": "140.25（跌破 20 日月線嚴格停損）",
-        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
-      },
-      "timestamp": "2026-12-07T14:57:40.785Z"
+      "timestamp": "2026-12-07T20:00:14.033Z"
     },
     {
       "category": "熱門ETF",
@@ -2933,7 +2784,7 @@
         "ma60": 104.04,
         "bias20": -3.69,
         "bias60": -11.91,
-        "volMultiplier": 1.7,
+        "volMultiplier": 1.57,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -2966,95 +2817,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 91.65 站上月線 95.16（乖離 -3.69%），成交量為 5 日均量 1.7 倍；近5日外資 -35348張 / 近日投信 +3100張；具備【穩健配息標竿、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 91.65 站上月線 95.16（乖離 -3.69%），成交量為 5 日均量 1.57 倍；近5日外資 -35348張 / 近日投信 +3100張；具備【穩健配息標竿、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
         "entry_zone": "95.16 ~ 96.49（貼近月線/短均回測觀察區間）",
         "stop_loss": "95.16（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:40.851Z"
-    },
-    {
-      "category": "熱門ETF",
-      "symbol": "006208",
-      "name": "富邦台50",
-      "type": "回測支撐觀察",
-      "tags": [
-        "穩健配息標竿",
-        "股癌看好產業"
-      ],
-      "metrics": {
-        "pe": null,
-        "pb": null,
-        "roe": null,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 4.18,
-        "ma20": 215.21,
-        "ma60": 237.32,
-        "bias20": -4.14,
-        "bias60": -13.07,
-        "volMultiplier": 2.04,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -1565,
-        "foreignNet10d": -1319,
-        "foreignLatestNet": -1085,
-        "trustLatestNet": 0,
-        "trustNet5d": -515,
-        "trustNet10d": -515,
-        "instiAligned": "sell",
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網"
-          ],
-          "matchedKeywords": [
-            "算力",
-            "GPU"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 206.30 站上月線 215.21（乖離 -4.14%），成交量為 5 日均量 2.04 倍；近5日外資 -1565張 / 近日投信 +0張；具備【穩健配息標竿、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "215.21 ~ 217.33（貼近月線/短均回測觀察區間）",
-        "stop_loss": "215.21（跌破 20 日月線嚴格停損）",
-        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
-      },
-      "timestamp": "2026-12-07T14:57:40.911Z"
+      "timestamp": "2026-12-07T20:00:14.128Z"
     },
     {
       "category": "熱門ETF",
@@ -3078,20 +2859,17 @@
         "ma60": 39.09,
         "bias20": -3.97,
         "bias60": -15.2,
-        "volMultiplier": 1.68,
+        "volMultiplier": 1.63,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -3178,
-        "foreignNet10d": -6699,
+        "foreignNet5d": -3021,
         "foreignLatestNet": -3021,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -3111,23 +2889,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
       "analysis": {
-        "reason": "技術面依據：參考價 33.15 站上月線 34.52（乖離 -3.97%），成交量為 5 日均量 1.68 倍；近5日外資 -3178張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 33.15 站上月線 34.52（乖離 -3.97%），成交量為 5 日均量 1.63 倍；近5日外資 -3021張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
         "entry_zone": "34.52 ~ 34.90（貼近月線/短均回測觀察區間）",
         "stop_loss": "34.52（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.012Z"
+      "timestamp": "2026-12-07T20:00:14.223Z"
     },
     {
       "category": "設備強勢",
@@ -3147,11 +2927,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.3,
-        "ma20": 6427.5,
-        "ma60": 7120.92,
-        "bias20": 0.51,
-        "bias60": -9.28,
-        "volMultiplier": 1.05,
+        "ma20": 6426.25,
+        "ma60": 7108.08,
+        "bias20": 0.53,
+        "bias60": -9.12,
+        "volMultiplier": 1.75,
         "latestEps": 16.95,
         "prevEps": 11.61,
         "revYoYLatest": 118.5,
@@ -3197,23 +2977,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 6460.00 站上月線 6427.50（乖離 0.51%），成交量為 5 日均量 1.05 倍；最新季毛利率 20.58%；近5日外資 +686張 / 近日投信 -7張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "6427.50 ~ 6468.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "6427.50（跌破 20 日月線嚴格停損）",
+        "reason": "技術面依據：參考價 6460.00 站上月線 6426.25（乖離 0.53%），成交量為 5 日均量 1.75 倍；最新季毛利率 20.58%；近5日外資 +686張 / 近日投信 -7張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+        "entry_zone": "6426.25 ~ 6443.13（貼近月線/短均回測觀察區間）",
+        "stop_loss": "6426.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.064Z"
+      "timestamp": "2026-12-07T20:00:14.327Z"
     },
     {
       "category": "設備強勢",
@@ -3235,20 +3017,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.52,
-        "ma20": 1180.95,
-        "ma60": 1757.23,
-        "bias20": -1.77,
-        "bias60": -33.99,
-        "volMultiplier": 0.89,
+        "ma20": 1179.2,
+        "ma60": 1773.57,
+        "bias20": -1.63,
+        "bias60": -34.6,
+        "volMultiplier": 1.21,
         "latestEps": 13.33,
         "prevEps": 12.15,
-        "revYoYLatest": 163.3,
-        "revYoYAvg3m": 175.4,
+        "revYoYLatest": 108.6,
+        "revYoYAvg3m": 159.5,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 156.3
-          },
           {
             "month": "2026-09",
             "yoy": 206.5
@@ -3256,6 +3034,10 @@
           {
             "month": "2026-10",
             "yoy": 163.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 108.6
           }
         ],
         "revTrend": "slowing",
@@ -3285,78 +3067,78 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1160.00 站上月線 1180.95（乖離 -1.77%），成交量為 5 日均量 0.89 倍；最新季毛利率 57.5%；近5日外資 +629張 / 近日投信 +9張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "1180.95 ~ 1267.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "1180.95（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 1160.00 站上月線 1179.20（乖離 -1.63%），成交量為 5 日均量 1.21 倍；最新季毛利率 57.5%；近5日外資 +629張 / 近日投信 +9張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+        "entry_zone": "1179.20 ~ 1245.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1179.20（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.126Z"
+      "timestamp": "2026-12-07T20:00:14.423Z"
     },
     {
       "category": "設備強勢",
-      "symbol": "6643",
-      "name": "M31",
+      "symbol": "3583",
+      "name": "辛耘",
       "type": "回測支撐觀察",
       "tags": [
         "長期現金分紅",
-        "近一季由虧轉盈",
-        "外資最近常常買",
         "股癌看好產業"
       ],
       "metrics": {
-        "pe": 236.3,
-        "pb": 7.05,
-        "roe": 2.98,
-        "grossMargin": 100,
+        "pe": 25.96,
+        "pb": 3.61,
+        "roe": 13.91,
+        "grossMargin": 41.28,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 0.35,
-        "ma20": 355.1,
-        "ma60": 418.43,
-        "bias20": -2.84,
-        "bias60": -17.55,
-        "volMultiplier": 1.18,
-        "latestEps": 0.35,
-        "prevEps": -0.06,
-        "revYoYLatest": 28.2,
-        "revYoYAvg3m": 41.4,
+        "yield": 1.23,
+        "ma20": 436.45,
+        "ma60": 583.93,
+        "bias20": -3.65,
+        "bias60": -27.99,
+        "volMultiplier": 1.07,
+        "latestEps": 5.24,
+        "prevEps": 5.01,
+        "revYoYLatest": 25.5,
+        "revYoYAvg3m": 15.5,
         "revYoY3m": [
           {
             "month": "2026-08",
-            "yoy": 73.1
+            "yoy": 18.1
           },
           {
             "month": "2026-09",
-            "yoy": 23
+            "yoy": 2.8
           },
           {
             "month": "2026-10",
-            "yoy": 28.2
+            "yoy": 25.5
           }
         ],
         "revTrend": "accelerating",
-        "foreignNet5d": 54,
-        "foreignNet10d": 73,
-        "foreignLatestNet": 15,
+        "foreignNet5d": -1333,
+        "foreignNet10d": -1150,
+        "foreignLatestNet": -184,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
-        "peBand": "high",
-        "pe5yLow": 44.5,
-        "pe5yMid": 64.9,
-        "pe5yHigh": 89,
+        "trustNet10d": -159,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 16.6,
+        "pe5yMid": 27.8,
+        "pe5yHigh": 37.9,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -3372,91 +3154,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 345.00 站上月線 355.10（乖離 -2.84%），成交量為 5 日均量 1.18 倍；最新季毛利率 100%；近5日外資 +54張 / 近日投信 +0張；具備【長期現金分紅、近一季由虧轉盈、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。",
-        "entry_zone": "355.10 ~ 355.10（貼近月線/短均回測觀察區間）",
-        "stop_loss": "355.10（跌破 20 日月線嚴格停損）",
+        "reason": "技術面依據：參考價 420.50 站上月線 436.45（乖離 -3.65%），成交量為 5 日均量 1.07 倍；最新季毛利率 41.28%；近5日外資 -1333張 / 近日投信 +0張；具備【長期現金分紅、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。",
+        "entry_zone": "436.45 ~ 448.90（貼近月線/短均回測觀察區間）",
+        "stop_loss": "436.45（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.194Z"
-    },
-    {
-      "category": "記憶體面板",
-      "symbol": "8299",
-      "name": "群聯",
-      "type": "趨勢多頭",
-      "tags": [
-        "長期現金分紅",
-        "高獲利護城河",
-        "外資最近常常買",
-        "投信近期布局"
-      ],
-      "metrics": {
-        "pe": 5.06,
-        "pb": 3.24,
-        "roe": 64.03,
-        "grossMargin": 59.85,
-        "fcfBillion": -150.57,
-        "fcfDate": "2026-09-30",
-        "yield": 1.33,
-        "ma20": 1622.25,
-        "ma60": 1849.83,
-        "bias20": 7.87,
-        "bias60": -5.4,
-        "volMultiplier": 0.92,
-        "latestEps": 138,
-        "prevEps": 118.57,
-        "revYoYLatest": 346.3,
-        "revYoYAvg3m": 364.4,
-        "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 376.5
-          },
-          {
-            "month": "2026-09",
-            "yoy": 370.3
-          },
-          {
-            "month": "2026-10",
-            "yoy": 346.3
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": 641,
-        "foreignNet10d": -5794,
-        "foreignLatestNet": 209,
-        "trustLatestNet": 40,
-        "trustNet5d": 1294,
-        "trustNet10d": 10242,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 9.9,
-        "pe5yMid": 15.3,
-        "pe5yHigh": 34.3,
-        "industryTheme": "memory",
-        "industryName": "半導體業",
-        "windVane": null,
-        "newsWindVane": null,
-        "divYears": 6
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 1750.00 站上月線 1622.25（乖離 7.87%），成交量為 5 日均量 0.92 倍；最新季毛利率 59.85%；近5日外資 +641張 / 近日投信 +40張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "1697.00 ~ 1789.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "1622.25（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.92 倍，動能偏弱須防假突破"
-      },
-      "timestamp": "2026-12-07T14:57:41.254Z"
+      "timestamp": "2026-12-07T20:00:14.504Z"
     },
     {
       "category": "記憶體面板",
@@ -3475,11 +3191,11 @@
         "fcfBillion": 575.05,
         "fcfDate": "2026-09-30",
         "yield": 0.42,
-        "ma20": 112.46,
-        "ma60": 147.19,
-        "bias20": 3.15,
-        "bias60": -21.19,
-        "volMultiplier": 0.65,
+        "ma20": 113.18,
+        "ma60": 148.35,
+        "bias20": 2.49,
+        "bias60": -21.81,
+        "volMultiplier": 0.75,
         "latestEps": 7.58,
         "prevEps": 5.4,
         "revYoYLatest": 253.7,
@@ -3517,12 +3233,80 @@
         "divYears": 3
       },
       "analysis": {
-        "reason": "技術面依據：參考價 116.00 站上月線 112.46（乖離 3.15%），成交量為 5 日均量 0.65 倍；最新季毛利率 70.57%；近5日外資 -6637張 / 近日投信 -19張；具備【近一季由虧轉盈、高獲利護城河】特徵。",
-        "entry_zone": "112.46 ~ 118.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "112.46（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.65 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 116.00 站上月線 113.18（乖離 2.49%），成交量為 5 日均量 0.75 倍；最新季毛利率 70.57%；近5日外資 -6637張 / 近日投信 -19張；具備【近一季由虧轉盈、高獲利護城河】特徵。",
+        "entry_zone": "113.18 ~ 117.20（貼近月線/短均回測觀察區間）",
+        "stop_loss": "113.18（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.75 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:41.312Z"
+      "timestamp": "2026-12-07T20:00:14.608Z"
+    },
+    {
+      "category": "記憶體面板",
+      "symbol": "8299",
+      "name": "群聯",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "外資最近常常買",
+        "投信近期布局"
+      ],
+      "metrics": {
+        "pe": 5.06,
+        "pb": 3.24,
+        "roe": 64.03,
+        "grossMargin": 59.85,
+        "fcfBillion": -150.57,
+        "fcfDate": "2026-09-30",
+        "yield": 1.33,
+        "ma20": 1616.75,
+        "ma60": 1855.25,
+        "bias20": 8.24,
+        "bias60": -5.67,
+        "volMultiplier": 0.42,
+        "latestEps": 138,
+        "prevEps": 118.57,
+        "revYoYLatest": 346.3,
+        "revYoYAvg3m": 364.4,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 376.5
+          },
+          {
+            "month": "2026-09",
+            "yoy": 370.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 346.3
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 641,
+        "foreignNet10d": -5794,
+        "foreignLatestNet": 209,
+        "trustLatestNet": 40,
+        "trustNet5d": 1294,
+        "trustNet10d": 10242,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 9.9,
+        "pe5yMid": 15.3,
+        "pe5yHigh": 34.3,
+        "industryTheme": "memory",
+        "industryName": "半導體業",
+        "windVane": null,
+        "newsWindVane": null,
+        "divYears": 6
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 1750.00 站上月線 1616.75（乖離 8.24%），成交量為 5 日均量 0.42 倍；最新季毛利率 59.85%；近5日外資 +641張 / 近日投信 +40張；具備【長期現金分紅、高獲利護城河、外資最近常常買、投信近期布局】特徵。",
+        "entry_zone": "1666.00 ~ 1784.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1616.75（跌破 20 日月線嚴格停損）",
+        "risk_warning": "月線正乖離達 8.24% 偏大，切忌追高，須防獲利了結回吐"
+      },
+      "timestamp": "2026-12-07T20:00:14.693Z"
     },
     {
       "category": "記憶體面板",
@@ -3542,11 +3326,11 @@
         "fcfBillion": 1571.95,
         "fcfDate": "2026-09-30",
         "yield": 0.38,
-        "ma20": 334.73,
-        "ma60": 426.11,
-        "bias20": -0.22,
-        "bias60": -21.62,
-        "volMultiplier": 0.89,
+        "ma20": 335.3,
+        "ma60": 428.98,
+        "bias20": -0.39,
+        "bias60": -22.14,
+        "volMultiplier": 1.03,
         "latestEps": 25.4,
         "prevEps": 14.66,
         "revYoYLatest": 365.4,
@@ -3584,12 +3368,12 @@
         "divYears": 3
       },
       "analysis": {
-        "reason": "技術面依據：參考價 334.00 站上月線 334.73（乖離 -0.22%），成交量為 5 日均量 0.89 倍；最新季毛利率 85.67%；近5日外資 +12409張 / 近日投信 -21張；具備【近一季由虧轉盈、高獲利護城河、外資最近常常買】特徵。",
-        "entry_zone": "334.73 ~ 357.60（貼近月線/短均回測觀察區間）",
-        "stop_loss": "334.73（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 334.00 站上月線 335.30（乖離 -0.39%），成交量為 5 日均量 1.03 倍；最新季毛利率 85.67%；近5日外資 +12409張 / 近日投信 -21張；具備【近一季由虧轉盈、高獲利護城河、外資最近常常買】特徵。",
+        "entry_zone": "335.30 ~ 353.60（貼近月線/短均回測觀察區間）",
+        "stop_loss": "335.30（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.384Z"
+      "timestamp": "2026-12-07T20:00:14.789Z"
     },
     {
       "category": "散熱PCB",
@@ -3609,11 +3393,11 @@
         "fcfBillion": -45.86,
         "fcfDate": "2026-09-30",
         "yield": 0.56,
-        "ma20": 3820.25,
-        "ma60": 4649,
-        "bias20": 5.36,
-        "bias60": -13.42,
-        "volMultiplier": 0.79,
+        "ma20": 3800.25,
+        "ma60": 4663.5,
+        "bias20": 5.91,
+        "bias60": -13.69,
+        "volMultiplier": 1.01,
         "latestEps": 40.47,
         "prevEps": 27.55,
         "revYoYLatest": 226.1,
@@ -3660,12 +3444,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 4025.00 站上月線 3820.25（乖離 5.36%），成交量為 5 日均量 0.79 倍；最新季毛利率 37.7%；近5日外資 -1898張 / 近日投信 +70張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。",
-        "entry_zone": "3940.00 ~ 4284.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "3820.25（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.79 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 4025.00 站上月線 3800.25（乖離 5.91%），成交量為 5 日均量 1.01 倍；最新季毛利率 37.7%；近5日外資 -1898張 / 近日投信 +70張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。",
+        "entry_zone": "3802.00 ~ 4183.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "3800.25（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.460Z"
+      "timestamp": "2026-12-07T20:00:14.884Z"
     },
     {
       "category": "散熱PCB",
@@ -3684,11 +3468,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.25,
-        "ma20": 701.35,
-        "ma60": 947.32,
-        "bias20": 1.23,
-        "bias60": -25.05,
-        "volMultiplier": 0.39,
+        "ma20": 699.8,
+        "ma60": 950.08,
+        "bias20": 1.46,
+        "bias60": -25.27,
+        "volMultiplier": 1.09,
         "latestEps": 6.36,
         "prevEps": 8.45,
         "revYoYLatest": 67.6,
@@ -3735,12 +3519,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 710.00 站上月線 701.35（乖離 1.23%），成交量為 5 日均量 0.39 倍；最新季毛利率 28.85%；近5日外資 +2249張 / 近日投信 -254張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。",
-        "entry_zone": "706.10 ~ 772.80（貼近月線/短均回測觀察區間）",
-        "stop_loss": "701.35（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.39 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 710.00 站上月線 699.80（乖離 1.46%），成交量為 5 日均量 1.09 倍；最新季毛利率 28.85%；近5日外資 +2249張 / 近日投信 -254張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。",
+        "entry_zone": "699.80 ~ 757.20（貼近月線/短均回測觀察區間）",
+        "stop_loss": "699.80（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-07T14:57:41.520Z"
+      "timestamp": "2026-12-07T20:00:14.969Z"
     },
     {
       "category": "網通光通訊",
@@ -3760,11 +3544,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.23,
-        "ma20": 163.4,
-        "ma60": 154.56,
-        "bias20": 1.59,
-        "bias60": 7.4,
-        "volMultiplier": 0.49,
+        "ma20": 163.3,
+        "ma60": 154.19,
+        "bias20": 1.65,
+        "bias60": 7.66,
+        "volMultiplier": 0.56,
         "latestEps": 1.57,
         "prevEps": 1.38,
         "revYoYLatest": 13.4,
@@ -3812,12 +3596,12 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 166.00 站上月線 163.40（乖離 1.59%），成交量為 5 日均量 0.49 倍；最新季毛利率 38.29%；近5日外資 +30003張 / 近日投信 +1586張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。",
-        "entry_zone": "163.40 ~ 164.70（貼近月線/短均回測觀察區間）",
-        "stop_loss": "163.40（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.49 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 166.00 站上月線 163.30（乖離 1.65%），成交量為 5 日均量 0.56 倍；最新季毛利率 38.29%；近5日外資 +30003張 / 近日投信 +1586張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。",
+        "entry_zone": "163.30 ~ 164.65（貼近月線/短均回測觀察區間）",
+        "stop_loss": "163.30（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.56 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:41.581Z"
+      "timestamp": "2026-12-07T20:00:15.052Z"
     },
     {
       "category": "網通光通訊",
@@ -3837,11 +3621,11 @@
         "fcfBillion": -173.18,
         "fcfDate": "2026-09-30",
         "yield": 2.08,
-        "ma20": 194.97,
-        "ma60": 218.54,
-        "bias20": 1.55,
-        "bias60": -9.4,
-        "volMultiplier": 0.48,
+        "ma20": 193.65,
+        "ma60": 219.03,
+        "bias20": 2.25,
+        "bias60": -9.6,
+        "volMultiplier": 0.39,
         "latestEps": 4.35,
         "prevEps": 3.39,
         "revYoYLatest": 77.8,
@@ -3889,12 +3673,85 @@
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 198.00 站上月線 194.97（乖離 1.55%），成交量為 5 日均量 0.48 倍；最新季毛利率 12.23%；近5日外資 +363張 / 近日投信 +238張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。",
-        "entry_zone": "202.75 ~ 209.50（貼近月線/短均回測觀察區間）",
-        "stop_loss": "194.97（跌破 20 日月線嚴格停損）",
-        "risk_warning": "量能僅為5日均量 0.48 倍，動能偏弱須防假突破"
+        "reason": "技術面依據：參考價 198.00 站上月線 193.65（乖離 2.25%），成交量為 5 日均量 0.39 倍；最新季毛利率 12.23%；近5日外資 +363張 / 近日投信 +238張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。",
+        "entry_zone": "199.75 ~ 211.30（貼近月線/短均回測觀察區間）",
+        "stop_loss": "193.65（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.39 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:41.643Z"
+      "timestamp": "2026-12-07T20:00:15.144Z"
+    },
+    {
+      "category": "網通光通訊",
+      "symbol": "4979",
+      "name": "華星光",
+      "type": "回測支撐觀察",
+      "tags": [],
+      "metrics": {
+        "pe": 45.77,
+        "pb": 9.36,
+        "roe": 20.45,
+        "grossMargin": 27.22,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.69,
+        "ma20": 317.57,
+        "ma60": 453.94,
+        "bias20": -1.28,
+        "bias60": -30.94,
+        "volMultiplier": 2.92,
+        "latestEps": 2.28,
+        "prevEps": 1.29,
+        "revYoYLatest": 75.4,
+        "revYoYAvg3m": 70.2,
+        "revYoY3m": [
+          {
+            "month": "2026-08",
+            "yoy": 37.4
+          },
+          {
+            "month": "2026-09",
+            "yoy": 97.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 75.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -5524,
+        "foreignNet10d": -3018,
+        "foreignLatestNet": -613,
+        "trustLatestNet": 0,
+        "trustNet5d": 1996,
+        "trustNet10d": -209,
+        "instiAligned": "sell",
+        "peBand": "fair",
+        "pe5yLow": 39.1,
+        "pe5yMid": 51.1,
+        "pe5yHigh": 69.2,
+        "industryTheme": "networking_optical",
+        "industryName": "通信網路業",
+        "windVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "光通訊",
+            "網通"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 4
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 313.50 站上月線 317.57（乖離 -1.28%），成交量為 5 日均量 2.92 倍；最新季毛利率 27.22%；近5日外資 -5524張 / 近日投信 +0張；產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。",
+        "entry_zone": "317.57 ~ 317.57（貼近月線/短均回測觀察區間）",
+        "stop_loss": "317.57（跌破 20 日月線嚴格停損）",
+        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+      },
+      "timestamp": "2026-12-07T20:00:15.250Z"
     },
     {
       "category": "金融生技",
@@ -3914,11 +3771,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.21,
-        "ma20": 1233,
-        "ma60": 1214.25,
-        "bias20": 0.57,
-        "bias60": 2.12,
-        "volMultiplier": 1.4,
+        "ma20": 1239,
+        "ma60": 1216.83,
+        "bias20": 0.08,
+        "bias60": 1.9,
+        "volMultiplier": 0.78,
         "latestEps": 7.08,
         "prevEps": 6.13,
         "revYoYLatest": 102,
@@ -3956,12 +3813,12 @@
         "divYears": 2
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1240.00 站上月線 1233.00（乖離 0.57%），成交量為 5 日均量 1.4 倍；最新季毛利率 96.84%；近5日外資 +481張 / 近日投信 +169張；具備【高獲利護城河、外資最近常常買、投信近期布局】特徵。",
-        "entry_zone": "1233.00 ~ 1255.00（貼近月線/短均回測觀察區間）",
-        "stop_loss": "1233.00（跌破 20 日月線嚴格停損）",
-        "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+        "reason": "技術面依據：參考價 1240.00 站上月線 1239.00（乖離 0.08%），成交量為 5 日均量 0.78 倍；最新季毛利率 96.84%；近5日外資 +481張 / 近日投信 +169張；具備【高獲利護城河、外資最近常常買、投信近期布局】特徵。",
+        "entry_zone": "1239.00 ~ 1249.00（貼近月線/短均回測觀察區間）",
+        "stop_loss": "1239.00（跌破 20 日月線嚴格停損）",
+        "risk_warning": "量能僅為5日均量 0.78 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-07T14:57:41.703Z"
+      "timestamp": "2026-12-07T20:00:15.346Z"
     }
   ],
   "quotes": {
@@ -3977,7 +3834,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "77.29 ~ 77.29",
+      "entry_zone": "77.34 ~ 77.34",
       "metrics": {
         "pe": 17.94,
         "pb": 2.97,
@@ -3986,11 +3843,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.96,
-        "ma20": 77.29,
-        "ma60": 76.99,
-        "bias20": -2.06,
-        "bias60": -1.67,
-        "volMultiplier": 0.63,
+        "ma20": 77.34,
+        "ma60": 77,
+        "bias20": -2.13,
+        "bias60": -1.69,
+        "volMultiplier": 0.25,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -4040,7 +3897,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "163.35 ~ 165.70",
+      "entry_zone": "163.40 ~ 166.30",
       "metrics": {
         "pe": 21.85,
         "pb": 2.22,
@@ -4049,11 +3906,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.03,
-        "ma20": 162.93,
-        "ma60": 182.93,
-        "bias20": -3.02,
-        "bias60": -13.63,
-        "volMultiplier": 0.74,
+        "ma20": 163.4,
+        "ma60": 183.58,
+        "bias20": -3.3,
+        "bias60": -13.94,
+        "volMultiplier": 0.84,
         "latestEps": 1.71,
         "prevEps": 2.25,
         "revYoYLatest": 16.4,
@@ -4095,7 +3952,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 3.0% 整理，近月營收年增 +16.4%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 3.3% 整理，近月營收年增 +16.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1504": {
@@ -4109,7 +3966,7 @@
       "tags": [
         "長期現金分紅"
       ],
-      "entry_zone": "59.38 ~ 60.00",
+      "entry_zone": "59.67 ~ 60.04",
       "metrics": {
         "pe": 21.1,
         "pb": 1.45,
@@ -4118,20 +3975,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.35,
-        "ma20": 59.38,
-        "ma60": 65.84,
-        "bias20": -4,
-        "bias60": -13.43,
-        "volMultiplier": 0.63,
+        "ma20": 59.67,
+        "ma60": 66.02,
+        "bias20": -4.47,
+        "bias60": -13.66,
+        "volMultiplier": 0.47,
         "latestEps": 0.75,
         "prevEps": 1.12,
-        "revYoYLatest": 16.1,
-        "revYoYAvg3m": 15.5,
+        "revYoYLatest": 28.1,
+        "revYoYAvg3m": 19.3,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 16.8
-          },
           {
             "month": "2026-09",
             "yoy": 13.7
@@ -4139,6 +3992,10 @@
           {
             "month": "2026-10",
             "yoy": 16.1
+          },
+          {
+            "month": "2026-11",
+            "yoy": 28.1
           }
         ],
         "revTrend": "accelerating",
@@ -4164,7 +4021,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 4.0% 整理，近月營收年增 +16.1%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 4.5% 整理，近月營收年增 +28.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1513": {
@@ -4180,7 +4037,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "140.25 ~ 140.25",
+      "entry_zone": "140.55 ~ 140.60",
       "metrics": {
         "pe": 15.11,
         "pb": 3.14,
@@ -4189,11 +4046,11 @@
         "fcfBillion": 38.47,
         "fcfDate": "2026-09-30",
         "yield": 4.32,
-        "ma20": 140.25,
-        "ma60": 154.43,
-        "bias20": -3.74,
-        "bias60": -12.58,
-        "volMultiplier": 1.15,
+        "ma20": 140.55,
+        "ma60": 154.86,
+        "bias20": -3.95,
+        "bias60": -12.82,
+        "volMultiplier": 0.66,
         "latestEps": 2.61,
         "prevEps": 2.56,
         "revYoYLatest": 18.2,
@@ -4235,7 +4092,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 3.7% 整理，近月營收年增 +18.2%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 4.0% 整理，近月營收年增 +18.2%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1514": {
@@ -4250,7 +4107,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "78.08 ~ 78.82",
+      "entry_zone": "78.40 ~ 79.44",
       "metrics": {
         "pe": 22.27,
         "pb": 3.35,
@@ -4259,11 +4116,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.8,
-        "ma20": 78.08,
-        "ma60": 91.87,
-        "bias20": -5.23,
-        "bias60": -19.46,
-        "volMultiplier": 0.64,
+        "ma20": 78.4,
+        "ma60": 92.26,
+        "bias20": -5.61,
+        "bias60": -19.8,
+        "volMultiplier": 0.66,
         "latestEps": 0.83,
         "prevEps": 0.91,
         "revYoYLatest": 9.4,
@@ -4305,7 +4162,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 5.2% 整理，近月營收年增 +9.4%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 5.6% 整理，近月營收年增 +9.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1519": {
@@ -4320,7 +4177,7 @@
         "長期現金分紅",
         "高獲利護城河"
       ],
-      "entry_zone": "509.65 ~ 540.80",
+      "entry_zone": "497.15 ~ 537.20",
       "metrics": {
         "pe": 35.92,
         "pb": 18.07,
@@ -4329,11 +4186,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.18,
-        "ma20": 491.63,
-        "ma60": 595.35,
-        "bias20": 4.14,
-        "bias60": -14,
-        "volMultiplier": 0.49,
+        "ma20": 488.98,
+        "ma60": 598.32,
+        "bias20": 4.71,
+        "bias60": -14.43,
+        "volMultiplier": 0.78,
         "latestEps": 4.55,
         "prevEps": 3.23,
         "revYoYLatest": -15.4,
@@ -4375,7 +4232,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 14.0%且營收年增 -15.4%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 14.4%且營收年增 -15.4%，建議先觀望並檢視部位風險。"
       }
     },
     "1709": {
@@ -4390,7 +4247,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "43.74 ~ 43.74",
+      "entry_zone": "43.93 ~ 43.93",
       "metrics": {
         "pe": 13.46,
         "pb": 2.02,
@@ -4399,11 +4256,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.46,
-        "ma20": 43.74,
-        "ma60": 47.59,
-        "bias20": -11.65,
-        "bias60": -18.78,
-        "volMultiplier": 0.52,
+        "ma20": 43.93,
+        "ma60": 47.47,
+        "bias20": -12.03,
+        "bias60": -18.58,
+        "volMultiplier": 0.5,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -4429,7 +4286,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 11.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 12.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2027": {
@@ -4446,7 +4303,7 @@
         "投信近期布局",
         "其他產業黑馬"
       ],
-      "entry_zone": "45.80 ~ 46.02",
+      "entry_zone": "45.89 ~ 46.07",
       "metrics": {
         "pe": 8.03,
         "pb": 1.3,
@@ -4455,11 +4312,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.24,
-        "ma20": 45.8,
-        "ma60": 47.54,
-        "bias20": 0.98,
-        "bias60": -2.7,
-        "volMultiplier": 0.51,
+        "ma20": 45.89,
+        "ma60": 47.59,
+        "bias20": 0.78,
+        "bias60": -2.81,
+        "volMultiplier": 0.97,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -4485,7 +4342,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "回測季線支撐（季線乖離 -2.7%）且基本面維持穩健，可採零股分批觀察切入。"
+        "summary": "回測季線支撐（季線乖離 -2.8%）且基本面維持穩健，可採零股分批觀察切入。"
       }
     },
     "2303": {
@@ -4498,54 +4355,37 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "92.89 ~ 92.89",
+      "entry_zone": "93.15 ~ 93.15",
       "metrics": {
         "pe": 13.52,
         "pb": 2.44,
         "roe": 18.05,
-        "grossMargin": 33.95,
-        "fcfBillion": 530.86,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 2.85,
-        "ma20": 92.89,
-        "ma60": 121.38,
-        "bias20": -6.23,
-        "bias60": -28.24,
-        "volMultiplier": 0.67,
-        "latestEps": 1.32,
-        "prevEps": 3.39,
-        "revYoYLatest": 17.5,
-        "revYoYAvg3m": 21,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 27.2
-          },
-          {
-            "month": "2026-10",
-            "yoy": 18.3
-          },
-          {
-            "month": "2026-11",
-            "yoy": 17.5
-          }
-        ],
-        "revTrend": "steady",
-        "foreignNet5d": -42318,
-        "foreignNet10d": -149159,
+        "ma20": 93.15,
+        "ma60": 122.14,
+        "bias20": -6.49,
+        "bias60": -28.69,
+        "volMultiplier": 0.71,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 16124,
         "foreignLatestNet": 16124,
         "trustLatestNet": -6751,
-        "trustNet5d": 27472,
-        "trustNet10d": 95884,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 7.8,
-        "pe5yMid": 11.7,
-        "pe5yHigh": 14,
+        "trustNet5d": -6751,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -4561,13 +4401,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4576,7 +4418,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 6.2% 整理，近月營收年增 +17.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "2308": {
@@ -4592,7 +4434,7 @@
         "高獲利護城河",
         "外資最近常常買"
       ],
-      "entry_zone": "1135.50 ~ 1161.00",
+      "entry_zone": "1124.50 ~ 1154.00",
       "metrics": {
         "pe": 36.04,
         "pb": 9.8,
@@ -4601,11 +4443,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.97,
-        "ma20": 1126.5,
-        "ma60": 1482.17,
-        "bias20": -4.13,
-        "bias60": -27.13,
-        "volMultiplier": 0.84,
+        "ma20": 1124.5,
+        "ma60": 1492.25,
+        "bias20": -3.96,
+        "bias60": -27.63,
+        "volMultiplier": 1.4,
         "latestEps": 9.04,
         "prevEps": 9.68,
         "revYoYLatest": 30.1,
@@ -4647,7 +4489,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 4.1% 整理，近月營收年增 +30.1%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 4.0% 整理，近月營收年增 +30.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2317": {
@@ -4662,7 +4504,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "223.55 ~ 223.55",
+      "entry_zone": "224.35 ~ 224.35",
       "metrics": {
         "pe": 13.49,
         "pb": 1.59,
@@ -4671,11 +4513,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.22,
-        "ma20": 223.55,
-        "ma60": 239.22,
-        "bias20": -4.27,
-        "bias60": -10.54,
-        "volMultiplier": 0.84,
+        "ma20": 224.35,
+        "ma60": 239.69,
+        "bias20": -4.61,
+        "bias60": -10.72,
+        "volMultiplier": 0.59,
         "latestEps": 5.51,
         "prevEps": 4.27,
         "revYoYLatest": 49.3,
@@ -4726,7 +4568,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 10.5%且營收年增 49.3%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 10.7%且營收年增 49.3%，建議先觀望並檢視部位風險。"
       }
     },
     "2324": {
@@ -4740,7 +4582,7 @@
       "tags": [
         "長期現金分紅"
       ],
-      "entry_zone": "27.48 ~ 27.48",
+      "entry_zone": "27.81 ~ 27.81",
       "metrics": {
         "pe": 12.58,
         "pb": 0.82,
@@ -4749,11 +4591,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 4.18,
-        "ma20": 27.48,
-        "ma60": 33.38,
-        "bias20": -10.31,
-        "bias60": -26.16,
-        "volMultiplier": 1.07,
+        "ma20": 27.81,
+        "ma60": 33.59,
+        "bias20": -11.36,
+        "bias60": -26.62,
+        "volMultiplier": 1.22,
         "latestEps": 0.61,
         "prevEps": 0.73,
         "revYoYLatest": 40.7,
@@ -4804,7 +4646,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 26.2%且營收年增 40.7%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 26.6%且營收年增 40.7%，建議先觀望並檢視部位風險。"
       }
     },
     "2330": {
@@ -4820,7 +4662,7 @@
         "高獲利護城河",
         "股癌看好產業"
       ],
-      "entry_zone": "2229.00 ~ 2261.00",
+      "entry_zone": "2216.25 ~ 2265.00",
       "metrics": {
         "pe": 23,
         "pb": 8.38,
@@ -4829,11 +4671,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.97,
-        "ma20": 2217.5,
-        "ma60": 2356.33,
-        "bias20": -3.49,
-        "bias60": -9.18,
-        "volMultiplier": 0.99,
+        "ma20": 2216.25,
+        "ma60": 2359.83,
+        "bias20": -3.44,
+        "bias60": -9.32,
+        "volMultiplier": 0.73,
         "latestEps": 29.43,
         "prevEps": 27.25,
         "revYoYLatest": 59.7,
@@ -4879,13 +4721,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 6
       },
@@ -4894,7 +4738,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 3.5% 整理，近月營收年增 +59.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.4% 整理，近月營收年增 +59.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "2337": {
@@ -4910,7 +4754,7 @@
         "高獲利護城河",
         "外資最近常常買"
       ],
-      "entry_zone": "70.51 ~ 71.64",
+      "entry_zone": "71.08 ~ 71.30",
       "metrics": {
         "pe": 7.07,
         "pb": 1.94,
@@ -4919,11 +4763,11 @@
         "fcfBillion": 207.78,
         "fcfDate": "2026-09-30",
         "yield": null,
-        "ma20": 70.51,
-        "ma60": 95.97,
-        "bias20": -5.11,
-        "bias60": -30.29,
-        "volMultiplier": 0.55,
+        "ma20": 71.08,
+        "ma60": 96.87,
+        "bias20": -5.88,
+        "bias60": -30.94,
+        "volMultiplier": 0.72,
         "latestEps": 5.52,
         "prevEps": 3.91,
         "revYoYLatest": 226.5,
@@ -4965,7 +4809,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 30.3%且營收年增 226.5%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 30.9%且營收年增 226.5%，建議先觀望並檢視部位風險。"
       }
     },
     "2344": {
@@ -4980,7 +4824,7 @@
         "近一季由虧轉盈",
         "高獲利護城河"
       ],
-      "entry_zone": "112.46 ~ 118.00",
+      "entry_zone": "113.18 ~ 117.20",
       "metrics": {
         "pe": 7.6,
         "pb": 2.56,
@@ -4989,11 +4833,11 @@
         "fcfBillion": 575.05,
         "fcfDate": "2026-09-30",
         "yield": 0.42,
-        "ma20": 112.46,
-        "ma60": 147.19,
-        "bias20": 3.15,
-        "bias60": -21.19,
-        "volMultiplier": 0.65,
+        "ma20": 113.18,
+        "ma60": 148.35,
+        "bias20": 2.49,
+        "bias60": -21.81,
+        "volMultiplier": 0.75,
         "latestEps": 7.58,
         "prevEps": 5.4,
         "revYoYLatest": 253.7,
@@ -5035,7 +4879,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +3.1%），近月營收年增 +253.7%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "summary": "站穩月線（月線乖離 +2.5%），近月營收年增 +253.7%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "2345": {
@@ -5050,7 +4894,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "1569.67 ~ 1593.17",
+      "entry_zone": "1548.17 ~ 1602.92",
       "metrics": {
         "pe": 21.43,
         "pb": 10.67,
@@ -5059,11 +4903,11 @@
         "fcfBillion": -254.29,
         "fcfDate": "2026-09-30",
         "yield": 0.96,
-        "ma20": 1496.08,
-        "ma60": 1721.44,
-        "bias20": -2.75,
-        "bias60": -15.48,
-        "volMultiplier": 0.76,
+        "ma20": 1488.08,
+        "ma60": 1727.94,
+        "bias20": -2.22,
+        "bias60": -15.8,
+        "volMultiplier": 0.79,
         "latestEps": 23.39,
         "prevEps": 19.78,
         "revYoYLatest": 106.6,
@@ -5115,7 +4959,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 2.8% 整理，近月營收年增 +106.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.2% 整理，近月營收年增 +106.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "2357": {
@@ -5131,7 +4975,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "818.00 ~ 818.00",
+      "entry_zone": "821.10 ~ 821.10",
       "metrics": {
         "pe": 9.58,
         "pb": 1.69,
@@ -5140,11 +4984,11 @@
         "fcfBillion": -1399.58,
         "fcfDate": "2026-09-30",
         "yield": 5.26,
-        "ma20": 818,
-        "ma60": 906.73,
-        "bias20": -8.31,
-        "bias60": -17.29,
-        "volMultiplier": 1.22,
+        "ma20": 821.1,
+        "ma60": 909.57,
+        "bias20": -8.66,
+        "bias60": -17.54,
+        "volMultiplier": 0.68,
         "latestEps": 29.13,
         "prevEps": 25.64,
         "revYoYLatest": 62.2,
@@ -5195,7 +5039,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 8.3% 整理，近月營收年增 +62.2%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 8.7% 整理，近月營收年增 +62.2%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "2359": {
@@ -5212,7 +5056,7 @@
         "股癌看好產業",
         "其他產業黑馬"
       ],
-      "entry_zone": "85.68 ~ 91.16",
+      "entry_zone": "85.96 ~ 88.96",
       "metrics": {
         "pe": 15.5,
         "pb": 2.48,
@@ -5221,11 +5065,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.07,
-        "ma20": 85.68,
-        "ma60": 109.79,
-        "bias20": 3.17,
-        "bias60": -19.48,
-        "volMultiplier": 0.43,
+        "ma20": 85.96,
+        "ma60": 110.49,
+        "bias20": 2.83,
+        "bias60": -19.99,
+        "volMultiplier": 2.39,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -5255,13 +5099,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -5270,7 +5116,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +3.2%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.8%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "2360": {
@@ -5288,7 +5134,7 @@
         "投信近期布局",
         "股癌看好產業"
       ],
-      "entry_zone": "1180.95 ~ 1267.00",
+      "entry_zone": "1179.20 ~ 1245.00",
       "metrics": {
         "pe": 31.67,
         "pb": 14.11,
@@ -5297,20 +5143,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.52,
-        "ma20": 1180.95,
-        "ma60": 1757.23,
-        "bias20": -1.77,
-        "bias60": -33.99,
-        "volMultiplier": 0.89,
+        "ma20": 1179.2,
+        "ma60": 1773.57,
+        "bias20": -1.63,
+        "bias60": -34.6,
+        "volMultiplier": 1.21,
         "latestEps": 13.33,
         "prevEps": 12.15,
-        "revYoYLatest": 163.3,
-        "revYoYAvg3m": 175.4,
+        "revYoYLatest": 108.6,
+        "revYoYAvg3m": 159.5,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 156.3
-          },
           {
             "month": "2026-09",
             "yoy": 206.5
@@ -5318,6 +5160,10 @@
           {
             "month": "2026-10",
             "yoy": 163.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 108.6
           }
         ],
         "revTrend": "slowing",
@@ -5347,13 +5193,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -5362,7 +5210,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 1.8% 整理，近月營收年增 +163.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.6% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "2368": {
@@ -5378,7 +5226,7 @@
         "高獲利護城河",
         "外資最近常常買"
       ],
-      "entry_zone": "909.35 ~ 922.70",
+      "entry_zone": "914.10 ~ 934.00",
       "metrics": {
         "pe": 26.03,
         "pb": 8.57,
@@ -5387,11 +5235,11 @@
         "fcfBillion": 46.41,
         "fcfDate": "2026-09-30",
         "yield": 1.13,
-        "ma20": 909.35,
-        "ma60": 1033.67,
-        "bias20": -14,
-        "bias60": -24.35,
-        "volMultiplier": 0.74,
+        "ma20": 910.65,
+        "ma60": 1037.12,
+        "bias20": -14.13,
+        "bias60": -24.6,
+        "volMultiplier": 1.13,
         "latestEps": 12.18,
         "prevEps": 9.28,
         "revYoYLatest": 76.2,
@@ -5442,7 +5290,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 24.4%且營收年增 76.2%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 24.6%且營收年增 76.2%，建議先觀望並檢視部位風險。"
       }
     },
     "2376": {
@@ -5457,7 +5305,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "271.68 ~ 271.68",
+      "entry_zone": "274.23 ~ 274.23",
       "metrics": {
         "pe": 7.4,
         "pb": 2.35,
@@ -5466,20 +5314,16 @@
         "fcfBillion": -859.55,
         "fcfDate": "2026-09-30",
         "yield": 4.64,
-        "ma20": 271.68,
-        "ma60": 324.97,
-        "bias20": -11.66,
-        "bias60": -26.15,
-        "volMultiplier": 0.91,
+        "ma20": 274.23,
+        "ma60": 326.61,
+        "bias20": -12.48,
+        "bias60": -26.52,
+        "volMultiplier": 0.82,
         "latestEps": 12.8,
         "prevEps": 9.86,
-        "revYoYLatest": 136.7,
-        "revYoYAvg3m": 120.2,
+        "revYoYLatest": 104.9,
+        "revYoYAvg3m": 122.3,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 98.4
-          },
           {
             "month": "2026-09",
             "yoy": 125.4
@@ -5487,9 +5331,13 @@
           {
             "month": "2026-10",
             "yoy": 136.7
+          },
+          {
+            "month": "2026-11",
+            "yoy": 104.9
           }
         ],
-        "revTrend": "accelerating",
+        "revTrend": "slowing",
         "foreignNet5d": 2883,
         "foreignNet10d": 3195,
         "foreignLatestNet": 1477,
@@ -5521,7 +5369,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.7% 整理，近月營收年增 +136.7%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 12.5% 整理，近月營收年增 +104.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "2382": {
@@ -5536,7 +5384,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "272.75 ~ 274.00",
+      "entry_zone": "274.07 ~ 274.07",
       "metrics": {
         "pe": 11.02,
         "pb": 3.22,
@@ -5545,11 +5393,11 @@
         "fcfBillion": 357.88,
         "fcfDate": "2026-09-30",
         "yield": 5.78,
-        "ma20": 272.75,
-        "ma60": 308.61,
-        "bias20": -3.94,
-        "bias60": -15.1,
-        "volMultiplier": 0.97,
+        "ma20": 274.07,
+        "ma60": 309.57,
+        "bias20": -4.41,
+        "bias60": -15.37,
+        "volMultiplier": 0.67,
         "latestEps": 7.08,
         "prevEps": 7.43,
         "revYoYLatest": 104,
@@ -5600,7 +5448,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 3.9% 整理，近月營收年增 +104%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.4% 整理，近月營收年增 +104%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "2383": {
@@ -5616,7 +5464,7 @@
         "高獲利護城河",
         "投信近期布局"
       ],
-      "entry_zone": "3940.00 ~ 4284.00",
+      "entry_zone": "3802.00 ~ 4183.00",
       "metrics": {
         "pe": 47.88,
         "pb": 21.8,
@@ -5625,11 +5473,11 @@
         "fcfBillion": -45.86,
         "fcfDate": "2026-09-30",
         "yield": 0.56,
-        "ma20": 3820.25,
-        "ma60": 4649,
-        "bias20": 5.36,
-        "bias60": -13.42,
-        "volMultiplier": 0.79,
+        "ma20": 3800.25,
+        "ma60": 4663.5,
+        "bias20": 5.91,
+        "bias60": -13.69,
+        "volMultiplier": 1.01,
         "latestEps": 40.47,
         "prevEps": 27.55,
         "revYoYLatest": 226.1,
@@ -5680,7 +5528,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +5.4%），近月營收年增 +226.1%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +5.9%），近月營收年增 +226.1%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
       }
     },
     "2408": {
@@ -5696,7 +5544,7 @@
         "高獲利護城河",
         "外資最近常常買"
       ],
-      "entry_zone": "334.73 ~ 357.60",
+      "entry_zone": "335.30 ~ 353.60",
       "metrics": {
         "pe": 7.07,
         "pb": 3.01,
@@ -5705,11 +5553,11 @@
         "fcfBillion": 1571.95,
         "fcfDate": "2026-09-30",
         "yield": 0.38,
-        "ma20": 334.73,
-        "ma60": 426.11,
-        "bias20": -0.22,
-        "bias60": -21.62,
-        "volMultiplier": 0.89,
+        "ma20": 335.3,
+        "ma60": 428.98,
+        "bias20": -0.39,
+        "bias60": -22.14,
+        "volMultiplier": 1.03,
         "latestEps": 25.4,
         "prevEps": 14.66,
         "revYoYLatest": 365.4,
@@ -5751,7 +5599,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.2% 整理，近月營收年增 +365.4%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +365.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2409": {
@@ -5766,7 +5614,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "26.42 ~ 26.42",
+      "entry_zone": "26.53 ~ 26.53",
       "metrics": {
         "pe": 325,
         "pb": 1.29,
@@ -5775,10 +5623,10 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.54,
-        "ma20": 26.42,
-        "ma60": 31.18,
-        "bias20": -7.09,
-        "bias60": -21.26,
+        "ma20": 26.53,
+        "ma60": 31.24,
+        "bias20": -7.47,
+        "bias60": -21.41,
         "volMultiplier": 0.83,
         "latestEps": -0.33,
         "prevEps": 0.18,
@@ -5832,7 +5680,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 21.3%且營收年增 -0.7%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 21.4%且營收年增 -0.7%，建議先觀望並檢視部位風險。"
       }
     },
     "2412": {
@@ -5848,7 +5696,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "163.40 ~ 164.70",
+      "entry_zone": "163.30 ~ 164.65",
       "metrics": {
         "pe": 29.54,
         "pb": 3.3,
@@ -5857,11 +5705,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.23,
-        "ma20": 163.4,
-        "ma60": 154.56,
-        "bias20": 1.59,
-        "bias60": 7.4,
-        "volMultiplier": 0.49,
+        "ma20": 163.3,
+        "ma60": 154.19,
+        "bias20": 1.65,
+        "bias60": 7.66,
+        "volMultiplier": 0.56,
         "latestEps": 1.57,
         "prevEps": 1.38,
         "revYoYLatest": 13.4,
@@ -5930,7 +5778,7 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "3873.00 ~ 3931.00",
+      "entry_zone": "3856.50 ~ 3960.00",
       "metrics": {
         "pe": 61.93,
         "pb": 13.21,
@@ -5939,11 +5787,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.39,
-        "ma20": 3842.5,
-        "ma60": 4236.42,
-        "bias20": -3.06,
-        "bias60": -12.07,
-        "volMultiplier": 0.87,
+        "ma20": 3836.25,
+        "ma60": 4250.75,
+        "bias20": -2.9,
+        "bias60": -12.37,
+        "volMultiplier": 0.99,
         "latestEps": 17.5,
         "prevEps": 15.28,
         "revYoYLatest": 5.8,
@@ -5989,13 +5837,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6004,7 +5854,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 3.1% 整理，近月營收年增 +5.8%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.9% 整理，近月營收年增 +5.8%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "2465": {
@@ -6016,53 +5866,36 @@
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "tse",
       "tags": [
-        "近一季由虧轉盈",
         "外資最近常常買"
       ],
-      "entry_zone": "129.93 ~ 129.93",
+      "entry_zone": "129.88 ~ 129.88",
       "metrics": {
         "pe": 17.53,
         "pb": 6.72,
         "roe": 38.33,
-        "grossMargin": 16.92,
-        "fcfBillion": -0.6,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": null,
-        "ma20": 129.93,
-        "ma60": 106.76,
-        "bias20": -10.33,
-        "bias60": 9.12,
-        "volMultiplier": 0.62,
-        "latestEps": 4.03,
-        "prevEps": 1.64,
-        "revYoYLatest": 340.6,
-        "revYoYAvg3m": 232.8,
-        "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 383.3
-          },
-          {
-            "month": "2026-09",
-            "yoy": -25.4
-          },
-          {
-            "month": "2026-10",
-            "yoy": 340.6
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": -1832,
-        "foreignNet10d": -2447,
+        "ma20": 129.88,
+        "ma60": 106.29,
+        "bias20": -10.3,
+        "bias60": 9.6,
+        "volMultiplier": 1.09,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 607,
         "foreignLatestNet": 607,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 9.1,
-        "pe5yMid": 13.9,
-        "pe5yHigh": 35.4,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
@@ -6083,7 +5916,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 10.3% 整理，近月營收年增 +340.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 10.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "2548": {
@@ -6101,7 +5934,7 @@
         "短中期均線多頭",
         "其他產業黑馬"
       ],
-      "entry_zone": "94.61 ~ 96.36",
+      "entry_zone": "93.60 ~ 95.64",
       "metrics": {
         "pe": 8.32,
         "pb": 1.56,
@@ -6110,11 +5943,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 8.66,
-        "ma20": 93.86,
-        "ma60": 92.82,
-        "bias20": 4.09,
-        "bias60": 5.25,
-        "volMultiplier": 1.2,
+        "ma20": 93.55,
+        "ma60": 92.77,
+        "bias20": 4.44,
+        "bias60": 5.32,
+        "volMultiplier": 3.12,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -6149,7 +5982,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +4.1%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +4.4%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
       }
     },
     "2603": {
@@ -6163,9 +5996,10 @@
       "tags": [
         "長期現金分紅",
         "外資最近常常買",
-        "投信近期布局"
+        "投信近期布局",
+        "短中期均線多頭"
       ],
-      "entry_zone": "257.30 ~ 261.20",
+      "entry_zone": "254.10 ~ 258.80",
       "metrics": {
         "pe": 7.26,
         "pb": 0.95,
@@ -6174,11 +6008,11 @@
         "fcfBillion": 869.36,
         "fcfDate": "2026-09-30",
         "yield": 6,
-        "ma20": 254.03,
-        "ma60": 250.93,
-        "bias20": 2.35,
-        "bias60": 3.62,
-        "volMultiplier": 0.28,
+        "ma20": 252.97,
+        "ma60": 250.3,
+        "bias20": 2.78,
+        "bias60": 3.88,
+        "volMultiplier": 0.32,
         "latestEps": 21.53,
         "prevEps": 7.41,
         "revYoYLatest": 96.1,
@@ -6220,7 +6054,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +2.4%），近月營收年增 +96.1%，趨勢健康可依紀律續抱。"
+        "summary": "站穩月線（月線乖離 +2.8%），近月營收年增 +96.1%，趨勢健康可依紀律續抱。"
       }
     },
     "2609": {
@@ -6235,7 +6069,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "57.34 ~ 57.34",
+      "entry_zone": "57.33 ~ 57.33",
       "metrics": {
         "pe": 7.19,
         "pb": 0.58,
@@ -6244,11 +6078,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.47,
-        "ma20": 57.34,
-        "ma60": 59.76,
-        "bias20": -1.12,
-        "bias60": -5.12,
-        "volMultiplier": 0.73,
+        "ma20": 57.33,
+        "ma60": 59.75,
+        "bias20": -1.11,
+        "bias60": -5.11,
+        "volMultiplier": 0.48,
         "latestEps": 5.32,
         "prevEps": 1.64,
         "revYoYLatest": 82.4,
@@ -6305,7 +6139,7 @@
         "長期現金分紅",
         "投信近期布局"
       ],
-      "entry_zone": "22.23 ~ 22.23",
+      "entry_zone": "22.26 ~ 22.26",
       "metrics": {
         "pe": 8.85,
         "pb": 1.24,
@@ -6314,11 +6148,11 @@
         "fcfBillion": 320.53,
         "fcfDate": "2026-09-30",
         "yield": 3.83,
-        "ma20": 22.23,
-        "ma60": 21.04,
-        "bias20": -4.85,
-        "bias60": 0.51,
-        "volMultiplier": 0.74,
+        "ma20": 22.26,
+        "ma60": 21.03,
+        "bias20": -4.98,
+        "bias60": 0.55,
+        "volMultiplier": 0.61,
         "latestEps": 0.72,
         "prevEps": 0.23,
         "revYoYLatest": 22.4,
@@ -6360,7 +6194,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "回測季線支撐（季線乖離 +0.5%）且近月營收年增 +22.4%，可採零股分批觀察切入。"
+        "summary": "回測季線支撐（季線乖離 +0.6%）且近月營收年增 +22.4%，可採零股分批觀察切入。"
       }
     },
     "2615": {
@@ -6375,7 +6209,7 @@
         "長期現金分紅",
         "高獲利護城河"
       ],
-      "entry_zone": "103.46 ~ 103.46",
+      "entry_zone": "103.61 ~ 103.61",
       "metrics": {
         "pe": 5.72,
         "pb": 0.94,
@@ -6384,11 +6218,11 @@
         "fcfBillion": 377.94,
         "fcfDate": "2026-09-30",
         "yield": 2.88,
-        "ma20": 103.46,
-        "ma60": 111.58,
-        "bias20": -2.86,
-        "bias60": -9.93,
-        "volMultiplier": 0.49,
+        "ma20": 103.61,
+        "ma60": 111.71,
+        "bias20": -3,
+        "bias60": -10.04,
+        "volMultiplier": 0.27,
         "latestEps": 7.77,
         "prevEps": 4.11,
         "revYoYLatest": 124.4,
@@ -6430,7 +6264,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 2.9% 整理，近月營收年增 +124.4%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 3.0% 整理，近月營收年增 +124.4%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2618": {
@@ -6446,7 +6280,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "46.64 ~ 46.68",
+      "entry_zone": "46.62 ~ 47.24",
       "metrics": {
         "pe": 9.12,
         "pb": 1.64,
@@ -6455,11 +6289,11 @@
         "fcfBillion": 474.9,
         "fcfDate": "2026-09-30",
         "yield": 4.46,
-        "ma20": 46.64,
-        "ma60": 43.9,
-        "bias20": -4.05,
-        "bias60": 1.94,
-        "volMultiplier": 0.49,
+        "ma20": 46.59,
+        "ma60": 43.86,
+        "bias20": -3.95,
+        "bias60": 2.03,
+        "volMultiplier": 0.48,
         "latestEps": 1.26,
         "prevEps": 0.71,
         "revYoYLatest": 22.6,
@@ -6501,7 +6335,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "回測季線支撐（季線乖離 +1.9%）且近月營收年增 +22.6%，可採零股分批觀察切入。"
+        "summary": "回測季線支撐（季線乖離 +2.0%）且近月營收年增 +22.6%，可採零股分批觀察切入。"
       }
     },
     "2881": {
@@ -6516,7 +6350,7 @@
         "長期現金分紅",
         "投信近期布局"
       ],
-      "entry_zone": "143.28 ~ 143.28",
+      "entry_zone": "144.43 ~ 144.43",
       "metrics": {
         "pe": 12.95,
         "pb": 1.52,
@@ -6525,11 +6359,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.26,
-        "ma20": 143.28,
-        "ma60": 150.98,
-        "bias20": -12.41,
-        "bias60": -16.88,
-        "volMultiplier": 0.65,
+        "ma20": 144.43,
+        "ma60": 151.29,
+        "bias20": -13.1,
+        "bias60": -17.05,
+        "volMultiplier": 0.96,
         "latestEps": 2.13,
         "prevEps": 4.27,
         "revYoYLatest": -74.5,
@@ -6571,7 +6405,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 16.9%且營收年增 -74.5%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 17.1%且營收年增 -74.5%，建議先觀望並檢視部位風險。"
       }
     },
     "2882": {
@@ -6587,7 +6421,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "104.45 ~ 104.45",
+      "entry_zone": "105.17 ~ 105.17",
       "metrics": {
         "pe": 11.34,
         "pb": 1.37,
@@ -6596,11 +6430,11 @@
         "fcfBillion": -135.05,
         "fcfDate": "2026-09-30",
         "yield": 3.62,
-        "ma20": 104.45,
-        "ma60": 109.72,
-        "bias20": -10.1,
-        "bias60": -14.42,
-        "volMultiplier": 0.34,
+        "ma20": 105.17,
+        "ma60": 110.01,
+        "bias20": -10.71,
+        "bias60": -14.64,
+        "volMultiplier": 0.68,
         "latestEps": 1.99,
         "prevEps": 2.8,
         "revYoYLatest": -45.8,
@@ -6642,7 +6476,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 14.4%且營收年增 -45.8%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 14.6%且營收年增 -45.8%，建議先觀望並檢視部位風險。"
       }
     },
     "2884": {
@@ -6656,7 +6490,7 @@
       "tags": [
         "長期現金分紅"
       ],
-      "entry_zone": "42.07 ~ 42.07",
+      "entry_zone": "42.45 ~ 42.45",
       "metrics": {
         "pe": 17.3,
         "pb": 2.02,
@@ -6665,11 +6499,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.52,
-        "ma20": 42.07,
-        "ma60": 45.33,
-        "bias20": -8.85,
-        "bias60": -15.4,
-        "volMultiplier": 0.8,
+        "ma20": 42.45,
+        "ma60": 45.43,
+        "bias20": -9.66,
+        "bias60": -15.58,
+        "volMultiplier": 1.12,
         "latestEps": 0.67,
         "prevEps": 0.7,
         "revYoYLatest": -16,
@@ -6711,7 +6545,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 15.4%且營收年增 -16%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 15.6%且營收年增 -16%，建議先觀望並檢視部位風險。"
       }
     },
     "2886": {
@@ -6726,7 +6560,7 @@
         "長期現金分紅",
         "投信近期布局"
       ],
-      "entry_zone": "51.13 ~ 51.13",
+      "entry_zone": "51.40 ~ 51.40",
       "metrics": {
         "pe": 17.77,
         "pb": 1.72,
@@ -6735,11 +6569,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.69,
-        "ma20": 51.13,
-        "ma60": 51.59,
-        "bias20": -9.25,
-        "bias60": -10.07,
-        "volMultiplier": 0.31,
+        "ma20": 51.4,
+        "ma60": 51.65,
+        "bias20": -9.72,
+        "bias60": -10.16,
+        "volMultiplier": 0.18,
         "latestEps": 0.78,
         "prevEps": 0.8,
         "revYoYLatest": -10.3,
@@ -6781,7 +6615,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 10.1%且營收年增 -10.3%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 10.2%且營收年增 -10.3%，建議先觀望並檢視部位風險。"
       }
     },
     "2890": {
@@ -6796,7 +6630,7 @@
         "長期現金分紅",
         "投信近期布局"
       ],
-      "entry_zone": "39.20 ~ 39.20",
+      "entry_zone": "39.30 ~ 39.30",
       "metrics": {
         "pe": 13.79,
         "pb": 2.11,
@@ -6805,11 +6639,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.25,
-        "ma20": 39.2,
-        "ma60": 42.86,
-        "bias20": -0.64,
-        "bias60": -9.12,
-        "volMultiplier": 0.55,
+        "ma20": 39.3,
+        "ma60": 42.91,
+        "bias20": -0.9,
+        "bias60": -9.24,
+        "volMultiplier": 0.79,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -6835,7 +6669,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 0.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2891": {
@@ -6850,7 +6684,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "70.10 ~ 70.10",
+      "entry_zone": "70.71 ~ 70.71",
       "metrics": {
         "pe": 15.44,
         "pb": 1.76,
@@ -6859,11 +6693,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.93,
-        "ma20": 70.1,
-        "ma60": 70.83,
-        "bias20": -12.27,
-        "bias60": -13.17,
-        "volMultiplier": 0.49,
+        "ma20": 70.71,
+        "ma60": 70.9,
+        "bias20": -13.03,
+        "bias60": -13.26,
+        "volMultiplier": 0.58,
         "latestEps": 1.22,
         "prevEps": 0.78,
         "revYoYLatest": -27.2,
@@ -6905,7 +6739,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 13.2%且營收年增 -27.2%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 13.3%且營收年增 -27.2%，建議先觀望並檢視部位風險。"
       }
     },
     "2892": {
@@ -6920,7 +6754,7 @@
         "長期現金分紅",
         "投信近期布局"
       ],
-      "entry_zone": "39.16 ~ 39.16",
+      "entry_zone": "39.30 ~ 39.30",
       "metrics": {
         "pe": 17.35,
         "pb": 1.77,
@@ -6929,11 +6763,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.42,
-        "ma20": 39.16,
+        "ma20": 39.3,
         "ma60": 40.08,
-        "bias20": -7.04,
+        "bias20": -7.39,
         "bias60": -9.19,
-        "volMultiplier": 0.63,
+        "volMultiplier": 0.77,
         "latestEps": 0.59,
         "prevEps": 0.66,
         "revYoYLatest": -3.2,
@@ -6990,7 +6824,7 @@
         "長期現金分紅",
         "高獲利護城河"
       ],
-      "entry_zone": "2796.50 ~ 2840.00",
+      "entry_zone": "2747.50 ~ 2873.00",
       "metrics": {
         "pe": 31.56,
         "pb": 16.74,
@@ -6999,20 +6833,16 @@
         "fcfBillion": 249.62,
         "fcfDate": "2026-09-30",
         "yield": 0.73,
-        "ma20": 2727.5,
-        "ma60": 3069.5,
-        "bias20": -5.77,
-        "bias60": -16.27,
-        "volMultiplier": 0.77,
+        "ma20": 2711.75,
+        "ma60": 3076.67,
+        "bias20": -5.23,
+        "bias60": -16.47,
+        "volMultiplier": 0.63,
         "latestEps": 29.32,
         "prevEps": 24.37,
-        "revYoYLatest": 34.4,
-        "revYoYAvg3m": 44.5,
+        "revYoYLatest": 38.8,
+        "revYoYAvg3m": 39.4,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 54.3
-          },
           {
             "month": "2026-09",
             "yoy": 44.9
@@ -7020,9 +6850,13 @@
           {
             "month": "2026-10",
             "yoy": 34.4
+          },
+          {
+            "month": "2026-11",
+            "yoy": 38.8
           }
         ],
-        "revTrend": "slowing",
+        "revTrend": "accelerating",
         "foreignNet5d": -216,
         "foreignNet10d": -2716,
         "foreignLatestNet": 301,
@@ -7045,7 +6879,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 5.8% 整理，近月營收年增 +34.4%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 5.2% 整理，近月營收年增 +38.8%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3034": {
@@ -7062,7 +6896,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "450.00 ~ 450.00",
+      "entry_zone": "451.88 ~ 451.88",
       "metrics": {
         "pe": 13.82,
         "pb": 3.65,
@@ -7071,10 +6905,10 @@
         "fcfBillion": 119.99,
         "fcfDate": "2026-09-30",
         "yield": 5.12,
-        "ma20": 450,
-        "ma60": 518.18,
-        "bias20": -2.56,
-        "bias60": -15.38,
+        "ma20": 451.88,
+        "ma60": 519.6,
+        "bias20": -2.96,
+        "bias60": -15.61,
         "volMultiplier": 0.5,
         "latestEps": 9.99,
         "prevEps": 10.4,
@@ -7128,7 +6962,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 2.6% 整理，近月營收年增 +26.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.0% 整理，近月營收年增 +26.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
       }
     },
     "3037": {
@@ -7143,7 +6977,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "706.10 ~ 772.80",
+      "entry_zone": "699.80 ~ 757.20",
       "metrics": {
         "pe": 40.79,
         "pb": 7.28,
@@ -7152,11 +6986,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.25,
-        "ma20": 701.35,
-        "ma60": 947.32,
-        "bias20": 1.23,
-        "bias60": -25.05,
-        "volMultiplier": 0.39,
+        "ma20": 699.8,
+        "ma60": 950.08,
+        "bias20": 1.46,
+        "bias60": -25.27,
+        "volMultiplier": 1.09,
         "latestEps": 6.36,
         "prevEps": 8.45,
         "revYoYLatest": 67.6,
@@ -7207,7 +7041,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +1.2%），近月營收年增 +67.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.5%），近月營收年增 +67.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
       }
     },
     "3131": {
@@ -7223,7 +7057,7 @@
         "高獲利護城河",
         "股癌看好產業"
       ],
-      "entry_zone": "1563.00 ~ 1636.00",
+      "entry_zone": "1560.75 ~ 1632.00",
       "metrics": {
         "pe": 25.16,
         "pb": 9.53,
@@ -7232,11 +7066,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.15,
-        "ma20": 1563,
-        "ma60": 1993.75,
-        "bias20": -6.27,
-        "bias60": -26.52,
-        "volMultiplier": 0.59,
+        "ma20": 1560.75,
+        "ma60": 2010.58,
+        "bias20": -6.13,
+        "bias60": -27.14,
+        "volMultiplier": 0.74,
         "latestEps": 13.39,
         "prevEps": 11.18,
         "revYoYLatest": 30.5,
@@ -7282,13 +7116,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7297,7 +7133,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 6.3% 整理，近月營收年增 +30.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.1% 整理，近月營收年增 +30.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "3189": {
@@ -7313,7 +7149,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "577.67 ~ 580.80",
+      "entry_zone": "583.33 ~ 583.33",
       "metrics": {
         "pe": 62.18,
         "pb": 6.48,
@@ -7322,11 +7158,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.26,
-        "ma20": 577.67,
-        "ma60": 809.17,
-        "bias20": -9.98,
-        "bias60": -35.74,
-        "volMultiplier": 0.22,
+        "ma20": 583.33,
+        "ma60": 812.89,
+        "bias20": -10.86,
+        "bias60": -36.03,
+        "volMultiplier": 0.77,
         "latestEps": 4.6,
         "prevEps": 2.57,
         "revYoYLatest": 55.4,
@@ -7377,7 +7213,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 10.0% 整理，近月營收年增 +55.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 10.9% 整理，近月營收年增 +55.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 載板 需求、報價或訂單展望回溫。"
       }
     },
     "3231": {
@@ -7393,7 +7229,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "163.10 ~ 164.00",
+      "entry_zone": "162.57 ~ 164.60",
       "metrics": {
         "pe": 11.02,
         "pb": 2.11,
@@ -7402,11 +7238,11 @@
         "fcfBillion": -1977.94,
         "fcfDate": "2026-09-30",
         "yield": 3.35,
-        "ma20": 162.35,
-        "ma60": 176.85,
-        "bias20": -3.3,
-        "bias60": -11.22,
-        "volMultiplier": 0.95,
+        "ma20": 162.57,
+        "ma60": 177.22,
+        "bias20": -3.43,
+        "bias60": -11.41,
+        "volMultiplier": 0.63,
         "latestEps": 5.74,
         "prevEps": 4.72,
         "revYoYLatest": 117.6,
@@ -7457,7 +7293,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 3.3% 整理，近月營收年增 +117.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.4% 整理，近月營收年增 +117.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "3260": {
@@ -7474,7 +7310,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "274.68 ~ 277.40",
+      "entry_zone": "276.10 ~ 278.50",
       "metrics": {
         "pe": 2.47,
         "pb": 1.83,
@@ -7483,11 +7319,11 @@
         "fcfBillion": -58.02,
         "fcfDate": "2026-09-30",
         "yield": 6.32,
-        "ma20": 274.68,
-        "ma60": 332.85,
-        "bias20": -2.07,
-        "bias60": -19.18,
-        "volMultiplier": 0.59,
+        "ma20": 276.1,
+        "ma60": 335.14,
+        "bias20": -2.57,
+        "bias60": -19.74,
+        "volMultiplier": 0.42,
         "latestEps": 38.69,
         "prevEps": 32.39,
         "revYoYLatest": 180.2,
@@ -7529,7 +7365,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 2.1% 整理，近月營收年增 +180.2%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 2.6% 整理，近月營收年增 +180.2%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3293": {
@@ -7545,7 +7381,7 @@
         "高獲利護城河",
         "投信近期布局"
       ],
-      "entry_zone": "799.00 ~ 810.80",
+      "entry_zone": "794.40 ~ 812.60",
       "metrics": {
         "pe": 17.5,
         "pb": 12.11,
@@ -7554,11 +7390,11 @@
         "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
         "yield": 4.49,
-        "ma20": 788,
-        "ma60": 773.5,
-        "bias20": 1.78,
-        "bias60": 3.68,
-        "volMultiplier": 0.6,
+        "ma20": 785.3,
+        "ma60": 771.95,
+        "bias20": 2.13,
+        "bias60": 3.89,
+        "volMultiplier": 0.89,
         "latestEps": 12.46,
         "prevEps": 11.59,
         "revYoYLatest": 20.4,
@@ -7605,11 +7441,11 @@
         "divYears": 5
       },
       "dailyAdvice": {
-        "badge": "低檔觀察／可分批加碼",
+        "badge": "趨勢偏多／建議續抱",
         "light": "green",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "回測季線支撐（季線乖離 +3.7%）且近月營收年增 +20.4%，可採零股分批觀察切入。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.1%），近月營收年增 +20.4%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
       }
     },
     "3324": {
@@ -7624,7 +7460,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "949.80 ~ 949.80",
+      "entry_zone": "961.30 ~ 961.30",
       "metrics": {
         "pe": 19.42,
         "pb": 5.41,
@@ -7633,11 +7469,11 @@
         "fcfBillion": -19.03,
         "fcfDate": "2026-09-30",
         "yield": 1.38,
-        "ma20": 949.8,
-        "ma60": 1264.6,
-        "bias20": -9.03,
-        "bias60": -31.68,
-        "volMultiplier": 0.72,
+        "ma20": 961.3,
+        "ma60": 1271.6,
+        "bias20": -10.12,
+        "bias60": -32.05,
+        "volMultiplier": 0.74,
         "latestEps": 11.59,
         "prevEps": 10.41,
         "revYoYLatest": 71.3,
@@ -7679,7 +7515,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 9.0% 整理，近月營收年增 +71.3%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 10.1% 整理，近月營收年增 +71.3%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3363": {
@@ -7691,7 +7527,7 @@
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [],
-      "entry_zone": "309.15 ~ 309.15",
+      "entry_zone": "312.88 ~ 312.88",
       "metrics": {
         "pe": null,
         "pb": 5.42,
@@ -7700,20 +7536,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0,
-        "ma20": 309.15,
-        "ma60": 488.7,
-        "bias20": -11.69,
-        "bias60": -44.14,
-        "volMultiplier": 0.74,
+        "ma20": 312.88,
+        "ma60": 495.5,
+        "bias20": -12.74,
+        "bias60": -44.9,
+        "volMultiplier": 1.52,
         "latestEps": -0.06,
         "prevEps": -0.22,
-        "revYoYLatest": 70.4,
-        "revYoYAvg3m": 37.3,
+        "revYoYLatest": 71,
+        "revYoYAvg3m": 56.6,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 13.2
-          },
           {
             "month": "2026-09",
             "yoy": 28.4
@@ -7721,6 +7553,10 @@
           {
             "month": "2026-10",
             "yoy": 70.4
+          },
+          {
+            "month": "2026-11",
+            "yoy": 71
           }
         ],
         "revTrend": "accelerating",
@@ -7756,7 +7592,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.7% 整理，近月營收年增 +70.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 12.7% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "3443": {
@@ -7772,7 +7608,7 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "6427.50 ~ 6468.00",
+      "entry_zone": "6426.25 ~ 6443.13",
       "metrics": {
         "pe": 135.96,
         "pb": 57.34,
@@ -7781,11 +7617,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.3,
-        "ma20": 6427.5,
-        "ma60": 7120.92,
-        "bias20": 0.51,
-        "bias60": -9.28,
-        "volMultiplier": 1.05,
+        "ma20": 6426.25,
+        "ma60": 7108.08,
+        "bias20": 0.53,
+        "bias60": -9.12,
+        "volMultiplier": 1.75,
         "latestEps": 16.95,
         "prevEps": 11.61,
         "revYoYLatest": 118.5,
@@ -7831,13 +7667,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7846,7 +7684,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +0.5%），近月營收年增 +118.5%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.5%），近月營收年增 +118.5%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "3450": {
@@ -7860,7 +7698,7 @@
       "tags": [
         "高獲利護城河"
       ],
-      "entry_zone": "309.77 ~ 309.77",
+      "entry_zone": "311.15 ~ 311.15",
       "metrics": {
         "pe": 42.28,
         "pb": 7.51,
@@ -7869,20 +7707,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.32,
-        "ma20": 309.77,
-        "ma60": 419.39,
-        "bias20": -9.29,
-        "bias60": -33,
-        "volMultiplier": 0.42,
+        "ma20": 311.15,
+        "ma60": 422.98,
+        "bias20": -9.69,
+        "bias60": -33.57,
+        "volMultiplier": 1.51,
         "latestEps": 3.07,
         "prevEps": 2.09,
-        "revYoYLatest": 74.6,
-        "revYoYAvg3m": 94.7,
+        "revYoYLatest": 93,
+        "revYoYAvg3m": 89.1,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 109.8
-          },
           {
             "month": "2026-09",
             "yoy": 99.8
@@ -7890,9 +7724,13 @@
           {
             "month": "2026-10",
             "yoy": 74.6
+          },
+          {
+            "month": "2026-11",
+            "yoy": 93
           }
         ],
-        "revTrend": "slowing",
+        "revTrend": "accelerating",
         "foreignNet5d": -1015,
         "foreignNet10d": 246,
         "foreignLatestNet": -1028,
@@ -7925,7 +7763,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 9.3% 整理，近月營收年增 +74.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 9.7% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "3481": {
@@ -7940,7 +7778,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "35.09 ~ 35.45",
+      "entry_zone": "35.28 ~ 35.39",
       "metrics": {
         "pe": 20.66,
         "pb": 1.22,
@@ -7949,11 +7787,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.8,
-        "ma20": 35.09,
-        "ma60": 43.56,
-        "bias20": -6.23,
-        "bias60": -24.47,
-        "volMultiplier": 0.63,
+        "ma20": 35.28,
+        "ma60": 43.77,
+        "bias20": -6.75,
+        "bias60": -24.84,
+        "volMultiplier": 0.94,
         "latestEps": 0.96,
         "prevEps": 0.57,
         "revYoYLatest": 1.4,
@@ -8006,7 +7844,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 6.2% 整理，近月營收年增 +1.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.8% 整理，近月營收年增 +1.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
       }
     },
     "3533": {
@@ -8022,7 +7860,7 @@
         "高獲利護城河",
         "投信近期布局"
       ],
-      "entry_zone": "1638.00 ~ 1651.00",
+      "entry_zone": "1641.25 ~ 1641.25",
       "metrics": {
         "pe": 20.9,
         "pb": 4.25,
@@ -8031,11 +7869,11 @@
         "fcfBillion": 39.31,
         "fcfDate": "2026-09-30",
         "yield": 2.13,
-        "ma20": 1638,
-        "ma60": 1716.25,
-        "bias20": -6.29,
-        "bias60": -10.56,
-        "volMultiplier": 0.21,
+        "ma20": 1641.25,
+        "ma60": 1715.92,
+        "bias20": -6.47,
+        "bias60": -10.54,
+        "volMultiplier": 0.27,
         "latestEps": 17.07,
         "prevEps": 17.68,
         "revYoYLatest": 12.5,
@@ -8077,7 +7915,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 6.3% 整理，近月營收年增 +12.5%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 6.5% 整理，近月營收年增 +12.5%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3551": {
@@ -8092,7 +7930,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "165.28 ~ 165.28",
+      "entry_zone": "165.18 ~ 165.18",
       "metrics": {
         "pe": 14.07,
         "pb": 1.82,
@@ -8101,11 +7939,11 @@
         "fcfBillion": 7.97,
         "fcfDate": "2026-09-30",
         "yield": 3.1,
-        "ma20": 165.28,
-        "ma60": 175.16,
-        "bias20": -6.22,
-        "bias60": -11.51,
-        "volMultiplier": 1.13,
+        "ma20": 165.18,
+        "ma60": 175.46,
+        "bias20": -6.16,
+        "bias60": -11.66,
+        "volMultiplier": 0.89,
         "latestEps": 3.52,
         "prevEps": 2.94,
         "revYoYLatest": 11.2,
@@ -8162,7 +8000,7 @@
         "長期現金分紅",
         "股癌看好產業"
       ],
-      "entry_zone": "436.80 ~ 455.90",
+      "entry_zone": "436.45 ~ 448.90",
       "metrics": {
         "pe": 25.96,
         "pb": 3.61,
@@ -8171,11 +8009,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.23,
-        "ma20": 436.8,
-        "ma60": 579.38,
-        "bias20": -3.73,
-        "bias60": -27.42,
-        "volMultiplier": 0.57,
+        "ma20": 436.45,
+        "ma60": 583.93,
+        "bias20": -3.65,
+        "bias60": -27.99,
+        "volMultiplier": 1.07,
         "latestEps": 5.24,
         "prevEps": 5.01,
         "revYoYLatest": 25.5,
@@ -8221,13 +8059,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8236,7 +8076,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 27.4%且營收年增 25.5%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 28.0%且營收年增 25.5%，建議先觀望並檢視部位風險。"
       }
     },
     "3653": {
@@ -8252,7 +8092,7 @@
         "高獲利護城河",
         "投信近期布局"
       ],
-      "entry_zone": "4846.50 ~ 5113.00",
+      "entry_zone": "4859.50 ~ 5135.00",
       "metrics": {
         "pe": 93.42,
         "pb": 27.85,
@@ -8261,11 +8101,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.43,
-        "ma20": 4832.75,
-        "ma60": 5813.67,
-        "bias20": -5.02,
-        "bias60": -21.05,
-        "volMultiplier": 0.39,
+        "ma20": 4859.5,
+        "ma60": 5821.17,
+        "bias20": -5.55,
+        "bias60": -21.15,
+        "volMultiplier": 0.33,
         "latestEps": 19.7,
         "prevEps": 15.8,
         "revYoYLatest": 103.9,
@@ -8307,7 +8147,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 5.0% 整理，近月營收年增 +103.9%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +103.9%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3661": {
@@ -8322,9 +8162,10 @@
         "長期現金分紅",
         "外資最近常常買",
         "投信近期布局",
+        "短中期均線多頭",
         "股癌看好產業"
       ],
-      "entry_zone": "3946.50 ~ 4133.00",
+      "entry_zone": "3880.50 ~ 4079.00",
       "metrics": {
         "pe": 46.71,
         "pb": 5.72,
@@ -8333,11 +8174,11 @@
         "fcfBillion": -186.13,
         "fcfDate": "2026-09-30",
         "yield": 0.77,
-        "ma20": 3791.75,
-        "ma60": 3699.92,
-        "bias20": 7.73,
-        "bias60": 10.41,
-        "volMultiplier": 1.11,
+        "ma20": 3736.25,
+        "ma60": 3696.75,
+        "bias20": 9.33,
+        "bias60": 10.5,
+        "volMultiplier": 1.58,
         "latestEps": 37.68,
         "prevEps": 20.01,
         "revYoYLatest": 515.8,
@@ -8383,13 +8224,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8398,7 +8241,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +7.7%），近月營收年增 +515.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +9.3%），近月營收年增 +515.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "3680": {
@@ -8413,7 +8256,7 @@
         "長期現金分紅",
         "股癌看好產業"
       ],
-      "entry_zone": "370.40 ~ 386.60",
+      "entry_zone": "371.82 ~ 383.50",
       "metrics": {
         "pe": 20.34,
         "pb": 2.76,
@@ -8422,11 +8265,11 @@
         "fcfBillion": -1.18,
         "fcfDate": "2026-09-30",
         "yield": 1.91,
-        "ma20": 370.2,
-        "ma60": 468.01,
-        "bias20": -2.49,
-        "bias60": -22.86,
-        "volMultiplier": 0.78,
+        "ma20": 371.82,
+        "ma60": 470.2,
+        "bias20": -2.91,
+        "bias60": -23.22,
+        "volMultiplier": 0.83,
         "latestEps": 4.46,
         "prevEps": 5.53,
         "revYoYLatest": 24.1,
@@ -8472,13 +8315,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8487,7 +8332,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.5% 整理，近月營收年增 +24.1%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.9% 整理，近月營收年增 +24.1%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "4763": {
@@ -8503,7 +8348,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "36.88 ~ 36.88",
+      "entry_zone": "37.43 ~ 37.43",
       "metrics": {
         "pe": 11.06,
         "pb": 1.66,
@@ -8512,11 +8357,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 9.16,
-        "ma20": 36.88,
-        "ma60": 43.31,
-        "bias20": -12.02,
-        "bias60": -25.08,
-        "volMultiplier": 1.05,
+        "ma20": 37.43,
+        "ma60": 43.58,
+        "bias20": -13.31,
+        "bias60": -25.53,
+        "volMultiplier": 1.32,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -8542,7 +8387,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 12.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 13.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "4979": {
@@ -8554,7 +8399,7 @@
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [],
-      "entry_zone": "317.07 ~ 323.10",
+      "entry_zone": "317.57 ~ 317.57",
       "metrics": {
         "pe": 45.77,
         "pb": 9.36,
@@ -8563,11 +8408,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.69,
-        "ma20": 317.07,
-        "ma60": 449.5,
-        "bias20": -1.13,
-        "bias60": -30.26,
-        "volMultiplier": 0.78,
+        "ma20": 317.57,
+        "ma60": 453.94,
+        "bias20": -1.28,
+        "bias60": -30.94,
+        "volMultiplier": 2.92,
         "latestEps": 2.28,
         "prevEps": 1.29,
         "revYoYLatest": 75.4,
@@ -8619,7 +8464,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 1.1% 整理，近月營收年增 +75.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.3% 整理，近月營收年增 +75.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "5274": {
@@ -8635,7 +8480,7 @@
         "高獲利護城河",
         "股癌看好產業"
       ],
-      "entry_zone": "10444.50 ~ 11394.00",
+      "entry_zone": "10386.50 ~ 11079.00",
       "metrics": {
         "pe": 70.58,
         "pb": 46.04,
@@ -8644,11 +8489,11 @@
         "fcfBillion": 51.08,
         "fcfDate": "2026-09-30",
         "yield": 0.74,
-        "ma20": 10408.25,
-        "ma60": 14950.33,
-        "bias20": 5.25,
-        "bias60": -26.72,
-        "volMultiplier": 0.64,
+        "ma20": 10386.5,
+        "ma60": 15068.42,
+        "bias20": 5.47,
+        "bias60": -27.3,
+        "volMultiplier": 2.14,
         "latestEps": 48.13,
         "prevEps": 44.27,
         "revYoYLatest": 150.7,
@@ -8694,13 +8539,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8709,7 +8556,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +5.3%），近月營收年增 +150.7%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +5.5%），近月營收年增 +150.7%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "5388": {
@@ -8724,7 +8571,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "69.28 ~ 69.28",
+      "entry_zone": "69.21 ~ 69.21",
       "metrics": {
         "pe": 13.17,
         "pb": 1.23,
@@ -8733,20 +8580,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.63,
-        "ma20": 69.28,
-        "ma60": 71.2,
-        "bias20": -3.14,
-        "bias60": -5.76,
-        "volMultiplier": 0.76,
+        "ma20": 69.21,
+        "ma60": 71.28,
+        "bias20": -3.06,
+        "bias60": -5.86,
+        "volMultiplier": 0.75,
         "latestEps": 1.75,
         "prevEps": 1.58,
-        "revYoYLatest": 63.6,
-        "revYoYAvg3m": 52,
+        "revYoYLatest": 55,
+        "revYoYAvg3m": 55.3,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 45.1
-          },
           {
             "month": "2026-09",
             "yoy": 47.4
@@ -8754,9 +8597,13 @@
           {
             "month": "2026-10",
             "yoy": 63.6
+          },
+          {
+            "month": "2026-11",
+            "yoy": 55
           }
         ],
-        "revTrend": "accelerating",
+        "revTrend": "slowing",
         "foreignNet5d": 346,
         "foreignNet10d": 867,
         "foreignLatestNet": 79,
@@ -8789,7 +8636,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 3.1% 整理，近月營收年增 +63.6%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.1% 整理，近月營收年增 +55%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "5443": {
@@ -8805,7 +8652,7 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "76.84 ~ 78.48",
+      "entry_zone": "77.05 ~ 77.88",
       "metrics": {
         "pe": 23.39,
         "pb": 0.67,
@@ -8814,11 +8661,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.01,
-        "ma20": 76.84,
-        "ma60": 94.83,
-        "bias20": -4.74,
-        "bias60": -22.81,
-        "volMultiplier": 0.68,
+        "ma20": 77.05,
+        "ma60": 95.42,
+        "bias20": -5,
+        "bias60": -23.29,
+        "volMultiplier": 0.74,
         "latestEps": 1.32,
         "prevEps": 1.07,
         "revYoYLatest": 126,
@@ -8864,13 +8711,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8879,7 +8728,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.7% 整理，近月營收年增 +126%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.0% 整理，近月營收年增 +126%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6187": {
@@ -8895,7 +8744,7 @@
         "高獲利護城河",
         "股癌看好產業"
       ],
-      "entry_zone": "799.20 ~ 810.20",
+      "entry_zone": "806.20 ~ 806.20",
       "metrics": {
         "pe": 31.28,
         "pb": 6.61,
@@ -8904,11 +8753,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.59,
-        "ma20": 799.2,
-        "ma60": 1125.53,
-        "bias20": -8.41,
-        "bias60": -34.96,
-        "volMultiplier": 0.44,
+        "ma20": 806.2,
+        "ma60": 1135.12,
+        "bias20": -9.2,
+        "bias60": -35.51,
+        "volMultiplier": 0.65,
         "latestEps": 8.47,
         "prevEps": 8.5,
         "revYoYLatest": 217.7,
@@ -8954,13 +8803,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8969,7 +8820,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 8.4% 整理，近月營收年增 +217.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 9.2% 整理，近月營收年增 +217.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6199": {
@@ -8985,50 +8836,34 @@
         "短中期均線多頭",
         "其他產業黑馬"
       ],
-      "entry_zone": "174.25 ~ 175.40",
+      "entry_zone": "173.95 ~ 175.10",
       "metrics": {
         "pe": 15.41,
         "pb": 6.58,
         "roe": 42.7,
-        "grossMargin": 23.51,
-        "fcfBillion": -1.46,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 0,
-        "ma20": 172.03,
-        "ma60": 147.84,
-        "bias20": 2.6,
-        "bias60": 19.39,
-        "volMultiplier": 0.92,
-        "latestEps": 9.53,
-        "prevEps": 0.85,
-        "revYoYLatest": 143.5,
-        "revYoYAvg3m": 153.9,
-        "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 171.7
-          },
-          {
-            "month": "2026-09",
-            "yoy": 146.6
-          },
-          {
-            "month": "2026-10",
-            "yoy": 143.5
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": 3593,
-        "foreignNet10d": 3674,
+        "ma20": 171.5,
+        "ma60": 146.52,
+        "bias20": 2.92,
+        "bias60": 20.46,
+        "volMultiplier": 0.95,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 1642,
         "foreignLatestNet": 1642,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 33.8,
-        "pe5yMid": 57.7,
-        "pe5yHigh": 104.8,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "consumer_domestic",
         "industryName": "其他業",
         "windVane": null,
@@ -9049,7 +8884,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +2.6%），近月營收年增 +143.5%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.9%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
       }
     },
     "6239": {
@@ -9065,7 +8900,7 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "215.32 ~ 215.70",
+      "entry_zone": "215.65 ~ 215.65",
       "metrics": {
         "pe": 18.52,
         "pb": 2.78,
@@ -9074,11 +8909,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.07,
-        "ma20": 215.32,
-        "ma60": 253.86,
-        "bias20": -7.35,
-        "bias60": -21.41,
-        "volMultiplier": 1.17,
+        "ma20": 215.65,
+        "ma60": 254.83,
+        "bias20": -7.49,
+        "bias60": -21.71,
+        "volMultiplier": 0.99,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -9108,13 +8943,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9123,7 +8960,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 7.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 7.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6257": {
@@ -9140,7 +8977,7 @@
         "投信近期布局",
         "股癌看好產業"
       ],
-      "entry_zone": "155.90 ~ 159.00",
+      "entry_zone": "156.25 ~ 157.60",
       "metrics": {
         "pe": 16.41,
         "pb": 2.9,
@@ -9149,11 +8986,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.66,
-        "ma20": 155.9,
-        "ma60": 208.34,
-        "bias20": -6.67,
-        "bias60": -30.16,
-        "volMultiplier": 0.79,
+        "ma20": 156.25,
+        "ma60": 209.16,
+        "bias20": -6.88,
+        "bias60": -30.44,
+        "volMultiplier": 0.89,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -9183,13 +9020,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9198,7 +9037,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 6.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6274": {
@@ -9214,7 +9053,7 @@
         "高獲利護城河",
         "外資最近常常買"
       ],
-      "entry_zone": "814.70 ~ 814.70",
+      "entry_zone": "821.40 ~ 821.40",
       "metrics": {
         "pe": 26.16,
         "pb": 7.94,
@@ -9223,11 +9062,11 @@
         "fcfBillion": -11.04,
         "fcfDate": "2026-09-30",
         "yield": 1.01,
-        "ma20": 814.7,
-        "ma60": 1229.2,
-        "bias20": -8.43,
-        "bias60": -39.31,
-        "volMultiplier": 0.15,
+        "ma20": 821.4,
+        "ma60": 1237.82,
+        "bias20": -9.18,
+        "bias60": -39.73,
+        "volMultiplier": 0.93,
         "latestEps": 12.88,
         "prevEps": 8.02,
         "revYoYLatest": 111.9,
@@ -9278,7 +9117,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 39.3%且營收年增 111.9%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 39.7%且營收年增 111.9%，建議先觀望並檢視部位風險。"
       }
     },
     "6285": {
@@ -9294,7 +9133,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "202.75 ~ 209.50",
+      "entry_zone": "199.75 ~ 211.30",
       "metrics": {
         "pe": 17.14,
         "pb": 2.58,
@@ -9303,11 +9142,11 @@
         "fcfBillion": -173.18,
         "fcfDate": "2026-09-30",
         "yield": 2.08,
-        "ma20": 194.97,
-        "ma60": 218.54,
-        "bias20": 1.55,
-        "bias60": -9.4,
-        "volMultiplier": 0.48,
+        "ma20": 193.65,
+        "ma60": 219.03,
+        "bias20": 2.25,
+        "bias60": -9.6,
+        "volMultiplier": 0.39,
         "latestEps": 4.35,
         "prevEps": 3.39,
         "revYoYLatest": 77.8,
@@ -9359,7 +9198,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +1.6%），近月營收年增 +77.8%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.3%），近月營收年增 +77.8%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 光通訊／網通 需求、報價或訂單展望回溫。"
       }
     },
     "6442": {
@@ -9375,7 +9214,7 @@
         "高獲利護城河",
         "投信近期布局"
       ],
-      "entry_zone": "1041.50 ~ 1111.00",
+      "entry_zone": "1038.10 ~ 1096.00",
       "metrics": {
         "pe": 25.96,
         "pb": 5.9,
@@ -9384,11 +9223,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.01,
-        "ma20": 1038.6,
-        "ma60": 1336.28,
-        "bias20": -3.24,
-        "bias60": -24.79,
-        "volMultiplier": 0.36,
+        "ma20": 1038.1,
+        "ma60": 1345.95,
+        "bias20": -3.19,
+        "bias60": -25.33,
+        "volMultiplier": 1.31,
         "latestEps": 15.69,
         "prevEps": 11.21,
         "revYoYLatest": 82.6,
@@ -9456,7 +9295,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "1233.00 ~ 1255.00",
+      "entry_zone": "1239.00 ~ 1249.00",
       "metrics": {
         "pe": 57.05,
         "pb": 12.66,
@@ -9465,11 +9304,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.21,
-        "ma20": 1233,
-        "ma60": 1214.25,
-        "bias20": 0.57,
-        "bias60": 2.12,
-        "volMultiplier": 1.4,
+        "ma20": 1239,
+        "ma60": 1216.83,
+        "bias20": 0.08,
+        "bias60": 1.9,
+        "volMultiplier": 0.78,
         "latestEps": 7.08,
         "prevEps": 6.13,
         "revYoYLatest": 102,
@@ -9511,7 +9350,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "回測季線支撐（季線乖離 +2.1%）且近月營收年增 +102%，可採零股分批觀察切入。"
+        "summary": "回測季線支撐（季線乖離 +1.9%）且近月營收年增 +102%，可採零股分批觀察切入。"
       }
     },
     "6472": {
@@ -9526,7 +9365,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "315.50 ~ 315.50",
+      "entry_zone": "322.00 ~ 322.00",
       "metrics": {
         "pe": 23.33,
         "pb": 2.26,
@@ -9535,11 +9374,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 3.58,
-        "ma20": 315.5,
-        "ma60": 378.78,
-        "bias20": -13.15,
-        "bias60": -27.66,
-        "volMultiplier": 1.46,
+        "ma20": 322,
+        "ma60": 381.01,
+        "bias20": -14.91,
+        "bias60": -28.09,
+        "volMultiplier": 0.95,
         "latestEps": 4.79,
         "prevEps": 4.36,
         "revYoYLatest": 15.1,
@@ -9581,7 +9420,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 13.2% 整理，近月營收年增 +15.1%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 14.9% 整理，近月營收年增 +15.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6614": {
@@ -9593,9 +9432,10 @@
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "tse",
       "tags": [
+        "短中期均線多頭",
         "股癌看好產業"
       ],
-      "entry_zone": "50.00 ~ 54.22",
+      "entry_zone": "48.46 ~ 51.90",
       "metrics": {
         "pe": 41.52,
         "pb": 3.22,
@@ -9604,11 +9444,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.74,
-        "ma20": 43.77,
-        "ma60": 37.98,
-        "bias20": 23.82,
-        "bias60": 42.7,
-        "volMultiplier": 2.58,
+        "ma20": 42.35,
+        "ma60": 37.58,
+        "bias20": 27.98,
+        "bias60": 44.24,
+        "volMultiplier": 0.92,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -9638,13 +9478,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 2
       },
@@ -9653,7 +9495,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 23.8% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 28.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6643": {
@@ -9670,7 +9512,7 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "entry_zone": "355.10 ~ 355.10",
+      "entry_zone": "355.98 ~ 355.98",
       "metrics": {
         "pe": 236.3,
         "pb": 7.05,
@@ -9679,11 +9521,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.35,
-        "ma20": 355.1,
-        "ma60": 418.43,
-        "bias20": -2.84,
-        "bias60": -17.55,
-        "volMultiplier": 1.18,
+        "ma20": 355.98,
+        "ma60": 419.69,
+        "bias20": -3.08,
+        "bias60": -17.8,
+        "volMultiplier": 1.88,
         "latestEps": 0.35,
         "prevEps": -0.06,
         "revYoYLatest": 28.2,
@@ -9729,13 +9571,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9744,7 +9588,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.8% 整理，近月營收年增 +28.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.1% 整理，近月營收年增 +28.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6669": {
@@ -9759,7 +9603,7 @@
         "長期現金分紅",
         "外資最近常常買"
       ],
-      "entry_zone": "1569.00 ~ 1576.00",
+      "entry_zone": "1558.50 ~ 1606.00",
       "metrics": {
         "pe": 13.67,
         "pb": 4.82,
@@ -9768,11 +9612,11 @@
         "fcfBillion": -679.85,
         "fcfDate": "2026-09-30",
         "yield": 10.59,
-        "ma20": 1543.75,
-        "ma60": 1869.92,
-        "bias20": -6.72,
-        "bias60": -22.99,
-        "volMultiplier": 1.46,
+        "ma20": 1548.5,
+        "ma60": 1883.08,
+        "bias20": -7.01,
+        "bias60": -23.53,
+        "volMultiplier": 0.81,
         "latestEps": 41.46,
         "prevEps": 80.43,
         "revYoYLatest": 80.9,
@@ -9823,7 +9667,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 6.7% 整理，近月營收年增 +80.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 7.0% 整理，近月營收年增 +80.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 筆電 需求、報價或訂單展望回溫。"
       }
     },
     "6689": {
@@ -9838,7 +9682,7 @@
         "長期現金分紅",
         "股癌看好產業"
       ],
-      "entry_zone": "67.49 ~ 67.49",
+      "entry_zone": "67.66 ~ 67.66",
       "metrics": {
         "pe": 35.96,
         "pb": 1.62,
@@ -9847,11 +9691,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.88,
-        "ma20": 67.49,
-        "ma60": 67.72,
-        "bias20": -5.47,
-        "bias60": -5.79,
-        "volMultiplier": 0.7,
+        "ma20": 67.66,
+        "ma60": 67.58,
+        "bias20": -5.71,
+        "bias60": -5.59,
+        "volMultiplier": 4.97,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -9881,13 +9725,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9896,7 +9742,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 5.8%且籌碼偏空，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 5.6%且籌碼偏空，建議先觀望並檢視部位風險。"
       }
     },
     "6690": {
@@ -9913,7 +9759,7 @@
         "短中期均線多頭",
         "股癌看好產業"
       ],
-      "entry_zone": "229.20 ~ 259.50",
+      "entry_zone": "219.30 ~ 255.36",
       "metrics": {
         "pe": 26.79,
         "pb": 2.91,
@@ -9922,11 +9768,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 2.98,
-        "ma20": 212.95,
-        "ma60": 191.78,
-        "bias20": 42.05,
-        "bias60": 57.73,
-        "volMultiplier": 4.42,
+        "ma20": 208.22,
+        "ma60": 189.81,
+        "bias20": 45.28,
+        "bias60": 59.37,
+        "volMultiplier": 0.25,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -9956,13 +9802,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9971,7 +9819,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 42.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 45.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "6805": {
@@ -9986,7 +9834,7 @@
         "長期現金分紅",
         "高獲利護城河"
       ],
-      "entry_zone": "1761.50 ~ 1864.00",
+      "entry_zone": "1759.25 ~ 1840.00",
       "metrics": {
         "pe": 34.64,
         "pb": 13.46,
@@ -9995,20 +9843,16 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 0.66,
-        "ma20": 1761.5,
-        "ma60": 2102.5,
-        "bias20": -2.92,
-        "bias60": -18.67,
-        "volMultiplier": 0.37,
+        "ma20": 1759.25,
+        "ma60": 2106.75,
+        "bias20": -2.8,
+        "bias60": -18.83,
+        "volMultiplier": 0.91,
         "latestEps": 18.11,
         "prevEps": 12.39,
-        "revYoYLatest": 26.5,
-        "revYoYAvg3m": 29.3,
+        "revYoYLatest": 16.5,
+        "revYoYAvg3m": 25.1,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 29.1
-          },
           {
             "month": "2026-09",
             "yoy": 32.2
@@ -10016,6 +9860,10 @@
           {
             "month": "2026-10",
             "yoy": 26.5
+          },
+          {
+            "month": "2026-11",
+            "yoy": 16.5
           }
         ],
         "revTrend": "slowing",
@@ -10041,7 +9889,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 2.9% 整理，近月營收年增 +26.5%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 2.8% 整理，近月營收年增 +16.5%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6925": {
@@ -10055,7 +9903,7 @@
       "tags": [
         "股癌看好產業"
       ],
-      "entry_zone": "124.55 ~ 133.30",
+      "entry_zone": "122.45 ~ 130.40",
       "metrics": {
         "pe": 39.87,
         "pb": 5.97,
@@ -10064,10 +9912,10 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.64,
-        "ma20": 113.73,
-        "ma60": 93,
-        "bias20": 7.27,
-        "bias60": 31.18,
+        "ma20": 112.28,
+        "ma60": 91.63,
+        "bias20": 8.65,
+        "bias60": 33.15,
         "volMultiplier": 1.75,
         "latestEps": null,
         "prevEps": null,
@@ -10098,13 +9946,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10113,7 +9963,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +7.3%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +8.7%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "8069": {
@@ -10127,7 +9977,7 @@
       "tags": [
         "長期現金分紅"
       ],
-      "entry_zone": "130.90 ~ 130.90",
+      "entry_zone": "131.75 ~ 131.75",
       "metrics": {
         "pe": 13.36,
         "pb": 1.67,
@@ -10136,11 +9986,11 @@
         "fcfBillion": 43.89,
         "fcfDate": "2026-09-30",
         "yield": 4.95,
-        "ma20": 130.9,
-        "ma60": 142.3,
-        "bias20": -9.09,
-        "bias60": -16.37,
-        "volMultiplier": 0.33,
+        "ma20": 131.75,
+        "ma60": 142.63,
+        "bias20": -9.68,
+        "bias60": -16.57,
+        "volMultiplier": 0.26,
         "latestEps": 2.3,
         "prevEps": 3.23,
         "revYoYLatest": 74.4,
@@ -10193,7 +10043,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 9.1% 整理，近月營收年增 +74.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 9.7% 整理，近月營收年增 +74.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 面板／電視面板 需求、報價或訂單展望回溫。"
       }
     },
     "8299": {
@@ -10210,7 +10060,7 @@
         "外資最近常常買",
         "投信近期布局"
       ],
-      "entry_zone": "1697.00 ~ 1789.00",
+      "entry_zone": "1666.00 ~ 1784.00",
       "metrics": {
         "pe": 5.06,
         "pb": 3.24,
@@ -10219,11 +10069,11 @@
         "fcfBillion": -150.57,
         "fcfDate": "2026-09-30",
         "yield": 1.33,
-        "ma20": 1622.25,
-        "ma60": 1849.83,
-        "bias20": 7.87,
-        "bias60": -5.4,
-        "volMultiplier": 0.92,
+        "ma20": 1616.75,
+        "ma60": 1855.25,
+        "bias20": 8.24,
+        "bias60": -5.67,
+        "volMultiplier": 0.42,
         "latestEps": 138,
         "prevEps": 118.57,
         "revYoYLatest": 346.3,
@@ -10265,7 +10115,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +7.9%），近月營收年增 +346.3%，趨勢健康可依紀律續抱。"
+        "summary": "站穩月線（月線乖離 +8.2%），近月營收年增 +346.3%，趨勢健康可依紀律續抱。"
       }
     },
     "8926": {
@@ -10281,7 +10131,7 @@
         "外資最近常常買",
         "其他產業黑馬"
       ],
-      "entry_zone": "46.45 ~ 46.92",
+      "entry_zone": "46.76 ~ 46.80",
       "metrics": {
         "pe": 12.06,
         "pb": 1.95,
@@ -10290,11 +10140,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 4.46,
-        "ma20": 46.45,
-        "ma60": 54,
-        "bias20": 0.86,
-        "bias60": -13.25,
-        "volMultiplier": 0.68,
+        "ma20": 46.76,
+        "ma60": 54.17,
+        "bias20": 0.2,
+        "bias60": -13.51,
+        "volMultiplier": 0.86,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10320,7 +10170,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +0.9%），基本面維持穩健，趨勢健康可依紀律續抱。"
+        "summary": "站穩月線（月線乖離 +0.2%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     },
     "9933": {
@@ -10335,9 +10185,10 @@
         "長期現金分紅",
         "外資最近常常買",
         "投信近期布局",
+        "短中期均線多頭",
         "其他產業黑馬"
       ],
-      "entry_zone": "57.39 ~ 60.02",
+      "entry_zone": "56.43 ~ 59.38",
       "metrics": {
         "pe": 9.19,
         "pb": 2.26,
@@ -10346,11 +10197,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 1.54,
-        "ma20": 55.01,
-        "ma60": 47.32,
-        "bias20": 7.97,
-        "bias60": 25.54,
-        "volMultiplier": 0.7,
+        "ma20": 54.23,
+        "ma60": 46.94,
+        "bias20": 9.52,
+        "bias60": 26.54,
+        "volMultiplier": 1.23,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10385,7 +10236,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +8.0%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +9.5%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
       }
     },
     "0050": {
@@ -10414,7 +10265,7 @@
         "ma60": 104.04,
         "bias20": -3.69,
         "bias60": -11.91,
-        "volMultiplier": 1.7,
+        "volMultiplier": 1.57,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10447,13 +10298,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10462,7 +10315,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 3.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "0056": {
@@ -10478,7 +10331,7 @@
         "殖利率逾 6%",
         "投信近期布局"
       ],
-      "entry_zone": "48.85 ~ 48.85",
+      "entry_zone": "49.02 ~ 49.02",
       "metrics": {
         "pe": null,
         "pb": null,
@@ -10487,11 +10340,11 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 10.6,
-        "ma20": 48.85,
-        "ma60": 53.88,
-        "bias20": -4.66,
-        "bias60": -13.57,
-        "volMultiplier": 2,
+        "ma20": 49.02,
+        "ma60": 54.01,
+        "bias20": -5,
+        "bias60": -13.77,
+        "volMultiplier": 0.77,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10530,7 +10383,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 4.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 市值型 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 市值型 需求、報價或訂單展望回溫。"
       }
     },
     "00878": {
@@ -10559,7 +10412,7 @@
         "ma60": 33.28,
         "bias20": -6.61,
         "bias60": -14.72,
-        "volMultiplier": 1.89,
+        "volMultiplier": 1.8,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10626,7 +10479,7 @@
         "ma60": 31.15,
         "bias20": -6.97,
         "bias60": -12.72,
-        "volMultiplier": 1.27,
+        "volMultiplier": 1.24,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10693,7 +10546,7 @@
         "ma60": 27.01,
         "bias20": -4.34,
         "bias60": -16.57,
-        "volMultiplier": 1.52,
+        "volMultiplier": 1.51,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10761,7 +10614,7 @@
         "ma60": 63.08,
         "bias20": -3.01,
         "bias60": -6.63,
-        "volMultiplier": 1.48,
+        "volMultiplier": 1.4,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10829,7 +10682,7 @@
         "ma60": 31.93,
         "bias20": -5.28,
         "bias60": -11.44,
-        "volMultiplier": 1.56,
+        "volMultiplier": 1.55,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10896,7 +10749,7 @@
         "ma60": 33.17,
         "bias20": -5.3,
         "bias60": -11.7,
-        "volMultiplier": 1.52,
+        "volMultiplier": 1.49,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
@@ -10950,7 +10803,7 @@
         "穩健配息標竿",
         "股癌看好產業"
       ],
-      "entry_zone": "215.21 ~ 217.33",
+      "entry_zone": "215.53 ~ 217.34",
       "metrics": {
         "pe": null,
         "pb": null,
@@ -10959,24 +10812,21 @@
         "fcfBillion": null,
         "fcfDate": null,
         "yield": 4.18,
-        "ma20": 215.21,
-        "ma60": 237.32,
-        "bias20": -4.14,
-        "bias60": -13.07,
-        "volMultiplier": 2.04,
+        "ma20": 215.53,
+        "ma60": 237.86,
+        "bias20": -4.28,
+        "bias60": -13.27,
+        "volMultiplier": 0.85,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -1565,
-        "foreignNet10d": -1319,
+        "foreignNet5d": -1085,
         "foreignLatestNet": -1085,
         "trustLatestNet": 0,
-        "trustNet5d": -515,
-        "trustNet10d": -515,
-        "instiAligned": "sell",
+        "trustNet5d": 0,
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -10996,22 +10846,24 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "dailyAdvice": {
-        "badge": "動能轉弱／嚴守紀律",
-        "light": "red",
-        "trendClass": "基本面轉弱／利多出盡",
-        "windVaneBonus": 0,
-        "summary": "跌破季線 13.1%且籌碼偏空，建議先觀望並檢視部位風險。"
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 4.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     },
     "00922": {
@@ -11040,20 +10892,17 @@
         "ma60": 39.09,
         "bias20": -3.97,
         "bias60": -15.2,
-        "volMultiplier": 1.68,
+        "volMultiplier": 1.63,
         "latestEps": null,
         "prevEps": null,
         "revYoYLatest": null,
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -3178,
-        "foreignNet10d": -6699,
+        "foreignNet5d": -3021,
         "foreignLatestNet": -3021,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -11073,13 +10922,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "Yahoo財經"
           ],
           "matchedKeywords": [
             "算力",
-            "GPU"
+            "GPU",
+            "ASIC"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -11088,7 +10939,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網）指出 算力／GPU 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 算力／GPU／ASIC 需求、報價或訂單展望回溫。"
       }
     }
   }
