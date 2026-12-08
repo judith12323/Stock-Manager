@@ -2982,32 +2982,6 @@
             </div>
         </section>
 
-        <!-- Events & Ex-Dividend Research Calendar Section -->
-        <section id="events-section">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;">
-                <h2 id="title-events">📅 事件與除息備忘區</h2>
-                <div style="margin-bottom: 15px;">
-                    <button type="button" class="nav-btn" id="btn-copy-events-prompt" style="margin-left: 0; font-size: 0.74rem; padding: 5px 10px;" onclick="copyEventsQueryPrompt(this)">📅 複製持股事件查詢 Prompt</button>
-                </div>
-            </div>
-            <div class="events-card">
-                <form class="events-form-grid" onsubmit="event.preventDefault(); addResearchEvent();">
-                    <input type="date" id="event-date" aria-label="事件日期">
-                    <input type="text" id="event-symbol" maxlength="12" placeholder="代號 (如 2330)" aria-label="標的代號">
-                    <select id="event-type" aria-label="事件類型">
-                        <option value="除息日">除息日</option>
-                        <option value="法說會">法說會</option>
-                        <option value="財報">財報</option>
-                        <option value="月營收">月營收</option>
-                        <option value="其他">其他</option>
-                    </select>
-                    <input type="text" id="event-note" class="events-note-input" maxlength="120" placeholder="備註要驗證的假設（例如：確認毛利率與訂單能見度）" aria-label="備註">
-                    <button type="submit" class="nav-btn events-add-btn" id="btn-event-add" style="margin-left: 0; padding: 6px 12px;">+ 新增</button>
-                </form>
-                <div id="events-list" class="events-list"></div>
-            </div>
-        </section>
-
         <!-- Stock Health Check Section -->
         <section id="health-check-section">
             <h2 id="title-health-check">股票健檢</h2>
@@ -3150,7 +3124,6 @@
     <nav class="quick-nav" aria-label="Section Quick Index">
         <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
         <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
-        <button type="button" class="quick-nav-btn" id="qnav-events" onclick="jumpToSection('events-section')">事件備忘</button>
         <button type="button" class="quick-nav-btn" id="qnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
         <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
         <button type="button" class="quick-nav-btn" id="qnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
@@ -3170,7 +3143,6 @@
             <nav class="mobile-nav-menu hidden" id="mobile-quick-nav" aria-label="Quick Index Menu">
                 <button type="button" class="quick-nav-btn active" id="mqnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
-                <button type="button" class="quick-nav-btn" id="mqnav-events" onclick="jumpToSection('events-section')">事件備忘</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
@@ -6005,9 +5977,6 @@
                     </div>
                     ${adviceHtml}
                     ${alertsHtml}
-                    <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-                        ${renderAiToolboxHtml(h.symbol, stockName, isLoaded ? currentPrice : '', '', 'card-sell-btn', false)}
-                    </div>
                 `;
                 container.appendChild(card);
             });
@@ -6067,7 +6036,6 @@
                     <div class="watch-card-bottom">
                         ${tagsHtml}
                         <div style="margin-left:auto; display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                            ${renderAiToolboxHtml(sym, stockName, priceArg, '', 'card-sell-btn', false)}
                             <button type="button" class="card-sell-btn" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
                         </div>
                     </div>
@@ -6366,15 +6334,16 @@
         }
 
         function renderWeeklyTrendBadge(weeklyTrend) {
+            if (weeklyTrend !== '偏多' && weeklyTrend !== '盤整' && weeklyTrend !== '偏空') {
+                return '';
+            }
             const isEn = state.lang === 'en';
-            const trend = (weeklyTrend === '偏多' || weeklyTrend === '盤整' || weeklyTrend === '偏空') ? weeklyTrend : '資料不足';
             const map = {
                 '偏多': { cls: 'weekly-bull', text: isEn ? '20W: Bullish' : '週線：偏多' },
                 '盤整': { cls: 'weekly-flat', text: isEn ? '20W: Sideways' : '週線：盤整' },
-                '偏空': { cls: 'weekly-bear', text: isEn ? '20W: Bearish' : '週線：偏空' },
-                '資料不足': { cls: 'weekly-na', text: isEn ? '20W: N/A' : '週線：資料不足' }
+                '偏空': { cls: 'weekly-bear', text: isEn ? '20W: Bearish' : '週線：偏空' }
             };
-            const cfg = map[trend];
+            const cfg = map[weeklyTrend];
             return `<span class="weekly-trend-badge ${cfg.cls}" title="${isEn ? 'Weekly 20-week MA major trend filter' : '20 週均線大格局濾網'}">${cfg.text}</span>`;
         }
 
@@ -6529,7 +6498,6 @@
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                             <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${item.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
-                            ${renderAiToolboxHtml(item.symbol, item.name || '', priceArg, item.category || '', 'nav-btn', true)}
                         </div>
                     </div>
                 `;
@@ -6974,7 +6942,6 @@
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                             <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
-                            ${renderAiToolboxHtml(s.symbol, s.name || '', priceArg, s.category || '', 'nav-btn', true)}
                         </div>
                     </div>
                 `;
@@ -7030,7 +6997,6 @@
             const map = {
                 'holdings-section': ['qnav-holdings', 'mqnav-holdings'],
                 'watchlist-section': ['qnav-watchlist', 'mqnav-watchlist'],
-                'events-section': ['qnav-events', 'mqnav-events'],
                 'health-check-section': ['qnav-health', 'mqnav-health'],
                 'ai-section': ['qnav-ai', 'mqnav-ai'],
                 'ai-report-section': ['qnav-report', 'mqnav-report'],
@@ -7045,7 +7011,7 @@
         }
 
         function updateQuickNavOnScroll() {
-            const sections = ['holdings-section', 'watchlist-section', 'events-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
+            const sections = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             const offset = 120;
             let current = sections[0];
             for (const id of sections) {
@@ -8667,7 +8633,7 @@
 
         function applyRouteFromHash() {
             const isHistory = window.location.hash === '#history';
-            const mainSectionIds = ['holdings-section', 'watchlist-section', 'events-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
+            const mainSectionIds = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             mainSectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', isHistory);
