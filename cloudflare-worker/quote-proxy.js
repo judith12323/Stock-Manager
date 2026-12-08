@@ -79,6 +79,8 @@ function sanitizeSyncPayload(body) {
       if (Number.isFinite(tp) && tp > 0 && tp <= 1000) {
         entry.targetProfitPct = Number(tp.toFixed(1));
       }
+      const reason = String(item?.reason || '').trim().slice(0, 120);
+      if (reason) entry.reason = reason;
       holdings.push(entry);
     }
   }
@@ -152,13 +154,63 @@ function sanitizeSyncPayload(body) {
       costBasis,
       netProceeds,
       realizedPL,
+      reason: String(item?.reason || '').trim().slice(0, 120),
     };
     if (buyFeeRate !== null) logEntry.buyFeeRate = buyFeeRate;
     if (sellFeeRate !== null) logEntry.sellFeeRate = sellFeeRate;
     realizedLogs.push(logEntry);
   }
 
+  const rawTradeLogs = Array.isArray(body?.tradeLogs) ? body.tradeLogs : [];
+  const tradeLogs = [];
+  const seenTradeIds = new Set();
+  for (const item of rawTradeLogs.slice(0, 200)) {
+    const symbol = String(item?.symbol || '').trim().toUpperCase().slice(0, 12);
+    const shares = Math.floor(Number(item?.shares));
+    const price = Number(item?.price);
+    if (!symbol || !Number.isFinite(shares) || shares <= 0 || !Number.isFinite(price) || price <= 0) continue;
+    const action = item?.action === 'sell' ? 'sell' : 'buy';
+    const date = String(item?.date || '').trim().slice(0, 20);
+    const id = String(item?.id || `${date}-${action}-${symbol}-${shares}-${price}-${tradeLogs.length}`).trim().slice(0, 64);
+    if (seenTradeIds.has(id)) continue;
+    seenTradeIds.add(id);
+    tradeLogs.push({
+      id,
+      date,
+      action,
+      symbol,
+      name: String(item?.name || symbol).trim().slice(0, 40),
+      shares,
+      price: Number(price.toFixed(2)),
+      costBasis: Number.isFinite(Number(item?.costBasis)) ? Number(Number(item.costBasis).toFixed(2)) : Number((price * shares).toFixed(2)),
+      netProceeds: Number.isFinite(Number(item?.netProceeds)) ? Number(Number(item.netProceeds).toFixed(2)) : null,
+      realizedPL: Number.isFinite(Number(item?.realizedPL)) ? Number(Number(item.realizedPL).toFixed(2)) : null,
+      buyFee: Number.isFinite(Number(item?.buyFee)) && Number(item.buyFee) >= 0 ? Math.round(Number(item.buyFee)) : 0,
+      sellFee: Number.isFinite(Number(item?.sellFee)) && Number(item.sellFee) >= 0 ? Math.round(Number(item.sellFee)) : 0,
+      tax: Number.isFinite(Number(item?.tax)) && Number(item.tax) >= 0 ? Math.round(Number(item.tax)) : 0,
+      reason: String(item?.reason || '').trim().slice(0, 120),
+    });
+  }
+
+  const rawResearchEvents = Array.isArray(body?.researchEvents) ? body.researchEvents : [];
+  const researchEvents = [];
+  const seenEventIds = new Set();
+  for (const item of rawResearchEvents.slice(0, 150)) {
+    const date = String(item?.date || '').trim().slice(0, 10);
+    const symbol = String(item?.symbol || '').trim().toUpperCase().slice(0, 12);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !symbol) continue;
+    const type = String(item?.type || '其他').trim().slice(0, 20) || '其他';
+    const note = String(item?.note || '').trim().slice(0, 120);
+    const id = String(item?.id || `${date}-${symbol}-${type}-${researchEvents.length}`).trim().slice(0, 64);
+    if (seenEventIds.has(id)) continue;
+    seenEventIds.add(id);
+    researchEvents.push({ id, date, symbol, type, note });
+  }
+
   const feeRatePct = parseOptionalFeeRatePct(body?.feeRatePct);
+  const cashReserve = (body?.cashReserve !== undefined && Number.isFinite(Number(body?.cashReserve)) && Number(body.cashReserve) >= 0)
+    ? Math.round(Number(body.cashReserve))
+    : 0;
   const theme = body?.theme === 'dark' ? 'dark' : 'light';
   const lang = body?.lang === 'en' ? 'en' : 'zh';
   const username = String(body?.username || '').trim().slice(0, 40);
@@ -167,6 +219,9 @@ function sanitizeSyncPayload(body) {
     holdings,
     watchlist,
     realizedLogs,
+    tradeLogs,
+    researchEvents,
+    cashReserve,
     theme,
     lang,
     username,

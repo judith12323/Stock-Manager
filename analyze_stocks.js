@@ -755,7 +755,7 @@ async function fetchHistory(symbol, marketType = 'tse', retries = 1) {
 
     const fetchBySuffix = async (suffix, retryCount) => {
         const host = Math.random() > 0.5 ? 'query1.finance.yahoo.com' : 'query2.finance.yahoo.com';
-        const url = `https://${host}/v8/finance/chart/${symbol}.${suffix}?interval=1d&range=120d`;
+        const url = `https://${host}/v8/finance/chart/${symbol}.${suffix}?interval=1d&range=1y`;
 
         const res = await httpsGetJson(url);
         if (res.statusCode === 429 && retryCount > 0) {
@@ -1182,6 +1182,126 @@ async function fetchOfficialValuation() {
 /**
  * Technical Indicators - Bullish Filter & Bias / Volume Metrics
  */
+function getIsoWeekKey(dateStr) {
+    const dt = new Date(`${dateStr}T00:00:00Z`);
+    if (Number.isNaN(dt.getTime())) return null;
+    const dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+    return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/**
+ * Aggregate daily OHLCV into weekly closes and compute 20-week MA trend (偏多 / 盤整 / 偏空 / 資料不足)
+ */
+function calculateWeeklyTrend(history) {
+    if (!Array.isArray(history) || history.length === 0) {
+        return { weeklyTrend: '資料不足', weeklyMa20: null, weeklyBias20: null, weeksCount: 0 };
+    }
+    const weeklyMap = new Map();
+    for (const bar of history) {
+        if (!bar || !bar.date || !Number.isFinite(Number(bar.close)) || Number(bar.close) <= 0) continue;
+        const wk = getIsoWeekKey(bar.date);
+        if (!wk) continue;
+        weeklyMap.set(wk, Number(bar.close));
+    }
+    const weeklyCloses = Array.from(weeklyMap.entries())
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(entry => entry[1]);
+    const weeksCount = weeklyCloses.length;
+    if (weeksCount < 20) {
+        return { weeklyTrend: '資料不足', weeklyMa20: null, weeklyBias20: null, weeksCount };
+    }
+
+    const weeklyMa20 = weeklyCloses.slice(-20).reduce((a, b) => a + b, 0) / 20;
+    const prevWeeklyMa20 = weeksCount >= 21
+        ? weeklyCloses.slice(-21, -1).reduce((a, b) => a + b, 0) / 20
+        : null;
+    const latestClose = weeklyCloses[weeksCount - 1];
+    const weeklyBias20 = weeklyMa20 > 0 ? ((latestClose - weeklyMa20) / weeklyMa20) * 100 : null;
+
+    let weeklyTrend = '盤整';
+    if (weeklyBias20 !== null) {
+        if (weeklyBias20 > 2 || (weeklyBias20 > 0.5 && prevWeeklyMa20 !== null && weeklyMa20 > prevWeeklyMa20)) {
+            weeklyTrend = '偏多';
+        } else if (weeklyBias20 < -2 || (weeklyBias20 < -0.5 && prevWeeklyMa20 !== null && weeklyMa20 < prevWeeklyMa20)) {
+            weeklyTrend = '偏空';
+        }
+    }
+
+    return {
+        weeklyTrend,
+        weeklyMa20: Number(weeklyMa20.toFixed(2)),
+        weeklyBias20: weeklyBias20 !== null ? Number(weeklyBias20.toFixed(2)) : null,
+        weeksCount
+    };
+}
+
+/**
+ * Compute objective Trade Idea / Risk-Reward plan from OHLCV history & MA20:
+ * - entryRange: MA20 ± 2%
+ * - invalidationPrice: MA20 - 2%
+ * - targetPrice: recent 60D swing high or MA20 + 8% (more reasonable upside reference)
+ * - rrRatio: (targetPrice - price) / (price - invalidationPrice), or 'N/A' when denominator <= 0 or insufficient data
+ */
+function calculateTradePlan(history, indicators) {
+    if (!indicators || !Number.isFinite(indicators.price) || indicators.price <= 0 || !Number.isFinite(indicators.sma20) || indicators.sma20 <= 0) {
+        return {
+            entryRange: 'N/A',
+            invalidationPrice: null,
+            targetPrice: null,
+            rrRatio: 'N/A'
+        };
+    }
+
+    const price = Number(indicators.price);
+    const sma20 = Number(indicators.sma20);
+    const entryLow = Number((sma20 * 0.98).toFixed(2));
+    const entryHigh = Number((sma20 * 1.02).toFixed(2));
+    const entryRange = `${entryLow.toFixed(2)} ~ ${entryHigh.toFixed(2)}`;
+    const invalidationPrice = entryLow;
+
+    const ma20Plus8 = Number((sma20 * 1.08).toFixed(2));
+    let high60 = null;
+    if (Array.isArray(history) && history.length > 0) {
+        const recent60 = history.slice(-60);
+        let maxVal = 0;
+        for (const bar of recent60) {
+            const candidate = Number(bar && bar.high !== null && bar.high !== undefined ? bar.high : (bar ? bar.close : 0));
+            if (Number.isFinite(candidate) && candidate > maxVal) {
+                maxVal = candidate;
+            }
+        }
+        if (maxVal > 0) high60 = Number(maxVal.toFixed(2));
+    }
+
+    let targetPrice = ma20Plus8;
+    if (high60 !== null && high60 > price && ma20Plus8 > price) {
+        targetPrice = high60 <= price * 1.35 ? Math.max(high60, ma20Plus8) : ma20Plus8;
+    } else if (high60 !== null && high60 > price) {
+        targetPrice = high60;
+    } else if (ma20Plus8 > price) {
+        targetPrice = ma20Plus8;
+    } else {
+        targetPrice = high60 !== null ? Math.max(high60, ma20Plus8) : ma20Plus8;
+    }
+    targetPrice = Number(targetPrice.toFixed(2));
+
+    const risk = price - invalidationPrice;
+    const reward = targetPrice - price;
+    const rrRatio = (risk > 0 && reward > 0 && Number.isFinite(reward / risk))
+        ? Number((reward / risk).toFixed(2))
+        : 'N/A';
+
+    return {
+        entryRange,
+        invalidationPrice,
+        targetPrice,
+        rrRatio
+    };
+}
+
 function calculateIndicators(history) {
     if (!history || history.length < 25) return { isBullish: false };
 
@@ -1996,10 +2116,16 @@ async function run() {
             const stockType = (misInfo && misInfo.type) || offInfo.type || (gfData && gfData.ex === 'TPEX' ? 'otc' : 'tse');
 
             let validatedIndicators = null;
+            let weeklyInfo = { weeklyTrend: '資料不足', weeklyMa20: null, weeklyBias20: null, weeksCount: 0 };
+            let tradePlan = { entryRange: 'N/A', invalidationPrice: null, targetPrice: null, rrRatio: 'N/A' };
             if (data && data.history.length >= 25) {
                 const historyClone = data.history.map(h => ({ ...h }));
                 historyClone[historyClone.length - 1].close = finalPrice;
                 validatedIndicators = calculateIndicators(historyClone);
+                weeklyInfo = calculateWeeklyTrend(historyClone);
+                tradePlan = calculateTradePlan(historyClone, validatedIndicators);
+            } else if (data && data.history.length > 0) {
+                weeklyInfo = calculateWeeklyTrend(data.history);
             }
 
             const symWindVane = getSymbolWindVane(sym, industryDir, gooayeWindVane, newsWindVane);
@@ -2021,6 +2147,9 @@ async function run() {
                 yield: valuation ? valuation.yield : etfYield,
                 ma20: validatedIndicators && validatedIndicators.sma20 ? Number(validatedIndicators.sma20.toFixed(2)) : null,
                 ma60: validatedIndicators && validatedIndicators.sma60 ? Number(validatedIndicators.sma60.toFixed(2)) : null,
+                weeklyMa20: weeklyInfo.weeklyMa20,
+                weeklyBias20: weeklyInfo.weeklyBias20,
+                weeklyTrend: weeklyInfo.weeklyTrend,
                 bias20: validatedIndicators ? validatedIndicators.bias20 : null,
                 bias60: validatedIndicators ? validatedIndicators.bias60 : null,
                 volMultiplier: validatedIndicators ? validatedIndicators.volMultiplier : null,
@@ -2073,6 +2202,13 @@ async function run() {
                 })()
                 : null;
 
+            const peRatioVal = (metrics.pe !== null && metrics.pe !== undefined && Number.isFinite(Number(metrics.pe)) && Number(metrics.pe) > 0)
+                ? Number(Number(metrics.pe).toFixed(2))
+                : null;
+            const dividendYieldVal = (metrics.yield !== null && metrics.yield !== undefined && Number.isFinite(Number(metrics.yield)) && Number(metrics.yield) >= 0)
+                ? Number(Number(metrics.yield).toFixed(2))
+                : null;
+
             quotes[sym] = {
                 current: finalPrice,
                 prevClose: finalPrevClose,
@@ -2082,7 +2218,14 @@ async function run() {
                 confidence: confidence,
                 type: stockType,
                 tags: tags,
+                peRatio: peRatioVal,
+                dividendYield: dividendYieldVal,
                 entry_zone: quickEntryZone,
+                entryRange: tradePlan.entryRange,
+                invalidationPrice: tradePlan.invalidationPrice,
+                targetPrice: tradePlan.targetPrice,
+                rrRatio: tradePlan.rrRatio,
+                weeklyTrend: weeklyInfo.weeklyTrend,
                 metrics: metrics,
                 dailyAdvice: dailyAdvice
             };
@@ -2098,7 +2241,11 @@ async function run() {
                 cashFlowInfo,
                 insti,
                 tags,
+                peRatio: peRatioVal,
+                dividendYield: dividendYieldVal,
                 metrics,
+                tradePlan,
+                weeklyTrend: weeklyInfo.weeklyTrend,
                 windVane: symWindVane
             };
 
@@ -2118,7 +2265,11 @@ async function run() {
                     cashFlowInfo,
                     insti,
                     tags,
+                    peRatio: peRatioVal,
+                    dividendYield: dividendYieldVal,
                     metrics,
+                    tradePlan,
+                    weeklyTrend: weeklyInfo.weeklyTrend,
                     windVane: symWindVane
                 });
             }
@@ -2149,7 +2300,11 @@ async function run() {
                     cashFlowInfo,
                     insti,
                     tags,
+                    peRatio: peRatioVal,
+                    dividendYield: dividendYieldVal,
                     metrics,
+                    tradePlan,
+                    weeklyTrend: weeklyInfo.weeklyTrend,
                     windVane: symWindVane,
                     isDynamicDiscovery: !symbolToCategory[sym],
                     compositeStrength
@@ -2204,6 +2359,13 @@ async function run() {
                     name: s.name,
                     type: s.indicators.typeDesc,
                     tags: s.tags,
+                    peRatio: s.peRatio,
+                    dividendYield: s.dividendYield,
+                    entryRange: s.tradePlan.entryRange,
+                    invalidationPrice: s.tradePlan.invalidationPrice,
+                    targetPrice: s.tradePlan.targetPrice,
+                    rrRatio: s.tradePlan.rrRatio,
+                    weeklyTrend: s.weeklyTrend,
                     metrics: s.metrics,
                     analysis: analysis,
                     timestamp: new Date().toISOString()
@@ -2237,6 +2399,13 @@ async function run() {
             marketType: s.stockType,
             type: '低基期高ROE轉強',
             tags: s.tags,
+            peRatio: s.peRatio,
+            dividendYield: s.dividendYield,
+            entryRange: s.tradePlan.entryRange,
+            invalidationPrice: s.tradePlan.invalidationPrice,
+            targetPrice: s.tradePlan.targetPrice,
+            rrRatio: s.tradePlan.rrRatio,
+            weeklyTrend: s.weeklyTrend,
             buffett: {
                 roe: s.metrics.roe,
                 pe: s.metrics.pe,
@@ -2281,6 +2450,13 @@ async function run() {
                 marketType: info.stockType,
                 type: '熱門產業領頭股',
                 tags: info.tags,
+                peRatio: info.peRatio,
+                dividendYield: info.dividendYield,
+                entryRange: info.tradePlan.entryRange,
+                invalidationPrice: info.tradePlan.invalidationPrice,
+                targetPrice: info.tradePlan.targetPrice,
+                rrRatio: info.tradePlan.rrRatio,
+                weeklyTrend: info.weeklyTrend,
                 metrics: info.metrics,
                 analysis: analysis,
                 timestamp: new Date().toISOString()

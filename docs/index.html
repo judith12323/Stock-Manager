@@ -2481,6 +2481,375 @@
             opacity: 0.8;
             letter-spacing: 0.2px;
         }
+
+        /* Trade Plan & Weekly Trend Filter */
+        .trade-plan-box {
+            margin: 10px 0 8px;
+            padding: 8px 10px;
+            border: 2px solid var(--main-color);
+            background: var(--accent-color);
+        }
+
+        .trade-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .trade-plan-cell .label {
+            font-size: 0.64rem;
+            font-weight: 800;
+            opacity: 0.72;
+            margin-bottom: 2px;
+        }
+
+        .trade-plan-cell .value {
+            font-size: 0.84rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.25;
+        }
+
+        @media (max-width: 600px) {
+            .trade-plan-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .weekly-trend-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 7px;
+            font-size: 0.69rem;
+            font-weight: 900;
+            border: 1.5px solid var(--main-color);
+            background: var(--accent-color);
+            color: var(--main-color);
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        .weekly-trend-badge.weekly-bull {
+            background: #FDECEB;
+            color: #B71C1C;
+            border-color: var(--main-color);
+        }
+
+        .weekly-trend-badge.weekly-bear {
+            background: #E8F5E9;
+            color: #1B5E20;
+            border-color: var(--main-color);
+        }
+
+        .weekly-trend-badge.weekly-flat {
+            background: #FFF9DB;
+            color: #0D0D0D;
+            border-color: var(--main-color);
+        }
+
+        .weekly-trend-badge.weekly-na {
+            opacity: 0.68;
+        }
+
+        [data-theme="dark"] .weekly-trend-badge.weekly-bull {
+            background: #3A1B1B;
+            color: #FF8A80;
+        }
+
+        [data-theme="dark"] .weekly-trend-badge.weekly-bear {
+            background: #1B3320;
+            color: #81C784;
+        }
+
+        [data-theme="dark"] .weekly-trend-badge.weekly-flat {
+            background: #332E14;
+            color: #FFE066;
+        }
+
+        /* Portfolio Risk Overview & -20% Stress Test */
+        .risk-overview-box {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 2px dashed var(--main-color);
+        }
+
+        .risk-overview-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .risk-overview-title {
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+
+        .risk-warn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            background: var(--warning-color);
+            color: #0D0D0D;
+            border: 2px solid var(--main-color);
+            font-size: 0.7rem;
+            font-weight: 900;
+        }
+
+        .risk-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .risk-metric-cell {
+            padding: 8px 10px;
+            border: 1.5px solid var(--main-color);
+            background: var(--bg-color);
+        }
+
+        .risk-metric-cell .label {
+            font-size: 0.66rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .risk-metric-cell .value {
+            font-size: 0.9rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .risk-cash-input {
+            width: 100%;
+            padding: 4px 7px;
+            margin-bottom: 0 !important;
+            border: 1.5px solid var(--main-color);
+            background: var(--accent-color);
+            color: var(--main-color);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .stress-test-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            padding: 8px 10px;
+            border: 2px solid var(--main-color);
+            background: var(--bg-color);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .stress-test-note {
+            width: 100%;
+            font-size: 0.67rem;
+            font-weight: 600;
+            opacity: 0.72;
+            margin-top: -2px;
+        }
+
+        @media (max-width: 650px) {
+            .risk-overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Realized / History AI Review Toolbar & Trade Reason */
+        .realized-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .realized-reason-chip {
+            width: 100%;
+            margin-top: 2px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            opacity: 0.88;
+        }
+
+        /* 🤖 AI Research Toolbox Dropdown */
+        .ai-toolbox-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .ai-toolbox-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            min-width: 210px;
+            background: var(--accent-color);
+            border: 2px solid var(--main-color);
+            box-shadow: 4px 4px 0px var(--main-color);
+            padding: 5px;
+            z-index: 420;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ai-toolbox-menu.align-left {
+            right: auto;
+            left: 0;
+        }
+
+        .ai-toolbox-item {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-color);
+            color: var(--main-color);
+            border: 1.5px solid var(--main-color);
+            box-shadow: 2px 2px 0px var(--main-color);
+            padding: 6px 9px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1.35;
+            white-space: nowrap;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        }
+
+        .ai-toolbox-item:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .ai-toolbox-item:active {
+            background: var(--main-color);
+            color: var(--bg-color);
+            transform: translate(1px, 1px);
+            box-shadow: var(--active-yellow-shadow);
+        }
+
+        /* 📅 Events & Ex-Dividend Research Calendar */
+        .events-card {
+            background: var(--accent-color);
+            border: var(--border);
+            box-shadow: none;
+            padding: 16px 18px;
+        }
+
+        .events-form-grid {
+            display: grid;
+            grid-template-columns: 145px 100px 115px 1fr auto;
+            gap: 8px;
+            align-items: stretch;
+            margin-bottom: 12px;
+        }
+
+        .events-form-grid input,
+        .events-form-grid select {
+            width: 100%;
+            margin-bottom: 0;
+            padding: 6px 8px;
+            border: 2px solid var(--main-color);
+            background: var(--bg-color);
+            color: var(--main-color);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border: 1.5px solid var(--main-color);
+            background: var(--bg-color);
+            font-size: 0.78rem;
+        }
+
+        .event-item-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .event-item-top {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-weight: 900;
+        }
+
+        .event-date-tag {
+            padding: 1px 6px;
+            border: 1.5px solid var(--main-color);
+            background: var(--accent-color);
+            font-size: 0.7rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .event-type-badge {
+            padding: 1px 6px;
+            border: 1.5px solid var(--main-color);
+            background: var(--main-color);
+            color: var(--bg-color);
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        .event-dday-badge {
+            padding: 1px 6px;
+            border: 1.5px solid var(--main-color);
+            background: var(--warning-color);
+            color: #0D0D0D;
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        .event-dday-badge.past {
+            background: var(--accent-color);
+            color: var(--main-color);
+            opacity: 0.6;
+        }
+
+        .event-note-text {
+            font-size: 0.74rem;
+            opacity: 0.86;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        @media (max-width: 720px) {
+            .events-form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .events-form-grid .events-note-input {
+                grid-column: 1 / -1;
+            }
+            .events-form-grid .events-add-btn {
+                grid-column: 1 / -1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2553,6 +2922,31 @@
                         <div id="total-pl" class="summary-value">$ 0 (0.00%)</div>
                     </div>
                 </div>
+                <div class="risk-overview-box" id="portfolio-risk-box">
+                    <div class="risk-overview-head">
+                        <span class="risk-overview-title" id="title-risk-overview">[風險檢視 &amp; 壓力測試]</span>
+                        <span id="risk-concentration-badge" class="risk-warn-badge hidden">⚠️ 單一持股集中風險（&gt; 35%）</span>
+                    </div>
+                    <div class="risk-overview-grid">
+                        <div class="risk-metric-cell">
+                            <div class="label" id="lbl-risk-max-holding">單一最大持股佔比 (%)</div>
+                            <div id="risk-max-holding" class="value">0.0%</div>
+                        </div>
+                        <div class="risk-metric-cell">
+                            <div class="label" id="lbl-risk-cash-input">現金預備金（元）</div>
+                            <input type="number" id="cash-reserve-input" class="risk-cash-input" min="0" step="1000" placeholder="0" oninput="onCashReserveChange()">
+                        </div>
+                        <div class="risk-metric-cell">
+                            <div class="label" id="lbl-risk-cash-ratio">現金預備金比例 (%)</div>
+                            <div id="risk-cash-ratio" class="value">0.0%</div>
+                        </div>
+                    </div>
+                    <div class="stress-test-strip">
+                        <span id="lbl-stress-test">大盤 -20% 壓力測試（預估帳面縮水）</span>
+                        <span id="risk-stress-value" class="down">$ 0</span>
+                        <div class="stress-test-note" id="lbl-stress-note">註：以目前總持股總市值 × (-20%) 計算，僅為線性假設估算，不代表實際最大虧損。</div>
+                    </div>
+                </div>
             </div>
             <!-- Collapsible Realized P/L & Sell History -->
             <div class="realized-panel" id="realized-panel">
@@ -2567,6 +2961,9 @@
                     </span>
                 </button>
                 <div id="realized-body" class="realized-body hidden">
+                    <div class="realized-toolbar">
+                        <button type="button" class="nav-btn" id="btn-copy-review-prompt" style="margin-left:0; font-size:0.72rem; padding:4px 10px;" onclick="copyReviewPrompt(this)">📊 匯出近 20 筆復盤 Prompt</button>
+                    </div>
                     <div id="realized-list"></div>
                 </div>
             </div>
@@ -2582,6 +2979,32 @@
             </div>
             <div id="watchlist-grid">
                 <!-- Watchlist items -->
+            </div>
+        </section>
+
+        <!-- Events & Ex-Dividend Research Calendar Section -->
+        <section id="events-section">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;">
+                <h2 id="title-events">📅 事件與除息備忘區</h2>
+                <div style="margin-bottom: 15px;">
+                    <button type="button" class="nav-btn" id="btn-copy-events-prompt" style="margin-left: 0; font-size: 0.74rem; padding: 5px 10px;" onclick="copyEventsQueryPrompt(this)">📅 複製持股事件查詢 Prompt</button>
+                </div>
+            </div>
+            <div class="events-card">
+                <form class="events-form-grid" onsubmit="event.preventDefault(); addResearchEvent();">
+                    <input type="date" id="event-date" aria-label="事件日期">
+                    <input type="text" id="event-symbol" maxlength="12" placeholder="代號 (如 2330)" aria-label="標的代號">
+                    <select id="event-type" aria-label="事件類型">
+                        <option value="除息日">除息日</option>
+                        <option value="法說會">法說會</option>
+                        <option value="財報">財報</option>
+                        <option value="月營收">月營收</option>
+                        <option value="其他">其他</option>
+                    </select>
+                    <input type="text" id="event-note" class="events-note-input" maxlength="120" placeholder="備註要驗證的假設（例如：確認毛利率與訂單能見度）" aria-label="備註">
+                    <button type="submit" class="nav-btn events-add-btn" id="btn-event-add" style="margin-left: 0; padding: 6px 12px;">+ 新增</button>
+                </form>
+                <div id="events-list" class="events-list"></div>
             </div>
         </section>
 
@@ -2710,7 +3133,10 @@
                     <button type="button" class="history-filter-btn" id="hfilter-profit" onclick="setHistoryFilter('profit')">獲利交易</button>
                     <button type="button" class="history-filter-btn" id="hfilter-loss" onclick="setHistoryFilter('loss')">虧損交易</button>
                 </div>
-                <button type="button" class="nav-btn" id="btn-export-csv" style="margin-left:0;" onclick="exportRealizedCsv()">匯出 CSV</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="nav-btn" id="btn-history-review-prompt" style="margin-left:0;" onclick="copyReviewPrompt(this)">📊 匯出近 20 筆復盤 Prompt</button>
+                    <button type="button" class="nav-btn" id="btn-export-csv" style="margin-left:0;" onclick="exportRealizedCsv()">匯出 CSV</button>
+                </div>
             </div>
             <div class="history-table-wrap" id="history-table-wrap"></div>
         </section>
@@ -2724,6 +3150,7 @@
     <nav class="quick-nav" aria-label="Section Quick Index">
         <button type="button" class="quick-nav-btn active" id="qnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
         <button type="button" class="quick-nav-btn" id="qnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
+        <button type="button" class="quick-nav-btn" id="qnav-events" onclick="jumpToSection('events-section')">事件備忘</button>
         <button type="button" class="quick-nav-btn" id="qnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
         <button type="button" class="quick-nav-btn" id="qnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
         <button type="button" class="quick-nav-btn" id="qnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
@@ -2743,6 +3170,7 @@
             <nav class="mobile-nav-menu hidden" id="mobile-quick-nav" aria-label="Quick Index Menu">
                 <button type="button" class="quick-nav-btn active" id="mqnav-holdings" onclick="jumpToSection('holdings-section')">我的庫存</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-watchlist" onclick="jumpToSection('watchlist-section')">觀察雷達</button>
+                <button type="button" class="quick-nav-btn" id="mqnav-events" onclick="jumpToSection('events-section')">事件備忘</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-health" onclick="jumpToSection('health-check-section')">股票健檢</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-ai" onclick="jumpToSection('ai-section')">趨勢選股</button>
                 <button type="button" class="quick-nav-btn" id="mqnav-report" onclick="jumpToSection('ai-report-section')">今日精選深度診斷</button>
@@ -2793,6 +3221,8 @@
                 </span>
             </div>
             <input type="number" id="add-buy-fee" min="0" step="1" placeholder="自動試算（可填 0）" oninput="onAddModalFieldChange('fee')">
+            <div class="label" style="margin-bottom: 4px;" id="lbl-add-reason">操作理由（選填）</div>
+            <input type="text" id="add-reason" maxlength="120" placeholder="例如：站上月線、分批打底、營收加速">
             <div id="add-preview" class="sell-preview-box"></div>
             <div id="add-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -2865,6 +3295,8 @@
                     <input type="number" id="sell-tax-input" min="0" step="1" placeholder="自動試算（可修改）" oninput="onSellModalFieldChange('tax')">
                 </div>
             </div>
+            <div class="label" style="margin-bottom: 4px;" id="lbl-sell-reason">操作理由（選填）</div>
+            <input type="text" id="sell-reason" maxlength="120" placeholder="例如：乖離過大停利、跌破月線防守">
             <div id="sell-preview" class="sell-preview-box"></div>
             <div id="sell-error" class="hidden" style="color: var(--up-color); font-size: 0.74rem; font-weight: 800; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -2916,9 +3348,12 @@
             holdings: [],
             watchlist: [],
             realizedLogs: [],
+            tradeLogs: [],
+            researchEvents: [],
             realizedExpanded: false,
             holdingsSort: 'value',
             feeRatePct: 0.0399,
+            cashReserve: 0,
             prices: {},
             lastPrices: {},
             theme: 'light',
@@ -3499,6 +3934,58 @@
             return raw;
         }
 
+        function getTaipeiMarketStatus(dateObj = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Taipei',
+                weekday: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }).formatToParts(dateObj);
+            const weekday = (parts.find(p => p.type === 'weekday') || {}).value || '';
+            const rawHour = Number((parts.find(p => p.type === 'hour') || {}).value || 0);
+            const hour = Number.isFinite(rawHour) ? (rawHour % 24) : 0;
+            const minute = Number((parts.find(p => p.type === 'minute') || {}).value || 0);
+            const minutesOfDay = hour * 60 + (Number.isFinite(minute) ? minute : 0);
+            const isWeekend = weekday === 'Sat' || weekday === 'Sun';
+            // 台股一般交易時段：週一至週五 09:00–13:35（保留收盤撮合後 5 分鐘緩衝）
+            const isOpen = !isWeekend && minutesOfDay >= 540 && minutesOfDay <= 815;
+            return {
+                isOpen,
+                isWeekend,
+                weekday,
+                hour,
+                minute: Number.isFinite(minute) ? minute : 0,
+                badgeZh: isOpen ? '即時' : (isWeekend ? '週末鎖定收盤' : '休市鎖定收盤'),
+                badgeEn: isOpen ? 'LIVE' : (isWeekend ? 'WEEKEND CLOSE' : 'CLOSE LOCKED'),
+                reasonZh: isOpen
+                    ? '台股盤中即時報價'
+                    : (isWeekend
+                        ? '週六、週日休市：已鎖定 signals.json 收盤價並暫停即時輪詢'
+                        : '非交易時段：已鎖定 signals.json 收盤價並暫停即時輪詢'),
+                reasonEn: isOpen
+                    ? 'Taiwan market live quotes'
+                    : (isWeekend
+                        ? 'Weekend closed: locked to signals.json closing prices, live polling paused'
+                        : 'After-hours: locked to signals.json closing prices, live polling paused')
+            };
+        }
+
+        function updateAutoRefreshLabel() {
+            const labelEl = document.getElementById('auto-refresh-label');
+            if (!labelEl) return;
+            if (!state.autoRefresh) {
+                labelEl.innerText = 'AUTO 60S: OFF';
+                return;
+            }
+            const market = getTaipeiMarketStatus();
+            if (!market.isOpen) {
+                labelEl.innerText = state.lang === 'en' ? 'AUTO 60S: PAUSED' : 'AUTO 60S: 休市暫停';
+            } else {
+                labelEl.innerText = 'AUTO 60S: ON';
+            }
+        }
+
         function updateGlobalSyncTime(timestamp = null, isLive = null) {
             if (timestamp !== null) window.cachedTimestamp = timestamp;
             if (isLive !== null) window.cachedIsLive = Boolean(isLive);
@@ -3510,11 +3997,20 @@
                 dockEl.title = '';
                 return;
             }
-            const liveSuffix = window.cachedIsLive
-                ? (state.lang === 'en' ? ' · LIVE' : ' · 即時')
-                : '';
-            dockEl.innerText = `${formatShortTime(window.cachedTimestamp)}${liveSuffix}`;
-            dockEl.title = `${t['updated_label']}: ${window.cachedTimestamp}${liveSuffix}`;
+            const market = getTaipeiMarketStatus();
+            let suffix = '';
+            let tooltipDetail = '';
+            if (market.isOpen && window.cachedIsLive) {
+                suffix = state.lang === 'en' ? ' · LIVE' : ' · 即時';
+                tooltipDetail = state.lang === 'en' ? market.reasonEn : market.reasonZh;
+            } else if (!market.isOpen) {
+                suffix = state.lang === 'en' ? ` · ${market.badgeEn}` : ` · ${market.badgeZh}`;
+                tooltipDetail = state.lang === 'en' ? market.reasonEn : market.reasonZh;
+            }
+            dockEl.innerText = `${formatShortTime(window.cachedTimestamp)}${suffix}`;
+            dockEl.title = tooltipDetail
+                ? `${t['updated_label']}: ${window.cachedTimestamp} (${tooltipDetail})`
+                : `${t['updated_label']}: ${window.cachedTimestamp}${suffix}`;
         }
 
         function renderLanguage() {
@@ -3651,6 +4147,49 @@
             if (sellSharesInput) sellSharesInput.placeholder = t['lbl_sell_shares'];
             const sellPriceInput = document.getElementById('sell-price');
             if (sellPriceInput) sellPriceInput.placeholder = t['lbl_sell_price'];
+            const isEnLang = state.lang === 'en';
+            const lblAddReason = document.getElementById('lbl-add-reason');
+            const addReasonEl = document.getElementById('add-reason');
+            const lblSellReason = document.getElementById('lbl-sell-reason');
+            const sellReasonEl = document.getElementById('sell-reason');
+            if (lblAddReason) lblAddReason.innerText = isEnLang ? 'TRADE REASON (OPTIONAL)' : '操作理由（選填）';
+            if (addReasonEl) addReasonEl.placeholder = isEnLang ? 'e.g. reclaimed 20D MA, staged entry' : '例如：站上月線、分批打底、營收加速';
+            if (lblSellReason) lblSellReason.innerText = isEnLang ? 'TRADE REASON (OPTIONAL)' : '操作理由（選填）';
+            if (sellReasonEl) sellReasonEl.placeholder = isEnLang ? 'e.g. overheated take-profit, MA20 stop' : '例如：乖離過大停利、跌破月線防守';
+            const titleRisk = document.getElementById('title-risk-overview');
+            const lblRiskMax = document.getElementById('lbl-risk-max-holding');
+            const lblRiskCash = document.getElementById('lbl-risk-cash-input');
+            const lblRiskCashRatio = document.getElementById('lbl-risk-cash-ratio');
+            const lblStress = document.getElementById('lbl-stress-test');
+            const lblStressNote = document.getElementById('lbl-stress-note');
+            if (titleRisk) titleRisk.innerText = isEnLang ? '[RISK OVERVIEW & STRESS TEST]' : '[風險檢視 & 壓力測試]';
+            if (lblRiskMax) lblRiskMax.innerText = isEnLang ? 'MAX SINGLE POSITION (%)' : '單一最大持股佔比 (%)';
+            if (lblRiskCash) lblRiskCash.innerText = isEnLang ? 'CASH RESERVE (TWD)' : '現金預備金（元）';
+            if (lblRiskCashRatio) lblRiskCashRatio.innerText = isEnLang ? 'CASH RESERVE RATIO (%)' : '現金預備金比例 (%)';
+            if (lblStress) lblStress.innerText = isEnLang ? 'Market -20% Stress Test (Est. Drawdown)' : '大盤 -20% 壓力測試（預估帳面縮水）';
+            if (lblStressNote) lblStressNote.innerText = isEnLang
+                ? 'Note: Linear estimate based on total equity value × (-20%); does not represent actual maximum loss.'
+                : '註：以目前總持股總市值 × (-20%) 計算，僅為線性假設估算，不代表實際最大虧損。';
+            const btnRev1 = document.getElementById('btn-copy-review-prompt');
+            const btnRev2 = document.getElementById('btn-history-review-prompt');
+            const revLabel = isEnLang ? '📊 Export Last 20 Trades Prompt' : '📊 匯出近 20 筆復盤 Prompt';
+            if (btnRev1) btnRev1.innerText = revLabel;
+            if (btnRev2) btnRev2.innerText = revLabel;
+            const titleEvents = document.getElementById('title-events');
+            const btnEventsPrompt = document.getElementById('btn-copy-events-prompt');
+            const evSymInput = document.getElementById('event-symbol');
+            const evNoteInput = document.getElementById('event-note');
+            const btnEvAdd = document.getElementById('btn-event-add');
+            const qnavEv = document.getElementById('qnav-events');
+            const mqnavEv = document.getElementById('mqnav-events');
+            if (titleEvents) titleEvents.innerText = isEnLang ? '📅 EVENTS & EX-DIVIDEND CALENDAR' : '📅 事件與除息備忘區';
+            if (btnEventsPrompt) btnEventsPrompt.innerText = isEnLang ? '📅 Copy Holdings Events Prompt' : '📅 複製持股事件查詢 Prompt';
+            if (evSymInput) evSymInput.placeholder = isEnLang ? 'Symbol (e.g. 2330)' : '代號 (如 2330)';
+            if (evNoteInput) evNoteInput.placeholder = isEnLang ? 'Hypothesis to verify (e.g. gross margin & orders)' : '備註要驗證的假設（例如：確認毛利率與訂單能見度）';
+            if (btnEvAdd) btnEvAdd.innerText = isEnLang ? '+ ADD' : '+ 新增';
+            if (qnavEv) qnavEv.innerText = isEnLang ? 'Events' : '事件備忘';
+            if (mqnavEv) mqnavEv.innerText = isEnLang ? 'Events' : '事件備忘';
+            if (typeof renderResearchEvents === 'function') renderResearchEvents();
             const sellFeeInput = document.getElementById('sell-fee-input');
             if (sellFeeInput) sellFeeInput.placeholder = t['ph_sell_fee'];
             const sellTaxInput = document.getElementById('sell-tax-input');
@@ -3727,6 +4266,7 @@
             }
 
             updateGlobalSyncTime();
+            updateAutoRefreshLabel();
 
             renderUserBadge();
             renderHoldings();
@@ -3816,7 +4356,10 @@
                         holdings: state.holdings,
                         watchlist: state.watchlist,
                         realizedLogs: state.realizedLogs,
+                        tradeLogs: state.tradeLogs,
+                        researchEvents: state.researchEvents,
                         feeRatePct: getPreferredFeeRatePct(),
+                        cashReserve: Math.max(0, Math.round(Number(state.cashReserve) || 0)),
                         theme: state.theme,
                         lang: state.lang,
                         username: state.username || localStorage.getItem('sm_user') || ''
@@ -3888,9 +4431,18 @@
                 if (Array.isArray(cloudData.realizedLogs)) {
                     state.realizedLogs = sanitizeRealizedLogs(cloudData.realizedLogs);
                 }
+                if (Array.isArray(cloudData.tradeLogs)) {
+                    state.tradeLogs = sanitizeTradeLogs(cloudData.tradeLogs);
+                }
+                if (Array.isArray(cloudData.researchEvents)) {
+                    state.researchEvents = sanitizeResearchEvents(cloudData.researchEvents);
+                }
                 const cloudFeeRate = parseFeeRatePct(cloudData.feeRatePct, null);
                 if (cloudFeeRate !== null) {
                     state.feeRatePct = cloudFeeRate;
+                }
+                if (cloudData.cashReserve !== undefined && Number.isFinite(Number(cloudData.cashReserve)) && Number(cloudData.cashReserve) >= 0) {
+                    state.cashReserve = Math.round(Number(cloudData.cashReserve));
                 }
                 if (cloudData.theme === 'dark' || cloudData.theme === 'light') {
                     state.theme = cloudData.theme;
@@ -3906,13 +4458,17 @@
                     holdings: state.holdings,
                     watchlist: state.watchlist,
                     realizedLogs: state.realizedLogs,
+                    tradeLogs: state.tradeLogs,
+                    researchEvents: state.researchEvents,
                     feeRatePct: getPreferredFeeRatePct(),
+                    cashReserve: Math.max(0, Math.round(Number(state.cashReserve) || 0)),
                     theme: state.theme,
                     lang: state.lang
                 }));
                 applyTheme();
                 renderLanguage();
                 renderUserBadge();
+                renderResearchEvents();
                 return true;
             } finally {
                 isApplyingCloudData = false;
@@ -4260,6 +4816,7 @@
                 const id = String(item.id || `${date}-${symbol}-${shares}-${sellPrice}-${out.length}`).slice(0, 64);
                 if (seen.has(id)) continue;
                 seen.add(id);
+                const reason = String(item.reason || '').trim().slice(0, 120);
                 const logEntry = {
                     id,
                     date,
@@ -4277,11 +4834,47 @@
                     totalTradeCost,
                     costBasis,
                     netProceeds,
-                    realizedPL
+                    realizedPL,
+                    reason
                 };
                 if (buyFeeRate !== null) logEntry.buyFeeRate = buyFeeRate;
                 if (sellFeeRate !== null) logEntry.sellFeeRate = sellFeeRate;
                 out.push(logEntry);
+            }
+            return out;
+        }
+
+        function sanitizeTradeLogs(list) {
+            if (!Array.isArray(list)) return [];
+            const out = [];
+            const seen = new Set();
+            for (const item of list.slice(0, 200)) {
+                if (!item || typeof item !== 'object') continue;
+                const action = item.action === 'sell' ? 'sell' : 'buy';
+                const symbol = String(item.symbol || '').trim().toUpperCase().slice(0, 12);
+                const shares = Math.floor(Number(item.shares));
+                const price = Number(item.price);
+                if (!symbol || !Number.isFinite(shares) || shares <= 0 || !Number.isFinite(price) || price <= 0) continue;
+                const date = String(item.date || '').trim().slice(0, 20) || getTodayTaipeiDate();
+                const id = String(item.id || `${date}-${action}-${symbol}-${shares}-${price}-${out.length}`).slice(0, 64);
+                if (seen.has(id)) continue;
+                seen.add(id);
+                out.push({
+                    id,
+                    date,
+                    action,
+                    symbol,
+                    name: String(item.name || symbol).trim().slice(0, 40),
+                    shares,
+                    price: Number(price.toFixed(2)),
+                    costBasis: Number.isFinite(Number(item.costBasis)) ? Number(Number(item.costBasis).toFixed(2)) : Number((price * shares).toFixed(2)),
+                    netProceeds: Number.isFinite(Number(item.netProceeds)) ? Number(Number(item.netProceeds).toFixed(2)) : null,
+                    realizedPL: Number.isFinite(Number(item.realizedPL)) ? Number(Number(item.realizedPL).toFixed(2)) : null,
+                    buyFee: Number.isFinite(Number(item.buyFee)) && Number(item.buyFee) >= 0 ? Math.round(Number(item.buyFee)) : 0,
+                    sellFee: Number.isFinite(Number(item.sellFee)) && Number(item.sellFee) >= 0 ? Math.round(Number(item.sellFee)) : 0,
+                    tax: Number.isFinite(Number(item.tax)) && Number(item.tax) >= 0 ? Math.round(Number(item.tax)) : 0,
+                    reason: String(item.reason || '').trim().slice(0, 120)
+                });
             }
             return out;
         }
@@ -4367,12 +4960,34 @@
             };
         }
 
+        function sanitizeResearchEvents(list) {
+            if (!Array.isArray(list)) return [];
+            const out = [];
+            const seen = new Set();
+            for (const item of list.slice(0, 150)) {
+                if (!item || typeof item !== 'object') continue;
+                const date = String(item.date || '').trim().slice(0, 10);
+                const symbol = String(item.symbol || '').trim().toUpperCase().slice(0, 12);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !symbol) continue;
+                const type = String(item.type || '其他').trim().slice(0, 20) || '其他';
+                const note = String(item.note || '').trim().slice(0, 120);
+                const id = String(item.id || `${date}-${symbol}-${type}-${out.length}`).slice(0, 64);
+                if (seen.has(id)) continue;
+                seen.add(id);
+                out.push({ id, date, symbol, type, note });
+            }
+            return out.sort((a, b) => a.date.localeCompare(b.date));
+        }
+
         function saveState() {
             localStorage.setItem('sm_data', JSON.stringify({
                 holdings: state.holdings,
                 watchlist: state.watchlist,
                 realizedLogs: state.realizedLogs,
+                tradeLogs: state.tradeLogs,
+                researchEvents: state.researchEvents,
                 feeRatePct: getPreferredFeeRatePct(),
+                cashReserve: Math.max(0, Math.round(Number(state.cashReserve) || 0)),
                 theme: state.theme,
                 lang: state.lang
             }));
@@ -4507,6 +5122,8 @@
                 const hasTotalCost = item.totalCost !== undefined && item.totalCost !== null && item.totalCost !== '' && Number.isFinite(Number(item.totalCost)) && Number(item.totalCost) > 0;
                 const itemTotalCost = hasTotalCost ? Number(Number(item.totalCost).toFixed(2)) : Number((buyPrice * shares).toFixed(2));
 
+                const itemReason = String(item.reason || '').trim().slice(0, 120);
+
                 if (map.has(sym)) {
                     const prev = map.get(sym);
                     const totalShares = prev.shares + shares;
@@ -4523,12 +5140,14 @@
                     if (mergedBuyFee > 0 || prev.totalCost !== undefined || hasTotalCost) {
                         prev.totalCost = mergedCost;
                     }
+                    if (itemReason) prev.reason = itemReason;
                     if (customTP !== null) prev.targetProfitPct = customTP;
                 } else {
                     const entry = { symbol: sym, buyPrice: Number((itemTotalCost / shares).toFixed(2)), shares };
                     if (hasBuyFee) entry.buyFee = itemBuyFee;
                     if (itemBuyFeeRate !== null) entry.buyFeeRate = itemBuyFeeRate;
                     if (hasTotalCost) entry.totalCost = itemTotalCost;
+                    if (itemReason) entry.reason = itemReason;
                     if (customTP !== null) entry.targetProfitPct = customTP;
                     map.set(sym, entry);
                 }
@@ -4543,8 +5162,13 @@
                 state.holdings = mergeDuplicateHoldings(parsed.holdings || []);
                 state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : ['2330', '0050'];
                 state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs || []);
+                state.tradeLogs = sanitizeTradeLogs(parsed.tradeLogs || []);
+                state.researchEvents = sanitizeResearchEvents(parsed.researchEvents || []);
                 const savedFeeRate = parseFeeRatePct(parsed.feeRatePct, null);
                 state.feeRatePct = savedFeeRate !== null ? savedFeeRate : DEFAULT_FEE_RATE_PCT;
+                state.cashReserve = (parsed.cashReserve !== undefined && Number.isFinite(Number(parsed.cashReserve)) && Number(parsed.cashReserve) >= 0)
+                    ? Math.round(Number(parsed.cashReserve))
+                    : 0;
                 state.theme = parsed.theme || 'light';
                 state.lang = parsed.lang || 'zh';
                 applyTheme();
@@ -4552,7 +5176,10 @@
             } else {
                 state.watchlist = ['2330', '0050'];
                 state.realizedLogs = [];
+                state.tradeLogs = [];
+                state.researchEvents = [];
                 state.feeRatePct = DEFAULT_FEE_RATE_PCT;
+                state.cashReserve = 0;
                 renderLanguage();
             }
         }
@@ -4614,10 +5241,21 @@
             return twSymbolNamesPromise;
         }
 
-        async function fetchLiveQuotes(symbols) {
+        async function fetchLiveQuotes(symbols, options = {}) {
+            const { force = false, onlyMissing = false } = options || {};
+            const market = getTaipeiMarketStatus();
+            if (!market.isOpen && !force) {
+                return false;
+            }
             const endpoint = getLiveQuoteEndpoint();
             if (!endpoint || !Array.isArray(symbols) || symbols.length === 0) return false;
-            const uniqueSyms = [...new Set(symbols.map(s => String(s || '').trim().toUpperCase()).filter(Boolean))];
+            let uniqueSyms = [...new Set(symbols.map(s => String(s || '').trim().toUpperCase()).filter(Boolean))];
+            if (onlyMissing) {
+                uniqueSyms = uniqueSyms.filter(sym => {
+                    const cached = window.cachedQuotes && window.cachedQuotes[sym];
+                    return !(cached && cached.current !== null && cached.current !== undefined);
+                });
+            }
             if (uniqueSyms.length === 0) return false;
 
             try {
@@ -4640,11 +5278,13 @@
                         prevClose: live.prevClose ?? existing.prevClose,
                         name: resolveStockName(sym, existing.name || live.name),
                         type: live.type || existing.type || 'tse',
-                        confidence: live.confidence || 'LIVE (TWSE 即時)'
+                        confidence: market.isOpen
+                            ? (live.confidence || 'LIVE (TWSE 即時)')
+                            : (existing.confidence || '收盤快取')
                     };
                 }
 
-                if (payload.timestamp) {
+                if (market.isOpen && payload.timestamp) {
                     updateGlobalSyncTime(payload.timestamp, true);
                 }
                 return true;
@@ -4681,7 +5321,12 @@
             if (!symbol) return;
             document.getElementById('btn-fetch-price').innerText = '...';
             try {
-                await fetchLiveQuotes([symbol]);
+                const market = getTaipeiMarketStatus();
+                if (market.isOpen) {
+                    await fetchLiveQuotes([symbol]);
+                } else {
+                    await fetchLiveQuotes([symbol], { force: true, onlyMissing: true });
+                }
                 const price = await fetchPrice(symbol);
                 if (price && price.current) {
                     document.getElementById('add-price').value = price.current;
@@ -4731,7 +5376,12 @@
                 ...(latestSignalsData || []).map(s => s.symbol).filter(Boolean)
             ])];
 
-            const liveUpdated = await fetchLiveQuotes(symbols);
+            const market = getTaipeiMarketStatus();
+            const liveUpdated = market.isOpen ? await fetchLiveQuotes(symbols) : false;
+            if (!market.isOpen) {
+                updateGlobalSyncTime(null, false);
+            }
+            updateAutoRefreshLabel();
 
             for (const sym of symbols) {
                 state.prices[sym] = await fetchPrice(sym);
@@ -4752,7 +5402,9 @@
             if (showBtnFeedback) {
                 syncBtn.innerText = liveUpdated
                     ? (state.lang === 'zh' ? '✓ 已即時同步' : '✓ LIVE')
-                    : (state.lang === 'zh' ? '✓ 已更新' : '✓ SYNCED');
+                    : (!market.isOpen
+                        ? (state.lang === 'zh' ? '✓ 休市鎖定收盤' : '✓ CLOSE LOCKED')
+                        : (state.lang === 'zh' ? '✓ 已更新' : '✓ SYNCED'));
                 setTimeout(() => {
                     syncBtn.innerText = dict[state.lang]['sync'];
                     syncBtn.disabled = false;
@@ -5300,6 +5952,9 @@
 
                 const adviceHtml = isLoaded ? renderHoldingAdviceHtml(h, currentPrice, stockName) : '';
                 const alertsHtml = isLoaded ? renderHoldingAlertsHtml(h, currentPrice, stockName) : '';
+                const cachedQ = window.cachedQuotes && window.cachedQuotes[h.symbol];
+                const weeklyBadgeHtml = cachedQ ? renderWeeklyTrendBadge(resolveWeeklyTrend(null, cachedQ)) : '';
+                const safeStockNameArg = String(stockName || '').replace(/'/g, '');
                 const card = document.createElement('div');
                 card.className = `card ${isWarning ? 'warning-highlight' : ''}`;
                 card.innerHTML = `
@@ -5310,10 +5965,13 @@
                         <button type="button" class="card-close-btn" onclick="removeHolding(${index})" aria-label="Remove">×</button>
                     </div>
                     <div class="holding-card-head">
-                        <a href="#health-${h.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${h.symbol}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
-                            <span class="stock-code-line">${h.symbol}</span>
-                            <span class="stock-name-line">${stockName}</span>
-                        </a>
+                        <div style="display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+                            <a href="#health-${h.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${h.symbol}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
+                                <span class="stock-code-line">${h.symbol}</span>
+                                <span class="stock-name-line">${stockName}</span>
+                            </a>
+                            ${weeklyBadgeHtml}
+                        </div>
                     </div>
                     ${tagsHtml ? `<div style="margin-bottom:10px;">${tagsHtml}</div>` : ''}
                     <div class="stock-row">
@@ -5347,6 +6005,9 @@
                     </div>
                     ${adviceHtml}
                     ${alertsHtml}
+                    <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+                        ${renderAiToolboxHtml(h.symbol, stockName, isLoaded ? currentPrice : '', '', 'card-sell-btn', false)}
+                    </div>
                 `;
                 container.appendChild(card);
             });
@@ -5381,6 +6042,9 @@
                 const displayDayDiff = isLoaded ? (dayDiff >= 0 ? '▲' : '▼') + Math.abs(dayPercent) + '%' : 'N/A';
 
                 const priceArg = isLoaded ? currentPrice : '';
+                const cachedQ = window.cachedQuotes && window.cachedQuotes[sym];
+                const weeklyBadgeHtml = cachedQ ? renderWeeklyTrendBadge(resolveWeeklyTrend(null, cachedQ)) : '';
+                const safeWatchNameArg = String(stockName || '').replace(/'/g, '');
                 const card = document.createElement('div');
                 card.className = `card`;
                 card.style.marginBottom = '10px';
@@ -5388,10 +6052,13 @@
                 card.innerHTML = `
                     <button class="card-close-btn" onclick="removeWatchlist('${sym}')" aria-label="Remove">×</button>
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding-right:24px;">
-                        <a href="#health-${sym}" onclick="event.preventDefault(); runStockHealthCheck('${sym}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
-                            <span class="stock-code-line">${sym}</span>
-                            <span class="stock-name-line">${stockName}</span>
-                        </a>
+                        <div style="display:flex; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+                            <a href="#health-${sym}" onclick="event.preventDefault(); runStockHealthCheck('${sym}');" class="stock-link stock-title-stack" title="${t['health_check_title']}">
+                                <span class="stock-code-line">${sym}</span>
+                                <span class="stock-name-line">${stockName}</span>
+                            </a>
+                            ${weeklyBadgeHtml}
+                        </div>
                         <div style="text-align:right; flex-shrink:0; padding-top:2px;">
                             <span class="value" style="margin-right:8px;">${displayPrice}</span>
                             <span class="label ${dayDiff >= 0 ? 'up' : 'down'}">${displayDayDiff}</span>
@@ -5399,7 +6066,10 @@
                     </div>
                     <div class="watch-card-bottom">
                         ${tagsHtml}
-                        <button type="button" class="card-sell-btn" style="margin-left:auto; flex-shrink:0;" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
+                        <div style="margin-left:auto; display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                            ${renderAiToolboxHtml(sym, stockName, priceArg, '', 'card-sell-btn', false)}
+                            <button type="button" class="card-sell-btn" onclick="showAddModalForSymbol('${sym}', '${priceArg}')">${t['add_to_holding']}</button>
+                        </div>
                     </div>
                 `;
                 container.appendChild(card);
@@ -5444,20 +6114,34 @@
             }
         }
 
+        function onCashReserveChange() {
+            const el = document.getElementById('cash-reserve-input');
+            const raw = el ? String(el.value).trim() : '';
+            const n = raw === '' ? 0 : Math.max(0, Math.floor(Number(raw)));
+            state.cashReserve = Number.isFinite(n) && n >= 0 ? n : 0;
+            saveState();
+            updateTotalPL();
+        }
+
         function updateTotalPL() {
             let totalCost = 0;
             let totalValue = 0;
             let totalPL = 0;
+            let maxHoldingVal = 0;
+            let maxHoldingSym = '';
             state.holdings.forEach(h => {
                 const cost = getHoldingTotalCost(h);
                 totalCost += cost;
                 const price = state.prices[h.symbol]?.current;
+                let value = cost;
                 if (price !== undefined && price !== null) {
-                    const value = price * h.shares;
-                    totalValue += value;
+                    value = price * h.shares;
                     totalPL += (value - cost);
-                } else {
-                    totalValue += cost;
+                }
+                totalValue += value;
+                if (value > maxHoldingVal) {
+                    maxHoldingVal = value;
+                    maxHoldingSym = h.symbol;
                 }
             });
             const roi = totalCost > 0 ? ((totalPL / totalCost) * 100).toFixed(2) : '0.00';
@@ -5471,6 +6155,49 @@
                 const roiSign = Number(roi) > 0 ? '+' : '';
                 plEl.innerText = `${sign}$ ${Math.round(totalPL).toLocaleString()} (${roiSign}${roi}%)`;
                 plEl.className = `summary-value ${totalPL >= 0 ? 'up' : 'down'}`;
+            }
+
+            // Portfolio Risk Overview & -20% Stress Test
+            const isEn = state.lang === 'en';
+            const cashReserve = Number.isFinite(Number(state.cashReserve)) && Number(state.cashReserve) >= 0
+                ? Math.round(Number(state.cashReserve))
+                : 0;
+            const cashInputEl = document.getElementById('cash-reserve-input');
+            if (cashInputEl && document.activeElement !== cashInputEl) {
+                cashInputEl.value = cashReserve > 0 ? String(cashReserve) : '';
+            }
+            const maxRatio = totalValue > 0 ? (maxHoldingVal / totalValue) * 100 : 0;
+            const totalPortfolioWithCash = totalValue + cashReserve;
+            const cashRatio = totalPortfolioWithCash > 0 ? (cashReserve / totalPortfolioWithCash) * 100 : 0;
+            const stressLoss = Math.round(totalValue * -0.2);
+
+            const maxHoldEl = document.getElementById('risk-max-holding');
+            const warnBadgeEl = document.getElementById('risk-concentration-badge');
+            const cashRatioEl = document.getElementById('risk-cash-ratio');
+            const stressValEl = document.getElementById('risk-stress-value');
+
+            if (maxHoldEl) {
+                if (maxHoldingSym && totalValue > 0) {
+                    const maxName = resolveStockName(maxHoldingSym, state.prices[maxHoldingSym]?.name);
+                    maxHoldEl.innerText = `${maxHoldingSym} ${maxName} · ${maxRatio.toFixed(1)}%`;
+                } else {
+                    maxHoldEl.innerText = '0.0%';
+                }
+                maxHoldEl.className = `value ${maxRatio > 35 ? 'up' : ''}`;
+            }
+            if (warnBadgeEl) {
+                warnBadgeEl.innerText = isEn
+                    ? `⚠️ Concentration Risk (${maxRatio.toFixed(1)}% > 35%)`
+                    : `⚠️ 單一持股集中風險（${maxRatio.toFixed(1)}% > 35%）`;
+                warnBadgeEl.classList.toggle('hidden', !(maxRatio > 35));
+            }
+            if (cashRatioEl) {
+                cashRatioEl.innerText = `${cashRatio.toFixed(1)}%`;
+            }
+            if (stressValEl) {
+                stressValEl.innerText = stressLoss < 0
+                    ? `-$ ${Math.abs(stressLoss).toLocaleString()}`
+                    : '$ 0';
             }
         }
 
@@ -5630,6 +6357,96 @@
             renderTagFilterMatches();
         }
 
+        function resolveWeeklyTrend(item, quoteInfo = null) {
+            const raw = (item && (item.weeklyTrend || (item.metrics && item.metrics.weeklyTrend)))
+                || (quoteInfo && (quoteInfo.weeklyTrend || (quoteInfo.metrics && quoteInfo.metrics.weeklyTrend)))
+                || '資料不足';
+            if (raw === '偏多' || raw === '盤整' || raw === '偏空') return raw;
+            return '資料不足';
+        }
+
+        function renderWeeklyTrendBadge(weeklyTrend) {
+            const isEn = state.lang === 'en';
+            const trend = (weeklyTrend === '偏多' || weeklyTrend === '盤整' || weeklyTrend === '偏空') ? weeklyTrend : '資料不足';
+            const map = {
+                '偏多': { cls: 'weekly-bull', text: isEn ? '20W: Bullish' : '週線：偏多' },
+                '盤整': { cls: 'weekly-flat', text: isEn ? '20W: Sideways' : '週線：盤整' },
+                '偏空': { cls: 'weekly-bear', text: isEn ? '20W: Bearish' : '週線：偏空' },
+                '資料不足': { cls: 'weekly-na', text: isEn ? '20W: N/A' : '週線：資料不足' }
+            };
+            const cfg = map[trend];
+            return `<span class="weekly-trend-badge ${cfg.cls}" title="${isEn ? 'Weekly 20-week MA major trend filter' : '20 週均線大格局濾網'}">${cfg.text}</span>`;
+        }
+
+        function resolveTradePlan(item, quoteInfo = null, livePrice = null) {
+            const src = (item && item.entryRange && item.entryRange !== 'N/A')
+                ? item
+                : ((quoteInfo && quoteInfo.entryRange && quoteInfo.entryRange !== 'N/A') ? quoteInfo : null);
+            const m = (item && item.metrics) || (quoteInfo && quoteInfo.metrics) || {};
+            const price = (livePrice !== null && livePrice !== undefined && Number(livePrice) > 0)
+                ? Number(livePrice)
+                : ((quoteInfo && Number(quoteInfo.current) > 0) ? Number(quoteInfo.current) : ((item && Number(item.current) > 0) ? Number(item.current) : null));
+
+            let entryRange = src ? src.entryRange : 'N/A';
+            let invalidationPrice = (src && Number.isFinite(Number(src.invalidationPrice)) && Number(src.invalidationPrice) > 0) ? Number(src.invalidationPrice) : null;
+            let targetPrice = (src && Number.isFinite(Number(src.targetPrice)) && Number(src.targetPrice) > 0) ? Number(src.targetPrice) : null;
+
+            // Graceful fallback from MA20 if signals.json hasn't regenerated tradePlan yet
+            if (!src && Number.isFinite(Number(m.ma20)) && Number(m.ma20) > 0) {
+                const ma20 = Number(m.ma20);
+                const low = Number((ma20 * 0.98).toFixed(2));
+                const high = Number((ma20 * 1.02).toFixed(2));
+                entryRange = `${low.toFixed(2)} ~ ${high.toFixed(2)}`;
+                invalidationPrice = low;
+                targetPrice = Number((ma20 * 1.08).toFixed(2));
+            }
+
+            let rrRatio = 'N/A';
+            if (price !== null && invalidationPrice !== null && targetPrice !== null) {
+                const risk = price - invalidationPrice;
+                const reward = targetPrice - price;
+                if (risk > 0 && reward > 0 && Number.isFinite(reward / risk)) {
+                    rrRatio = Number((reward / risk).toFixed(2));
+                }
+            } else if (src && src.rrRatio !== undefined && src.rrRatio !== null && src.rrRatio !== 'N/A' && Number.isFinite(Number(src.rrRatio)) && Number(src.rrRatio) > 0) {
+                rrRatio = Number(Number(src.rrRatio).toFixed(2));
+            }
+
+            return { entryRange, invalidationPrice, targetPrice, rrRatio };
+        }
+
+        function renderTradePlanBox(item, quoteInfo = null, livePrice = null) {
+            const isEn = state.lang === 'en';
+            const plan = resolveTradePlan(item, quoteInfo, livePrice);
+            if (plan.entryRange === 'N/A' && plan.invalidationPrice === null && plan.targetPrice === null) return '';
+            const invStr = plan.invalidationPrice !== null ? plan.invalidationPrice.toFixed(2) : 'N/A';
+            const tgtStr = plan.targetPrice !== null ? plan.targetPrice.toFixed(2) : 'N/A';
+            const rrStr = plan.rrRatio === 'N/A' ? 'N/A' : `1 : ${Number(plan.rrRatio).toFixed(2)}`;
+            const rrCls = (plan.rrRatio !== 'N/A' && Number(plan.rrRatio) >= 2) ? 'up' : '';
+            return `
+                <div class="trade-plan-box">
+                    <div class="trade-plan-grid">
+                        <div class="trade-plan-cell">
+                            <div class="label">${isEn ? 'Entry Range' : '進場區間'}</div>
+                            <div class="value">${plan.entryRange}</div>
+                        </div>
+                        <div class="trade-plan-cell">
+                            <div class="label">${isEn ? 'Invalidation' : '失效點'}</div>
+                            <div class="value">${invStr}</div>
+                        </div>
+                        <div class="trade-plan-cell">
+                            <div class="label">${isEn ? 'Target Price' : '目標價'}</div>
+                            <div class="value">${tgtStr}</div>
+                        </div>
+                        <div class="trade-plan-cell">
+                            <div class="label">${isEn ? 'Risk / Reward' : '風險報酬比'}</div>
+                            <div class="value ${rrCls}">${rrStr}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         function renderDarkHorseSection() {
             const panel = document.getElementById('dark-horse-panel');
             const content = document.getElementById('dark-horse-content');
@@ -5661,7 +6478,8 @@
                 const b = item.buffett || {};
                 const m = item.metrics || (quoteInfo && quoteInfo.metrics) || {};
                 const roeVal = (b.roe ?? m.roe);
-                const peVal = (b.pe ?? m.pe);
+                const peVal = (item.peRatio ?? b.pe ?? m.pe ?? (quoteInfo && quoteInfo.peRatio));
+                const yieldVal = (item.dividendYield ?? m.yield ?? (quoteInfo && quoteInfo.dividendYield));
                 const gmVal = (b.grossMargin ?? m.grossMargin);
                 const fcfVal = (b.fcfBillion ?? m.fcfBillion);
                 const volVal = m.volMultiplier;
@@ -5672,14 +6490,18 @@
                 const a = item.analysis || {};
                 const biasVal = computeLiveBias20(numericPrice, a.reason, m);
                 const trafficLightHtml = renderPriceTrafficLight(numericPrice, a.entry_zone);
+                const weeklyBadgeHtml = renderWeeklyTrendBadge(resolveWeeklyTrend(item, quoteInfo));
+                const tradePlanHtml = renderTradePlanBox(item, quoteInfo, numericPrice);
                 const inWatch = state.watchlist.includes(item.symbol);
                 const priceArg = numericPrice !== null ? numericPrice : '';
+                const safeNameArg = String(item.name || '').replace(/'/g, '');
 
                 return `
                     <div class="dark-horse-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <div style="font-weight:900; font-size:1.1rem;">
+                            <div style="font-weight:900; font-size:1.1rem; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
                                 <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${item.symbol} ${item.name || ''}</a>
+                                ${weeklyBadgeHtml}
                                 ${ownedTag}
                             </div>
                             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
@@ -5688,9 +6510,11 @@
                             </div>
                         </div>
                         ${renderTagBadges(sTags, item.symbol, item.type)}
+                        ${tradePlanHtml}
                         <div class="buffett-grid">
                             <div class="buffett-cell"><div class="label">ROE</div><div class="value">${roeVal !== null && roeVal !== undefined ? roeVal + '%' : 'N/A'}</div></div>
                             <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${peVal !== null && peVal !== undefined ? peVal + 'x' : 'N/A'}</div></div>
+                            <div class="buffett-cell"><div class="label">${state.lang === 'en' ? 'Yield' : '殖利率'}</div><div class="value">${yieldVal !== null && yieldVal !== undefined ? yieldVal + '%' : 'N/A'}</div></div>
                             <div class="buffett-cell"><div class="label">${t['lbl_gross_margin']}</div><div class="value">${gmVal !== null && gmVal !== undefined ? gmVal + '%' : 'N/A'}</div></div>
                             <div class="buffett-cell"><div class="label">${t['lbl_fcf']}</div><div class="value">${fcfVal !== null && fcfVal !== undefined ? fcfVal + t['unit_billion'] : 'N/A'}</div></div>
                             <div class="buffett-cell"><div class="label">${t['lbl_bias20']}</div><div class="value">${biasVal !== null && biasVal !== undefined ? biasVal + '%' : 'N/A'}</div></div>
@@ -5705,6 +6529,7 @@
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${item.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                             <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${item.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
+                            ${renderAiToolboxHtml(item.symbol, item.name || '', priceArg, item.category || '', 'nav-btn', true)}
                         </div>
                     </div>
                 `;
@@ -6081,13 +6906,18 @@
                         : `月線正乖離達 +${liveBias20.toFixed(1)}% 偏大，切忌追高，建議等回測支撐。`)
                     : (analysisObj.risk_warning || '');
                 const trafficLightHtml = renderPriceTrafficLight(curr, analysisObj.entry_zone);
+                const weeklyBadgeHtml = renderWeeklyTrendBadge(resolveWeeklyTrend(s, quoteInfo));
+                const tradePlanHtml = renderTradePlanBox(s, quoteInfo, curr);
                 const inWatch = state.watchlist.includes(s.symbol);
                 const priceArg = curr !== null ? curr : '';
+                const safeNameArg = String(s.name || '').replace(/'/g, '');
                 const isEtf = isTaiwanEtf(s.symbol, s.name) || s.category === '熱門ETF';
 
                 let gridCellsHtml = '';
+                const peValSig = (s.peRatio ?? m.pe ?? (quoteInfo && quoteInfo.peRatio));
+                const yieldValSig = (s.dividendYield ?? m.yield ?? (quoteInfo && quoteInfo.dividendYield));
                 if (isEtf) {
-                    const yieldVal = (m.yield !== null && m.yield !== undefined) ? `${m.yield}%` : 'N/A';
+                    const yieldVal = (yieldValSig !== null && yieldValSig !== undefined) ? `${yieldValSig}%` : 'N/A';
                     const divYVal = (m.divYears !== null && m.divYears !== undefined && m.divYears > 0)
                         ? (isEn ? `${m.divYears}Y` : `${m.divYears} 年`)
                         : 'N/A';
@@ -6107,7 +6937,8 @@
                             : `<div class="buffett-cell"><div class="label">${t['lbl_fcf']}</div><div class="value">N/A</div></div>`);
                     gridCellsHtml = `
                         <div class="buffett-cell"><div class="label">ROE</div><div class="value">${m.roe !== null && m.roe !== undefined ? m.roe + '%' : 'N/A'}</div></div>
-                        <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${m.pe !== null && m.pe !== undefined ? m.pe + 'x' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${t['lbl_pe']}</div><div class="value">${peValSig !== null && peValSig !== undefined ? peValSig + 'x' : 'N/A'}</div></div>
+                        <div class="buffett-cell"><div class="label">${isEn ? 'Yield' : '殖利率'}</div><div class="value">${yieldValSig !== null && yieldValSig !== undefined ? yieldValSig + '%' : 'N/A'}</div></div>
                         <div class="buffett-cell"><div class="label">${t['lbl_gross_margin']}</div><div class="value">${m.grossMargin !== null && m.grossMargin !== undefined ? m.grossMargin + '%' : 'N/A'}</div></div>
                         ${fourthCell}
                         <div class="buffett-cell"><div class="label">${t['lbl_bias20']}</div><div class="value">${liveBias20 !== null && liveBias20 !== undefined ? liveBias20 + '%' : 'N/A'}</div></div>
@@ -6118,8 +6949,9 @@
                 return `
                     <div class="dark-horse-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <div style="font-weight:900; font-size:1.1rem; display:flex; align-items:center; flex-wrap:wrap;">
+                            <div style="font-weight:900; font-size:1.1rem; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
                                 <a href="${quoteUrl}" target="_blank" rel="noopener noreferrer" class="stock-link" title="${t['gf_label']}">${s.symbol} ${s.name || ''}</a>
+                                ${weeklyBadgeHtml}
                                 ${catTag}
                                 ${ownedTag}
                             </div>
@@ -6129,6 +6961,7 @@
                             </div>
                         </div>
                         ${renderTagBadges(sTags, s.symbol, s.type)}
+                        ${tradePlanHtml}
                         <div class="buffett-grid">
                             ${gridCellsHtml}
                         </div>
@@ -6141,6 +6974,7 @@
                         <div class="dark-horse-actions">
                             <button type="button" class="nav-btn ${inWatch ? 'watch-active' : ''}" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" title="${inWatch ? t['unwatch_title'] : ''}" onclick="quickAddWatchlist('${s.symbol}')">${inWatch ? t['in_watch'] : t['add_to_watch']}</button>
                             <button type="button" class="nav-btn" style="margin-left:0; font-size:0.7rem; padding:3px 9px;" onclick="showAddModalForSymbol('${s.symbol}', '${priceArg}')">${t['add_to_holding']}</button>
+                            ${renderAiToolboxHtml(s.symbol, s.name || '', priceArg, s.category || '', 'nav-btn', true)}
                         </div>
                     </div>
                 `;
@@ -6196,6 +7030,7 @@
             const map = {
                 'holdings-section': ['qnav-holdings', 'mqnav-holdings'],
                 'watchlist-section': ['qnav-watchlist', 'mqnav-watchlist'],
+                'events-section': ['qnav-events', 'mqnav-events'],
                 'health-check-section': ['qnav-health', 'mqnav-health'],
                 'ai-section': ['qnav-ai', 'mqnav-ai'],
                 'ai-report-section': ['qnav-report', 'mqnav-report'],
@@ -6210,7 +7045,7 @@
         }
 
         function updateQuickNavOnScroll() {
-            const sections = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
+            const sections = ['holdings-section', 'watchlist-section', 'events-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             const offset = 120;
             let current = sections[0];
             for (const id of sections) {
@@ -6388,12 +7223,14 @@
             const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
+            const reasonInput = document.getElementById('add-reason');
             if (symInput) symInput.value = '';
             if (priceInput) priceInput.value = '';
             if (sharesInput) sharesInput.value = '';
             if (rateInput) rateInput.value = String(getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
+            if (reasonInput) reasonInput.value = '';
             updateAddPreview();
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
@@ -6408,6 +7245,7 @@
             const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
+            const reasonInput = document.getElementById('add-reason');
             const cleanSym = String(sym || '').trim().toUpperCase();
             const existing = cleanSym ? state.holdings.find(h => h.symbol.toUpperCase() === cleanSym) : null;
             const existingRate = existing ? getHoldingBuyFeeRate(existing) : null;
@@ -6417,6 +7255,7 @@
             if (rateInput) rateInput.value = String(existingRate !== null ? existingRate : getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
+            if (reasonInput) reasonInput.value = '';
             updateAddPreview();
             document.getElementById('add-modal').classList.remove('hidden');
             document.getElementById('overlay').classList.remove('hidden');
@@ -6467,6 +7306,7 @@
         // Global ESC key handler to close topmost open modal (or mobile nav menu)
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeAllAiToolboxes();
                 const glossaryEl = document.getElementById('glossary-modal');
                 if (glossaryEl && !glossaryEl.classList.contains('hidden')) {
                     hideModal('glossary-modal');
@@ -7566,6 +8406,8 @@
             if (rateEl) {
                 rateEl.value = String(holdingFeeRate !== null ? holdingFeeRate : getPreferredFeeRatePct());
             }
+            const sellReasonEl = document.getElementById('sell-reason');
+            if (sellReasonEl) sellReasonEl.value = '';
             if (errEl) {
                 errEl.classList.add('hidden');
                 errEl.innerText = '';
@@ -7721,6 +8563,7 @@
                 tax: feeTax.tax
             });
             const heldBuyFeeRate = getHoldingBuyFeeRate(h);
+            const sellReason = String((document.getElementById('sell-reason') || {}).value || '').trim().slice(0, 120);
 
             const entry = {
                 id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -7740,7 +8583,8 @@
                 totalTradeCost: calc.totalTradeCost,
                 costBasis: Number(calc.costBasis.toFixed(2)),
                 netProceeds: Number(calc.netProceeds.toFixed(2)),
-                realizedPL: Number(calc.realizedPL.toFixed(2))
+                realizedPL: Number(calc.realizedPL.toFixed(2)),
+                reason: sellReason
             };
             if (heldBuyFeeRate !== null) {
                 entry.buyFeeRate = heldBuyFeeRate;
@@ -7751,6 +8595,22 @@
             }
 
             state.realizedLogs = [entry, ...(Array.isArray(state.realizedLogs) ? state.realizedLogs : [])];
+            state.tradeLogs = [{
+                id: entry.id,
+                date: entry.date,
+                action: 'sell',
+                symbol: entry.symbol,
+                name: entry.name,
+                shares: entry.shares,
+                price: entry.sellPrice,
+                costBasis: entry.costBasis,
+                netProceeds: entry.netProceeds,
+                realizedPL: entry.realizedPL,
+                buyFee: entry.buyFee,
+                sellFee: entry.sellFee,
+                tax: entry.tax,
+                reason: sellReason
+            }, ...(Array.isArray(state.tradeLogs) ? state.tradeLogs : [])].slice(0, 200);
 
             const isFullSell = shares === h.shares;
             if (isFullSell) {
@@ -7807,7 +8667,7 @@
 
         function applyRouteFromHash() {
             const isHistory = window.location.hash === '#history';
-            const mainSectionIds = ['holdings-section', 'watchlist-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
+            const mainSectionIds = ['holdings-section', 'watchlist-section', 'events-section', 'health-check-section', 'ai-section', 'ai-report-section', 'glossary-section'];
             mainSectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', isHistory);
@@ -7966,8 +8826,8 @@
             const logs = getFilteredRealizedLogs();
             const isEn = state.lang === 'en';
             const headers = isEn
-                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Buy Fee Rate (%)', 'Buy Fee', 'Sell Fee Rate (%)', 'Sell Fee', 'Securities Tax', 'Tax Rate', 'Total Trade Cost', 'Net Proceeds', 'Realized P/L', 'ROI (%)']
-                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出單價', '買進手續費率(%)', '買進手續費', '賣出手續費率(%)', '賣出手續費', '證交稅', '稅率', '總交易成本', '實際淨入帳', '已實現淨損益', '報酬率(%)'];
+                ? ['Date', 'Symbol', 'Name', 'Shares', 'Avg Cost', 'Sell Price', 'Buy Fee Rate (%)', 'Buy Fee', 'Sell Fee Rate (%)', 'Sell Fee', 'Securities Tax', 'Tax Rate', 'Total Trade Cost', 'Net Proceeds', 'Realized P/L', 'ROI (%)', 'Reason']
+                : ['賣出日期', '股票代號', '股票名稱', '賣出股數', '買進均價', '賣出單價', '買進手續費率(%)', '買進手續費', '賣出手續費率(%)', '賣出手續費', '證交稅', '稅率', '總交易成本', '實際淨入帳', '已實現淨損益', '報酬率(%)', '操作理由'];
             const esc = (v) => {
                 const s = String(v ?? '');
                 return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -8002,7 +8862,8 @@
                     totalTradeCost,
                     Math.round(Number(item.netProceeds) || 0),
                     Math.round(pl),
-                    roi
+                    roi,
+                    item.reason || ''
                 ].map(esc).join(','));
             });
             const csvContent = '\uFEFF' + lines.join('\r\n');
@@ -8080,13 +8941,18 @@
                 const buyRateTag = parseFeeRatePct(item.buyFeeRate, null) !== null ? ` (${formatFeeRatePct(item.buyFeeRate)})` : '';
                 const sellRateTag = parseFeeRatePct(item.sellFeeRate, null) !== null ? ` (${formatFeeRatePct(item.sellFeeRate)})` : '';
                 const safeId = String(item.id).replace(/'/g, '');
+                const reasonHtml = item.reason
+                    ? `<div class="realized-reason-chip">${isEn ? 'Reason: ' : '操作理由：'}${String(item.reason).replace(/</g, '&lt;')}</div>`
+                    : '';
                 const metaHtml = isEn
                     ? `<span>Sold ${Number(item.shares).toLocaleString()} sh @ ${Number(item.sellPrice).toFixed(2)} (Avg ${Number(item.buyPrice).toFixed(2)})</span>
                        <span>Gross $ ${Math.round(gross).toLocaleString()} → Net $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <div class="realized-cost-chip">Trade Costs $ ${totalTradeCost.toLocaleString()} · Buy Fee $ ${buyFee.toLocaleString()}${buyRateTag} · Sell Fee $ ${sellFee.toLocaleString()}${sellRateTag} · Tax $ ${tax.toLocaleString()} (${taxPct})</div>`
+                       <div class="realized-cost-chip">Trade Costs $ ${totalTradeCost.toLocaleString()} · Buy Fee $ ${buyFee.toLocaleString()}${buyRateTag} · Sell Fee $ ${sellFee.toLocaleString()}${sellRateTag} · Tax $ ${tax.toLocaleString()} (${taxPct})</div>
+                       ${reasonHtml}`
                     : `<span>賣出 ${Number(item.shares).toLocaleString()} 股 @ ${Number(item.sellPrice).toFixed(2)}（攤提均價 ${Number(item.buyPrice).toFixed(2)}）</span>
                        <span>賣出成交 $ ${Math.round(gross).toLocaleString()} → 實際淨入帳 $ ${Math.round(Number(item.netProceeds) || 0).toLocaleString()}</span>
-                       <div class="realized-cost-chip">交易成本合計 $ ${totalTradeCost.toLocaleString()}：買進手續費 $ ${buyFee.toLocaleString()}${buyRateTag} · 賣出手續費 $ ${sellFee.toLocaleString()}${sellRateTag} · 證交稅 $ ${tax.toLocaleString()} (${taxPct})</div>`;
+                       <div class="realized-cost-chip">交易成本合計 $ ${totalTradeCost.toLocaleString()}：買進手續費 $ ${buyFee.toLocaleString()}${buyRateTag} · 賣出手續費 $ ${sellFee.toLocaleString()}${sellRateTag} · 證交稅 $ ${tax.toLocaleString()} (${taxPct})</div>
+                       ${reasonHtml}`;
 
                 return `
                     <div class="realized-item">
@@ -8120,6 +8986,7 @@
             const rateInput = document.getElementById('add-buy-fee-rate');
             const feeInput = document.getElementById('add-buy-fee');
             const tpInput = document.getElementById('add-target-tp');
+            const reasonInput = document.getElementById('add-reason');
             const errEl = document.getElementById('add-error');
 
             const symbol = symInput.value.trim().toUpperCase();
@@ -8130,6 +8997,7 @@
             const rawFeeStr = feeInput ? String(feeInput.value).trim() : '';
             const buyFee = rawFeeStr === '' ? 0 : Math.floor(Number(rawFeeStr));
             const customTP = parseOptionalTargetTP(tpInput ? tpInput.value : null);
+            const buyReason = reasonInput ? String(reasonInput.value || '').trim().slice(0, 120) : '';
 
             const showAddError = (msg, focusEl) => {
                 if (errEl) {
@@ -8162,6 +9030,7 @@
                 existing.buyFee = newBuyFee;
                 existing.buyFeeRate = buyFeeRate;
                 existing.buyPrice = Number((newTotalCost / totalShares).toFixed(2));
+                if (buyReason) existing.reason = buyReason;
                 if (customTP !== null) existing.targetProfitPct = customTP;
             } else {
                 const newEntry = {
@@ -8172,9 +9041,27 @@
                     buyFeeRate,
                     totalCost: batchTotalCost
                 };
+                if (buyReason) newEntry.reason = buyReason;
                 if (customTP !== null && customTP !== 15) newEntry.targetProfitPct = customTP;
                 state.holdings.push(newEntry);
             }
+            const buyName = resolveStockName(symbol, (state.prices[symbol] || (window.cachedQuotes && window.cachedQuotes[symbol]) || {}).name);
+            state.tradeLogs = [{
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                date: getTodayTaipeiDate(),
+                action: 'buy',
+                symbol,
+                name: buyName,
+                shares,
+                price: Number(price.toFixed(2)),
+                costBasis: batchTotalCost,
+                netProceeds: null,
+                realizedPL: null,
+                buyFee,
+                sellFee: 0,
+                tax: 0,
+                reason: buyReason
+            }, ...(Array.isArray(state.tradeLogs) ? state.tradeLogs : [])].slice(0, 200);
             saveState();
             addBuyFeeManual = false;
             symInput.value = '';
@@ -8183,6 +9070,7 @@
             if (rateInput) rateInput.value = String(getPreferredFeeRatePct());
             if (feeInput) feeInput.value = '';
             if (tpInput) tpInput.value = '';
+            if (reasonInput) reasonInput.value = '';
             hideModal('add-modal');
             renderHoldings();
             updateTotalPL();
@@ -8204,12 +9092,408 @@
 
         function toggleAutoRefresh() {
             state.autoRefresh = !state.autoRefresh;
-            document.getElementById('auto-refresh-label').innerText = `AUTO 60S: ${state.autoRefresh ? 'ON' : 'OFF'}`;
+            clearInterval(state.refreshInterval);
+            state.refreshInterval = null;
+            updateAutoRefreshLabel();
             if (state.autoRefresh) {
-                state.refreshInterval = setInterval(() => refreshAll(), 60000);
-            } else {
-                clearInterval(state.refreshInterval);
+                state.refreshInterval = setInterval(() => {
+                    updateAutoRefreshLabel();
+                    if (!getTaipeiMarketStatus().isOpen) {
+                        updateGlobalSyncTime(null, false);
+                        return;
+                    }
+                    refreshAll();
+                }, 60000);
             }
+        }
+
+        function copyTextWithFeedback(text, btnEl = null) {
+            const flash = () => {
+                if (!btnEl) return;
+                const orig = btnEl.dataset.origLabel || btnEl.innerText;
+                btnEl.dataset.origLabel = orig;
+                btnEl.innerText = state.lang === 'en' ? '✓ Copied!' : '✓ 已複製';
+                clearTimeout(btnEl._copyTimer);
+                btnEl._copyTimer = setTimeout(() => {
+                    btnEl.innerText = orig;
+                }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(flash).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); flash(); } catch (e) {}
+                    document.body.removeChild(ta);
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); flash(); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        }
+
+        function closeAllAiToolboxes() {
+            document.querySelectorAll('.ai-toolbox-menu').forEach(menu => menu.classList.add('hidden'));
+            document.querySelectorAll('.ai-toolbox-trigger').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        function toggleAiToolbox(event, btnEl) {
+            if (event) event.stopPropagation();
+            if (!btnEl) return;
+            const wrap = btnEl.closest('.ai-toolbox-wrap');
+            const menu = wrap ? wrap.querySelector('.ai-toolbox-menu') : null;
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            closeAllAiToolboxes();
+            if (willOpen) {
+                menu.classList.remove('hidden');
+                btnEl.classList.add('active');
+                btnEl.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target || !e.target.closest || !e.target.closest('.ai-toolbox-wrap')) {
+                closeAllAiToolboxes();
+            }
+        });
+
+        function renderAiToolboxHtml(symbol, name = '', price = '', categoryHint = '', btnClass = 'nav-btn', alignLeft = false) {
+            const isEn = state.lang === 'en';
+            const cleanSym = String(symbol || '').trim().toUpperCase().replace(/'/g, '');
+            const safeName = String(name || '').replace(/'/g, '');
+            const safeCat = String(categoryHint || '').replace(/'/g, '');
+            const priceVal = (price !== null && price !== undefined && price !== '' && Number.isFinite(Number(price))) ? String(price) : '';
+            const btnStyle = btnClass === 'nav-btn' ? ' style="margin-left:0; font-size:0.7rem; padding:3px 9px;"' : '';
+            const menuAlignCls = alignLeft ? ' align-left' : '';
+            return `
+                <span class="ai-toolbox-wrap">
+                    <button type="button" class="${btnClass} ai-toolbox-trigger"${btnStyle} aria-expanded="false" onclick="toggleAiToolbox(event, this)">🤖 ${isEn ? 'AI Research ▾' : 'AI 研究 ▾'}</button>
+                    <div class="ai-toolbox-menu${menuAlignCls} hidden" role="menu">
+                        <button type="button" class="ai-toolbox-item" onclick="copyAiResearchPrompt('news', '${cleanSym}', '${safeName}', '${priceVal}', '${safeCat}', this)">📰 ${isEn ? 'News Check' : '新聞健檢'}</button>
+                        <button type="button" class="ai-toolbox-item" onclick="copyAiResearchPrompt('devil', '${cleanSym}', '${safeName}', '${priceVal}', '${safeCat}', this)">😈 ${isEn ? 'Devil\'s Advocate' : '反方打臉審查'}</button>
+                        <button type="button" class="ai-toolbox-item" onclick="copyAiResearchPrompt('financials', '${cleanSym}', '${safeName}', '${priceVal}', '${safeCat}', this)">📑 ${isEn ? 'Financials Checklist' : '財報與基本面清單'}</button>
+                        <button type="button" class="ai-toolbox-item" onclick="copyAiResearchPrompt('peers', '${cleanSym}', '${safeName}', '${priceVal}', '${safeCat}', this)">⚖️ ${isEn ? 'Peer Valuation Compare' : '同業估值比較'}</button>
+                    </div>
+                </span>
+            `;
+        }
+
+        function getStockValuationSnapshot(symbol, name = '', price = '', categoryHint = '') {
+            const cleanSym = String(symbol || '').trim().toUpperCase();
+            const liveObj = state.prices[cleanSym] || null;
+            const cachedObj = (window.cachedQuotes && window.cachedQuotes[cleanSym]) || null;
+            const m = (cachedObj && cachedObj.metrics) || {};
+            const resolvedName = resolveStockName(cleanSym, name || (liveObj && liveObj.name) || (cachedObj && cachedObj.name));
+            const rawPrice = (liveObj && Number(liveObj.current) > 0)
+                ? Number(liveObj.current)
+                : ((cachedObj && Number(cachedObj.current) > 0)
+                    ? Number(cachedObj.current)
+                    : (price !== '' && Number.isFinite(Number(price)) && Number(price) > 0 ? Number(price) : null));
+            const priceStr = rawPrice !== null ? rawPrice.toFixed(2) : 'N/A';
+
+            const rawPe = (cachedObj && cachedObj.peRatio !== null && cachedObj.peRatio !== undefined)
+                ? Number(cachedObj.peRatio)
+                : ((m.pe !== null && m.pe !== undefined && Number(m.pe) > 0) ? Number(m.pe) : null);
+            const rawYield = (cachedObj && cachedObj.dividendYield !== null && cachedObj.dividendYield !== undefined)
+                ? Number(cachedObj.dividendYield)
+                : ((m.yield !== null && m.yield !== undefined && Number(m.yield) >= 0) ? Number(m.yield) : null);
+
+            const peStr = (rawPe !== null && Number.isFinite(rawPe) && rawPe > 0) ? `${rawPe.toFixed(2)}x` : 'N/A';
+            const yieldStr = (rawYield !== null && Number.isFinite(rawYield) && rawYield >= 0) ? `${rawYield.toFixed(2)}%` : 'N/A';
+            const category = String(categoryHint || (cachedObj && cachedObj.category) || '').replace(/^熱門產業｜/, '').trim();
+            const industryTheme = (m && m.industryTheme) || '';
+            const holding = state.holdings.find(h => h.symbol.toUpperCase() === cleanSym) || null;
+            const buyReason = holding && holding.reason ? String(holding.reason).trim() : '';
+            return { symbol: cleanSym, name: resolvedName, priceStr, peStr, yieldStr, category, industryTheme, holding, buyReason };
+        }
+
+        function getPeerStocksForSymbol(symbol, categoryHint = '', industryTheme = '') {
+            const cleanSym = String(symbol || '').trim().toUpperCase();
+            const normCat = String(categoryHint || '').replace(/^熱門產業｜/, '').trim();
+            const quotes = window.cachedQuotes || {};
+            const peers = [];
+            const seen = new Set([cleanSym]);
+
+            const pushPeer = (sym, q) => {
+                if (!sym || seen.has(sym) || peers.length >= 3) return;
+                seen.add(sym);
+                const nm = resolveStockName(sym, q && q.name);
+                const pe = (q && q.peRatio !== null && q.peRatio !== undefined) ? q.peRatio : (q && q.metrics ? q.metrics.pe : null);
+                const yld = (q && q.dividendYield !== null && q.dividendYield !== undefined) ? q.dividendYield : (q && q.metrics ? q.metrics.yield : null);
+                const valParts = [];
+                if (pe !== null && pe !== undefined && Number(pe) > 0) valParts.push(`PE ${Number(pe).toFixed(1)}x`);
+                if (yld !== null && yld !== undefined && Number(yld) >= 0) valParts.push(`殖利率 ${Number(yld).toFixed(1)}%`);
+                peers.push(`${sym} ${nm}${valParts.length ? `（${valParts.join(' / ')}）` : ''}`);
+            };
+
+            // 1. Same category in cachedQuotes
+            if (normCat) {
+                for (const [sym, q] of Object.entries(quotes)) {
+                    if (!q) continue;
+                    const qCat = String(q.category || '').replace(/^熱門產業｜/, '').trim();
+                    if (qCat === normCat || (q.industryName && q.industryName === normCat)) {
+                        pushPeer(sym, q);
+                    }
+                }
+            }
+            // 2. Same industryTheme in cachedQuotes
+            if (peers.length < 3 && industryTheme) {
+                for (const [sym, q] of Object.entries(quotes)) {
+                    if (q && q.metrics && q.metrics.industryTheme === industryTheme) {
+                        pushPeer(sym, q);
+                    }
+                }
+            }
+            // 3. Fallback from latestSignalsData in same category
+            if (peers.length < 3 && normCat && Array.isArray(latestSignalsData)) {
+                for (const s of latestSignalsData) {
+                    if (s && s.symbol && s.category === normCat) {
+                        pushPeer(s.symbol, quotes[s.symbol] || s);
+                    }
+                }
+            }
+            return peers;
+        }
+
+        function copyAiResearchPrompt(mode, symbol, name = '', price = '', categoryHint = '', itemBtnEl = null) {
+            const snap = getStockValuationSnapshot(symbol, name, price, categoryHint);
+            if (!snap.symbol) return;
+            const today = getTodayTaipeiDate();
+            const isEn = state.lang === 'en';
+            const headerLine = isEn
+                ? `Target: [${snap.symbol} ${snap.name}] | Latest Close/Quote: ${snap.priceStr} TWD | P/E: ${snap.peStr} | Yield: ${snap.yieldStr} | Date: ${today}`
+                : `標的：【${snap.symbol} ${snap.name}】｜最新收盤／報價：${snap.priceStr} 元｜本益比：${snap.peStr}｜殖利率：${snap.yieldStr}｜基準日期：${today}`;
+
+            let promptText = '';
+            if (mode === 'devil') {
+                const thesisBlock = snap.buyReason
+                    ? (isEn
+                        ? `\nMy recorded buy/holding thesis: "${snap.buyReason}"`
+                        : `\n我目前庫存紀錄的操作／買進理由：「${snap.buyReason}」`)
+                    : (isEn
+                        ? `\n(I have not recorded a specific buy reason yet; please stress-test the typical bullish thesis for this stock.)`
+                        : `\n（目前尚未填寫特定買進理由，請針對市場對此股最常見的多方論點進行反方檢驗。）`);
+                promptText = isEn
+                    ? `Please act as a rigorous Devil's Advocate equity researcher reviewing ${headerLine}.${thesisBlock}\n1. Identify the top 3 blind spots or structural risks I may be overlooking (margin pressure, customer concentration, capex cycle, valuation compression, or competition).\n2. Challenge the bullish thesis with objective financial/industry evidence.\n3. Define clear, measurable Invalidation Conditions that mean I should cut or reduce the position.\n4. Do NOT fabricate any statistics, price moves, or earnings numbers.`
+                    : `請擔任嚴謹的「反方打臉研究員」，針對以下標的檢驗我的投資假設：\n${headerLine}${thesisBlock}\n1. 指出我可能忽略的 3 個關鍵盲點或結構性風險（毛利率壓力、客戶集中度、庫存／資本支出週期、估值修正或競爭威脅）。\n2. 針對上述理由提出客觀的反向論據與歷史類似案例。\n3. 條列明確可量化的「論點失效條件（Invalidation Conditions）」，告訴我出現哪些訊號就該紀律減碼或停損。\n4. 嚴禁捏造任何未經查證的數字、漲跌幅或營收數據；查無資料請直接註明。`;
+            } else if (mode === 'financials') {
+                promptText = isEn
+                    ? `Please compile a structured Financials & Fundamentals Checklist for:\n${headerLine}\n1. Summarize latest quarterly/annual Revenue trend, Gross Margin, Operating Margin, and Free Cash Flow from official financial statements or earnings calls.\n2. Flag any notable one-off items (FX gains/losses, asset disposals, subsidies, or inventory write-downs) that distort headline EPS.\n3. Note exact data sources and explicitly highlight any data gaps or unverified items — do NOT fabricate numbers.`
+                    : `請依最新公開財報與法說會資料，整理以下標的之「財報與基本面檢核清單」：\n${headerLine}\n1. 條列近期「營收動能」、「毛利率／營益率變化」、「營業現金流與自由現金流」表現。\n2. 檢查是否存在「一次性業外項目」（匯兌損益、處分資產、補助款或存貨跌價回沖）影響表面 EPS。\n3. 逐項標註資料來源與財報季度；若有資料缺口或尚未公布請明確標示「待確認／無資料」，切勿捏造任何數字。`;
+            } else if (mode === 'peers') {
+                const peers = getPeerStocksForSymbol(snap.symbol, snap.category, snap.industryTheme);
+                const peerLine = peers.length > 0
+                    ? (isEn
+                        ? `Peer stocks in the same industry: ${peers.join(', ')}`
+                        : `同產業代表同業對照：${peers.join('、')}`)
+                    : (isEn
+                        ? `Please select 2–3 direct listed Taiwan peers in the same industry.`
+                        : `請自動挑選 2～3 檔台股最直接的同產業競爭同業進行對照。`);
+                promptText = isEn
+                    ? `Please perform a Peer Valuation & Business Model Comparison for:\n${headerLine}\n${peerLine}\n1. Compare business model, product mix, gross margin structure, and competitive moat across these peers.\n2. Explain WHY valuation multiples (P/E, yield) differ — explicitly avoid judging a stock as "cheap" solely because of a lower P/E.\n3. Highlight what catalyst or risk would narrow or widen the valuation gap. Do NOT fabricate financial figures.`
+                    : `請進行客觀的「同業估值與商業模式比較」：\n${headerLine}\n${peerLine}\n1. 比較上述標的在商業模式、產品組合、毛利率結構與競爭護城河上的核心差異。\n2. 解釋彼此本益比（P/E）與殖利率差異背後的合理原因——**切勿單以低本益比就判定便宜**，請區分「價值低估」與「基本面折價／價值陷阱」。\n3. 指出哪些基本面催化劑或風險會收斂／擴大估值差距；嚴禁捏造未查證的財務數字。`;
+            } else {
+                promptText = isEn
+                    ? `Please run an objective News & Fundamental Check for:\n${headerLine}\n1. Clearly separate "Known Facts (existing earnings/consensus)" from "New Information (recent earnings call, monthly revenue, industry pricing, or order updates)".\n2. List the key Bull Catalysts and Bear Risks using only objective financial/industry facts (exclude forum hype or analyst calls).\n3. Specify concrete Invalidation Conditions that would break the bullish thesis.\n4. Do NOT fabricate any price changes, target prices, or revenue figures; if no recent public data exists, state so directly.`
+                    : `請進行客觀的「新聞與基本面健檢」：\n${headerLine}\n1. 請明確區分「已知既有事實（既有財報／市場共識）」與「近期新增資訊（最新法說會、月營收、產品報價、產能利用率或訂單變化）」。\n2. 條列目前最關鍵的「利多催化劑」與「潛在利空／風險因子」（僅採信客觀財經與產業報導，排除分析師喊盤與論壇雜訊）。\n3. 明確列出「會推翻目前多方論點的推翻／失效條件（Invalidation Conditions）」。\n4. 嚴禁捏造任何未經查證的漲跌幅、目標價或營收數據；若查無最新公開資訊請直接註明。`;
+            }
+
+            const wrap = itemBtnEl ? itemBtnEl.closest('.ai-toolbox-wrap') : null;
+            const triggerBtn = wrap ? wrap.querySelector('.ai-toolbox-trigger') : itemBtnEl;
+            closeAllAiToolboxes();
+            copyTextWithFeedback(promptText, triggerBtn);
+        }
+
+        function copyNewsPrompt(symbol, name = '', price = '', btnEl = null) {
+            copyAiResearchPrompt('news', symbol, name, price, '', btnEl);
+        }
+
+        // --- 📅 Events & Ex-Dividend Research Calendar ---
+        function addResearchEvent() {
+            const dateEl = document.getElementById('event-date');
+            const symEl = document.getElementById('event-symbol');
+            const typeEl = document.getElementById('event-type');
+            const noteEl = document.getElementById('event-note');
+            const date = String((dateEl && dateEl.value) || '').trim();
+            const symbol = String((symEl && symEl.value) || '').trim().toUpperCase().slice(0, 12);
+            const type = String((typeEl && typeEl.value) || '其他').trim().slice(0, 20);
+            const note = String((noteEl && noteEl.value) || '').trim().slice(0, 120);
+
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { if (dateEl) dateEl.focus(); return; }
+            if (!symbol) { if (symEl) symEl.focus(); return; }
+
+            const entry = {
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                date,
+                symbol,
+                type,
+                note
+            };
+            state.researchEvents = sanitizeResearchEvents([...(Array.isArray(state.researchEvents) ? state.researchEvents : []), entry]);
+            saveState();
+            if (symEl) symEl.value = '';
+            if (noteEl) noteEl.value = '';
+            renderResearchEvents();
+        }
+
+        function deleteResearchEvent(id) {
+            state.researchEvents = (Array.isArray(state.researchEvents) ? state.researchEvents : []).filter(ev => ev.id !== id);
+            saveState();
+            renderResearchEvents();
+        }
+
+        function renderResearchEvents() {
+            const listEl = document.getElementById('events-list');
+            const dateInput = document.getElementById('event-date');
+            const today = getTodayTaipeiDate();
+            if (dateInput && !dateInput.value) {
+                dateInput.value = today;
+            }
+            if (!listEl) return;
+
+            const isEn = state.lang === 'en';
+            const events = sanitizeResearchEvents(state.researchEvents || []);
+            if (events.length === 0) {
+                listEl.innerHTML = `<div class="realized-empty">${isEn ? 'No tracked events yet. Add an ex-dividend, earnings call, or revenue date above.' : '尚無事件備忘（可於上方新增除息日、法說會、財報或月營收日期與待驗證假設）'}</div>`;
+                return;
+            }
+
+            const todayMs = new Date(`${today}T00:00:00Z`).getTime();
+            listEl.innerHTML = events.map(ev => {
+                const evMs = new Date(`${ev.date}T00:00:00Z`).getTime();
+                const diffDays = Math.round((evMs - todayMs) / 86400000);
+                let ddayLabel = '';
+                let ddayCls = '';
+                if (diffDays === 0) {
+                    ddayLabel = isEn ? 'TODAY' : '今天';
+                } else if (diffDays > 0) {
+                    ddayLabel = `D-${diffDays}`;
+                } else {
+                    ddayLabel = isEn ? `${Math.abs(diffDays)}d ago` : `已過 ${Math.abs(diffDays)} 天`;
+                    ddayCls = ' past';
+                }
+                const stockName = resolveStockName(ev.symbol, (state.prices[ev.symbol] || (window.cachedQuotes && window.cachedQuotes[ev.symbol]) || {}).name);
+                const safeId = String(ev.id).replace(/'/g, '');
+                const safeNote = String(ev.note || '').replace(/</g, '&lt;');
+                return `
+                    <div class="event-item">
+                        <div class="event-item-main">
+                            <div class="event-item-top">
+                                <span class="event-date-tag">${ev.date}</span>
+                                <span class="event-dday-badge${ddayCls}">${ddayLabel}</span>
+                                <span class="event-type-badge">${ev.type}</span>
+                                <a href="#health-${ev.symbol}" onclick="event.preventDefault(); runStockHealthCheck('${ev.symbol}');" class="stock-link">${ev.symbol} ${stockName}</a>
+                            </div>
+                            ${safeNote ? `<div class="event-note-text">${isEn ? 'Hypothesis: ' : '待驗證假設：'}${safeNote}</div>` : ''}
+                        </div>
+                        <button type="button" class="realized-del-btn" onclick="deleteResearchEvent('${safeId}')" aria-label="Delete event">×</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyEventsQueryPrompt(btnEl = null) {
+            const isEn = state.lang === 'en';
+            const syms = [];
+            const seen = new Set();
+            const pushSym = (s) => {
+                const clean = String(s || '').trim().toUpperCase();
+                if (!clean || seen.has(clean)) return;
+                seen.add(clean);
+                const nm = resolveStockName(clean, (state.prices[clean] || (window.cachedQuotes && window.cachedQuotes[clean]) || {}).name);
+                syms.push(`${clean} ${nm}`);
+            };
+            (state.holdings || []).forEach(h => pushSym(h.symbol));
+            (state.watchlist || []).forEach(s => pushSym(s));
+
+            if (syms.length === 0) {
+                alert(isEn ? 'Your holdings and watchlist are currently empty.' : '目前庫存與觀察名單皆無標的，請先新增股票後再查詢。');
+                return;
+            }
+            const today = getTodayTaipeiDate();
+            const promptText = isEn
+                ? `Today's date is ${today}. Please compile upcoming major corporate events over the next 1 month (earnings calls, ex-dividend dates, quarterly earnings releases, and monthly revenue dates) for my Taiwan stock holdings & watchlist:\n${syms.join(', ')}\n\nFormatting requirements:\n- Output a clean table sorted by date: Date | Symbol & Name | Event Type | Key Point to Verify.\n- Only use official TWSE/TPEx/MOPS or company announcements. If no officially confirmed date can be found, mark it explicitly as "TBD (Pending Official Confirmation)" — do NOT guess or fabricate dates.`
+                : `今天日期為 ${today}，請幫我整理以下台股「目前庫存＋觀察名單」標的在**未來一個月內**的重要事件行事曆（包含：法說會、除權息日、財報公布日、月營收公告日）：\n【標的清單】${syms.join('、')}\n\n整理要求：\n1. 請依日期由近到遠以表格呈現：日期｜標的代號與名稱｜事件類型｜建議追蹤／驗證重點。\n2. 僅採信公開資訊觀測站（MOPS）、證交所／櫃買中心或公司官方公告；**若找不到官方確認日期，請明確標示「待確認」，嚴禁自行推測或捏造日期**。`;
+            copyTextWithFeedback(promptText, btnEl);
+        }
+
+        function copyReviewPrompt(btnEl = null) {
+            const isEn = state.lang === 'en';
+            const combined = [];
+            const seenIds = new Set();
+            const addLog = (entry) => {
+                if (!entry || !entry.symbol) return;
+                const key = entry.id || `${entry.date}-${entry.action}-${entry.symbol}-${entry.shares}-${entry.price}`;
+                if (seenIds.has(key)) return;
+                seenIds.add(key);
+                combined.push(entry);
+            };
+            (Array.isArray(state.tradeLogs) ? state.tradeLogs : []).forEach(addLog);
+            (Array.isArray(state.realizedLogs) ? state.realizedLogs : []).forEach(item => {
+                addLog({
+                    id: item.id,
+                    date: item.date,
+                    action: 'sell',
+                    symbol: item.symbol,
+                    name: item.name || item.symbol,
+                    shares: item.shares,
+                    price: item.sellPrice,
+                    costBasis: item.costBasis || (item.buyPrice * item.shares),
+                    netProceeds: item.netProceeds,
+                    realizedPL: item.realizedPL,
+                    buyFee: item.buyFee || 0,
+                    sellFee: item.sellFee !== undefined ? item.sellFee : (item.fee || 0),
+                    tax: item.tax || 0,
+                    reason: item.reason || ''
+                });
+            });
+
+            if (combined.length === 0) {
+                alert(isEn ? 'No trade records yet to export for review.' : '目前尚無交易紀錄可供匯出復盤。');
+                return;
+            }
+
+            const recent20 = combined.slice(0, 20);
+            const sampleNote = recent20.length < 20
+                ? (isEn
+                    ? `Note: Only ${recent20.length} trade(s) available so far (fewer than 20); please account for small sample size.`
+                    : `（目前樣本數：${recent20.length} 筆，不足 20 筆，分析時請留意小樣本限制）`)
+                : (isEn ? `Sample size: latest 20 trades.` : `（樣本數：最近 20 筆交易）`);
+
+            const lines = recent20.map((tr, idx) => {
+                const actLabel = tr.action === 'sell' ? (isEn ? 'SELL' : '賣出') : (isEn ? 'BUY' : '買進');
+                const costStr = `$${Math.round(Number(tr.costBasis) || 0).toLocaleString()}`;
+                const totalFee = (Number(tr.buyFee) || 0) + (Number(tr.sellFee) || 0) + (Number(tr.tax) || 0);
+                let plPart = isEn ? 'P/L: N/A (entry)' : '損益：建倉／加碼';
+                if (tr.action === 'sell' && tr.realizedPL !== null && tr.realizedPL !== undefined) {
+                    const plVal = Math.round(Number(tr.realizedPL) || 0);
+                    const roi = Number(tr.costBasis) > 0 ? ((Number(tr.realizedPL) / Number(tr.costBasis)) * 100).toFixed(2) : '0.00';
+                    plPart = isEn
+                        ? `Net P/L: ${plVal >= 0 ? '+' : ''}$${plVal.toLocaleString()} (${Number(roi) >= 0 ? '+' : ''}${roi}%)`
+                        : `淨損益：${plVal >= 0 ? '+' : ''}$${plVal.toLocaleString()} (${Number(roi) >= 0 ? '+' : ''}${roi}%)`;
+                }
+                const reasonText = tr.reason ? tr.reason : (isEn ? '(none)' : '（未填寫）');
+                return `${idx + 1}. ${tr.date} | ${actLabel} | ${tr.symbol} ${tr.name} | ${Number(tr.shares).toLocaleString()}股 @ ${Number(tr.price).toFixed(2)} | 成本 ${costStr} | 稅費 $${totalFee.toLocaleString()} | ${plPart} | 理由：${reasonText}`;
+            });
+
+            const header = isEn
+                ? `Please act as a disciplined Taiwan stock trading journal analyst and review my recent trades. ${sampleNote}\nDo NOT fabricate any missing prices or metrics.\n\n[Trade Log]\n`
+                : `請擔任專業台股交易日誌分析師，根據以下真實交易紀錄幫我進行客觀復盤 ${sampleNote}：\n請分析：1) 進出紀律與停利停損執行品質、2) 賺賠比與交易成本影響、3) 操作理由與結果的一致性、4) 具體可執行的 2～3 項規則優化建議（切勿捏造任何未提供的數值）。\n\n【近期交易紀錄】\n`;
+
+            copyTextWithFeedback(header + lines.join('\n'), btnEl);
         }
 
         function exportData() {
@@ -8217,7 +9501,10 @@
                 holdings: state.holdings,
                 watchlist: state.watchlist,
                 realizedLogs: state.realizedLogs,
+                tradeLogs: state.tradeLogs,
+                researchEvents: state.researchEvents,
                 feeRatePct: getPreferredFeeRatePct(),
+                cashReserve: Math.max(0, Math.round(Number(state.cashReserve) || 0)),
                 theme: state.theme,
                 lang: state.lang
             });
@@ -8243,14 +9530,24 @@
                 if (Array.isArray(parsed.realizedLogs)) {
                     state.realizedLogs = sanitizeRealizedLogs(parsed.realizedLogs);
                 }
+                if (Array.isArray(parsed.tradeLogs)) {
+                    state.tradeLogs = sanitizeTradeLogs(parsed.tradeLogs);
+                }
+                if (Array.isArray(parsed.researchEvents)) {
+                    state.researchEvents = sanitizeResearchEvents(parsed.researchEvents);
+                }
                 const importedFeeRate = parseFeeRatePct(parsed.feeRatePct, null);
                 if (importedFeeRate !== null) {
                     state.feeRatePct = importedFeeRate;
+                }
+                if (parsed.cashReserve !== undefined && Number.isFinite(Number(parsed.cashReserve)) && Number(parsed.cashReserve) >= 0) {
+                    state.cashReserve = Math.round(Number(parsed.cashReserve));
                 }
                 saveState();
                 hideModal('import-modal');
                 renderHoldings();
                 renderWatchlist();
+                renderResearchEvents();
                 renderRealizedSection();
                 renderHistoryView();
                 updateTotalPL();
@@ -8283,6 +9580,7 @@
         // --- Init ---
         async function initApp() {
             loadState();
+            renderResearchEvents();
             showAppLoader(state.lang === 'en' ? 'SYNCING MARKET DATA...' : '載入市場資料與報價中...');
             applyRouteFromHash();
             try {
@@ -8292,6 +9590,7 @@
                 hideAppLoader();
             }
             await refreshAll(true);
+            renderResearchEvents();
             applyRouteFromHash();
         }
 
