@@ -3943,6 +3943,60 @@
             };
         }
 
+        function parseTaipeiTimestamp(tsStr) {
+            if (!tsStr || typeof tsStr !== 'string') return null;
+            const cleaned = tsStr.replace(/[\u2009\u00a0]+/g, ' ').trim();
+            const m = cleaned.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s*(上午|下午|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+            if (!m) {
+                const parsed = Date.parse(cleaned);
+                return Number.isFinite(parsed) ? new Date(parsed) : null;
+            }
+            const year = Number(m[1]);
+            const month = Number(m[2]);
+            const day = Number(m[3]);
+            const meridiem = (m[4] || m[8] || '').toUpperCase();
+            let hour = Number(m[5]);
+            const minute = Number(m[6]);
+            const second = Number(m[7] || 0);
+            if ((meridiem === '下午' || meridiem === 'PM') && hour < 12) hour += 12;
+            else if ((meridiem === '上午' || meridiem === 'AM') && hour === 12) hour = 0;
+            return new Date(Date.UTC(year, month - 1, day, hour - 8, minute, second));
+        }
+
+        function isSignalsUpToDateForClose(tsStr, now = new Date()) {
+            const sigDate = parseTaipeiTimestamp(tsStr);
+            if (!sigDate) return false;
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Taipei',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                weekday: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }).formatToParts(now);
+            const getPart = (type) => (parts.find(p => p.type === type) || {}).value || '';
+            const y = Number(getPart('year'));
+            const mo = Number(getPart('month'));
+            const d = Number(getPart('day'));
+            const wd = getPart('weekday');
+            const hr = Number(getPart('hour')) % 24;
+            const min = Number(getPart('minute'));
+            const minsOfDay = hr * 60 + min;
+
+            // Compute most recent weekday 13:30 UTC+8 (= 05:30 UTC)
+            let backDays = 0;
+            if (wd === 'Sat') backDays = 1;
+            else if (wd === 'Sun') backDays = 2;
+            else if (minsOfDay < 810) {
+                // Weekday before 13:30: latest close was previous trading weekday
+                backDays = (wd === 'Mon') ? 3 : 1;
+            }
+            const lastCloseUtcMs = Date.UTC(y, mo - 1, d - backDays, 5, 30, 0);
+            return sigDate.getTime() >= lastCloseUtcMs;
+        }
+
         function updateAutoRefreshLabel() {
             const labelEl = document.getElementById('auto-refresh-label');
             if (!labelEl) return;
@@ -5349,8 +5403,18 @@
             ])];
 
             const market = getTaipeiMarketStatus();
-            const liveUpdated = market.isOpen ? await fetchLiveQuotes(symbols) : false;
-            if (!market.isOpen) {
+            let liveUpdated = false;
+            if (market.isOpen) {
+                liveUpdated = await fetchLiveQuotes(symbols);
+            } else {
+                const signalsFreshForClose = isSignalsUpToDateForClose(window.cachedTimestamp);
+                if (!signalsFreshForClose) {
+                    // signals.json 尚未包含最新 13:30 收盤價（例如排程延遲），單次補抓收盤價後鎖定（不輪詢）
+                    liveUpdated = await fetchLiveQuotes(symbols, { force: true });
+                } else {
+                    // signals.json 已是收盤後資料：完全鎖定不覆蓋，僅為自訂持股/觀察清單中缺漏的標的補抓一次
+                    liveUpdated = await fetchLiveQuotes(symbols, { force: true, onlyMissing: true });
+                }
                 updateGlobalSyncTime(null, false);
             }
             updateAutoRefreshLabel();

@@ -1832,14 +1832,17 @@ async function fetchTwseMisQuotes(symbols) {
         for (const item of rows) {
             const sym = String(item.c || '').trim();
             if (!sym) continue;
-            const current = parseValid(item.z, item.trade && item.trade.z, item.pz, item.b, item.a, item.y);
+            // Only accept actual traded/closing price (z / trade.z / pz); never fall back to bid (b), ask (a), or yesterday's close (y)
+            const current = parseValid(item.z, item.trade && item.trade.z, item.pz);
             const prevClose = parseValid(item.y);
             if (current !== null) {
                 map[sym] = {
                     current,
                     prevClose: prevClose !== null ? prevClose : current,
                     name: item.n || sym,
-                    type: item.ex === 'otc' ? 'otc' : 'tse'
+                    type: item.ex === 'otc' ? 'otc' : 'tse',
+                    tradeTime: (item.trade && item.trade.t) || item.t || '',
+                    tradeDate: item.d || ''
                 };
             }
         }

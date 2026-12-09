@@ -329,7 +329,8 @@ async function handleLiveQuotes(url, corsHeaders) {
       for (const item of (data.msgArray || [])) {
         const sym = String(item.c || '').trim();
         if (!sym) continue;
-        const current = parseFirstValidNumber(item.z, item.trade && item.trade.z, item.pz, item.b, item.a, item.y);
+        // Only accept actual traded/closing price (z / trade.z / pz); if "-", fall through to Yahoo chart close instead of bid/ask/yesterday's close
+        const current = parseFirstValidNumber(item.z, item.trade && item.trade.z, item.pz);
         const prevClose = parseFirstValidNumber(item.y) ?? current;
         if (current === null) continue;
         quotes[sym] = {
@@ -463,7 +464,8 @@ async function handleHealthCheck(url, corsHeaders) {
   const misRows = Array.isArray(misData?.msgArray) ? misData.msgArray : [];
   for (const item of misRows) {
     if (String(item.c || '').trim().toUpperCase() !== sym) continue;
-    const p = parseFirstValidNumber(item.z, item.trade && item.trade.z, item.pz, item.b, item.a, item.y);
+    // Only accept actual traded/closing price from MIS; otherwise fall through to Yahoo 120d close
+    const p = parseFirstValidNumber(item.z, item.trade && item.trade.z, item.pz);
     const y = parseFirstValidNumber(item.y);
     if (p !== null) {
       current = p;
