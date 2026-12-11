@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/12 上午12:30:06",
+  "timestamp": "2026/12/12 上午4:39:09",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -107,22 +107,6 @@
             "光電"
           ],
           "note": "產業報導參考：近期財經報導（鉅亨網）指出 光電 需求、報價或訂單展望回溫。"
-        }
-      },
-      "networking_optical": {
-        "label": "網通與光通訊",
-        "gooaye": null,
-        "news": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
         }
       },
       "finance": {
@@ -2262,7 +2246,7 @@
           "stop_loss": "49.00（跌破 20 日月線嚴格停損）",
           "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
         },
-        "timestamp": "2026-12-11T16:30:06.576Z"
+        "timestamp": "2026-12-11T20:39:09.748Z"
       }
     ]
   },
@@ -2281,7 +2265,7 @@
     },
     {
       "tag": "高獲利護城河",
-      "count": 26
+      "count": 27
     },
     {
       "tag": "股癌看好產業",
@@ -2406,7 +2390,7 @@
         "stop_loss": "125.47 ~ 126.76（嚴格設在 20 日月線 129.35 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（125.47）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-11T16:30:06.355Z"
+      "timestamp": "2026-12-11T20:39:09.539Z"
     },
     {
       "category": "低基期潛力股觀察",
@@ -2489,7 +2473,7 @@
         "stop_loss": "44.54 ~ 45.00（嚴格設在 20 日月線 45.92 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（44.54）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-11T16:30:06.430Z"
+      "timestamp": "2026-12-11T20:39:09.607Z"
     },
     {
       "category": "低基期潛力股觀察",
@@ -2570,7 +2554,7 @@
         "stop_loss": "116.21 ~ 117.40（嚴格設在 20 日月線 119.80 下方 2%~3%）",
         "risk_warning": "RSI 達 81.1 進入短線過熱區，嚴禁重倉追價"
       },
-      "timestamp": "2026-12-11T16:30:06.493Z"
+      "timestamp": "2026-12-11T20:39:09.683Z"
     }
   ],
   "signals": [
@@ -2586,7 +2570,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-11T16:30:05.651Z"
+      "timestamp": "2026-12-11T20:39:08.843Z"
     },
     {
       "category": "重電傳產",
@@ -2662,7 +2646,7 @@
         "stop_loss": "57.13（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:05.773Z"
+      "timestamp": "2026-12-11T20:39:08.975Z"
     },
     {
       "category": "熱門ETF",
@@ -2676,7 +2660,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-11T16:30:05.773Z"
+      "timestamp": "2026-12-11T20:39:08.975Z"
     },
     {
       "category": "設備強勢",
@@ -2772,7 +2756,7 @@
         "stop_loss": "6231.75（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.93 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-11T16:30:05.845Z"
+      "timestamp": "2026-12-11T20:39:09.046Z"
     },
     {
       "category": "記憶體面板",
@@ -2786,7 +2770,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-11T16:30:05.845Z"
+      "timestamp": "2026-12-11T20:39:09.046Z"
     },
     {
       "category": "散熱PCB",
@@ -2865,7 +2849,7 @@
         "stop_loss": "4663.75（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:05.919Z"
+      "timestamp": "2026-12-11T20:39:09.116Z"
     },
     {
       "category": "網通光通訊",
@@ -2932,27 +2916,16 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 69.20 站上月線 69.17（乖離 0.04%），成交量為 5 日均量 2.21 倍；最新季毛利率 12.78%；近5日外資 +1382張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 69.20 站上月線 69.17（乖離 0.04%），成交量為 5 日均量 2.21 倍；最新季毛利率 12.78%；近5日外資 +1382張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買】特徵。",
         "entry_zone": "69.17 ~ 69.19（貼近月線/短均回測觀察區間）",
         "stop_loss": "69.17（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:05.995Z"
+      "timestamp": "2026-12-11T20:39:09.190Z"
     },
     {
       "category": "網通光通訊",
@@ -3020,27 +2993,16 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 168.50 站上月線 164.28（乖離 2.57%），成交量為 5 日均量 0.58 倍；最新季毛利率 38.29%；近5日外資 +18209張 / 近日投信 +929張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 168.50 站上月線 164.28（乖離 2.57%），成交量為 5 日均量 0.58 倍；最新季毛利率 38.29%；近5日外資 +18209張 / 近日投信 +929張；具備【長期現金分紅、外資最近常常買、投信近期布局】特徵。",
         "entry_zone": "164.28 ~ 166.39（貼近月線/短均回測觀察區間）",
         "stop_loss": "164.28（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.58 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-11T16:30:06.069Z"
+      "timestamp": "2026-12-11T20:39:09.257Z"
     },
     {
       "category": "網通光通訊",
@@ -3107,27 +3069,16 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1535.00 站上月線 1499.08（乖離 2.4%），成交量為 5 日均量 1.85 倍；最新季毛利率 17.62%；近5日外資 -4409張 / 近日投信 -24張；具備【長期現金分紅、低基期帶量轉強】特徵；產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 1535.00 站上月線 1499.08（乖離 2.4%），成交量為 5 日均量 1.85 倍；最新季毛利率 17.62%；近5日外資 -4409張 / 近日投信 -24張；具備【長期現金分紅、低基期帶量轉強】特徵。",
         "entry_zone": "1545.00 ~ 1583.36（貼近月線/短均回測觀察區間）",
         "stop_loss": "1499.08（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:06.138Z"
+      "timestamp": "2026-12-11T20:39:09.328Z"
     },
     {
       "category": "金融生技",
@@ -3205,7 +3156,7 @@
         "stop_loss": "1228.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:06.201Z"
+      "timestamp": "2026-12-11T20:39:09.402Z"
     },
     {
       "category": "金融生技",
@@ -3282,7 +3233,7 @@
         "stop_loss": "300.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-11T16:30:06.268Z"
+      "timestamp": "2026-12-11T20:39:09.469Z"
     }
   ],
   "quotes": {
@@ -4407,9 +4358,9 @@
         "pe": 8.56,
         "pb": 1.56,
         "roe": 18.22,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 10.96,
+        "fcfBillion": -12.15,
+        "fcfDate": "2026-09-30",
         "yield": 1.48,
         "ma20": 115.74,
         "ma60": 138.75,
@@ -4419,20 +4370,36 @@
         "bias20": 11.03,
         "bias60": -7.38,
         "volMultiplier": 0.23,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -2268,
+        "latestEps": 6.76,
+        "prevEps": 3.02,
+        "revYoYLatest": 50.8,
+        "revYoYAvg3m": 38.6,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 26.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 38.5
+          },
+          {
+            "month": "2026-11",
+            "yoy": 50.8
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -4076,
+        "foreignNet10d": -7946,
         "foreignLatestNet": -2268,
         "trustLatestNet": 2330,
-        "trustNet5d": 2330,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 4172,
+        "trustNet10d": 7929,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 8,
+        "pe5yMid": 9.3,
+        "pe5yHigh": 12.5,
         "industryTheme": "passive_comp",
         "industryName": "電子零組件業",
         "windVane": null,
@@ -4442,9 +4409,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 11.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 11.0% 乖離偏大，近月營收年增 +50.8%，建議避免追高並評估分批鎖利。"
       }
     },
     "2317": {
@@ -4957,26 +4924,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +2.4%），近月營收年增 +106.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "站穩月線（月線乖離 +2.4%），近月營收年增 +106.6%，趨勢健康可依紀律續抱。"
       }
     },
     "2357": {
@@ -5797,26 +5753,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +2.6%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "站穩月線（月線乖離 +2.6%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
     "2454": {
@@ -6846,13 +6791,9 @@
         "volMultiplier": 0.51,
         "latestEps": 0.78,
         "prevEps": 0.8,
-        "revYoYLatest": -10.3,
-        "revYoYAvg3m": 5.8,
+        "revYoYLatest": -16.6,
+        "revYoYAvg3m": -4.1,
         "revYoY3m": [
-          {
-            "month": "2026-08",
-            "yoy": 13.1
-          },
           {
             "month": "2026-09",
             "yoy": 14.5
@@ -6860,9 +6801,13 @@
           {
             "month": "2026-10",
             "yoy": -10.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": -16.6
           }
         ],
-        "revTrend": "slowing",
+        "revTrend": "declining",
         "foreignNet5d": -5540,
         "foreignNet10d": -138857,
         "foreignLatestNet": -4362,
@@ -6896,7 +6841,7 @@
         "light": "red",
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
-        "summary": "跌破季線 9.0%且營收年增 -10.3%，建議先觀望並檢視部位風險。"
+        "summary": "跌破季線 9.0%且營收年增 -16.6%，建議先觀望並檢視部位風險。"
       }
     },
     "2890": {
@@ -6924,8 +6869,8 @@
         "pb": 1.93,
         "roe": 15.33,
         "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "fcfBillion": 228.91,
+        "fcfDate": "2026-09-30",
         "yield": 3.56,
         "ma20": 38.27,
         "ma60": 42.52,
@@ -6935,20 +6880,36 @@
         "bias20": -5.53,
         "bias60": -14.98,
         "volMultiplier": 0.28,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -7876,
+        "latestEps": 0.84,
+        "prevEps": 0.91,
+        "revYoYLatest": -7,
+        "revYoYAvg3m": 8.9,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 29.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 4
+          },
+          {
+            "month": "2026-11",
+            "yoy": -7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -30135,
+        "foreignNet10d": -220362,
         "foreignLatestNet": -7876,
         "trustLatestNet": 9276,
-        "trustNet5d": 9276,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 27336,
+        "trustNet10d": 282502,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 12.2,
+        "pe5yMid": 13,
+        "pe5yHigh": 14.6,
         "industryTheme": "finance",
         "industryName": "金融保險業",
         "windVane": null,
@@ -6967,11 +6928,11 @@
         "divYears": 5
       },
       "dailyAdvice": {
-        "badge": "回測支撐／耐心觀察",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 5.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 銀行／證券／金融 需求、報價或訂單展望回溫。"
+        "badge": "動能轉弱／嚴守紀律",
+        "light": "red",
+        "trendClass": "基本面轉弱／利多出盡",
+        "windVaneBonus": 0,
+        "summary": "跌破季線 15.0%且營收年增 -7%，建議先觀望並檢視部位風險。"
       }
     },
     "2891": {
@@ -7414,6 +7375,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買",
         "投信近期布局"
       ],
@@ -7429,9 +7391,9 @@
         "pe": 17.46,
         "pb": 4.37,
         "roe": 25.03,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 34.84,
+        "fcfBillion": -20.81,
+        "fcfDate": "2026-09-30",
         "yield": 2.45,
         "ma20": 485.88,
         "ma60": 516.71,
@@ -7441,20 +7403,36 @@
         "bias20": -0.8,
         "bias60": -6.72,
         "volMultiplier": 3.38,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 972,
+        "latestEps": 11.94,
+        "prevEps": 7.41,
+        "revYoYLatest": 117.9,
+        "revYoYAvg3m": 80.6,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 53.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 70.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 117.9
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 661,
+        "foreignNet10d": 1909,
         "foreignLatestNet": 972,
         "trustLatestNet": 118,
-        "trustNet5d": 118,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 1157,
+        "trustNet10d": 1846,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 10.9,
+        "pe5yMid": 14.1,
+        "pe5yHigh": 17.7,
         "industryTheme": "passive_comp",
         "industryName": "電子零組件業",
         "windVane": null,
@@ -7466,7 +7444,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 0.8% 整理，近月營收年增 +117.9%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3131": {
@@ -8062,26 +8040,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 15.6% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "目前在月線下方 15.6% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3443": {
@@ -8252,26 +8219,15 @@
         "industryTheme": "networking_optical",
         "industryName": "半導體業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.8% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "目前在月線下方 11.8% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "3481": {
@@ -9039,26 +8995,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 3.2% 整理，近月營收年增 +37.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "目前在月線下方 3.2% 整理，近月營收年增 +37.9%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "5274": {
@@ -9232,26 +9177,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "低檔觀察／可分批加碼",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "回測季線支撐（季線乖離 -2.6%）且近月營收年增 +55%，可採零股分批觀察切入。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "回測季線支撐（季線乖離 -2.6%）且近月營收年增 +55%，可採零股分批觀察切入。"
       }
     },
     "5443": {
@@ -9712,26 +9646,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +0.9%），近月營收年增 +98.2%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "站穩月線（月線乖離 +0.9%），近月營收年增 +98.2%，趨勢健康可依紀律續抱。"
       }
     },
     "6442": {
@@ -9804,26 +9727,15 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光收發模組",
-            "800G",
-            "1.6T"
-          ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
-        },
+        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光收發模組／800G／1.6T 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 0,
+        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "6446": {
@@ -10536,9 +10448,9 @@
         "pe": 9.34,
         "pb": 2.3,
         "roe": 24.63,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 13.41,
+        "fcfBillion": 186.47,
+        "fcfDate": "2026-09-30",
         "yield": 1.52,
         "ma20": 56.45,
         "ma60": 48.25,
@@ -10548,20 +10460,36 @@
         "bias20": 1.67,
         "bias60": 18.97,
         "volMultiplier": 0.78,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 743,
+        "latestEps": 2.17,
+        "prevEps": 1.7,
+        "revYoYLatest": 20.8,
+        "revYoYAvg3m": 26.3,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 4.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 53.9
+          },
+          {
+            "month": "2026-11",
+            "yoy": 20.8
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 8109,
+        "foreignNet10d": 21742,
         "foreignLatestNet": 743,
         "trustLatestNet": 470,
-        "trustNet5d": 470,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 607,
+        "trustNet10d": 2816,
+        "instiAligned": "buy",
+        "peBand": "low",
+        "pe5yLow": 13.7,
+        "pe5yMid": 18.8,
+        "pe5yHigh": 20.9,
         "industryTheme": "consumer_domestic",
         "industryName": "其他業",
         "windVane": null,
@@ -10580,9 +10508,9 @@
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +1.7%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.7%），近月營收年增 +20.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 建案 需求、報價或訂單展望回溫。"
       }
     },
     "9939": {
