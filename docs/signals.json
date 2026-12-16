@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/16 下午8:30:30",
+  "timestamp": "2026/12/16 下午11:15:17",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -67,7 +67,17 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "news": null
+        "news": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        }
       },
       "networking_optical": {
         "label": "網通與光通訊",
@@ -78,9 +88,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         }
       },
       "power_grid": {
@@ -89,15 +100,13 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         }
       },
       "finance": {
@@ -111,10 +120,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         }
       },
       "consumer_domestic": {
@@ -123,13 +131,15 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         }
       },
       "etf_macro": {
@@ -2142,341 +2152,297 @@
     }
   },
   "hot_sectors": {
-    "summaryText": "今日資金聚焦熱門產業：資訊服務業（平均 +0.38%）、數位雲端（平均 +0.11%）",
+    "summaryText": "今日資金聚焦熱門產業：半導體業（平均 +0.93%）、通信網路業（平均 +0.62%）",
     "topSectors": [
       {
-        "industryName": "資訊服務業",
-        "avgChangePct": 0.38,
-        "totalTradeValueBillion": 121.09,
-        "stockCount": 11,
-        "upRatio": 36.4
+        "industryName": "半導體業",
+        "avgChangePct": 0.93,
+        "totalTradeValueBillion": 2770.57,
+        "stockCount": 207,
+        "upRatio": 54.6
       },
       {
-        "industryName": "數位雲端",
-        "avgChangePct": 0.11,
-        "totalTradeValueBillion": 127.09,
-        "stockCount": 13,
-        "upRatio": 46.2
+        "industryName": "通信網路業",
+        "avgChangePct": 0.62,
+        "totalTradeValueBillion": 478.44,
+        "stockCount": 91,
+        "upRatio": 50.5
       }
     ],
     "leaders": [
       {
-        "category": "熱門產業｜資訊服務業",
-        "hotIndustryName": "資訊服務業",
-        "symbol": "2468",
-        "name": "華經",
-        "current": 70.7,
+        "category": "熱門產業｜半導體業",
+        "hotIndustryName": "半導體業",
+        "symbol": "3105",
+        "name": "穩懋",
+        "current": 532,
+        "marketType": "otc",
+        "type": "熱門產業領頭股",
+        "tags": [
+          "投信近期布局",
+          "股癌看好產業"
+        ],
+        "peRatio": 50.47,
+        "dividendYield": 0.38,
+        "entryRange": "490.91 ~ 510.94",
+        "invalidationPrice": 490.91,
+        "targetPrice": 630,
+        "rrRatio": 2.39,
+        "weeklyTrend": "偏多",
+        "metrics": {
+          "pe": 50.47,
+          "pb": 4.98,
+          "roe": 9.87,
+          "grossMargin": null,
+          "fcfBillion": null,
+          "fcfDate": null,
+          "yield": 0.38,
+          "ma20": 500.93,
+          "ma60": 514.42,
+          "weeklyMa20": 480.32,
+          "weeklyBias20": 10.76,
+          "weeklyTrend": "偏多",
+          "bias20": 6.2,
+          "bias60": 3.42,
+          "volMultiplier": 1.3,
+          "latestEps": null,
+          "prevEps": null,
+          "revYoYLatest": null,
+          "revYoYAvg3m": null,
+          "revYoY3m": null,
+          "revTrend": null,
+          "foreignNet5d": -2319,
+          "foreignLatestNet": -2319,
+          "trustLatestNet": 1433,
+          "trustNet5d": 1433,
+          "peBand": null,
+          "pe5yLow": null,
+          "pe5yMid": null,
+          "pe5yHigh": null,
+          "industryTheme": "semiconductor_ai",
+          "industryName": "半導體業",
+          "windVane": {
+            "matchedEpisodes": [
+              "EP709"
+            ],
+            "matchedKeywords": [
+              "算力"
+            ],
+            "scoreBonus": 5,
+            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          },
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "Yahoo財經"
+            ],
+            "matchedKeywords": [
+              "半導體",
+              "先進製程"
+            ],
+            "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+          },
+          "divYears": 4
+        },
+        "analysis": {
+          "reason": "技術面依據：參考價 532.00 站上月線 500.93（乖離 6.2%），成交量為 5 日均量 1.3 倍；近5日外資 -2319張 / 近日投信 +1433張；具備【投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。",
+          "entry_zone": "522.60 ~ 547.40（貼近月線/短均回測觀察區間）",
+          "stop_loss": "500.93（跌破 20 日月線嚴格停損）",
+          "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+        },
+        "timestamp": "2026-12-16T15:15:17.088Z"
+      },
+      {
+        "category": "熱門產業｜通信網路業",
+        "hotIndustryName": "通信網路業",
+        "symbol": "3704",
+        "name": "合勤控",
+        "current": 44.55,
         "marketType": "tse",
         "type": "熱門產業領頭股",
         "tags": [
           "長期現金分紅",
           "外資最近常常買",
-          "低基期帶量轉強",
-          "股癌看好產業"
+          "投信近期布局",
+          "短中期均線多頭"
         ],
-        "peRatio": 53.68,
-        "dividendYield": 1.37,
-        "entryRange": "67.57 ~ 70.33",
-        "invalidationPrice": 67.57,
-        "targetPrice": 83.2,
-        "rrRatio": 3.99,
+        "peRatio": 13.8,
+        "dividendYield": 0.93,
+        "entryRange": "36.52 ~ 38.01",
+        "invalidationPrice": 36.52,
+        "targetPrice": 46.45,
+        "rrRatio": 0.24,
         "weeklyTrend": "偏多",
         "metrics": {
-          "pe": 53.68,
-          "pb": 4.03,
-          "roe": 7.51,
+          "pe": 13.8,
+          "pb": 1.4,
+          "roe": 10.14,
           "grossMargin": null,
           "fcfBillion": null,
           "fcfDate": null,
-          "yield": 1.37,
-          "ma20": 68.95,
-          "ma60": 58.66,
-          "weeklyMa20": 51.4,
-          "weeklyBias20": 37.54,
+          "yield": 0.93,
+          "ma20": 37.27,
+          "ma60": 38.23,
+          "weeklyMa20": 39.59,
+          "weeklyBias20": 12.54,
           "weeklyTrend": "偏多",
-          "bias20": 2.54,
-          "bias60": 20.53,
-          "volMultiplier": 1.51,
+          "bias20": 19.55,
+          "bias60": 16.52,
+          "volMultiplier": 1.31,
           "latestEps": null,
           "prevEps": null,
           "revYoYLatest": null,
           "revYoYAvg3m": null,
           "revYoY3m": null,
           "revTrend": null,
-          "foreignNet5d": 1127,
-          "foreignLatestNet": 1127,
-          "trustLatestNet": 0,
-          "trustNet5d": 0,
+          "foreignNet5d": 2407,
+          "foreignLatestNet": 2407,
+          "trustLatestNet": 1,
+          "trustNet5d": 1,
           "peBand": null,
           "pe5yLow": null,
           "pe5yMid": null,
           "pe5yHigh": null,
-          "industryTheme": "semiconductor_ai",
-          "industryName": "資訊服務業",
-          "windVane": {
-            "matchedEpisodes": [
-              "EP709"
+          "industryTheme": "networking_optical",
+          "industryName": "通信網路業",
+          "windVane": null,
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "經濟日報"
             ],
             "matchedKeywords": [
-              "算力"
+              "光通訊",
+              "CPO"
             ],
-            "scoreBonus": 5,
-            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+            "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
           },
-          "newsWindVane": null,
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 70.70 站上月線 68.95（乖離 2.54%），成交量為 5 日均量 1.51 倍；近5日外資 +1127張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
-          "entry_zone": "72.04 ~ 72.21（貼近月線/短均回測觀察區間）",
-          "stop_loss": "68.95（跌破 20 日月線嚴格停損）",
-          "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
+          "reason": "技術面依據：參考價 44.55 站上月線 37.27（乖離 19.55%），成交量為 5 日均量 1.31 倍；近5日外資 +2407張 / 近日投信 +1張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
+          "entry_zone": "40.97 ~ 42.60（貼近月線/短均回測觀察區間）",
+          "stop_loss": "37.27（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 19.55% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-16T12:30:29.845Z"
+        "timestamp": "2026-12-16T15:15:17.155Z"
       },
       {
-        "category": "熱門產業｜資訊服務業",
-        "hotIndustryName": "資訊服務業",
-        "symbol": "2471",
-        "name": "資通",
-        "current": 101,
+        "category": "熱門產業｜通信網路業",
+        "hotIndustryName": "通信網路業",
+        "symbol": "6285",
+        "name": "啟碁",
+        "current": 232.5,
         "marketType": "tse",
         "type": "熱門產業領頭股",
         "tags": [
           "長期現金分紅",
-          "短中期均線多頭",
-          "股癌看好產業"
+          "投信近期布局",
+          "短中期均線多頭"
         ],
-        "peRatio": 18.38,
-        "dividendYield": 3.6,
-        "entryRange": "72.62 ~ 75.58",
-        "invalidationPrice": 72.62,
-        "targetPrice": 101,
-        "rrRatio": "N/A",
+        "peRatio": 17.51,
+        "dividendYield": 2.03,
+        "entryRange": "197.20 ~ 205.25",
+        "invalidationPrice": 197.2,
+        "targetPrice": 270,
+        "rrRatio": 1.06,
         "weeklyTrend": "偏多",
         "metrics": {
-          "pe": 18.38,
-          "pb": 4.65,
-          "roe": 25.3,
-          "grossMargin": null,
-          "fcfBillion": null,
-          "fcfDate": null,
-          "yield": 3.6,
-          "ma20": 74.1,
-          "ma60": 60.58,
-          "weeklyMa20": 58.46,
-          "weeklyBias20": 72.78,
+          "pe": 17.51,
+          "pb": 2.64,
+          "roe": 15.08,
+          "grossMargin": 12.23,
+          "fcfBillion": -173.18,
+          "fcfDate": "2026-09-30",
+          "yield": 2.03,
+          "ma20": 201.22,
+          "ma60": 216.62,
+          "weeklyMa20": 222.65,
+          "weeklyBias20": 4.42,
           "weeklyTrend": "偏多",
-          "bias20": 36.3,
-          "bias60": 66.73,
-          "volMultiplier": 1.39,
-          "latestEps": null,
-          "prevEps": null,
-          "revYoYLatest": null,
-          "revYoYAvg3m": null,
-          "revYoY3m": null,
-          "revTrend": null,
-          "foreignNet5d": -2119,
-          "foreignLatestNet": -2119,
-          "trustLatestNet": 0,
-          "trustNet5d": 0,
-          "peBand": null,
-          "pe5yLow": null,
-          "pe5yMid": null,
-          "pe5yHigh": null,
-          "industryTheme": "semiconductor_ai",
-          "industryName": "資訊服務業",
-          "windVane": {
-            "matchedEpisodes": [
-              "EP709"
+          "bias20": 15.54,
+          "bias60": 7.33,
+          "volMultiplier": 2.17,
+          "latestEps": 4.35,
+          "prevEps": 3.39,
+          "revYoYLatest": 98.2,
+          "revYoYAvg3m": 80,
+          "revYoY3m": [
+            {
+              "month": "2026-09",
+              "yoy": 64
+            },
+            {
+              "month": "2026-10",
+              "yoy": 77.8
+            },
+            {
+              "month": "2026-11",
+              "yoy": 98.2
+            }
+          ],
+          "revTrend": "accelerating",
+          "foreignNet5d": -1993,
+          "foreignNet10d": -2302,
+          "foreignLatestNet": -459,
+          "trustLatestNet": 2792,
+          "trustNet5d": 11507,
+          "trustNet10d": 13045,
+          "instiAligned": "mixed",
+          "peBand": "fair",
+          "pe5yLow": 15.1,
+          "pe5yMid": 18.3,
+          "pe5yHigh": 22,
+          "industryTheme": "networking_optical",
+          "industryName": "通信網路業",
+          "windVane": null,
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "經濟日報"
             ],
             "matchedKeywords": [
-              "算力"
+              "光通訊",
+              "CPO"
             ],
-            "scoreBonus": 5,
-            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+            "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
           },
-          "newsWindVane": null,
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 101.00 站上月線 74.10（乖離 36.3%），成交量為 5 日均量 1.39 倍；近5日外資 -2119張 / 近日投信 +0張；具備【長期現金分紅、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
-          "entry_zone": "83.25 ~ 87.55（貼近月線/短均回測觀察區間）",
-          "stop_loss": "74.10（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 36.3% 偏大，切忌追高，須防獲利了結回吐"
+          "reason": "技術面依據：參考價 232.50 站上月線 201.22（乖離 15.54%），成交量為 5 日均量 2.17 倍；最新季毛利率 12.23%；近5日外資 -1993張 / 近日投信 +2792張；具備【長期現金分紅、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
+          "entry_zone": "208.25 ~ 216.86（貼近月線/短均回測觀察區間）",
+          "stop_loss": "201.22（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 15.54% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-16T12:30:29.909Z"
-      },
-      {
-        "category": "熱門產業｜數位雲端",
-        "hotIndustryName": "數位雲端",
-        "symbol": "7765",
-        "name": "中華資安",
-        "current": 461,
-        "marketType": "tse",
-        "type": "熱門產業領頭股",
-        "tags": [
-          "短中期均線多頭",
-          "股癌看好產業"
-        ],
-        "peRatio": 39.69,
-        "dividendYield": 2.08,
-        "entryRange": "350.06 ~ 364.34",
-        "invalidationPrice": 350.06,
-        "targetPrice": 510,
-        "rrRatio": 0.44,
-        "weeklyTrend": "偏多",
-        "metrics": {
-          "pe": 39.69,
-          "pb": 9.34,
-          "roe": 23.53,
-          "grossMargin": null,
-          "fcfBillion": null,
-          "fcfDate": null,
-          "yield": 2.08,
-          "ma20": 357.2,
-          "ma60": 279.91,
-          "weeklyMa20": 268.93,
-          "weeklyBias20": 71.42,
-          "weeklyTrend": "偏多",
-          "bias20": 29.06,
-          "bias60": 64.7,
-          "volMultiplier": 1.36,
-          "latestEps": null,
-          "prevEps": null,
-          "revYoYLatest": null,
-          "revYoYAvg3m": null,
-          "revYoY3m": null,
-          "revTrend": null,
-          "foreignNet5d": -136,
-          "foreignLatestNet": -136,
-          "trustLatestNet": 0,
-          "trustNet5d": 0,
-          "peBand": null,
-          "pe5yLow": null,
-          "pe5yMid": null,
-          "pe5yHigh": null,
-          "industryTheme": "semiconductor_ai",
-          "industryName": "數位雲端",
-          "windVane": {
-            "matchedEpisodes": [
-              "EP709"
-            ],
-            "matchedKeywords": [
-              "算力"
-            ],
-            "scoreBonus": 5,
-            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-          },
-          "newsWindVane": null,
-          "divYears": 2
-        },
-        "analysis": {
-          "reason": "技術面依據：參考價 461.00 站上月線 357.20（乖離 29.06%），成交量為 5 日均量 1.36 倍；近5日外資 -136張 / 近日投信 +0張；具備【短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
-          "entry_zone": "414.75 ~ 446.00（貼近月線/短均回測觀察區間）",
-          "stop_loss": "357.20（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 29.06% 偏大，切忌追高，須防獲利了結回吐"
-        },
-        "timestamp": "2026-12-16T12:30:29.970Z"
-      },
-      {
-        "category": "熱門產業｜數位雲端",
-        "hotIndustryName": "數位雲端",
-        "symbol": "6614",
-        "name": "資拓宏宇",
-        "current": 74.2,
-        "marketType": "tse",
-        "type": "熱門產業領頭股",
-        "tags": [
-          "短中期均線多頭",
-          "股癌看好產業"
-        ],
-        "peRatio": 46.55,
-        "dividendYield": 2.44,
-        "entryRange": "50.52 ~ 52.58",
-        "invalidationPrice": 50.52,
-        "targetPrice": 74.2,
-        "rrRatio": "N/A",
-        "weeklyTrend": "偏多",
-        "metrics": {
-          "pe": 46.55,
-          "pb": 3.61,
-          "roe": 7.76,
-          "grossMargin": null,
-          "fcfBillion": null,
-          "fcfDate": null,
-          "yield": 2.44,
-          "ma20": 51.55,
-          "ma60": 40.64,
-          "weeklyMa20": 40.29,
-          "weeklyBias20": 84.19,
-          "weeklyTrend": "偏多",
-          "bias20": 43.94,
-          "bias60": 82.58,
-          "volMultiplier": 2.44,
-          "latestEps": null,
-          "prevEps": null,
-          "revYoYLatest": null,
-          "revYoYAvg3m": null,
-          "revYoY3m": null,
-          "revTrend": null,
-          "foreignNet5d": -209,
-          "foreignLatestNet": -209,
-          "trustLatestNet": 0,
-          "trustNet5d": 0,
-          "peBand": null,
-          "pe5yLow": null,
-          "pe5yMid": null,
-          "pe5yHigh": null,
-          "industryTheme": "semiconductor_ai",
-          "industryName": "數位雲端",
-          "windVane": {
-            "matchedEpisodes": [
-              "EP709"
-            ],
-            "matchedKeywords": [
-              "算力"
-            ],
-            "scoreBonus": 5,
-            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-          },
-          "newsWindVane": null,
-          "divYears": 2
-        },
-        "analysis": {
-          "reason": "技術面依據：參考價 74.20 站上月線 51.55（乖離 43.94%），成交量為 5 日均量 2.44 倍；近5日外資 -209張 / 近日投信 +0張；具備【短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
-          "entry_zone": "57.77 ~ 62.88（貼近月線/短均回測觀察區間）",
-          "stop_loss": "51.55（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 43.94% 偏大，切忌追高，須防獲利了結回吐"
-        },
-        "timestamp": "2026-12-16T12:30:30.024Z"
+        "timestamp": "2026-12-16T15:15:17.221Z"
       }
     ]
   },
   "availableTags": [
     {
       "tag": "長期現金分紅",
-      "count": 78
+      "count": 76
     },
     {
       "tag": "外資最近常常買",
-      "count": 57
+      "count": 56
     },
     {
       "tag": "投信近期布局",
-      "count": 51
-    },
-    {
-      "tag": "股癌看好產業",
-      "count": 27
+      "count": 52
     },
     {
       "tag": "高獲利護城河",
       "count": 26
     },
     {
+      "tag": "股癌看好產業",
+      "count": 21
+    },
+    {
       "tag": "短中期均線多頭",
-      "count": 16
+      "count": 14
     },
     {
       "tag": "穩健配息標竿",
@@ -2496,7 +2462,7 @@
     },
     {
       "tag": "低基期帶量轉強",
-      "count": 4
+      "count": 2
     }
   ],
   "dark_horse_watchlist": [
@@ -2578,23 +2544,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "基本面與 ROE 依據：ROE 69.24% (>12%)、本益比 17.39 倍 (<22倍)、毛利率 97.6%、自由現金流 87.55 億；技術面依據：參考價 797.00 站上月線 795.50（乖離 0.19%），成交量為 5 日均量 1.1 倍；近5日外資 +5221張 / 近日投信 -939張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。",
+        "reason": "基本面與 ROE 依據：ROE 69.24% (>12%)、本益比 17.39 倍 (<22倍)、毛利率 97.6%、自由現金流 87.55 億；技術面依據：參考價 797.00 站上月線 795.50（乖離 0.19%），成交量為 5 日均量 1.1 倍；近5日外資 +5221張 / 近日投信 -939張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。",
         "entry_zone": "796.80 ~ 803.80（貼近月線/短均回測觀察區間）",
         "stop_loss": "771.63 ~ 779.59（嚴格設在 20 日月線 795.50 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（771.63）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-16T12:30:29.632Z"
+      "timestamp": "2026-12-16T15:15:16.945Z"
     },
     {
       "category": "低基期潛力股觀察",
@@ -2680,96 +2648,26 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "基本面與 ROE 依據：ROE 13.55% (>12%)、本益比 20.37 倍 (<22倍)、毛利率 45.99%、自由現金流 -1.18 億；技術面依據：參考價 361.50 站上月線 360.35（乖離 0.32%），成交量為 5 日均量 1.16 倍；近5日外資 -410張 / 近日投信 +0張；具備【長期現金分紅、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
+        "reason": "基本面與 ROE 依據：ROE 13.55% (>12%)、本益比 20.37 倍 (<22倍)、毛利率 45.99%、自由現金流 -1.18 億；技術面依據：參考價 361.50 站上月線 360.35（乖離 0.32%），成交量為 5 日均量 1.16 倍；近5日外資 -410張 / 近日投信 +0張；具備【長期現金分紅、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。",
         "entry_zone": "362.90 ~ 370.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "349.54 ~ 353.14（嚴格設在 20 日月線 360.35 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（349.54）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-16T12:30:29.688Z"
-    },
-    {
-      "category": "低基期潛力股觀察",
-      "symbol": "2453",
-      "name": "凌群",
-      "current": 63.1,
-      "marketType": "tse",
-      "type": "低基期高ROE轉強",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "低基期帶量轉強",
-        "股癌看好產業"
-      ],
-      "peRatio": 19.1,
-      "dividendYield": 4.42,
-      "entryRange": "59.22 ~ 61.64",
-      "invalidationPrice": 59.22,
-      "targetPrice": 69.6,
-      "rrRatio": 1.68,
-      "weeklyTrend": "偏多",
-      "buffett": {
-        "roe": 14.87,
-        "pe": 19.1,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null
-      },
-      "metrics": {
-        "pe": 19.1,
-        "pb": 2.84,
-        "roe": 14.87,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 4.42,
-        "ma20": 60.43,
-        "ma60": 56.29,
-        "weeklyMa20": 55.02,
-        "weeklyBias20": 14.68,
-        "weeklyTrend": "偏多",
-        "bias20": 4.42,
-        "bias60": 12.1,
-        "volMultiplier": 1.2,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 1334,
-        "foreignLatestNet": 1334,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "資訊服務業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "基本面與 ROE 依據：ROE 14.87% (>12%)、本益比 19.1 倍 (<22倍)；技術面依據：參考價 63.10 站上月線 60.43（乖離 4.42%），成交量為 5 日均量 1.2 倍；近5日外資 +1334張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
-        "entry_zone": "63.14 ~ 63.27（貼近月線/短均回測觀察區間）",
-        "stop_loss": "58.62 ~ 59.22（嚴格設在 20 日月線 60.43 下方 2%~3%）",
-        "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（58.62）或量能急縮，必須果斷執行停損"
-      },
-      "timestamp": "2026-12-16T12:30:29.754Z"
+      "timestamp": "2026-12-16T15:15:17.017Z"
     }
   ],
   "signals": [
@@ -2842,23 +2740,25 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 797.00 站上月線 795.50（乖離 0.19%），成交量為 5 日均量 1.1 倍；最新季毛利率 97.6%；近5日外資 +5221張 / 近日投信 -939張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 797.00 站上月線 795.50（乖離 0.19%），成交量為 5 日均量 1.1 倍；最新季毛利率 97.6%；近5日外資 +5221張 / 近日投信 -939張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。",
         "entry_zone": "796.80 ~ 803.80（貼近月線/短均回測觀察區間）",
         "stop_loss": "795.50（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.458Z"
+      "timestamp": "2026-12-16T15:15:15.624Z"
     },
     {
       "category": "權值與AI",
@@ -2935,7 +2835,7 @@
         "stop_loss": "216.32（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.533Z"
+      "timestamp": "2026-12-16T15:15:15.697Z"
     },
     {
       "category": "重電傳產",
@@ -3005,25 +2905,23 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 160.50 站上月線 159.82（乖離 0.42%），成交量為 5 日均量 2.77 倍；最新季毛利率 21.68%；近5日外資 +615張 / 近日投信 -219張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 160.50 站上月線 159.82（乖離 0.42%），成交量為 5 日均量 2.77 倍；最新季毛利率 21.68%；近5日外資 +615張 / 近日投信 -219張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。",
         "entry_zone": "159.82 ~ 160.65（貼近月線/短均回測觀察區間）",
         "stop_loss": "159.82（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.593Z"
+      "timestamp": "2026-12-16T15:15:15.773Z"
     },
     {
       "category": "重電傳產",
@@ -3094,25 +2992,23 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 531.00 站上月線 494.48（乖離 7.39%），成交量為 5 日均量 2.28 倍；最新季毛利率 45%；近5日外資 -15張 / 近日投信 +44張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 531.00 站上月線 494.48（乖離 7.39%），成交量為 5 日均量 2.28 倍；最新季毛利率 45%；近5日外資 -15張 / 近日投信 +44張；具備【長期現金分紅、高獲利護城河、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。",
         "entry_zone": "495.40 ~ 512.74（貼近月線/短均回測觀察區間）",
         "stop_loss": "494.48（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.675Z"
+      "timestamp": "2026-12-16T15:15:15.856Z"
     },
     {
       "category": "重電傳產",
@@ -3182,25 +3078,23 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 134.50 站上月線 136.80（乖離 -1.68%），成交量為 5 日均量 1.59 倍；最新季毛利率 27.6%；近5日外資 -200張 / 近日投信 +4張；具備【長期現金分紅、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 134.50 站上月線 136.80（乖離 -1.68%），成交量為 5 日均量 1.59 倍；最新季毛利率 27.6%；近5日外資 -200張 / 近日投信 +4張；具備【長期現金分紅、投信近期布局】特徵；產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。",
         "entry_zone": "136.80 ~ 136.80（貼近月線/短均回測觀察區間）",
         "stop_loss": "136.80（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.743Z"
+      "timestamp": "2026-12-16T15:15:15.924Z"
     },
     {
       "category": "熱門ETF",
@@ -3214,7 +3108,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-16T12:30:28.743Z"
+      "timestamp": "2026-12-16T15:15:15.924Z"
     },
     {
       "category": "設備強勢",
@@ -3292,16 +3186,26 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 6605.00 站上月線 5990.00（乖離 10.27%），成交量為 5 日均量 1.65 倍；最新季毛利率 20.58%；近5日外資 +56張 / 近日投信 +180張；具備【長期現金分紅、外資最近常常買、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
+        "reason": "技術面依據：參考價 6605.00 站上月線 5990.00（乖離 10.27%），成交量為 5 日均量 1.65 倍；最新季毛利率 20.58%；近5日外資 +56張 / 近日投信 +180張；具備【長期現金分紅、外資最近常常買、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。",
         "entry_zone": "6216.00 ~ 6397.50（貼近月線/短均回測觀察區間）",
         "stop_loss": "5990.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 10.27% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-16T12:30:28.820Z"
+      "timestamp": "2026-12-16T15:15:16.002Z"
     },
     {
       "category": "設備強勢",
@@ -3378,16 +3282,26 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 361.50 站上月線 360.35（乖離 0.32%），成交量為 5 日均量 1.16 倍；最新季毛利率 45.99%；近5日外資 -410張 / 近日投信 +0張；具備【長期現金分紅、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
+        "reason": "技術面依據：參考價 361.50 站上月線 360.35（乖離 0.32%），成交量為 5 日均量 1.16 倍；最新季毛利率 45.99%；近5日外資 -410張 / 近日投信 +0張；具備【長期現金分紅、低基期帶量轉強、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。",
         "entry_zone": "362.90 ~ 370.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "360.35（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.879Z"
+      "timestamp": "2026-12-16T15:15:16.076Z"
     },
     {
       "category": "設備強勢",
@@ -3463,16 +3377,26 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 72.50 站上月線 73.00（乖離 -0.69%），成交量為 5 日均量 1.81 倍；最新季毛利率 37.99%；近5日外資 -131張 / 近日投信 +0張；具備【長期現金分紅、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。",
+        "reason": "技術面依據：參考價 72.50 站上月線 73.00（乖離 -0.69%），成交量為 5 日均量 1.81 倍；最新季毛利率 37.99%；近5日外資 -131張 / 近日投信 +0張；具備【長期現金分紅、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。",
         "entry_zone": "73.00 ~ 74.16（貼近月線/短均回測觀察區間）",
         "stop_loss": "73.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:28.948Z"
+      "timestamp": "2026-12-16T15:15:16.153Z"
     },
     {
       "category": "記憶體面板",
@@ -3550,7 +3474,7 @@
         "stop_loss": "267.02（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 8.79% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-16T12:30:29.013Z"
+      "timestamp": "2026-12-16T15:15:16.219Z"
     },
     {
       "category": "記憶體面板",
@@ -3628,7 +3552,7 @@
         "stop_loss": "105.80（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.077Z"
+      "timestamp": "2026-12-16T15:15:16.302Z"
     },
     {
       "category": "記憶體面板",
@@ -3705,7 +3629,7 @@
         "stop_loss": "315.15（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.143Z"
+      "timestamp": "2026-12-16T15:15:16.390Z"
     },
     {
       "category": "散熱PCB",
@@ -3781,7 +3705,7 @@
         "stop_loss": "3743.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.209Z"
+      "timestamp": "2026-12-16T15:15:16.484Z"
     },
     {
       "category": "散熱PCB",
@@ -3859,7 +3783,7 @@
         "stop_loss": "4707.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.270Z"
+      "timestamp": "2026-12-16T15:15:16.550Z"
     },
     {
       "category": "網通光通訊",
@@ -3933,19 +3857,20 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1700.00 站上月線 1547.83（乖離 9.83%），成交量為 5 日均量 0.99 倍；最新季毛利率 17.62%；近5日外資 -5157張 / 近日投信 +551張；具備【長期現金分紅、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 1700.00 站上月線 1547.83（乖離 9.83%），成交量為 5 日均量 0.99 倍；最新季毛利率 17.62%；近5日外資 -5157張 / 近日投信 +551張；具備【長期現金分紅、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "1606.34 ~ 1632.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "1547.83（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 9.83% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-16T12:30:29.328Z"
+      "timestamp": "2026-12-16T15:15:16.610Z"
     },
     {
       "category": "網通光通訊",
@@ -4020,19 +3945,20 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 173.50 站上月線 165.60（乖離 4.77%），成交量為 5 日均量 1.76 倍；最新季毛利率 38.29%；近5日外資 +8396張 / 近日投信 +3666張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 173.50 站上月線 165.60（乖離 4.77%），成交量為 5 日均量 1.76 倍；最新季毛利率 38.29%；近5日外資 +8396張 / 近日投信 +3666張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "167.05 ~ 170.50（貼近月線/短均回測觀察區間）",
         "stop_loss": "165.60（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.395Z"
+      "timestamp": "2026-12-16T15:15:16.678Z"
     },
     {
       "category": "網通光通訊",
@@ -4106,19 +4032,20 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 74.10 站上月線 69.56（乖離 6.52%），成交量為 5 日均量 2.1 倍；最新季毛利率 12.78%；近5日外資 +3027張 / 近日投信 -10張；具備【長期現金分紅、外資最近常常買、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 74.10 站上月線 69.56（乖離 6.52%），成交量為 5 日均量 2.1 倍；最新季毛利率 12.78%；近5日外資 +3027張 / 近日投信 -10張；具備【長期現金分紅、外資最近常常買、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "70.27 ~ 71.84（貼近月線/短均回測觀察區間）",
         "stop_loss": "69.56（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.436Z"
+      "timestamp": "2026-12-16T15:15:16.743Z"
     },
     {
       "category": "金融生技",
@@ -4196,7 +4123,7 @@
         "stop_loss": "289.40（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 8.85% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-16T12:30:29.491Z"
+      "timestamp": "2026-12-16T15:15:16.802Z"
     },
     {
       "category": "金融生技",
@@ -4274,7 +4201,7 @@
         "stop_loss": "1216.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-16T12:30:29.567Z"
+      "timestamp": "2026-12-16T15:15:16.876Z"
     }
   ],
   "quotes": {
@@ -4336,13 +4263,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4351,7 +4280,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +6.0%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +6.0%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
       }
     },
     "1477": {
@@ -4493,15 +4422,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4510,7 +4437,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +0.4%），近月營收年增 +22.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.4%），近月營收年增 +22.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
       }
     },
     "1504": {
@@ -4585,15 +4512,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4602,7 +4527,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 3.6% 整理，近月營收年增 +28.1%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 3.6% 整理，近月營收年增 +28.1%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
       }
     },
     "1513": {
@@ -4677,15 +4602,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4694,7 +4617,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 1.7% 整理，近月營收年增 +8.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.7% 整理，近月營收年增 +8.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
       }
     },
     "1514": {
@@ -4769,15 +4692,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4786,7 +4707,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 4.5% 整理，近月營收年增 +2.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.5% 整理，近月營收年增 +2.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
       }
     },
     "1519": {
@@ -4862,15 +4783,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4879,7 +4798,91 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +7.4%），近月營收年增 +33.4%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +7.4%），近月營收年增 +33.4%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
+      }
+    },
+    "1785": {
+      "current": 77.9,
+      "prevClose": 75.5,
+      "name": "光洋科",
+      "category": "其他電子業",
+      "industryName": "其他電子業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "股癌看好產業"
+      ],
+      "peRatio": 9.49,
+      "dividendYield": 2.57,
+      "entry_zone": "79.51 ~ 79.86",
+      "entryRange": "77.92 ~ 81.10",
+      "invalidationPrice": 77.92,
+      "targetPrice": 85.87,
+      "rrRatio": "N/A",
+      "weeklyTrend": "偏空",
+      "metrics": {
+        "pe": 9.49,
+        "pb": 2.6,
+        "roe": 27.4,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 2.57,
+        "ma20": 79.51,
+        "ma60": 88.74,
+        "weeklyMa20": 92.59,
+        "weeklyBias20": -15.87,
+        "weeklyTrend": "偏空",
+        "bias20": -2.02,
+        "bias60": -12.22,
+        "volMultiplier": 1.26,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 601,
+        "foreignLatestNet": 601,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "其他電子業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 2.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "2301": {
@@ -5010,15 +5013,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 6.2% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 6.2% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "2308": {
@@ -5408,7 +5421,17 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 6
       },
       "dailyAdvice": {
@@ -5659,9 +5682,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -5670,7 +5694,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +9.8%），近月營收年增 +106.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +9.8%），近月營收年增 +106.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "2357": {
@@ -5833,15 +5857,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 14.9% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 14.9% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "2368": {
@@ -6405,9 +6439,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6416,82 +6451,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +4.8%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
-      }
-    },
-    "2453": {
-      "current": 63.1,
-      "prevClose": 63.4,
-      "name": "凌群",
-      "category": "資訊服務業",
-      "industryName": "資訊服務業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "低基期帶量轉強",
-        "股癌看好產業"
-      ],
-      "peRatio": 19.1,
-      "dividendYield": 4.42,
-      "entry_zone": "63.14 ~ 63.27",
-      "entryRange": "59.22 ~ 61.64",
-      "invalidationPrice": 59.22,
-      "targetPrice": 69.6,
-      "rrRatio": 1.68,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 19.1,
-        "pb": 2.84,
-        "roe": 14.87,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 4.42,
-        "ma20": 60.43,
-        "ma60": 56.29,
-        "weeklyMa20": 55.02,
-        "weeklyBias20": 14.68,
-        "weeklyTrend": "偏多",
-        "bias20": 4.42,
-        "bias60": 12.1,
-        "volMultiplier": 1.2,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 1334,
-        "foreignLatestNet": 1334,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "資訊服務業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "趨勢偏多／建議續抱",
-        "light": "green",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "站穩月線（月線乖離 +4.4%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "summary": "站穩月線（月線乖離 +4.8%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "2454": {
@@ -6575,7 +6535,17 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
@@ -6584,155 +6554,6 @@
         "trendClass": "基本面轉弱／利多出盡",
         "windVaneBonus": 0,
         "summary": "跌破季線 14.8%且營收年增 52.5%，建議先觀望並檢視部位風險。"
-      }
-    },
-    "2468": {
-      "current": 70.7,
-      "prevClose": 73,
-      "name": "華經",
-      "category": "資訊服務業",
-      "industryName": "資訊服務業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "低基期帶量轉強",
-        "股癌看好產業"
-      ],
-      "peRatio": 53.68,
-      "dividendYield": 1.37,
-      "entry_zone": "72.04 ~ 72.21",
-      "entryRange": "67.57 ~ 70.33",
-      "invalidationPrice": 67.57,
-      "targetPrice": 83.2,
-      "rrRatio": 3.99,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 53.68,
-        "pb": 4.03,
-        "roe": 7.51,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 1.37,
-        "ma20": 68.95,
-        "ma60": 58.66,
-        "weeklyMa20": 51.4,
-        "weeklyBias20": 37.54,
-        "weeklyTrend": "偏多",
-        "bias20": 2.54,
-        "bias60": 20.53,
-        "volMultiplier": 1.51,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 1127,
-        "foreignLatestNet": 1127,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "資訊服務業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "趨勢偏多／建議續抱",
-        "light": "green",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "站穩月線（月線乖離 +2.5%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-      }
-    },
-    "2471": {
-      "current": 101,
-      "prevClose": 91.9,
-      "name": "資通",
-      "category": "資訊服務業",
-      "industryName": "資訊服務業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "短中期均線多頭",
-        "股癌看好產業"
-      ],
-      "peRatio": 18.38,
-      "dividendYield": 3.6,
-      "entry_zone": "83.25 ~ 87.55",
-      "entryRange": "72.62 ~ 75.58",
-      "invalidationPrice": 72.62,
-      "targetPrice": 101,
-      "rrRatio": "N/A",
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 18.38,
-        "pb": 4.65,
-        "roe": 25.3,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 3.6,
-        "ma20": 74.1,
-        "ma60": 60.58,
-        "weeklyMa20": 58.46,
-        "weeklyBias20": 72.78,
-        "weeklyTrend": "偏多",
-        "bias20": 36.3,
-        "bias60": 66.73,
-        "volMultiplier": 1.39,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -2119,
-        "foreignLatestNet": -2119,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "資訊服務業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 36.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
       }
     },
     "2548": {
@@ -6793,13 +6614,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6808,7 +6631,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +5.1%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +5.1%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
       }
     },
     "2597": {
@@ -6867,13 +6690,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6882,7 +6707,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 1.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
       }
     },
     "2603": {
@@ -7365,10 +7190,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7456,10 +7280,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7548,10 +7371,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7624,10 +7446,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7636,7 +7457,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 10.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 10.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
       }
     },
     "2886": {
@@ -7716,10 +7537,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7792,10 +7612,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7804,7 +7623,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 6.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
       }
     },
     "2891": {
@@ -7884,10 +7703,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7976,10 +7794,9 @@
           ],
           "matchedKeywords": [
             "銀行",
-            "壽險",
-            "證券"
+            "金融"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／壽險／證券 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 銀行／金融 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8205,15 +8022,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 13.8% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 13.8% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "3034": {
@@ -8377,6 +8204,89 @@
         "summary": "目前在月線下方 9.1% 整理，近月營收年增 +71.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
+    "3105": {
+      "current": 532,
+      "prevClose": 501,
+      "name": "穩懋",
+      "category": "半導體業",
+      "industryName": "半導體業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "投信近期布局",
+        "股癌看好產業"
+      ],
+      "peRatio": 50.47,
+      "dividendYield": 0.38,
+      "entry_zone": "522.60 ~ 547.40",
+      "entryRange": "490.91 ~ 510.94",
+      "invalidationPrice": 490.91,
+      "targetPrice": 630,
+      "rrRatio": 2.39,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 50.47,
+        "pb": 4.98,
+        "roe": 9.87,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.38,
+        "ma20": 500.93,
+        "ma60": 514.42,
+        "weeklyMa20": 480.32,
+        "weeklyBias20": 10.76,
+        "weeklyTrend": "偏多",
+        "bias20": 6.2,
+        "bias60": 3.42,
+        "volMultiplier": 1.3,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -2319,
+        "foreignLatestNet": -2319,
+        "trustLatestNet": 1433,
+        "trustNet5d": 1433,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "半導體業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 4
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "站穩月線（月線乖離 +6.2%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+      }
+    },
     "3131": {
       "current": 1200,
       "prevClose": 1170,
@@ -8457,15 +8367,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 17.2% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 17.2% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "3189": {
@@ -8783,13 +8703,15 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網"
+            "鉅亨網",
+            "經濟日報"
           ],
           "matchedKeywords": [
             "內需",
-            "餐飲"
+            "餐飲",
+            "營建"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8798,7 +8720,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "回測季線支撐（季線乖離 +1.5%）且近月營收年增 +20.4%，可採零股分批觀察切入。 產業報導參考：近期財經報導（鉅亨網）指出 內需／餐飲 需求、報價或訂單展望回溫。"
+        "summary": "回測季線支撐（季線乖離 +1.5%）且近月營收年增 +20.4%，可採零股分批觀察切入。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 內需／餐飲／營建 需求、報價或訂單展望回溫。"
       }
     },
     "3324": {
@@ -8955,9 +8877,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 3
       },
@@ -8966,7 +8889,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 16.3% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 16.3% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "3443": {
@@ -9049,15 +8972,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 10.3% 乖離偏大，近月營收年增 +118.5%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 10.3% 乖離偏大，近月營收年增 +118.5%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "3450": {
@@ -9135,9 +9068,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -9146,7 +9080,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 12.6% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 12.6% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "3481": {
@@ -9382,15 +9316,13 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "電網",
-            "變壓器",
-            "儲能"
+            "變壓器"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9399,7 +9331,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 4.6% 整理，近月營收年增 +14.8%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 電網／變壓器／儲能 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.6% 整理，近月營收年增 +14.8%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 電網／變壓器 需求、報價或訂單展望回溫。"
       }
     },
     "3583": {
@@ -9481,15 +9413,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "3653": {
@@ -9654,15 +9596,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 14.3% 乖離偏大，近月營收年增 +520.9%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 14.3% 乖離偏大，近月營收年增 +520.9%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "3680": {
@@ -9744,15 +9696,101 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 5,
-        "summary": "站穩月線（月線乖離 +0.3%），近月營收年增 +35.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "站穩月線（月線乖離 +0.3%），近月營收年增 +35.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+      }
+    },
+    "3704": {
+      "current": 44.55,
+      "prevClose": 43.2,
+      "name": "合勤控",
+      "category": "通信網路業",
+      "industryName": "通信網路業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "投信近期布局",
+        "短中期均線多頭"
+      ],
+      "peRatio": 13.8,
+      "dividendYield": 0.93,
+      "entry_zone": "40.97 ~ 42.60",
+      "entryRange": "36.52 ~ 38.01",
+      "invalidationPrice": 36.52,
+      "targetPrice": 46.45,
+      "rrRatio": 0.24,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 13.8,
+        "pb": 1.4,
+        "roe": 10.14,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 0.93,
+        "ma20": 37.27,
+        "ma60": 38.23,
+        "weeklyMa20": 39.59,
+        "weeklyBias20": 12.54,
+        "weeklyTrend": "偏多",
+        "bias20": 19.55,
+        "bias60": 16.52,
+        "volMultiplier": 1.31,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 2407,
+        "foreignLatestNet": 2407,
+        "trustLatestNet": 1,
+        "trustNet5d": 1,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "networking_optical",
+        "industryName": "通信網路業",
+        "windVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "光通訊",
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 19.6% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "4979": {
@@ -9829,9 +9867,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -9840,7 +9879,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 17.8% 整理，近月營收年增 +37.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 17.8% 整理，近月營收年增 +37.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "5274": {
@@ -9923,15 +9962,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 12.2% 乖離偏大，近月營收年增 +150.7%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 12.2% 乖離偏大，近月營收年增 +150.7%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "5388": {
@@ -10010,9 +10059,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10021,7 +10071,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +6.5%），近月營收年增 +55%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +6.5%），近月營收年增 +55%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "5443": {
@@ -10102,15 +10152,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 0.7% 整理，近月營收年增 +83.4%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 0.7% 整理，近月營收年增 +83.4%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "6139": {
@@ -10138,9 +10198,9 @@
         "pe": 9.4,
         "pb": 4.98,
         "roe": 52.98,
-        "grossMargin": 19.53,
-        "fcfBillion": 281.28,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 4.5,
         "ma20": 572.6,
         "ma60": 640.65,
@@ -10150,36 +10210,20 @@
         "bias20": -5.34,
         "bias60": -15.4,
         "volMultiplier": 1.68,
-        "latestEps": 15.33,
-        "prevEps": 16.46,
-        "revYoYLatest": 22.5,
-        "revYoYAvg3m": 30.4,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 6
-          },
-          {
-            "month": "2026-10",
-            "yoy": 62.6
-          },
-          {
-            "month": "2026-11",
-            "yoy": 22.5
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": -517,
-        "foreignNet10d": -103,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -200,
         "foreignLatestNet": -200,
         "trustLatestNet": 357,
-        "trustNet5d": 729,
-        "trustNet10d": 935,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 12.7,
-        "pe5yMid": 15.1,
-        "pe5yHigh": 20.8,
+        "trustNet5d": 357,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
         "industryName": "其他電子業",
         "windVane": {
@@ -10192,15 +10236,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 5.3% 整理，近月營收年增 +22.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 5.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "6187": {
@@ -10283,89 +10337,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "回測支撐／耐心觀察",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 6.2% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-      }
-    },
-    "6257": {
-      "current": 134,
-      "prevClose": 125.5,
-      "name": "矽格",
-      "category": "半導體業",
-      "industryName": "半導體業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "投信近期布局",
-        "股癌看好產業"
-      ],
-      "peRatio": 12.87,
-      "dividendYield": 3.39,
-      "entry_zone": "145.13 ~ 145.25",
-      "entryRange": "142.22 ~ 148.03",
-      "invalidationPrice": 142.22,
-      "targetPrice": 156.74,
-      "rrRatio": "N/A",
-      "weeklyTrend": "偏空",
-      "metrics": {
-        "pe": 12.87,
-        "pb": 2.28,
-        "roe": 17.72,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 3.39,
-        "ma20": 145.13,
-        "ma60": 199.8,
-        "weeklyMa20": 200.75,
-        "weeklyBias20": -33.25,
-        "weeklyTrend": "偏空",
-        "bias20": -7.67,
-        "bias60": -32.93,
-        "volMultiplier": 1.58,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -693,
-        "foreignLatestNet": -693,
-        "trustLatestNet": 1826,
-        "trustNet5d": 1826,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體業",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
           ],
           "matchedKeywords": [
-            "算力"
+            "半導體",
+            "先進製程"
           ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
         },
-        "newsWindVane": null,
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 7.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 6.2% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "6274": {
@@ -10525,9 +10515,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10536,7 +10527,81 @@
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "現價高於月線 15.5% 乖離偏大，近月營收年增 +98.2%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 15.5% 乖離偏大，近月營收年增 +98.2%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+      }
+    },
+    "6416": {
+      "current": 147,
+      "prevClose": 146,
+      "name": "瑞祺電通",
+      "category": "通信網路業",
+      "industryName": "通信網路業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "短中期均線多頭"
+      ],
+      "peRatio": 21.5,
+      "dividendYield": 1.92,
+      "entry_zone": "130.50 ~ 135.40",
+      "entryRange": "117.01 ~ 121.79",
+      "invalidationPrice": 117.01,
+      "targetPrice": 157.5,
+      "rrRatio": 0.35,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 21.5,
+        "pb": 2.83,
+        "roe": 13.16,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 1.92,
+        "ma20": 119.4,
+        "ma60": 116.96,
+        "weeklyMa20": 113.37,
+        "weeklyBias20": 29.66,
+        "weeklyTrend": "偏多",
+        "bias20": 23.12,
+        "bias60": 25.68,
+        "volMultiplier": 2.72,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -849,
+        "foreignLatestNet": -849,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "networking_optical",
+        "industryName": "通信網路業",
+        "windVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "光通訊",
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 23.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "6442": {
@@ -10615,9 +10680,10 @@
             "經濟日報"
           ],
           "matchedKeywords": [
-            "光通訊"
+            "光通訊",
+            "CPO"
           ],
-          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10626,7 +10692,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 11.3% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "6446": {
@@ -10793,79 +10859,6 @@
         "summary": "站穩月線（月線乖離 +8.8%），近月營收年增 +38%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
-    "6614": {
-      "current": 74.2,
-      "prevClose": 67.5,
-      "name": "資拓宏宇",
-      "category": "數位雲端",
-      "industryName": "數位雲端",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "短中期均線多頭",
-        "股癌看好產業"
-      ],
-      "peRatio": 46.55,
-      "dividendYield": 2.44,
-      "entry_zone": "57.77 ~ 62.88",
-      "entryRange": "50.52 ~ 52.58",
-      "invalidationPrice": 50.52,
-      "targetPrice": 74.2,
-      "rrRatio": "N/A",
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 46.55,
-        "pb": 3.61,
-        "roe": 7.76,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 2.44,
-        "ma20": 51.55,
-        "ma60": 40.64,
-        "weeklyMa20": 40.29,
-        "weeklyBias20": 84.19,
-        "weeklyTrend": "偏多",
-        "bias20": 43.94,
-        "bias60": 82.58,
-        "volMultiplier": 2.44,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -209,
-        "foreignLatestNet": -209,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "數位雲端",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 2
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 43.9% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-      }
-    },
     "6643": {
       "current": 321,
       "prevClose": 292,
@@ -10946,7 +10939,17 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
@@ -11037,80 +11040,6 @@
         "summary": "站穩月線（月線乖離 +0.3%），近月營收年增 +77.1%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
       }
     },
-    "6689": {
-      "current": 58.5,
-      "prevClose": 59.3,
-      "name": "伊雲谷",
-      "category": "數位雲端",
-      "industryName": "數位雲端",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "股癌看好產業"
-      ],
-      "peRatio": 30.73,
-      "dividendYield": 3.37,
-      "entry_zone": "61.76 ~ 62.28",
-      "entryRange": "60.53 ~ 63.00",
-      "invalidationPrice": 60.53,
-      "targetPrice": 66.71,
-      "rrRatio": "N/A",
-      "weeklyTrend": "偏空",
-      "metrics": {
-        "pe": 30.73,
-        "pb": 1.38,
-        "roe": 4.49,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 3.37,
-        "ma20": 61.76,
-        "ma60": 67.11,
-        "weeklyMa20": 65.08,
-        "weeklyBias20": -10.1,
-        "weeklyTrend": "偏空",
-        "bias20": -5.29,
-        "bias60": -12.84,
-        "volMultiplier": 1.22,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 180,
-        "foreignLatestNet": 180,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "數位雲端",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "動能轉弱／嚴守紀律",
-        "light": "red",
-        "trendClass": "基本面轉弱／利多出盡",
-        "windVaneBonus": 0,
-        "summary": "跌破季線 12.8%且籌碼偏空，建議先觀望並檢視部位風險。"
-      }
-    },
     "6770": {
       "current": 47.3,
       "prevClose": 44.2,
@@ -11173,15 +11102,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 5.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 5.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "6805": {
@@ -11263,153 +11202,6 @@
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
         "summary": "目前在月線下方 19.2% 整理，近月營收年增 +16.5%，建議等待量縮止穩或站回月線再動作。"
-      }
-    },
-    "7765": {
-      "current": 461,
-      "prevClose": 464,
-      "name": "中華資安",
-      "category": "數位雲端",
-      "industryName": "數位雲端",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "短中期均線多頭",
-        "股癌看好產業"
-      ],
-      "peRatio": 39.69,
-      "dividendYield": 2.08,
-      "entry_zone": "414.75 ~ 446.00",
-      "entryRange": "350.06 ~ 364.34",
-      "invalidationPrice": 350.06,
-      "targetPrice": 510,
-      "rrRatio": 0.44,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 39.69,
-        "pb": 9.34,
-        "roe": 23.53,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 2.08,
-        "ma20": 357.2,
-        "ma60": 279.91,
-        "weeklyMa20": 268.93,
-        "weeklyBias20": 71.42,
-        "weeklyTrend": "偏多",
-        "bias20": 29.06,
-        "bias60": 64.7,
-        "volMultiplier": 1.36,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -136,
-        "foreignLatestNet": -136,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "數位雲端",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 2
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 29.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-      }
-    },
-    "7823": {
-      "current": 90.2,
-      "prevClose": 96.1,
-      "name": "奧義賽博-KY創",
-      "category": "數位雲端",
-      "industryName": "數位雲端",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "外資最近常常買",
-        "短中期均線多頭",
-        "股癌看好產業"
-      ],
-      "peRatio": null,
-      "dividendYield": null,
-      "entry_zone": "81.01 ~ 87.72",
-      "entryRange": "71.78 ~ 74.71",
-      "invalidationPrice": 71.78,
-      "targetPrice": 102.5,
-      "rrRatio": 0.67,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": null,
-        "pb": 7.57,
-        "roe": null,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": null,
-        "ma20": 73.25,
-        "ma60": 76,
-        "weeklyMa20": 79.07,
-        "weeklyBias20": 14.08,
-        "weeklyTrend": "偏多",
-        "bias20": 23.14,
-        "bias60": 18.69,
-        "volMultiplier": 2.1,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 5,
-        "foreignLatestNet": 5,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "數位雲端",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
-        "newsWindVane": null,
-        "divYears": 0
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "現價高於月線 23.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
       }
     },
     "8069": {
@@ -11706,15 +11498,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 5.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 5.5% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "0056": {
@@ -12034,6 +11836,7 @@
       "tags": [
         "穩健配息標竿",
         "殖利率逾 6%",
+        "外資最近常常買",
         "投信近期布局"
       ],
       "peRatio": null,
@@ -12066,13 +11869,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -399,
-        "foreignNet10d": -1086,
+        "foreignNet5d": 71,
         "foreignLatestNet": 71,
         "trustLatestNet": 760,
-        "trustNet5d": 2217,
-        "trustNet10d": 3284,
-        "instiAligned": "mixed",
+        "trustNet5d": 760,
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -12142,13 +11942,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -659,
-        "foreignNet10d": 158,
+        "foreignNet5d": -590,
         "foreignLatestNet": -590,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -12219,13 +12016,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -814,
-        "foreignNet10d": -37953,
+        "foreignNet5d": 2012,
         "foreignLatestNet": 2012,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -12296,13 +12090,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": 604,
-        "foreignNet10d": -1271,
+        "foreignNet5d": 62,
         "foreignLatestNet": 62,
         "trustLatestNet": 0,
-        "trustNet5d": -683,
-        "trustNet10d": -828,
-        "instiAligned": "sell",
+        "trustNet5d": 0,
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -12319,15 +12110,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
-        "badge": "動能轉弱／嚴守紀律",
-        "light": "red",
-        "trendClass": "基本面轉弱／利多出盡",
-        "windVaneBonus": 0,
-        "summary": "跌破季線 16.2%且籌碼偏空，建議先觀望並檢視部位風險。"
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 5.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     },
     "00922": {
@@ -12373,13 +12174,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -563,
-        "foreignNet10d": -5570,
+        "foreignNet5d": -1616,
         "foreignLatestNet": -1616,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -12396,15 +12194,25 @@
           "scoreBonus": 5,
           "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
         },
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "先進製程"
+          ],
+          "note": "產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
+        },
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 5,
-        "summary": "目前在月線下方 5.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 5.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（Yahoo財經）指出 半導體／先進製程 需求、報價或訂單展望回溫。"
       }
     }
   }
