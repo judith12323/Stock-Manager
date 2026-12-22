@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/22 下午10:27:37",
+  "timestamp": "2026/12/22 下午11:15:33",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -1403,7 +1403,7 @@
           "stop_loss": "217.70（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 28.39% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-22T14:27:37.483Z"
+        "timestamp": "2026-12-22T15:15:33.825Z"
       },
       {
         "category": "熱門產業｜通信網路業",
@@ -1476,7 +1476,7 @@
           "stop_loss": "40.70（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 37.11% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-22T14:27:37.546Z"
+        "timestamp": "2026-12-22T15:15:33.875Z"
       }
     ]
   },
@@ -1487,7 +1487,7 @@
     },
     {
       "tag": "外資最近常常買",
-      "count": 57
+      "count": 58
     },
     {
       "tag": "投信近期布局",
@@ -1620,7 +1620,7 @@
         "stop_loss": "263.50 ~ 266.22（嚴格設在 20 日月線 271.65 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（263.50）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-22T14:27:37.405Z"
+      "timestamp": "2026-12-22T15:15:33.760Z"
     }
   ],
   "signals": [
@@ -1723,7 +1723,7 @@
         "stop_loss": "806.30（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.97 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.100Z"
+      "timestamp": "2026-12-22T15:15:32.641Z"
     },
     {
       "category": "權值與AI",
@@ -1809,7 +1809,7 @@
         "stop_loss": "775.80（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.92 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.177Z"
+      "timestamp": "2026-12-22T15:15:32.711Z"
     },
     {
       "category": "權值與AI",
@@ -1895,7 +1895,7 @@
         "stop_loss": "271.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T14:27:36.258Z"
+      "timestamp": "2026-12-22T15:15:32.785Z"
     },
     {
       "category": "重電傳產",
@@ -1971,7 +1971,7 @@
         "stop_loss": "162.68（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T14:27:36.340Z"
+      "timestamp": "2026-12-22T15:15:32.865Z"
     },
     {
       "category": "重電傳產",
@@ -2048,7 +2048,7 @@
         "stop_loss": "58.02（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.93 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.425Z"
+      "timestamp": "2026-12-22T15:15:32.935Z"
     },
     {
       "category": "重電傳產",
@@ -2124,7 +2124,7 @@
         "stop_loss": "137.60（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.76 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.514Z"
+      "timestamp": "2026-12-22T15:15:32.998Z"
     },
     {
       "category": "熱門ETF",
@@ -2198,7 +2198,7 @@
         "stop_loss": "22.90（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.62 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.592Z"
+      "timestamp": "2026-12-22T15:15:33.065Z"
     },
     {
       "category": "設備強勢",
@@ -2296,7 +2296,7 @@
         "stop_loss": "6240.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.69 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.662Z"
+      "timestamp": "2026-12-22T15:15:33.128Z"
     },
     {
       "category": "設備強勢",
@@ -2395,7 +2395,7 @@
         "stop_loss": "159.97（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.85 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.739Z"
+      "timestamp": "2026-12-22T15:15:33.183Z"
     },
     {
       "category": "設備強勢",
@@ -2494,7 +2494,7 @@
         "stop_loss": "370.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.6 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.811Z"
+      "timestamp": "2026-12-22T15:15:33.240Z"
     },
     {
       "category": "記憶體面板",
@@ -2581,7 +2581,7 @@
         "stop_loss": "281.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 21.43% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-22T14:27:36.877Z"
+      "timestamp": "2026-12-22T15:15:33.306Z"
     },
     {
       "category": "記憶體面板",
@@ -2658,7 +2658,7 @@
         "stop_loss": "442.20（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T14:27:36.976Z"
+      "timestamp": "2026-12-22T15:15:33.369Z"
     },
     {
       "category": "散熱PCB",
@@ -2672,7 +2672,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-22T14:27:36.976Z"
+      "timestamp": "2026-12-22T15:15:33.369Z"
     },
     {
       "category": "網通光通訊",
@@ -2757,7 +2757,7 @@
         "stop_loss": "1635.58（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T14:27:37.043Z"
+      "timestamp": "2026-12-22T15:15:33.440Z"
     },
     {
       "category": "網通光通訊",
@@ -2841,7 +2841,7 @@
         "stop_loss": "294.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T14:27:37.118Z"
+      "timestamp": "2026-12-22T15:15:33.503Z"
     },
     {
       "category": "網通光通訊",
@@ -2928,7 +2928,7 @@
         "stop_loss": "217.70（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 28.39% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-22T14:27:37.182Z"
+      "timestamp": "2026-12-22T15:15:33.576Z"
     },
     {
       "category": "金融生技",
@@ -3015,7 +3015,7 @@
         "stop_loss": "1242.50（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T14:27:37.253Z"
+      "timestamp": "2026-12-22T15:15:33.642Z"
     },
     {
       "category": "金融生技",
@@ -3102,7 +3102,7 @@
         "stop_loss": "300.90（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 18.15% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-22T14:27:37.327Z"
+      "timestamp": "2026-12-22T15:15:33.698Z"
     }
   ],
   "quotes": {
@@ -3702,71 +3702,6 @@
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
         "summary": "現價高於月線 14.5% 乖離偏大，近月營收年增 +33.4%，建議避免追高並評估分批鎖利。"
-      }
-    },
-    "1785": {
-      "current": 80.9,
-      "prevClose": 80.9,
-      "name": "光洋科",
-      "category": "其他產業黑馬",
-      "industryName": "其他產業黑馬",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "otc",
-      "tags": [
-        "長期現金分紅",
-        "外資最近常常買",
-        "其他產業黑馬"
-      ],
-      "peRatio": 9.85,
-      "dividendYield": 2.47,
-      "entry_zone": "80.55 ~ 80.72",
-      "entryRange": "78.94 ~ 82.16",
-      "invalidationPrice": 78.94,
-      "targetPrice": 86.99,
-      "rrRatio": 3.11,
-      "weeklyTrend": "偏空",
-      "metrics": {
-        "pe": 9.85,
-        "pb": 2.7,
-        "roe": 27.41,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 2.47,
-        "ma20": 80.55,
-        "ma60": 87.69,
-        "weeklyMa20": 91.05,
-        "weeklyBias20": -11.15,
-        "weeklyTrend": "偏空",
-        "bias20": 0.43,
-        "bias60": -7.74,
-        "volMultiplier": 0.99,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 906,
-        "foreignLatestNet": 906,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": null,
-        "industryName": null,
-        "windVane": null,
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "趨勢偏多／建議續抱",
-        "light": "green",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +0.4%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     },
     "2027": {
@@ -5777,9 +5712,9 @@
         "pe": 16.29,
         "pb": 6.72,
         "roe": 41.25,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 17.64,
+        "fcfBillion": 33.25,
+        "fcfDate": "2026-09-30",
         "yield": 5.02,
         "ma20": 196.13,
         "ma60": 177.97,
@@ -5789,20 +5724,36 @@
         "bias20": -0.83,
         "bias60": 9.29,
         "volMultiplier": 0.94,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -554,
+        "latestEps": 3.24,
+        "prevEps": 2.7,
+        "revYoYLatest": 7,
+        "revYoYAvg3m": 11.2,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": -3.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 30.5
+          },
+          {
+            "month": "2026-11",
+            "yoy": 7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -2005,
+        "foreignNet10d": -1195,
         "foreignLatestNet": -554,
         "trustLatestNet": 664,
-        "trustNet5d": 664,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 2262,
+        "trustNet10d": 2955,
+        "instiAligned": "mixed",
+        "peBand": "high",
+        "pe5yLow": 11,
+        "pe5yMid": 13.8,
+        "pe5yHigh": 15.5,
         "industryTheme": "consumer_domestic",
         "industryName": "建材營造業",
         "windVane": null,
@@ -5814,7 +5765,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 0.8% 整理，近月營收年增 +7%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2603": {
@@ -8855,6 +8806,71 @@
         "summary": "現價高於月線 37.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
+    "4763": {
+      "current": 33.05,
+      "prevClose": 32.7,
+      "name": "材料*-KY",
+      "category": "化學工業",
+      "industryName": "化學工業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "其他產業黑馬"
+      ],
+      "peRatio": 10.86,
+      "dividendYield": 9.33,
+      "entry_zone": "32.79 ~ 32.92",
+      "entryRange": "32.13 ~ 33.45",
+      "invalidationPrice": 32.13,
+      "targetPrice": 35.41,
+      "rrRatio": 2.57,
+      "weeklyTrend": "偏空",
+      "metrics": {
+        "pe": 10.86,
+        "pb": 1.63,
+        "roe": 15.01,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 9.33,
+        "ma20": 32.79,
+        "ma60": 40.29,
+        "weeklyMa20": 42.76,
+        "weeklyBias20": -22.71,
+        "weeklyTrend": "偏空",
+        "bias20": 0.79,
+        "bias60": -17.96,
+        "volMultiplier": 0.86,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 3500,
+        "foreignLatestNet": 3500,
+        "trustLatestNet": -4080,
+        "trustNet5d": -4080,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "materials_trad",
+        "industryName": "化學工業",
+        "windVane": null,
+        "newsWindVane": null,
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "趨勢偏多／建議續抱",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 0,
+        "summary": "站穩月線（月線乖離 +0.8%），基本面維持穩健，趨勢健康可依紀律續抱。"
+      }
+    },
     "4979": {
       "current": 309,
       "prevClose": 297,
@@ -11026,6 +11042,7 @@
       "type": "tse",
       "tags": [
         "穩健配息標竿",
+        "外資最近常常買",
         "股癌看好產業"
       ],
       "peRatio": null,
@@ -11058,10 +11075,13 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -220,
+        "foreignNet5d": 170,
+        "foreignNet10d": 724,
         "foreignLatestNet": -220,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": -683,
+        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -11145,10 +11165,13 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -467,
+        "foreignNet5d": -2578,
+        "foreignNet10d": -374,
         "foreignLatestNet": -467,
         "trustLatestNet": 0,
         "trustNet5d": 0,
+        "trustNet10d": 0,
+        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
