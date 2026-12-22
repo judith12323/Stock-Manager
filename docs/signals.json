@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/22 下午7:15:07",
+  "timestamp": "2026/12/22 下午10:27:37",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -76,10 +76,53 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        }
+      },
+      "memory": {
+        "label": "記憶體（DRAM／NAND／HBM）",
+        "gooaye": null,
+        "news": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        }
+      },
+      "networking_optical": {
+        "label": "網通與光通訊",
+        "gooaye": null,
+        "news": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        }
+      },
+      "odm_server": {
+        "label": "AI 伺服器代工與電腦週邊",
+        "gooaye": null,
+        "news": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         }
       },
       "finance": {
@@ -96,6 +139,20 @@
           "note": "產業報導參考：近期財經報導（經濟日報）指出 金融 需求、報價或訂單展望回溫。"
         }
       },
+      "biotech": {
+        "label": "生技醫療與製藥",
+        "gooaye": null,
+        "news": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "生技"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
+        }
+      },
       "auto_machinery": {
         "label": "汽車／工具機與機器人",
         "gooaye": null,
@@ -107,9 +164,10 @@
           ],
           "matchedKeywords": [
             "軍工",
-            "機器人"
+            "汽車",
+            "航太"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 軍工／機器人 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 軍工／汽車／航太 需求、報價或訂單展望回溫。"
         }
       },
       "etf_macro": {
@@ -118,13 +176,12 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         }
       }
     },
@@ -1328,16 +1385,25 @@
           "industryTheme": "networking_optical",
           "industryName": "通信網路業",
           "windVane": null,
-          "newsWindVane": null,
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "經濟日報"
+            ],
+            "matchedKeywords": [
+              "CPO"
+            ],
+            "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+          },
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 279.50 站上月線 217.70（乖離 28.39%），成交量為 5 日均量 1.98 倍；最新季毛利率 12.23%；近5日外資 +16376張 / 近日投信 +4752張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+          "reason": "技術面依據：參考價 279.50 站上月線 217.70（乖離 28.39%），成交量為 5 日均量 1.98 倍；最新季毛利率 12.23%；近5日外資 +16376張 / 近日投信 +4752張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。",
           "entry_zone": "231.90 ~ 259.30（貼近月線/短均回測觀察區間）",
           "stop_loss": "217.70（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 28.39% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-22T11:15:07.418Z"
+        "timestamp": "2026-12-22T14:27:37.483Z"
       },
       {
         "category": "熱門產業｜通信網路業",
@@ -1392,16 +1458,25 @@
           "industryTheme": "networking_optical",
           "industryName": "通信網路業",
           "windVane": null,
-          "newsWindVane": null,
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "經濟日報"
+            ],
+            "matchedKeywords": [
+              "CPO"
+            ],
+            "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+          },
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 55.80 站上月線 40.70（乖離 37.11%），成交量為 5 日均量 2.19 倍；近5日外資 +12008張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、短中期均線多頭】特徵。",
+          "reason": "技術面依據：參考價 55.80 站上月線 40.70（乖離 37.11%），成交量為 5 日均量 2.19 倍；近5日外資 +12008張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。",
           "entry_zone": "45.32 ~ 49.00（貼近月線/短均回測觀察區間）",
           "stop_loss": "40.70（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 37.11% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-22T11:15:07.477Z"
+        "timestamp": "2026-12-22T14:27:37.546Z"
       }
     ]
   },
@@ -1412,15 +1487,15 @@
     },
     {
       "tag": "外資最近常常買",
-      "count": 59
+      "count": 57
     },
     {
       "tag": "投信近期布局",
-      "count": 42
+      "count": 43
     },
     {
       "tag": "高獲利護城河",
-      "count": 27
+      "count": 26
     },
     {
       "tag": "短中期均線多頭",
@@ -1444,7 +1519,7 @@
     },
     {
       "tag": "近一季由虧轉盈",
-      "count": 5
+      "count": 4
     },
     {
       "tag": "多頭趨勢中",
@@ -1526,16 +1601,26 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "基本面與 ROE 依據：ROE 29.18% (>12%)、本益比 11.65 倍 (<22倍)、毛利率 4.75%、自由現金流 357.88 億；技術面依據：參考價 286.50 站上月線 271.65（乖離 5.47%），成交量為 5 日均量 1.14 倍；近5日外資 -45949張 / 近日投信 +15485張；具備【長期現金分紅、投信近期布局】特徵。",
+        "reason": "基本面與 ROE 依據：ROE 29.18% (>12%)、本益比 11.65 倍 (<22倍)、毛利率 4.75%、自由現金流 357.88 億；技術面依據：參考價 286.50 站上月線 271.65（乖離 5.47%），成交量為 5 日均量 1.14 倍；近5日外資 -45949張 / 近日投信 +15485張；具備【長期現金分紅、投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "271.65 ~ 279.07（貼近月線/短均回測觀察區間）",
         "stop_loss": "263.50 ~ 266.22（嚴格設在 20 日月線 271.65 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（263.50）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-22T11:15:07.356Z"
+      "timestamp": "2026-12-22T14:27:37.405Z"
     }
   ],
   "signals": [
@@ -1625,20 +1710,20 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 828.00 站上月線 806.30（乖離 2.69%），成交量為 5 日均量 0.97 倍；最新季毛利率 97.6%；近5日外資 +5981張 / 近日投信 -1255張；具備【長期現金分紅、高獲利護城河、外資最近常常買、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 828.00 站上月線 806.30（乖離 2.69%），成交量為 5 日均量 0.97 倍；最新季毛利率 97.6%；近5日外資 +5981張 / 近日投信 -1255張；具備【長期現金分紅、高獲利護城河、外資最近常常買、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "810.50 ~ 820.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "806.30（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.97 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.338Z"
+      "timestamp": "2026-12-22T14:27:36.100Z"
     },
     {
       "category": "權值與AI",
@@ -1705,16 +1790,26 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 790.00 站上月線 775.80（乖離 1.83%），成交量為 5 日均量 0.92 倍；最新季毛利率 16.46%；近5日外資 +3500張 / 近日投信 -330張；具備【長期現金分紅、外資最近常常買】特徵。",
+        "reason": "技術面依據：參考價 790.00 站上月線 775.80（乖離 1.83%），成交量為 5 日均量 0.92 倍；最新季毛利率 16.46%；近5日外資 +3500張 / 近日投信 -330張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "775.80 ~ 782.90（貼近月線/短均回測觀察區間）",
         "stop_loss": "775.80（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.92 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.407Z"
+      "timestamp": "2026-12-22T14:27:36.177Z"
     },
     {
       "category": "權值與AI",
@@ -1781,16 +1876,26 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 286.50 站上月線 271.65（乖離 5.47%），成交量為 5 日均量 1.14 倍；最新季毛利率 4.75%；近5日外資 -45949張 / 近日投信 +15485張；具備【長期現金分紅、投信近期布局】特徵。",
+        "reason": "技術面依據：參考價 286.50 站上月線 271.65（乖離 5.47%），成交量為 5 日均量 1.14 倍；最新季毛利率 4.75%；近5日外資 -45949張 / 近日投信 +15485張；具備【長期現金分紅、投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "271.65 ~ 279.07（貼近月線/短均回測觀察區間）",
         "stop_loss": "271.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T11:15:06.471Z"
+      "timestamp": "2026-12-22T14:27:36.258Z"
     },
     {
       "category": "重電傳產",
@@ -1866,7 +1971,7 @@
         "stop_loss": "162.68（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T11:15:06.522Z"
+      "timestamp": "2026-12-22T14:27:36.340Z"
     },
     {
       "category": "重電傳產",
@@ -1943,7 +2048,7 @@
         "stop_loss": "58.02（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.93 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.587Z"
+      "timestamp": "2026-12-22T14:27:36.425Z"
     },
     {
       "category": "重電傳產",
@@ -2019,7 +2124,7 @@
         "stop_loss": "137.60（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.76 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.665Z"
+      "timestamp": "2026-12-22T14:27:36.514Z"
     },
     {
       "category": "熱門ETF",
@@ -2078,23 +2183,22 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
       "analysis": {
-        "reason": "技術面依據：參考價 23.29 站上月線 22.90（乖離 1.69%），成交量為 5 日均量 0.62 倍；近5日外資 +10731張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、多頭趨勢中、外資最近常常買】特徵；產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 23.29 站上月線 22.90（乖離 1.69%），成交量為 5 日均量 0.62 倍；近5日外資 +10731張 / 近日投信 +0張；具備【穩健配息標竿、殖利率逾 6%、多頭趨勢中、外資最近常常買】特徵；產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。",
         "entry_zone": "22.90 ~ 23.10（貼近月線/短均回測觀察區間）",
         "stop_loss": "22.90（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.62 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.719Z"
+      "timestamp": "2026-12-22T14:27:36.592Z"
     },
     {
       "category": "設備強勢",
@@ -2179,20 +2283,20 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 6700.00 站上月線 6240.25（乖離 7.37%），成交量為 5 日均量 0.69 倍；最新季毛利率 20.58%；近5日外資 -189張 / 近日投信 -11張；具備【長期現金分紅、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 6700.00 站上月線 6240.25（乖離 7.37%），成交量為 5 日均量 0.69 倍；最新季毛利率 20.58%；近5日外資 -189張 / 近日投信 -11張；具備【長期現金分紅、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "6493.00 ~ 6752.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "6240.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.69 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.789Z"
+      "timestamp": "2026-12-22T14:27:36.662Z"
     },
     {
       "category": "設備強勢",
@@ -2278,20 +2382,20 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 160.00 站上月線 159.97（乖離 0.02%），成交量為 5 日均量 0.85 倍；最新季毛利率 42.14%；近5日外資 +206張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 160.00 站上月線 159.97（乖離 0.02%），成交量為 5 日均量 0.85 倍；最新季毛利率 42.14%；近5日外資 +206張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "159.97 ~ 159.99（貼近月線/短均回測觀察區間）",
         "stop_loss": "159.97（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.85 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.848Z"
+      "timestamp": "2026-12-22T14:27:36.739Z"
     },
     {
       "category": "設備強勢",
@@ -2377,20 +2481,107 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 378.50 站上月線 370.00（乖離 2.3%），成交量為 5 日均量 0.6 倍；最新季毛利率 45.99%；近5日外資 +151張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 378.50 站上月線 370.00（乖離 2.3%），成交量為 5 日均量 0.6 倍；最新季毛利率 45.99%；近5日外資 +151張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。",
         "entry_zone": "370.00 ~ 374.30（貼近月線/短均回測觀察區間）",
         "stop_loss": "370.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.6 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.909Z"
+      "timestamp": "2026-12-22T14:27:36.811Z"
+    },
+    {
+      "category": "記憶體面板",
+      "symbol": "3260",
+      "name": "威剛",
+      "type": "趨勢多頭",
+      "tags": [
+        "長期現金分紅",
+        "高獲利護城河",
+        "投信近期布局",
+        "短中期均線多頭"
+      ],
+      "peRatio": 3.14,
+      "dividendYield": 4.97,
+      "entryRange": "276.02 ~ 287.28",
+      "invalidationPrice": 276.02,
+      "targetPrice": 385.5,
+      "rrRatio": 0.66,
+      "weeklyTrend": "偏空",
+      "metrics": {
+        "pe": 3.14,
+        "pb": 2.32,
+        "roe": 73.89,
+        "grossMargin": 35.93,
+        "fcfBillion": -58.02,
+        "fcfDate": "2026-09-30",
+        "yield": 4.97,
+        "ma20": 281.65,
+        "ma60": 313.25,
+        "weeklyMa20": 344.93,
+        "weeklyBias20": -0.85,
+        "weeklyTrend": "偏空",
+        "bias20": 21.43,
+        "bias60": 9.18,
+        "volMultiplier": 1.02,
+        "latestEps": 38.69,
+        "prevEps": 32.39,
+        "revYoYLatest": 180.2,
+        "revYoYAvg3m": 220.8,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 199.9
+          },
+          {
+            "month": "2026-10",
+            "yoy": 282.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 180.2
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -5878,
+        "foreignNet10d": -7022,
+        "foreignLatestNet": -924,
+        "trustLatestNet": 4073,
+        "trustNet5d": 23274,
+        "trustNet10d": 26759,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 8.7,
+        "pe5yMid": 14.2,
+        "pe5yHigh": 25.8,
+        "industryTheme": "memory",
+        "industryName": "記憶體（DRAM／NAND／HBM）",
+        "windVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "analysis": {
+        "reason": "技術面依據：參考價 342.00 站上月線 281.65（乖離 21.43%），成交量為 5 日均量 1.02 倍；最新季毛利率 35.93%；近5日外資 -5878張 / 近日投信 +4073張；具備【長期現金分紅、高獲利護城河、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。",
+        "entry_zone": "290.95 ~ 318.60（貼近月線/短均回測觀察區間）",
+        "stop_loss": "281.65（跌破 20 日月線嚴格停損）",
+        "risk_warning": "月線正乖離達 21.43% 偏大，切忌追高，須防獲利了結回吐"
+      },
+      "timestamp": "2026-12-22T14:27:36.877Z"
     },
     {
       "category": "記憶體面板",
@@ -2467,85 +2658,7 @@
         "stop_loss": "442.20（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-22T11:15:06.972Z"
-    },
-    {
-      "category": "記憶體面板",
-      "symbol": "3260",
-      "name": "威剛",
-      "type": "趨勢多頭",
-      "tags": [
-        "長期現金分紅",
-        "高獲利護城河",
-        "投信近期布局",
-        "短中期均線多頭"
-      ],
-      "peRatio": 3.14,
-      "dividendYield": 4.97,
-      "entryRange": "276.02 ~ 287.28",
-      "invalidationPrice": 276.02,
-      "targetPrice": 385.5,
-      "rrRatio": 0.66,
-      "weeklyTrend": "偏空",
-      "metrics": {
-        "pe": 3.14,
-        "pb": 2.32,
-        "roe": 73.89,
-        "grossMargin": 35.93,
-        "fcfBillion": -58.02,
-        "fcfDate": "2026-09-30",
-        "yield": 4.97,
-        "ma20": 281.65,
-        "ma60": 313.25,
-        "weeklyMa20": 344.93,
-        "weeklyBias20": -0.85,
-        "weeklyTrend": "偏空",
-        "bias20": 21.43,
-        "bias60": 9.18,
-        "volMultiplier": 1.02,
-        "latestEps": 38.69,
-        "prevEps": 32.39,
-        "revYoYLatest": 180.2,
-        "revYoYAvg3m": 220.8,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 199.9
-          },
-          {
-            "month": "2026-10",
-            "yoy": 282.3
-          },
-          {
-            "month": "2026-11",
-            "yoy": 180.2
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": -5878,
-        "foreignNet10d": -7022,
-        "foreignLatestNet": -924,
-        "trustLatestNet": 4073,
-        "trustNet5d": 23274,
-        "trustNet10d": 26759,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 8.7,
-        "pe5yMid": 14.2,
-        "pe5yHigh": 25.8,
-        "industryTheme": "memory",
-        "industryName": "記憶體（DRAM／NAND／HBM）",
-        "windVane": null,
-        "newsWindVane": null,
-        "divYears": 5
-      },
-      "analysis": {
-        "reason": "技術面依據：參考價 342.00 站上月線 281.65（乖離 21.43%），成交量為 5 日均量 1.02 倍；最新季毛利率 35.93%；近5日外資 -5878張 / 近日投信 +4073張；具備【長期現金分紅、高獲利護城河、投信近期布局、短中期均線多頭】特徵。",
-        "entry_zone": "290.95 ~ 318.60（貼近月線/短均回測觀察區間）",
-        "stop_loss": "281.65（跌破 20 日月線嚴格停損）",
-        "risk_warning": "月線正乖離達 21.43% 偏大，切忌追高，須防獲利了結回吐"
-      },
-      "timestamp": "2026-12-22T11:15:07.013Z"
+      "timestamp": "2026-12-22T14:27:36.976Z"
     },
     {
       "category": "散熱PCB",
@@ -2559,7 +2672,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-22T11:15:07.013Z"
+      "timestamp": "2026-12-22T14:27:36.976Z"
     },
     {
       "category": "網通光通訊",
@@ -2615,9 +2728,9 @@
         "foreignNet5d": 738,
         "foreignNet10d": -6613,
         "foreignLatestNet": 557,
-        "trustLatestNet": -949,
-        "trustNet5d": 559,
-        "trustNet10d": 7540,
+        "trustLatestNet": -1454,
+        "trustNet5d": 54,
+        "trustNet10d": 7035,
         "instiAligned": "mixed",
         "peBand": "low",
         "pe5yLow": 25.3,
@@ -2626,16 +2739,25 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1660.00 站上月線 1635.58（乖離 1.49%），成交量為 5 日均量 1.03 倍；最新季毛利率 17.62%；近5日外資 +738張 / 近日投信 -949張；具備【長期現金分紅、外資最近常常買】特徵。",
+        "reason": "技術面依據：參考價 1660.00 站上月線 1635.58（乖離 1.49%），成交量為 5 日均量 1.03 倍；最新季毛利率 17.62%；近5日外資 +738張 / 近日投信 -1454張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "1699.00 ~ 1774.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "1635.58（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T11:15:07.071Z"
+      "timestamp": "2026-12-22T14:27:37.043Z"
     },
     {
       "category": "網通光通訊",
@@ -2701,16 +2823,25 @@
         "industryTheme": "networking_optical",
         "industryName": "網通與光通訊",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 4
       },
       "analysis": {
-        "reason": "技術面依據：參考價 309.00 站上月線 294.65（乖離 4.87%），成交量為 5 日均量 2.73 倍；最新季毛利率 27.22%；近5日外資 -171張 / 近日投信 +262張；具備【投信近期布局】特徵。",
+        "reason": "技術面依據：參考價 309.00 站上月線 294.65（乖離 4.87%），成交量為 5 日均量 2.73 倍；最新季毛利率 27.22%；近5日外資 -171張 / 近日投信 +262張；具備【投信近期布局】特徵；產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "294.65 ~ 301.82（貼近月線/短均回測觀察區間）",
         "stop_loss": "294.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T11:15:07.123Z"
+      "timestamp": "2026-12-22T14:27:37.118Z"
     },
     {
       "category": "網通光通訊",
@@ -2779,16 +2910,25 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 279.50 站上月線 217.70（乖離 28.39%），成交量為 5 日均量 1.98 倍；最新季毛利率 12.23%；近5日外資 +16376張 / 近日投信 +4752張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+        "reason": "技術面依據：參考價 279.50 站上月線 217.70（乖離 28.39%），成交量為 5 日均量 1.98 倍；最新季毛利率 12.23%；近5日外資 +16376張 / 近日投信 +4752張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。",
         "entry_zone": "231.90 ~ 259.30（貼近月線/短均回測觀察區間）",
         "stop_loss": "217.70（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 28.39% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-22T11:15:07.181Z"
+      "timestamp": "2026-12-22T14:27:37.182Z"
     },
     {
       "category": "金融生技",
@@ -2857,16 +2997,25 @@
         "industryTheme": "biotech",
         "industryName": "生技醫療業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "生技"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
+        },
         "divYears": 2
       },
       "analysis": {
-        "reason": "技術面依據：參考價 1325.00 站上月線 1242.50（乖離 6.64%），成交量為 5 日均量 1.48 倍；最新季毛利率 96.84%；近5日外資 +1408張 / 近日投信 +438張；具備【高獲利護城河、外資最近常常買、投信近期布局、短中期均線多頭】特徵。",
+        "reason": "技術面依據：參考價 1325.00 站上月線 1242.50（乖離 6.64%），成交量為 5 日均量 1.48 倍；最新季毛利率 96.84%；近5日外資 +1408張 / 近日投信 +438張；具備【高獲利護城河、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。",
         "entry_zone": "1263.00 ~ 1283.75（貼近月線/短均回測觀察區間）",
         "stop_loss": "1242.50（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-22T11:15:07.238Z"
+      "timestamp": "2026-12-22T14:27:37.253Z"
     },
     {
       "category": "金融生技",
@@ -2876,6 +3025,7 @@
       "tags": [
         "長期現金分紅",
         "外資最近常常買",
+        "投信近期布局",
         "短中期均線多頭"
       ],
       "peRatio": 29.26,
@@ -2923,9 +3073,9 @@
         "foreignNet5d": 473,
         "foreignNet10d": 729,
         "foreignLatestNet": 48,
-        "trustLatestNet": 0,
-        "trustNet5d": 643,
-        "trustNet10d": 1089,
+        "trustLatestNet": 81,
+        "trustNet5d": 724,
+        "trustNet10d": 1170,
         "instiAligned": "buy",
         "peBand": "high",
         "pe5yLow": 18.6,
@@ -2934,16 +3084,25 @@
         "industryTheme": "biotech",
         "industryName": "生技醫療業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "生技"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 355.50 站上月線 300.90（乖離 18.15%），成交量為 5 日均量 0.58 倍；最新季毛利率 39.19%；近5日外資 +473張 / 近日投信 +0張；具備【長期現金分紅、外資最近常常買、短中期均線多頭】特徵。",
+        "reason": "技術面依據：參考價 355.50 站上月線 300.90（乖離 18.15%），成交量為 5 日均量 0.58 倍；最新季毛利率 39.19%；近5日外資 +473張 / 近日投信 +81張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。",
         "entry_zone": "323.40 ~ 338.50（貼近月線/短均回測觀察區間）",
         "stop_loss": "300.90（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 18.15% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-22T11:15:07.299Z"
+      "timestamp": "2026-12-22T14:27:37.327Z"
     }
   ],
   "quotes": {
@@ -3021,7 +3180,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "近一季由虧轉盈",
         "外資最近常常買"
       ],
       "peRatio": 18.8,
@@ -3036,9 +3194,9 @@
         "pe": 18.8,
         "pb": 2.99,
         "roe": 15.9,
-        "grossMargin": 24.48,
-        "fcfBillion": 121.61,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 0.4,
         "ma20": 229.82,
         "ma60": 264.85,
@@ -3048,36 +3206,20 @@
         "bias20": -16.89,
         "bias60": -27.88,
         "volMultiplier": 0.83,
-        "latestEps": 4.9,
-        "prevEps": 3.37,
-        "revYoYLatest": 80.5,
-        "revYoYAvg3m": 66.8,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 55.3
-          },
-          {
-            "month": "2026-10",
-            "yoy": 64.6
-          },
-          {
-            "month": "2026-11",
-            "yoy": 80.5
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": 64996,
-        "foreignNet10d": 70031,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 18285,
         "foreignLatestNet": 18285,
         "trustLatestNet": -23736,
-        "trustNet5d": -82241,
-        "trustNet10d": -99961,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 11.9,
-        "pe5yMid": 47.3,
-        "pe5yHigh": 83.6,
+        "trustNet5d": -23736,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "materials_trad",
         "industryName": "塑膠工業",
         "windVane": null,
@@ -3089,7 +3231,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 16.9% 整理，近月營收年增 +80.5%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 16.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1477": {
@@ -3118,9 +3260,9 @@
         "pe": 19.27,
         "pb": 5.42,
         "roe": 28.13,
-        "grossMargin": 24.87,
-        "fcfBillion": 30.4,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 5.14,
         "ma20": 263.52,
         "ma60": 227.19,
@@ -3130,36 +3272,20 @@
         "bias20": 13.08,
         "bias60": 31.17,
         "volMultiplier": 0.61,
-        "latestEps": 3.97,
-        "prevEps": 3.3,
-        "revYoYLatest": 15.8,
-        "revYoYAvg3m": 18.3,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 24
-          },
-          {
-            "month": "2026-10",
-            "yoy": 15.1
-          },
-          {
-            "month": "2026-11",
-            "yoy": 15.8
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": -848,
-        "foreignNet10d": -1231,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -374,
         "foreignLatestNet": -374,
         "trustLatestNet": 535,
-        "trustNet5d": 3277,
-        "trustNet10d": 3285,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 15.4,
-        "pe5yMid": 17.9,
-        "pe5yHigh": 21.6,
+        "trustNet5d": 535,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "materials_trad",
         "industryName": "紡織纖維",
         "windVane": null,
@@ -3169,9 +3295,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "基本面轉強的起漲期",
+        "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 13.1% 乖離偏大，近月營收年增 +15.8%，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 13.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
       }
     },
     "1503": {
@@ -3603,9 +3729,9 @@
         "pe": 9.85,
         "pb": 2.7,
         "roe": 27.41,
-        "grossMargin": 18.77,
-        "fcfBillion": 26.69,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 2.47,
         "ma20": 80.55,
         "ma60": 87.69,
@@ -3615,36 +3741,20 @@
         "bias20": 0.43,
         "bias60": -7.74,
         "volMultiplier": 0.99,
-        "latestEps": 2.69,
-        "prevEps": 1.11,
-        "revYoYLatest": 28.5,
-        "revYoYAvg3m": 43.7,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 49.9
-          },
-          {
-            "month": "2026-10",
-            "yoy": 52.8
-          },
-          {
-            "month": "2026-11",
-            "yoy": 28.5
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": 2286,
-        "foreignNet10d": 77,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 906,
         "foreignLatestNet": 906,
         "trustLatestNet": 0,
-        "trustNet5d": 3,
-        "trustNet10d": 6,
-        "instiAligned": "buy",
-        "peBand": "low",
-        "pe5yLow": 16.5,
-        "pe5yMid": 20.6,
-        "pe5yHigh": 27.1,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": null,
         "industryName": null,
         "windVane": null,
@@ -3654,9 +3764,9 @@
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
-        "trendClass": "基本面轉強的起漲期",
+        "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +0.4%），近月營收年增 +28.5%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "summary": "站穩月線（月線乖離 +0.4%），基本面維持穩健，趨勢健康可依紀律續抱。"
       }
     },
     "2027": {
@@ -3735,7 +3845,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "投信近期布局",
         "股癌看好產業"
       ],
@@ -3751,9 +3860,9 @@
         "pe": 13.09,
         "pb": 2.36,
         "roe": 18.03,
-        "grossMargin": 33.95,
-        "fcfBillion": 530.86,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 2.95,
         "ma20": 87.73,
         "ma60": 109.89,
@@ -3763,36 +3872,20 @@
         "bias20": -2.09,
         "bias60": -21.83,
         "volMultiplier": 0.97,
-        "latestEps": 1.32,
-        "prevEps": 3.39,
-        "revYoYLatest": 17.5,
-        "revYoYAvg3m": 21,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 27.2
-          },
-          {
-            "month": "2026-10",
-            "yoy": 18.3
-          },
-          {
-            "month": "2026-11",
-            "yoy": 17.5
-          }
-        ],
-        "revTrend": "steady",
-        "foreignNet5d": -53567,
-        "foreignNet10d": -54309,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -25166,
         "foreignLatestNet": -25166,
-        "trustLatestNet": 11047,
-        "trustNet5d": 63705,
-        "trustNet10d": 59690,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 7.8,
-        "pe5yMid": 11.7,
-        "pe5yHigh": 13.8,
+        "trustLatestNet": 11121,
+        "trustNet5d": 11121,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -3814,10 +3907,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -3826,7 +3919,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.1% 整理，近月營收年增 +17.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.1% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2308": {
@@ -3889,9 +3982,9 @@
         "foreignNet5d": 3195,
         "foreignNet10d": 2532,
         "foreignLatestNet": -867,
-        "trustLatestNet": 60,
-        "trustNet5d": 2205,
-        "trustNet10d": -3091,
+        "trustLatestNet": 66,
+        "trustNet5d": 2211,
+        "trustNet10d": -3085,
         "instiAligned": "mixed",
         "peBand": "fair",
         "pe5yLow": 24.5,
@@ -3921,7 +4014,6 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
         "投信近期布局",
         "短中期均線多頭",
         "其他產業黑馬"
@@ -3938,9 +4030,9 @@
         "pe": 8.43,
         "pb": 1.53,
         "roe": 18.15,
-        "grossMargin": 10.96,
-        "fcfBillion": -12.15,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 1.5,
         "ma20": 124.63,
         "ma60": 134.85,
@@ -3950,36 +4042,20 @@
         "bias20": 17.15,
         "bias60": 8.27,
         "volMultiplier": 3.54,
-        "latestEps": 6.76,
-        "prevEps": 3.02,
-        "revYoYLatest": 50.8,
-        "revYoYAvg3m": 38.6,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 26.5
-          },
-          {
-            "month": "2026-10",
-            "yoy": 38.5
-          },
-          {
-            "month": "2026-11",
-            "yoy": 50.8
-          }
-        ],
-        "revTrend": "accelerating",
-        "foreignNet5d": 1358,
-        "foreignNet10d": -3121,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -212,
         "foreignLatestNet": -212,
         "trustLatestNet": 3558,
-        "trustNet5d": 3804,
-        "trustNet10d": 8686,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 8,
-        "pe5yMid": 9.2,
-        "pe5yHigh": 12.5,
+        "trustNet5d": 3558,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "passive_comp",
         "industryName": "電子零組件業",
         "windVane": null,
@@ -3989,9 +4065,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "基本面轉強的起漲期",
+        "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 17.1% 乖離偏大，近月營收年增 +50.8%，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 17.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
       }
     },
     "2317": {
@@ -4064,15 +4140,25 @@
         "industryTheme": "odm_server",
         "industryName": "其他電子業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +3.5%），近月營收年增 +49.3%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +3.5%），近月營收年增 +49.3%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2324": {
@@ -4144,15 +4230,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +1.3%），近月營收年增 +21.4%，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +1.3%），近月營收年增 +21.4%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2330": {
@@ -4216,9 +4312,9 @@
         "foreignNet5d": 2232,
         "foreignNet10d": -20954,
         "foreignLatestNet": -6570,
-        "trustLatestNet": 353,
-        "trustNet5d": -878,
-        "trustNet10d": -2392,
+        "trustLatestNet": 343,
+        "trustNet5d": -888,
+        "trustNet10d": -2402,
         "instiAligned": "sell",
         "peBand": "fair",
         "pe5yLow": 16.7,
@@ -4245,10 +4341,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4257,7 +4353,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +63.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +63.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2332": {
@@ -4312,15 +4408,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 14.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 14.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "2337": {
@@ -4394,15 +4499,24 @@
         "industryTheme": "memory",
         "industryName": "半導體業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +226.5%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +226.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
       }
     },
     "2344": {
@@ -4476,15 +4590,24 @@
         "industryTheme": "memory",
         "industryName": "半導體業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 3.3% 整理，近月營收年增 +253.7%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 3.3% 整理，近月營收年增 +253.7%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
       }
     },
     "2345": {
@@ -4545,9 +4668,9 @@
         "foreignNet5d": 738,
         "foreignNet10d": -6613,
         "foreignLatestNet": 557,
-        "trustLatestNet": -949,
-        "trustNet5d": 559,
-        "trustNet10d": 7540,
+        "trustLatestNet": -1454,
+        "trustNet5d": 54,
+        "trustNet10d": 7035,
         "instiAligned": "mixed",
         "peBand": "low",
         "pe5yLow": 25.3,
@@ -4556,15 +4679,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "低檔觀察／可分批加碼",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "回測季線支撐（季線乖離 -1.4%）且近月營收年增 +106.6%，可採零股分批觀察切入。"
+        "windVaneBonus": 3,
+        "summary": "回測季線支撐（季線乖離 -1.4%）且近月營收年增 +106.6%，可採零股分批觀察切入。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "2357": {
@@ -4636,15 +4768,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +1.8%），近月營收年增 +43.6%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +1.8%），近月營收年增 +43.6%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2360": {
@@ -4706,9 +4848,9 @@
         "foreignNet5d": -229,
         "foreignNet10d": 1943,
         "foreignLatestNet": -233,
-        "trustLatestNet": -35,
-        "trustNet5d": -59,
-        "trustNet10d": -964,
+        "trustLatestNet": -26,
+        "trustNet5d": -50,
+        "trustNet10d": -955,
         "instiAligned": "mixed",
         "peBand": "fair",
         "pe5yLow": 20.9,
@@ -4735,10 +4877,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4747,7 +4889,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 13.2% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 13.2% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2368": {
@@ -4900,15 +5042,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.3% 整理，近月營收年增 +104.9%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 0.3% 整理，近月營收年增 +104.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2382": {
@@ -4980,15 +5132,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +5.5%），近月營收年增 +91.9%，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +5.5%），近月營收年增 +91.9%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2383": {
@@ -5141,15 +5303,24 @@
         "industryTheme": "memory",
         "industryName": "半導體業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 9.1% 整理，近月營收年增 +365.4%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 9.1% 整理，近月營收年增 +365.4%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
       }
     },
     "2409": {
@@ -5304,15 +5475,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +3.2%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +3.2%），近月營收年增 +8.8%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "2454": {
@@ -5375,9 +5555,9 @@
         "foreignNet5d": 6435,
         "foreignNet10d": 5330,
         "foreignLatestNet": 558,
-        "trustLatestNet": -359,
-        "trustNet5d": -1672,
-        "trustNet10d": -4212,
+        "trustLatestNet": -358,
+        "trustNet5d": -1671,
+        "trustNet10d": -4211,
         "instiAligned": "mixed",
         "peBand": "high",
         "pe5yLow": 11.9,
@@ -5404,10 +5584,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -5416,7 +5596,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +0.2%），近月營收年增 +52.5%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.2%），近月營收年增 +52.5%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2458": {
@@ -5492,10 +5672,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -5504,7 +5684,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +1.3%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.3%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2548": {
@@ -5533,9 +5713,9 @@
         "pe": 9.08,
         "pb": 1.7,
         "roe": 18.72,
-        "grossMargin": 27.46,
-        "fcfBillion": -50.98,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 7.94,
         "ma20": 98.77,
         "ma60": 94.31,
@@ -5545,36 +5725,20 @@
         "bias20": 11.88,
         "bias60": 17.16,
         "volMultiplier": 1.05,
-        "latestEps": 1.05,
-        "prevEps": 0.64,
-        "revYoYLatest": -90.3,
-        "revYoYAvg3m": -39.9,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": -21.5
-          },
-          {
-            "month": "2026-10",
-            "yoy": -7.9
-          },
-          {
-            "month": "2026-11",
-            "yoy": -90.3
-          }
-        ],
-        "revTrend": "declining",
-        "foreignNet5d": -8749,
-        "foreignNet10d": -6378,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -1810,
         "foreignLatestNet": -1810,
         "trustLatestNet": 3930,
-        "trustNet5d": 18850,
-        "trustNet10d": 18851,
-        "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 7.7,
-        "pe5yMid": 11.4,
-        "pe5yHigh": 18.4,
+        "trustNet5d": 3930,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "consumer_domestic",
         "industryName": "建材營造業",
         "windVane": null,
@@ -5586,7 +5750,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 11.9% 乖離偏大，近月營收年增 -90.3%，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 11.9% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
       }
     },
     "2597": {
@@ -5613,9 +5777,9 @@
         "pe": 16.29,
         "pb": 6.72,
         "roe": 41.25,
-        "grossMargin": 17.64,
-        "fcfBillion": 33.25,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 5.02,
         "ma20": 196.13,
         "ma60": 177.97,
@@ -5625,36 +5789,20 @@
         "bias20": -0.83,
         "bias60": 9.29,
         "volMultiplier": 0.94,
-        "latestEps": 3.24,
-        "prevEps": 2.7,
-        "revYoYLatest": 7,
-        "revYoYAvg3m": 11.2,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": -3.8
-          },
-          {
-            "month": "2026-10",
-            "yoy": 30.5
-          },
-          {
-            "month": "2026-11",
-            "yoy": 7
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": -2005,
-        "foreignNet10d": -1195,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -554,
         "foreignLatestNet": -554,
         "trustLatestNet": 664,
-        "trustNet5d": 2262,
-        "trustNet10d": 2955,
-        "instiAligned": "mixed",
-        "peBand": "high",
-        "pe5yLow": 11,
-        "pe5yMid": 13.8,
-        "pe5yHigh": 15.5,
+        "trustNet5d": 664,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "consumer_domestic",
         "industryName": "建材營造業",
         "windVane": null,
@@ -5666,7 +5814,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.8% 整理，近月營收年增 +7%，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 0.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "2603": {
@@ -6560,9 +6708,9 @@
         "foreignNet5d": 384940,
         "foreignNet10d": 356102,
         "foreignLatestNet": 99682,
-        "trustLatestNet": -142521,
-        "trustNet5d": -585069,
-        "trustNet10d": -602799,
+        "trustLatestNet": -142946,
+        "trustNet5d": -585494,
+        "trustNet10d": -603224,
         "instiAligned": "mixed",
         "peBand": "fair",
         "pe5yLow": 11.1,
@@ -6800,15 +6948,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 17.5% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 17.5% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3017": {
@@ -6999,9 +7157,9 @@
         "pe": 8.13,
         "pb": 1.7,
         "roe": 20.91,
-        "grossMargin": 3.6,
-        "fcfBillion": -19.75,
-        "fcfDate": "2026-09-30",
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
         "yield": 4.14,
         "ma20": 172.22,
         "ma60": 190.76,
@@ -7011,36 +7169,20 @@
         "bias20": 11.19,
         "bias60": 0.39,
         "volMultiplier": 0.83,
-        "latestEps": 7.97,
-        "prevEps": 7.68,
-        "revYoYLatest": 101.4,
-        "revYoYAvg3m": 91.4,
-        "revYoY3m": [
-          {
-            "month": "2026-09",
-            "yoy": 60
-          },
-          {
-            "month": "2026-10",
-            "yoy": 112.9
-          },
-          {
-            "month": "2026-11",
-            "yoy": 101.4
-          }
-        ],
-        "revTrend": "slowing",
-        "foreignNet5d": -46928,
-        "foreignNet10d": -49313,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -5304,
         "foreignLatestNet": -5304,
         "trustLatestNet": 8840,
-        "trustNet5d": 56350,
-        "trustNet10d": 58610,
-        "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 9.3,
-        "pe5yMid": 15.1,
-        "pe5yHigh": 21.8,
+        "trustNet5d": 8840,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
         "industryName": "電子通路業",
         "windVane": {
@@ -7062,10 +7204,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7074,7 +7216,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 11.2% 乖離偏大，近月營收年增 +101.4%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 11.2% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3037": {
@@ -7244,10 +7386,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7256,7 +7398,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 16.4% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 16.4% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3189": {
@@ -7408,15 +7550,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 4.9% 整理，近月營收年增 +99.9%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 4.9% 整理，近月營收年增 +99.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3260": {
@@ -7490,15 +7642,24 @@
         "industryTheme": "memory",
         "industryName": "記憶體（DRAM／NAND／HBM）",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 21.4% 乖離偏大，近月營收年增 +180.2%，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 21.4% 乖離偏大，近月營收年增 +180.2%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
       }
     },
     "3293": {
@@ -7591,10 +7752,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7603,7 +7764,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +2.7%），近月營收年增 +20.4%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.7%），近月營收年增 +20.4%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3324": {
@@ -7753,15 +7914,24 @@
         "industryTheme": "networking_optical",
         "industryName": "網通與光通訊",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 3
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 9.1% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 9.1% 整理，近月營收年增 +71%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "3443": {
@@ -7851,10 +8021,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7863,7 +8033,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +7.4%），近月營收年增 +118.5%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +7.4%），近月營收年增 +118.5%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3450": {
@@ -7934,15 +8104,24 @@
         "industryTheme": "networking_optical",
         "industryName": "半導體業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 2.4% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 2.4% 整理，近月營收年增 +93%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "3481": {
@@ -8196,10 +8375,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8208,7 +8387,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +0.0%），近月營收年增 +14.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.0%），近月營收年增 +14.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3583": {
@@ -8299,10 +8478,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8311,7 +8490,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 8.4% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 8.4% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3653": {
@@ -8372,9 +8551,9 @@
         "foreignNet5d": -772,
         "foreignNet10d": -1982,
         "foreignLatestNet": 21,
-        "trustLatestNet": -18,
-        "trustNet5d": 679,
-        "trustNet10d": 2351,
+        "trustLatestNet": -25,
+        "trustNet5d": 672,
+        "trustNet10d": 2344,
         "instiAligned": "mixed",
         "peBand": "high",
         "pe5yLow": 32.8,
@@ -8455,9 +8634,9 @@
         "foreignNet5d": 304,
         "foreignNet10d": 962,
         "foreignLatestNet": -89,
-        "trustLatestNet": 279,
-        "trustNet5d": 631,
-        "trustNet10d": 1014,
+        "trustLatestNet": 312,
+        "trustNet5d": 664,
+        "trustNet10d": 1047,
         "instiAligned": "buy",
         "peBand": "fair",
         "pe5yLow": 39.4,
@@ -8484,10 +8663,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8496,7 +8675,7 @@
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 12.8% 乖離偏大，近月營收年增 +520.9%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 12.8% 乖離偏大，近月營收年增 +520.9%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3680": {
@@ -8587,10 +8766,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8599,7 +8778,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +2.3%），近月營收年增 +35.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.3%），近月營收年增 +35.8%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3704": {
@@ -8656,15 +8835,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 37.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 37.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "4979": {
@@ -8735,15 +8923,24 @@
         "industryTheme": "networking_optical",
         "industryName": "網通與光通訊",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 4
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +4.9%），近月營收年增 +37.9%，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +4.9%），近月營收年增 +37.9%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "5274": {
@@ -8836,10 +9033,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8848,7 +9045,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +5.9%），近月營收年增 +150.7%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +5.9%），近月營收年增 +150.7%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "5388": {
@@ -8921,15 +9118,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 29.0% 乖離偏大，近月營收年增 +55%，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 29.0% 乖離偏大，近月營收年增 +55%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "5443": {
@@ -9019,10 +9225,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9031,7 +9237,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +1.2%），近月營收年增 +83.4%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.2%），近月營收年增 +83.4%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6187": {
@@ -9123,10 +9329,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9135,7 +9341,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 7.7% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 7.7% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6274": {
@@ -9289,15 +9495,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 28.4% 乖離偏大，近月營收年增 +98.2%，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 28.4% 乖離偏大，近月營收年增 +98.2%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "6442": {
@@ -9369,15 +9584,24 @@
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "CPO"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 0.2% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 0.2% 整理，近月營收年增 +100.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 CPO 需求、報價或訂單展望回溫。"
       }
     },
     "6446": {
@@ -9451,15 +9675,24 @@
         "industryTheme": "biotech",
         "industryName": "生技醫療業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "生技"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
+        },
         "divYears": 2
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +6.6%），近月營收年增 +102%且外資與投信同步偏多，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +6.6%），近月營收年增 +102%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
       }
     },
     "6472": {
@@ -9473,6 +9706,7 @@
       "tags": [
         "長期現金分紅",
         "外資最近常常買",
+        "投信近期布局",
         "短中期均線多頭"
       ],
       "peRatio": 29.26,
@@ -9521,9 +9755,9 @@
         "foreignNet5d": 473,
         "foreignNet10d": 729,
         "foreignLatestNet": 48,
-        "trustLatestNet": 0,
-        "trustNet5d": 643,
-        "trustNet10d": 1089,
+        "trustLatestNet": 81,
+        "trustNet5d": 724,
+        "trustNet10d": 1170,
         "instiAligned": "buy",
         "peBand": "high",
         "pe5yLow": 18.6,
@@ -9532,15 +9766,24 @@
         "industryTheme": "biotech",
         "industryName": "生技醫療業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網"
+          ],
+          "matchedKeywords": [
+            "生技"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
-        "windVaneBonus": 0,
-        "summary": "現價高於月線 18.1% 乖離偏大，近月營收年增 +38%，建議避免追高並評估分批鎖利。"
+        "windVaneBonus": 3,
+        "summary": "現價高於月線 18.1% 乖離偏大，近月營收年增 +38%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網）指出 生技 需求、報價或訂單展望回溫。"
       }
     },
     "6643": {
@@ -9632,10 +9875,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9716,15 +9959,25 @@
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "AI 伺服器",
+            "AI伺服器"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +5.3%），近月營收年增 +77.1%，趨勢健康可依紀律續抱。"
+        "windVaneBonus": 3,
+        "summary": "站穩月線（月線乖離 +5.3%），近月營收年增 +77.1%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（經濟日報）指出 AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6770": {
@@ -9798,10 +10051,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 3
       },
@@ -9810,7 +10063,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6805": {
@@ -10047,15 +10300,24 @@
         "industryTheme": "memory",
         "industryName": "記憶體（DRAM／NAND／HBM）",
         "windVane": null,
-        "newsWindVane": null,
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "經濟日報"
+          ],
+          "matchedKeywords": [
+            "記憶體"
+          ],
+          "note": "產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
+        },
         "divYears": 5
       },
       "dailyAdvice": {
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 0,
-        "summary": "目前在月線下方 1.7% 整理，近月營收年增 +330.3%，建議等待量縮止穩或站回月線再動作。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 1.7% 整理，近月營收年增 +330.3%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（經濟日報）指出 記憶體 需求、報價或訂單展望回溫。"
       }
     },
     "8926": {
@@ -10199,10 +10461,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10211,7 +10473,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "0056": {
@@ -10274,13 +10536,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10289,7 +10550,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 2.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "00878": {
@@ -10352,13 +10613,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10367,7 +10627,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 2.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "00919": {
@@ -10430,13 +10690,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10509,13 +10768,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10524,7 +10782,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +1.7%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.7%），基本面維持穩健，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "00713": {
@@ -10588,13 +10846,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10603,7 +10860,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 2.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "00915": {
@@ -10665,13 +10922,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10680,7 +10936,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "00918": {
@@ -10743,13 +10999,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "MoneyDJ",
-            "經濟日報"
+            "MoneyDJ"
           ],
           "matchedKeywords": [
             "AI需求"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10758,7 +11013,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 5.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、經濟日報）指出 AI需求 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ）指出 AI需求 需求、報價或訂單展望回溫。"
       }
     },
     "006208": {
@@ -10771,7 +11026,6 @@
       "type": "tse",
       "tags": [
         "穩健配息標竿",
-        "外資最近常常買",
         "股癌看好產業"
       ],
       "peRatio": null,
@@ -10804,13 +11058,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": 170,
-        "foreignNet10d": 724,
+        "foreignNet5d": -220,
         "foreignLatestNet": -220,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": -683,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -10836,10 +11087,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10848,7 +11099,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.6% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "00922": {
@@ -10894,13 +11145,10 @@
         "revYoYAvg3m": null,
         "revYoY3m": null,
         "revTrend": null,
-        "foreignNet5d": -2578,
-        "foreignNet10d": -374,
+        "foreignNet5d": -467,
         "foreignLatestNet": -467,
         "trustLatestNet": 0,
         "trustNet5d": 0,
-        "trustNet10d": 0,
-        "instiAligned": "mixed",
         "peBand": null,
         "pe5yLow": null,
         "pe5yMid": null,
@@ -10926,10 +11174,10 @@
           ],
           "matchedKeywords": [
             "CoWoS",
-            "半導體",
-            "IC設計"
+            "AI 伺服器",
+            "AI伺服器"
           ],
-          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10938,7 +11186,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 1.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／半導體／IC設計 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.0% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、經濟日報、Yahoo財經）指出 CoWoS／AI 伺服器／AI伺服器 需求、報價或訂單展望回溫。"
       }
     }
   }
