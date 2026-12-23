@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/23 下午10:09:15",
+  "timestamp": "2026/12/23 下午11:05:21",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -71,15 +71,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         }
       },
       "cooling": {
@@ -118,14 +116,12 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         }
       },
       "finance": {
@@ -148,15 +144,14 @@
         "news": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
             "機器人",
             "車用",
             "航太"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 機器人／車用／航太 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 機器人／車用／航太 需求、報價或訂單展望回溫。"
         }
       },
       "consumer_domestic": {
@@ -217,7 +212,13 @@
       "1234": "consumer_domestic",
       "1235": "consumer_domestic",
       "1236": "consumer_domestic",
+      "1240": "consumer_domestic",
       "1256": "consumer_domestic",
+      "1259": "consumer_domestic",
+      "1264": "consumer_domestic",
+      "1268": "consumer_domestic",
+      "1294": "consumer_domestic",
+      "1295": "consumer_domestic",
       "1301": "materials_trad",
       "1303": "materials_trad",
       "1304": "materials_trad",
@@ -237,6 +238,7 @@
       "1324": "materials_trad",
       "1325": "materials_trad",
       "1326": "materials_trad",
+      "1336": "passive_comp",
       "1337": "materials_trad",
       "1338": "auto_machinery",
       "1339": "auto_machinery",
@@ -324,13 +326,23 @@
       "1558": "auto_machinery",
       "1560": "auto_machinery",
       "1563": "auto_machinery",
+      "1565": "biotech",
       "1568": "auto_machinery",
+      "1569": "odm_server",
+      "1570": "auto_machinery",
+      "1580": "auto_machinery",
       "1582": "passive_comp",
       "1583": "auto_machinery",
+      "1584": "consumer_domestic",
+      "1586": "auto_machinery",
       "1587": "auto_machinery",
       "1590": "auto_machinery",
+      "1591": "auto_machinery",
+      "1593": "consumer_domestic",
+      "1595": "semiconductor_ai",
       "1597": "auto_machinery",
       "1598": "consumer_domestic",
+      "1599": "auto_machinery",
       "1603": "power_grid",
       "1604": "power_grid",
       "1605": "power_grid",
@@ -371,21 +383,31 @@
       "1735": "materials_trad",
       "1736": "consumer_domestic",
       "1737": "consumer_domestic",
+      "1742": "materials_trad",
       "1752": "biotech",
       "1760": "biotech",
       "1762": "biotech",
       "1773": "materials_trad",
       "1776": "materials_trad",
+      "1777": "biotech",
+      "1780": "consumer_domestic",
+      "1781": "biotech",
       "1783": "biotech",
+      "1784": "biotech",
+      "1785": "semiconductor_ai",
       "1786": "biotech",
+      "1788": "biotech",
       "1789": "biotech",
       "1795": "biotech",
+      "1796": "consumer_domestic",
+      "1799": "biotech",
       "1802": "materials_trad",
       "1805": "consumer_domestic",
       "1806": "materials_trad",
       "1808": "consumer_domestic",
       "1809": "materials_trad",
       "1810": "materials_trad",
+      "1813": "biotech",
       "1815": "pcb_ccl",
       "1817": "materials_trad",
       "1903": "materials_trad",
@@ -418,12 +440,21 @@
       "2032": "materials_trad",
       "2033": "materials_trad",
       "2034": "materials_trad",
+      "2035": "materials_trad",
       "2038": "materials_trad",
       "2049": "auto_machinery",
       "2059": "passive_comp",
+      "2061": "power_grid",
       "2062": "consumer_domestic",
+      "2063": "materials_trad",
+      "2064": "materials_trad",
+      "2065": "materials_trad",
+      "2066": "auto_machinery",
+      "2067": "auto_machinery",
       "2069": "materials_trad",
+      "2070": "auto_machinery",
       "2072": "power_grid",
+      "2073": "materials_trad",
       "2101": "materials_trad",
       "2102": "materials_trad",
       "2103": "materials_trad",
@@ -441,10 +472,13 @@
       "2207": "auto_machinery",
       "2208": "shipping_aviation",
       "2211": "materials_trad",
+      "2221": "consumer_domestic",
       "2227": "auto_machinery",
       "2228": "auto_machinery",
+      "2230": "consumer_domestic",
       "2231": "auto_machinery",
       "2233": "auto_machinery",
+      "2235": "auto_machinery",
       "2236": "auto_machinery",
       "2237": "auto_machinery",
       "2239": "auto_machinery",
@@ -452,6 +486,7 @@
       "2243": "auto_machinery",
       "2247": "auto_machinery",
       "2248": "auto_machinery",
+      "2249": "auto_machinery",
       "2250": "auto_machinery",
       "2254": "auto_machinery",
       "2258": "auto_machinery",
@@ -618,6 +653,7 @@
       "2546": "consumer_domestic",
       "2547": "consumer_domestic",
       "2548": "consumer_domestic",
+      "2596": "consumer_domestic",
       "2597": "consumer_domestic",
       "2601": "shipping_aviation",
       "2603": "shipping_aviation",
@@ -640,7 +676,10 @@
       "2634": "shipping_aviation",
       "2636": "shipping_aviation",
       "2637": "shipping_aviation",
+      "2640": "semiconductor_ai",
+      "2641": "shipping_aviation",
       "2642": "shipping_aviation",
+      "2643": "shipping_aviation",
       "2645": "shipping_aviation",
       "2646": "shipping_aviation",
       "2701": "consumer_domestic",
@@ -650,13 +689,29 @@
       "2706": "consumer_domestic",
       "2707": "consumer_domestic",
       "2712": "consumer_domestic",
+      "2718": "consumer_domestic",
+      "2719": "consumer_domestic",
       "2722": "consumer_domestic",
       "2723": "consumer_domestic",
+      "2724": "consumer_domestic",
+      "2726": "consumer_domestic",
       "2727": "consumer_domestic",
+      "2729": "consumer_domestic",
       "2731": "consumer_domestic",
+      "2732": "consumer_domestic",
+      "2734": "consumer_domestic",
+      "2736": "consumer_domestic",
       "2739": "consumer_domestic",
+      "2740": "consumer_domestic",
+      "2743": "consumer_domestic",
+      "2745": "consumer_domestic",
       "2748": "consumer_domestic",
+      "2751": "consumer_domestic",
+      "2752": "consumer_domestic",
       "2753": "consumer_domestic",
+      "2754": "consumer_domestic",
+      "2755": "consumer_domestic",
+      "2756": "consumer_domestic",
       "2762": "consumer_domestic",
       "2801": "finance",
       "2812": "finance",
@@ -696,10 +751,19 @@
       "2912": "consumer_domestic",
       "2913": "consumer_domestic",
       "2915": "consumer_domestic",
+      "2916": "consumer_domestic",
       "2923": "consumer_domestic",
+      "2924": "consumer_domestic",
+      "2926": "consumer_domestic",
       "2929": "consumer_domestic",
+      "2937": "consumer_domestic",
+      "2938": "consumer_domestic",
       "2939": "consumer_domestic",
+      "2941": "consumer_domestic",
       "2945": "consumer_domestic",
+      "2947": "consumer_domestic",
+      "2948": "consumer_domestic",
+      "2949": "semiconductor_ai",
       "3002": "odm_server",
       "3003": "passive_comp",
       "3004": "materials_trad",
@@ -754,84 +818,243 @@
       "3059": "panel_opto",
       "3060": "odm_server",
       "3062": "networking_optical",
+      "3064": "consumer_domestic",
+      "3066": "panel_opto",
+      "3067": "consumer_domestic",
+      "3071": "odm_server",
+      "3073": "power_grid",
+      "3078": "passive_comp",
+      "3081": "networking_optical",
+      "3083": "consumer_domestic",
+      "3085": "semiconductor_ai",
+      "3086": "consumer_domestic",
+      "3088": "odm_server",
       "3090": "passive_comp",
       "3092": "passive_comp",
+      "3093": "semiconductor_ai",
       "3094": "semiconductor_ai",
+      "3095": "networking_optical",
+      "3105": "semiconductor_ai",
+      "3114": "passive_comp",
+      "3115": "passive_comp",
+      "3118": "biotech",
+      "3122": "semiconductor_ai",
+      "3128": "panel_opto",
       "3130": "semiconductor_ai",
+      "3131": "semiconductor_ai",
       "3135": "semiconductor_ai",
       "3138": "networking_optical",
+      "3141": "semiconductor_ai",
+      "3147": "semiconductor_ai",
       "3149": "panel_opto",
       "3150": "semiconductor_ai",
+      "3152": "networking_optical",
+      "3158": "semiconductor_ai",
+      "3162": "auto_machinery",
       "3163": "networking_optical",
       "3164": "biotech",
       "3167": "auto_machinery",
       "3168": "panel_opto",
+      "3169": "semiconductor_ai",
+      "3171": "consumer_domestic",
+      "3176": "biotech",
+      "3178": "semiconductor_ai",
+      "3188": "consumer_domestic",
       "3189": "pcb_ccl",
+      "3191": "passive_comp",
+      "3205": "biotech",
+      "3206": "passive_comp",
+      "3207": "passive_comp",
       "3209": "semiconductor_ai",
+      "3211": "odm_server",
+      "3213": "odm_server",
+      "3217": "passive_comp",
+      "3218": "biotech",
+      "3219": "semiconductor_ai",
+      "3221": "networking_optical",
+      "3224": "semiconductor_ai",
+      "3226": "auto_machinery",
+      "3227": "semiconductor_ai",
+      "3228": "semiconductor_ai",
       "3229": "passive_comp",
+      "3230": "panel_opto",
       "3231": "odm_server",
+      "3232": "semiconductor_ai",
+      "3234": "networking_optical",
+      "3236": "passive_comp",
+      "3252": "consumer_domestic",
       "3257": "semiconductor_ai",
+      "3259": "semiconductor_ai",
       "3260": "memory",
+      "3264": "semiconductor_ai",
+      "3265": "semiconductor_ai",
       "3266": "consumer_domestic",
+      "3268": "semiconductor_ai",
+      "3272": "odm_server",
+      "3276": "passive_comp",
+      "3284": "consumer_domestic",
+      "3285": "semiconductor_ai",
+      "3287": "odm_server",
+      "3288": "passive_comp",
+      "3289": "semiconductor_ai",
+      "3290": "passive_comp",
+      "3293": "consumer_domestic",
+      "3294": "passive_comp",
       "3296": "passive_comp",
+      "3297": "panel_opto",
+      "3303": "semiconductor_ai",
       "3305": "semiconductor_ai",
+      "3306": "networking_optical",
       "3308": "passive_comp",
+      "3310": "passive_comp",
       "3311": "networking_optical",
       "3312": "semiconductor_ai",
+      "3313": "consumer_domestic",
+      "3317": "semiconductor_ai",
       "3321": "passive_comp",
+      "3322": "passive_comp",
+      "3323": "odm_server",
       "3324": "cooling",
+      "3325": "odm_server",
+      "3332": "passive_comp",
       "3338": "passive_comp",
+      "3339": "panel_opto",
       "3346": "auto_machinery",
+      "3349": "odm_server",
+      "3354": "passive_comp",
       "3356": "panel_opto",
+      "3357": "passive_comp",
+      "3360": "semiconductor_ai",
+      "3362": "panel_opto",
       "3363": "networking_optical",
+      "3372": "semiconductor_ai",
+      "3373": "semiconductor_ai",
+      "3374": "semiconductor_ai",
       "3376": "passive_comp",
+      "3379": "auto_machinery",
       "3380": "networking_optical",
+      "3388": "passive_comp",
+      "3390": "passive_comp",
+      "3402": "semiconductor_ai",
       "3406": "panel_opto",
       "3413": "semiconductor_ai",
       "3416": "odm_server",
       "3419": "networking_optical",
+      "3430": "materials_trad",
       "3432": "passive_comp",
+      "3434": "panel_opto",
       "3437": "panel_opto",
+      "3438": "semiconductor_ai",
+      "3441": "panel_opto",
       "3443": "semiconductor_ai",
+      "3444": "semiconductor_ai",
       "3447": "networking_optical",
       "3450": "networking_optical",
+      "3455": "panel_opto",
+      "3465": "semiconductor_ai",
+      "3466": "networking_optical",
+      "3467": "semiconductor_ai",
+      "3479": "odm_server",
       "3481": "panel_opto",
       "3483": "cooling",
+      "3484": "passive_comp",
+      "3485": "passive_comp",
+      "3489": "consumer_domestic",
+      "3490": "panel_opto",
+      "3491": "networking_optical",
+      "3492": "passive_comp",
       "3494": "odm_server",
+      "3498": "semiconductor_ai",
+      "3499": "networking_optical",
       "3501": "passive_comp",
       "3504": "panel_opto",
+      "3508": "semiconductor_ai",
+      "3511": "passive_comp",
+      "3512": "consumer_domestic",
       "3515": "odm_server",
+      "3516": "panel_opto",
       "3518": "semiconductor_ai",
+      "3520": "passive_comp",
+      "3521": "consumer_domestic",
+      "3522": "consumer_domestic",
+      "3523": "panel_opto",
+      "3526": "passive_comp",
+      "3527": "semiconductor_ai",
       "3528": "semiconductor_ai",
+      "3529": "semiconductor_ai",
       "3530": "semiconductor_ai",
+      "3531": "panel_opto",
       "3532": "semiconductor_ai",
       "3533": "passive_comp",
       "3535": "panel_opto",
+      "3537": "passive_comp",
+      "3540": "odm_server",
+      "3541": "semiconductor_ai",
       "3543": "panel_opto",
       "3545": "semiconductor_ai",
+      "3546": "consumer_domestic",
+      "3548": "passive_comp",
       "3550": "passive_comp",
+      "3551": "power_grid",
+      "3552": "semiconductor_ai",
+      "3555": "semiconductor_ai",
+      "3556": "semiconductor_ai",
       "3557": "consumer_domestic",
+      "3558": "networking_optical",
       "3563": "panel_opto",
+      "3564": "networking_optical",
+      "3567": "semiconductor_ai",
+      "3570": "semiconductor_ai",
       "3576": "panel_opto",
+      "3577": "odm_server",
+      "3580": "semiconductor_ai",
+      "3581": "semiconductor_ai",
       "3583": "semiconductor_ai",
+      "3587": "semiconductor_ai",
       "3588": "semiconductor_ai",
       "3591": "panel_opto",
       "3592": "semiconductor_ai",
       "3593": "passive_comp",
+      "3594": "odm_server",
       "3596": "networking_optical",
+      "3597": "passive_comp",
       "3605": "passive_comp",
       "3607": "passive_comp",
+      "3609": "passive_comp",
+      "3611": "odm_server",
+      "3615": "panel_opto",
       "3617": "semiconductor_ai",
       "3622": "panel_opto",
+      "3623": "panel_opto",
+      "3624": "passive_comp",
+      "3625": "odm_server",
+      "3628": "semiconductor_ai",
+      "3629": "consumer_domestic",
+      "3630": "panel_opto",
+      "3631": "passive_comp",
+      "3632": "networking_optical",
       "3645": "passive_comp",
+      "3646": "passive_comp",
       "3652": "odm_server",
       "3653": "cooling",
       "3661": "semiconductor_ai",
+      "3663": "semiconductor_ai",
+      "3664": "networking_optical",
       "3665": "semiconductor_ai",
+      "3666": "panel_opto",
       "3669": "networking_optical",
+      "3672": "networking_optical",
       "3673": "panel_opto",
+      "3675": "semiconductor_ai",
       "3679": "passive_comp",
+      "3680": "semiconductor_ai",
+      "3684": "networking_optical",
+      "3685": "auto_machinery",
       "3686": "semiconductor_ai",
+      "3687": "semiconductor_ai",
+      "3689": "passive_comp",
+      "3691": "panel_opto",
+      "3693": "odm_server",
       "3694": "networking_optical",
       "3701": "odm_server",
       "3702": "semiconductor_ai",
@@ -839,425 +1062,1081 @@
       "3704": "networking_optical",
       "3705": "biotech",
       "3706": "odm_server",
+      "3707": "semiconductor_ai",
       "3708": "power_grid",
+      "3709": "odm_server",
+      "3710": "passive_comp",
       "3711": "semiconductor_ai",
       "3712": "odm_server",
+      "3713": "power_grid",
       "3714": "panel_opto",
       "3715": "passive_comp",
       "3716": "biotech",
       "3717": "auto_machinery",
+      "3718": "panel_opto",
+      "4102": "biotech",
       "4104": "biotech",
+      "4105": "biotech",
       "4106": "biotech",
+      "4107": "biotech",
       "4108": "biotech",
+      "4109": "biotech",
+      "4111": "biotech",
+      "4113": "consumer_domestic",
+      "4114": "biotech",
+      "4116": "biotech",
       "4119": "biotech",
+      "4120": "biotech",
+      "4121": "biotech",
+      "4123": "biotech",
+      "4126": "biotech",
+      "4127": "biotech",
+      "4128": "biotech",
+      "4129": "biotech",
+      "4131": "biotech",
       "4133": "biotech",
       "4137": "biotech",
+      "4138": "biotech",
+      "4139": "biotech",
       "4142": "biotech",
+      "4147": "biotech",
       "4148": "biotech",
+      "4153": "biotech",
+      "4154": "consumer_domestic",
       "4155": "biotech",
+      "4157": "biotech",
+      "4160": "biotech",
+      "4161": "biotech",
+      "4162": "biotech",
+      "4163": "biotech",
       "4164": "biotech",
+      "4166": "biotech",
+      "4167": "biotech",
+      "4168": "biotech",
       "4169": "biotech",
+      "4171": "consumer_domestic",
+      "4173": "biotech",
+      "4174": "biotech",
+      "4175": "biotech",
       "4178": "biotech",
+      "4183": "biotech",
+      "4188": "biotech",
       "4190": "biotech",
+      "4192": "biotech",
       "4195": "biotech",
+      "4198": "biotech",
+      "4205": "consumer_domestic",
+      "4207": "consumer_domestic",
+      "4303": "materials_trad",
+      "4304": "materials_trad",
+      "4305": "materials_trad",
       "4306": "materials_trad",
+      "4401": "materials_trad",
+      "4402": "materials_trad",
+      "4406": "materials_trad",
+      "4413": "materials_trad",
       "4414": "materials_trad",
+      "4416": "consumer_domestic",
+      "4417": "materials_trad",
+      "4419": "consumer_domestic",
+      "4420": "materials_trad",
       "4426": "materials_trad",
+      "4430": "consumer_domestic",
+      "4432": "materials_trad",
+      "4433": "materials_trad",
       "4438": "materials_trad",
       "4439": "materials_trad",
       "4440": "materials_trad",
       "4441": "materials_trad",
+      "4442": "materials_trad",
+      "4502": "auto_machinery",
+      "4503": "auto_machinery",
+      "4506": "auto_machinery",
+      "4510": "auto_machinery",
+      "4513": "auto_machinery",
+      "4523": "auto_machinery",
       "4526": "auto_machinery",
+      "4527": "auto_machinery",
+      "4528": "auto_machinery",
+      "4529": "consumer_domestic",
+      "4530": "consumer_domestic",
       "4532": "auto_machinery",
+      "4533": "auto_machinery",
+      "4534": "auto_machinery",
+      "4535": "auto_machinery",
       "4536": "consumer_domestic",
+      "4538": "auto_machinery",
       "4540": "auto_machinery",
+      "4541": "consumer_domestic",
+      "4542": "passive_comp",
+      "4543": "auto_machinery",
       "4545": "passive_comp",
+      "4549": "auto_machinery",
+      "4550": "auto_machinery",
       "4551": "auto_machinery",
       "4552": "auto_machinery",
+      "4554": "semiconductor_ai",
       "4555": "auto_machinery",
+      "4556": "consumer_domestic",
       "4557": "auto_machinery",
+      "4558": "auto_machinery",
       "4560": "auto_machinery",
+      "4561": "auto_machinery",
       "4562": "auto_machinery",
+      "4563": "auto_machinery",
       "4564": "auto_machinery",
+      "4565": "auto_machinery",
       "4566": "auto_machinery",
+      "4568": "auto_machinery",
       "4569": "auto_machinery",
       "4571": "auto_machinery",
       "4572": "auto_machinery",
       "4576": "auto_machinery",
+      "4577": "semiconductor_ai",
+      "4580": "auto_machinery",
       "4581": "auto_machinery",
       "4582": "power_grid",
       "4583": "auto_machinery",
+      "4584": "auto_machinery",
       "4585": "semiconductor_ai",
       "4588": "semiconductor_ai",
       "4590": "auto_machinery",
+      "4609": "consumer_domestic",
+      "4702": "consumer_domestic",
+      "4706": "materials_trad",
+      "4707": "materials_trad",
+      "4711": "materials_trad",
+      "4714": "materials_trad",
+      "4716": "materials_trad",
       "4720": "materials_trad",
+      "4721": "materials_trad",
       "4722": "materials_trad",
+      "4726": "biotech",
+      "4728": "biotech",
+      "4729": "panel_opto",
+      "4735": "biotech",
       "4736": "biotech",
       "4737": "biotech",
       "4739": "materials_trad",
+      "4741": "materials_trad",
+      "4743": "biotech",
+      "4744": "biotech",
+      "4745": "biotech",
       "4746": "biotech",
+      "4747": "biotech",
+      "4749": "semiconductor_ai",
+      "4754": "materials_trad",
       "4755": "materials_trad",
+      "4760": "semiconductor_ai",
       "4763": "materials_trad",
       "4764": "materials_trad",
       "4766": "materials_trad",
+      "4767": "materials_trad",
+      "4768": "materials_trad",
       "4770": "materials_trad",
       "4771": "biotech",
+      "4772": "materials_trad",
+      "4804": "consumer_domestic",
+      "4806": "consumer_domestic",
       "4807": "consumer_domestic",
+      "4903": "networking_optical",
       "4904": "networking_optical",
+      "4905": "biotech",
       "4906": "networking_optical",
+      "4907": "consumer_domestic",
       "4908": "networking_optical",
+      "4909": "networking_optical",
+      "4911": "biotech",
       "4912": "passive_comp",
       "4915": "passive_comp",
       "4916": "odm_server",
       "4919": "semiconductor_ai",
+      "4923": "semiconductor_ai",
+      "4924": "power_grid",
       "4927": "passive_comp",
       "4930": "power_grid",
+      "4931": "odm_server",
+      "4933": "panel_opto",
       "4934": "panel_opto",
       "4935": "panel_opto",
       "4938": "odm_server",
+      "4939": "passive_comp",
       "4942": "panel_opto",
       "4943": "passive_comp",
+      "4946": "consumer_domestic",
       "4949": "panel_opto",
+      "4950": "materials_trad",
+      "4951": "semiconductor_ai",
       "4952": "semiconductor_ai",
+      "4953": "semiconductor_ai",
       "4956": "panel_opto",
       "4958": "pcb_ccl",
       "4960": "panel_opto",
       "4961": "semiconductor_ai",
+      "4966": "semiconductor_ai",
       "4967": "memory",
       "4968": "semiconductor_ai",
+      "4971": "semiconductor_ai",
+      "4972": "panel_opto",
+      "4973": "semiconductor_ai",
+      "4974": "passive_comp",
       "4976": "panel_opto",
       "4977": "networking_optical",
       "4979": "networking_optical",
       "4989": "passive_comp",
+      "4991": "semiconductor_ai",
       "4994": "semiconductor_ai",
+      "4995": "panel_opto",
       "4999": "passive_comp",
       "5007": "materials_trad",
+      "5009": "materials_trad",
+      "5011": "materials_trad",
+      "5013": "materials_trad",
+      "5014": "materials_trad",
+      "5015": "materials_trad",
+      "5016": "materials_trad",
+      "5201": "semiconductor_ai",
+      "5202": "semiconductor_ai",
       "5203": "semiconductor_ai",
+      "5205": "power_grid",
+      "5206": "consumer_domestic",
+      "5209": "consumer_domestic",
+      "5210": "semiconductor_ai",
+      "5211": "semiconductor_ai",
+      "5212": "semiconductor_ai",
+      "5213": "consumer_domestic",
       "5215": "odm_server",
+      "5220": "panel_opto",
       "5222": "semiconductor_ai",
+      "5223": "odm_server",
       "5225": "semiconductor_ai",
+      "5227": "passive_comp",
+      "5228": "passive_comp",
+      "5230": "panel_opto",
       "5234": "panel_opto",
       "5236": "semiconductor_ai",
       "5243": "panel_opto",
       "5244": "panel_opto",
+      "5245": "panel_opto",
+      "5251": "panel_opto",
       "5258": "odm_server",
+      "5263": "consumer_domestic",
       "5269": "semiconductor_ai",
+      "5272": "semiconductor_ai",
+      "5274": "semiconductor_ai",
+      "5276": "consumer_domestic",
+      "5278": "semiconductor_ai",
       "5283": "power_grid",
       "5284": "consumer_domestic",
       "5285": "semiconductor_ai",
+      "5287": "semiconductor_ai",
       "5288": "auto_machinery",
       "5289": "memory",
+      "5291": "passive_comp",
       "5292": "power_grid",
+      "5299": "semiconductor_ai",
+      "5301": "consumer_domestic",
+      "5302": "semiconductor_ai",
       "5306": "consumer_domestic",
+      "5309": "passive_comp",
+      "5310": "semiconductor_ai",
+      "5312": "biotech",
+      "5314": "consumer_domestic",
+      "5315": "panel_opto",
+      "5321": "semiconductor_ai",
+      "5324": "consumer_domestic",
+      "5328": "passive_comp",
+      "5340": "passive_comp",
+      "5344": "semiconductor_ai",
+      "5345": "consumer_domestic",
+      "5347": "semiconductor_ai",
+      "5348": "consumer_domestic",
+      "5351": "semiconductor_ai",
+      "5353": "networking_optical",
+      "5355": "passive_comp",
+      "5356": "odm_server",
+      "5364": "consumer_domestic",
+      "5381": "auto_machinery",
+      "5386": "odm_server",
       "5388": "networking_optical",
+      "5392": "panel_opto",
+      "5398": "consumer_domestic",
+      "5403": "semiconductor_ai",
+      "5410": "semiconductor_ai",
+      "5425": "semiconductor_ai",
+      "5426": "odm_server",
+      "5432": "power_grid",
       "5434": "semiconductor_ai",
+      "5438": "odm_server",
+      "5439": "passive_comp",
+      "5443": "semiconductor_ai",
+      "5450": "consumer_domestic",
+      "5452": "semiconductor_ai",
+      "5455": "consumer_domestic",
+      "5457": "passive_comp",
+      "5460": "passive_comp",
+      "5464": "passive_comp",
+      "5465": "odm_server",
+      "5468": "semiconductor_ai",
       "5469": "pcb_ccl",
       "5471": "semiconductor_ai",
+      "5474": "odm_server",
+      "5475": "passive_comp",
+      "5478": "consumer_domestic",
+      "5481": "consumer_domestic",
+      "5483": "semiconductor_ai",
       "5484": "panel_opto",
+      "5487": "semiconductor_ai",
+      "5488": "passive_comp",
+      "5489": "semiconductor_ai",
+      "5490": "odm_server",
+      "5493": "semiconductor_ai",
+      "5498": "passive_comp",
+      "5508": "consumer_domestic",
+      "5511": "consumer_domestic",
+      "5512": "consumer_domestic",
+      "5514": "consumer_domestic",
       "5515": "consumer_domestic",
+      "5516": "consumer_domestic",
       "5519": "consumer_domestic",
+      "5520": "consumer_domestic",
       "5521": "consumer_domestic",
       "5522": "consumer_domestic",
+      "5523": "consumer_domestic",
       "5525": "consumer_domestic",
+      "5529": "consumer_domestic",
+      "5530": "consumer_domestic",
       "5531": "consumer_domestic",
       "5533": "consumer_domestic",
       "5534": "consumer_domestic",
+      "5536": "semiconductor_ai",
       "5538": "materials_trad",
+      "5543": "consumer_domestic",
       "5546": "consumer_domestic",
+      "5547": "consumer_domestic",
+      "5548": "consumer_domestic",
+      "5601": "shipping_aviation",
+      "5603": "shipping_aviation",
+      "5604": "consumer_domestic",
       "5607": "shipping_aviation",
       "5608": "shipping_aviation",
+      "5609": "shipping_aviation",
+      "5701": "consumer_domestic",
+      "5703": "consumer_domestic",
+      "5704": "consumer_domestic",
       "5706": "consumer_domestic",
+      "5864": "finance",
       "5871": "consumer_domestic",
       "5876": "finance",
+      "5878": "finance",
       "5880": "finance",
+      "5902": "consumer_domestic",
+      "5903": "consumer_domestic",
+      "5904": "consumer_domestic",
+      "5905": "consumer_domestic",
       "5906": "consumer_domestic",
       "5907": "consumer_domestic",
       "6005": "finance",
+      "6015": "finance",
+      "6016": "finance",
+      "6020": "finance",
+      "6021": "finance",
+      "6023": "finance",
       "6024": "finance",
+      "6026": "finance",
+      "6028": "finance",
+      "6101": "consumer_domestic",
+      "6103": "semiconductor_ai",
+      "6104": "semiconductor_ai",
       "6108": "passive_comp",
+      "6109": "networking_optical",
+      "6111": "consumer_domestic",
       "6112": "semiconductor_ai",
+      "6113": "semiconductor_ai",
+      "6114": "passive_comp",
       "6115": "passive_comp",
       "6116": "panel_opto",
       "6117": "odm_server",
+      "6118": "semiconductor_ai",
       "6120": "panel_opto",
+      "6121": "odm_server",
+      "6122": "auto_machinery",
+      "6123": "semiconductor_ai",
+      "6124": "passive_comp",
+      "6125": "auto_machinery",
+      "6126": "passive_comp",
+      "6127": "passive_comp",
       "6128": "odm_server",
+      "6129": "semiconductor_ai",
+      "6130": "biotech",
       "6133": "passive_comp",
+      "6134": "passive_comp",
       "6136": "networking_optical",
+      "6138": "semiconductor_ai",
       "6139": "semiconductor_ai",
+      "6140": "semiconductor_ai",
       "6141": "passive_comp",
       "6142": "networking_optical",
+      "6143": "networking_optical",
+      "6144": "consumer_domestic",
+      "6146": "semiconductor_ai",
+      "6147": "semiconductor_ai",
+      "6148": "semiconductor_ai",
+      "6150": "odm_server",
+      "6151": "semiconductor_ai",
       "6152": "networking_optical",
       "6153": "passive_comp",
+      "6154": "semiconductor_ai",
       "6155": "passive_comp",
+      "6156": "passive_comp",
+      "6158": "passive_comp",
+      "6160": "odm_server",
+      "6161": "odm_server",
+      "6163": "semiconductor_ai",
       "6164": "panel_opto",
       "6165": "semiconductor_ai",
       "6166": "odm_server",
+      "6167": "panel_opto",
       "6168": "panel_opto",
+      "6169": "consumer_domestic",
+      "6170": "networking_optical",
+      "6171": "consumer_domestic",
       "6173": "passive_comp",
+      "6174": "passive_comp",
+      "6175": "passive_comp",
       "6176": "panel_opto",
       "6177": "consumer_domestic",
+      "6179": "consumer_domestic",
+      "6180": "consumer_domestic",
+      "6182": "semiconductor_ai",
       "6183": "semiconductor_ai",
       "6184": "consumer_domestic",
+      "6185": "passive_comp",
+      "6186": "consumer_domestic",
+      "6187": "semiconductor_ai",
+      "6188": "odm_server",
       "6189": "semiconductor_ai",
+      "6190": "networking_optical",
       "6191": "pcb_ccl",
       "6192": "semiconductor_ai",
+      "6194": "passive_comp",
+      "6195": "consumer_domestic",
       "6196": "semiconductor_ai",
       "6197": "passive_comp",
+      "6198": "consumer_domestic",
+      "6199": "consumer_domestic",
       "6201": "semiconductor_ai",
       "6202": "semiconductor_ai",
+      "6203": "passive_comp",
+      "6204": "passive_comp",
       "6205": "passive_comp",
       "6206": "odm_server",
+      "6207": "passive_comp",
+      "6208": "semiconductor_ai",
       "6209": "panel_opto",
+      "6210": "passive_comp",
+      "6212": "consumer_domestic",
       "6213": "passive_comp",
       "6214": "semiconductor_ai",
       "6215": "semiconductor_ai",
       "6216": "networking_optical",
+      "6217": "passive_comp",
+      "6218": "networking_optical",
+      "6219": "consumer_domestic",
+      "6220": "passive_comp",
+      "6221": "semiconductor_ai",
+      "6222": "panel_opto",
+      "6223": "semiconductor_ai",
       "6224": "passive_comp",
       "6225": "panel_opto",
       "6226": "panel_opto",
+      "6227": "semiconductor_ai",
+      "6228": "odm_server",
+      "6229": "semiconductor_ai",
       "6230": "cooling",
+      "6231": "semiconductor_ai",
+      "6233": "semiconductor_ai",
+      "6234": "panel_opto",
       "6235": "odm_server",
+      "6236": "semiconductor_ai",
+      "6237": "semiconductor_ai",
       "6239": "semiconductor_ai",
+      "6240": "semiconductor_ai",
+      "6241": "networking_optical",
+      "6242": "biotech",
       "6243": "semiconductor_ai",
+      "6244": "panel_opto",
+      "6245": "networking_optical",
+      "6246": "panel_opto",
+      "6248": "materials_trad",
       "6257": "semiconductor_ai",
+      "6259": "passive_comp",
+      "6261": "semiconductor_ai",
+      "6263": "networking_optical",
+      "6264": "consumer_domestic",
+      "6265": "semiconductor_ai",
+      "6266": "passive_comp",
       "6269": "passive_comp",
+      "6270": "semiconductor_ai",
       "6271": "semiconductor_ai",
       "6272": "passive_comp",
       "6274": "pcb_ccl",
+      "6275": "passive_comp",
+      "6276": "odm_server",
       "6277": "odm_server",
       "6278": "panel_opto",
+      "6279": "passive_comp",
       "6281": "semiconductor_ai",
       "6282": "passive_comp",
       "6283": "semiconductor_ai",
+      "6284": "passive_comp",
       "6285": "networking_optical",
+      "6290": "passive_comp",
+      "6291": "semiconductor_ai",
+      "6292": "passive_comp",
+      "6294": "consumer_domestic",
       "6405": "panel_opto",
       "6409": "semiconductor_ai",
+      "6411": "semiconductor_ai",
       "6412": "passive_comp",
       "6414": "odm_server",
       "6415": "semiconductor_ai",
       "6416": "networking_optical",
+      "6417": "networking_optical",
+      "6418": "passive_comp",
+      "6419": "panel_opto",
+      "6423": "semiconductor_ai",
+      "6425": "auto_machinery",
       "6426": "networking_optical",
       "6431": "biotech",
+      "6432": "passive_comp",
+      "6435": "semiconductor_ai",
       "6438": "semiconductor_ai",
+      "6441": "odm_server",
       "6442": "networking_optical",
       "6443": "panel_opto",
       "6446": "biotech",
       "6449": "passive_comp",
       "6451": "semiconductor_ai",
       "6456": "panel_opto",
+      "6461": "biotech",
+      "6462": "semiconductor_ai",
       "6464": "consumer_domestic",
+      "6465": "networking_optical",
       "6467": "biotech",
+      "6469": "biotech",
+      "6470": "networking_optical",
       "6472": "biotech",
+      "6474": "semiconductor_ai",
       "6477": "panel_opto",
+      "6482": "consumer_domestic",
+      "6485": "semiconductor_ai",
+      "6486": "networking_optical",
+      "6488": "semiconductor_ai",
       "6491": "biotech",
+      "6492": "biotech",
+      "6494": "semiconductor_ai",
+      "6496": "biotech",
+      "6498": "panel_opto",
+      "6499": "biotech",
       "6504": "consumer_domestic",
       "6505": "materials_trad",
+      "6506": "materials_trad",
+      "6508": "consumer_domestic",
+      "6509": "materials_trad",
+      "6510": "semiconductor_ai",
+      "6512": "semiconductor_ai",
       "6515": "semiconductor_ai",
+      "6516": "semiconductor_ai",
+      "6517": "panel_opto",
+      "6523": "biotech",
       "6525": "semiconductor_ai",
       "6526": "semiconductor_ai",
+      "6527": "biotech",
+      "6530": "networking_optical",
       "6531": "memory",
+      "6532": "semiconductor_ai",
       "6533": "semiconductor_ai",
       "6534": "biotech",
+      "6535": "biotech",
+      "6538": "passive_comp",
       "6541": "biotech",
+      "6542": "consumer_domestic",
+      "6546": "networking_optical",
+      "6547": "biotech",
+      "6548": "semiconductor_ai",
       "6550": "biotech",
       "6552": "semiconductor_ai",
+      "6556": "panel_opto",
       "6558": "semiconductor_ai",
+      "6560": "panel_opto",
+      "6561": "networking_optical",
+      "6568": "semiconductor_ai",
+      "6569": "biotech",
+      "6570": "odm_server",
       "6573": "semiconductor_ai",
+      "6574": "biotech",
+      "6576": "biotech",
+      "6577": "odm_server",
+      "6578": "consumer_domestic",
       "6579": "odm_server",
       "6581": "power_grid",
       "6582": "materials_trad",
+      "6584": "passive_comp",
       "6585": "consumer_domestic",
+      "6588": "networking_optical",
       "6589": "biotech",
+      "6590": "semiconductor_ai",
       "6591": "odm_server",
       "6592": "consumer_domestic",
+      "6593": "semiconductor_ai",
+      "6596": "consumer_domestic",
+      "6597": "passive_comp",
       "6598": "biotech",
+      "6603": "auto_machinery",
+      "6604": "auto_machinery",
       "6605": "auto_machinery",
       "6606": "auto_machinery",
+      "6609": "auto_machinery",
+      "6612": "biotech",
+      "6613": "semiconductor_ai",
       "6614": "semiconductor_ai",
+      "6615": "biotech",
+      "6616": "consumer_domestic",
+      "6617": "biotech",
+      "6620": "biotech",
+      "6624": "power_grid",
       "6625": "consumer_domestic",
+      "6629": "consumer_domestic",
+      "6637": "biotech",
+      "6640": "semiconductor_ai",
       "6641": "power_grid",
+      "6642": "passive_comp",
+      "6643": "semiconductor_ai",
       "6645": "biotech",
+      "6649": "biotech",
+      "6651": "semiconductor_ai",
+      "6654": "semiconductor_ai",
       "6655": "consumer_domestic",
       "6657": "biotech",
       "6658": "semiconductor_ai",
+      "6661": "biotech",
+      "6662": "biotech",
+      "6664": "passive_comp",
       "6666": "biotech",
+      "6667": "semiconductor_ai",
       "6668": "panel_opto",
       "6669": "odm_server",
       "6670": "consumer_domestic",
       "6671": "consumer_domestic",
       "6672": "passive_comp",
       "6674": "networking_optical",
+      "6679": "semiconductor_ai",
+      "6680": "odm_server",
+      "6683": "semiconductor_ai",
+      "6684": "semiconductor_ai",
       "6689": "semiconductor_ai",
+      "6690": "semiconductor_ai",
       "6691": "semiconductor_ai",
+      "6692": "power_grid",
+      "6693": "semiconductor_ai",
       "6695": "semiconductor_ai",
+      "6697": "semiconductor_ai",
       "6698": "semiconductor_ai",
+      "6703": "biotech",
       "6706": "panel_opto",
+      "6708": "semiconductor_ai",
+      "6712": "biotech",
       "6715": "passive_comp",
+      "6716": "semiconductor_ai",
       "6719": "semiconductor_ai",
+      "6720": "semiconductor_ai",
+      "6721": "consumer_domestic",
       "6722": "semiconductor_ai",
+      "6725": "semiconductor_ai",
+      "6727": "passive_comp",
+      "6728": "consumer_domestic",
+      "6730": "biotech",
+      "6732": "semiconductor_ai",
+      "6733": "biotech",
+      "6735": "semiconductor_ai",
+      "6739": "semiconductor_ai",
+      "6741": "semiconductor_ai",
       "6742": "panel_opto",
       "6743": "semiconductor_ai",
+      "6751": "semiconductor_ai",
+      "6752": "semiconductor_ai",
       "6753": "shipping_aviation",
       "6754": "consumer_domestic",
       "6756": "semiconductor_ai",
       "6757": "shipping_aviation",
+      "6761": "passive_comp",
+      "6762": "biotech",
+      "6763": "semiconductor_ai",
+      "6767": "biotech",
       "6768": "consumer_domestic",
       "6770": "semiconductor_ai",
       "6771": "power_grid",
       "6776": "semiconductor_ai",
       "6781": "passive_comp",
       "6782": "biotech",
+      "6785": "biotech",
+      "6788": "semiconductor_ai",
       "6789": "semiconductor_ai",
       "6790": "materials_trad",
+      "6791": "semiconductor_ai",
       "6792": "networking_optical",
       "6794": "biotech",
       "6796": "biotech",
       "6799": "semiconductor_ai",
+      "6803": "power_grid",
+      "6804": "consumer_domestic",
       "6805": "cooling",
       "6806": "power_grid",
       "6807": "consumer_domestic",
+      "6811": "semiconductor_ai",
+      "6821": "passive_comp",
+      "6823": "semiconductor_ai",
+      "6825": "odm_server",
+      "6829": "semiconductor_ai",
       "6830": "semiconductor_ai",
       "6831": "odm_server",
       "6834": "passive_comp",
       "6835": "passive_comp",
       "6838": "biotech",
+      "6840": "semiconductor_ai",
+      "6841": "biotech",
+      "6843": "auto_machinery",
+      "6844": "biotech",
+      "6846": "consumer_domestic",
       "6854": "semiconductor_ai",
+      "6855": "semiconductor_ai",
+      "6856": "consumer_domestic",
+      "6859": "panel_opto",
       "6861": "biotech",
       "6862": "passive_comp",
       "6863": "networking_optical",
+      "6865": "semiconductor_ai",
       "6869": "power_grid",
+      "6870": "semiconductor_ai",
+      "6872": "biotech",
       "6873": "power_grid",
+      "6874": "semiconductor_ai",
+      "6875": "biotech",
+      "6877": "semiconductor_ai",
+      "6881": "consumer_domestic",
+      "6884": "semiconductor_ai",
       "6885": "biotech",
       "6887": "power_grid",
       "6890": "consumer_domestic",
+      "6894": "power_grid",
+      "6895": "semiconductor_ai",
+      "6898": "semiconductor_ai",
+      "6899": "panel_opto",
       "6901": "consumer_domestic",
       "6902": "semiconductor_ai",
+      "6903": "semiconductor_ai",
+      "6904": "consumer_domestic",
       "6906": "semiconductor_ai",
+      "6907": "semiconductor_ai",
       "6908": "semiconductor_ai",
       "6909": "semiconductor_ai",
+      "6910": "semiconductor_ai",
+      "6913": "passive_comp",
       "6914": "consumer_domestic",
       "6916": "panel_opto",
       "6918": "biotech",
       "6919": "biotech",
       "6921": "semiconductor_ai",
+      "6922": "odm_server",
       "6923": "power_grid",
       "6924": "passive_comp",
+      "6925": "semiconductor_ai",
       "6928": "odm_server",
+      "6929": "biotech",
       "6931": "biotech",
       "6933": "odm_server",
       "6934": "biotech",
       "6936": "biotech",
       "6937": "semiconductor_ai",
+      "6938": "semiconductor_ai",
       "6944": "power_grid",
+      "6945": "biotech",
       "6947": "power_grid",
       "6949": "biotech",
       "6951": "power_grid",
       "6952": "consumer_domestic",
+      "6953": "semiconductor_ai",
       "6955": "biotech",
       "6957": "consumer_domestic",
       "6958": "consumer_domestic",
+      "6961": "consumer_domestic",
       "6962": "semiconductor_ai",
       "6965": "consumer_domestic",
+      "6967": "passive_comp",
+      "6968": "consumer_domestic",
       "6969": "power_grid",
+      "6971": "power_grid",
+      "6982": "auto_machinery",
+      "6983": "semiconductor_ai",
+      "6986": "biotech",
       "6988": "auto_machinery",
       "6994": "power_grid",
+      "6996": "semiconductor_ai",
+      "6997": "semiconductor_ai",
+      "7402": "panel_opto",
+      "7547": "semiconductor_ai",
+      "7556": "semiconductor_ai",
+      "7584": "consumer_domestic",
       "7610": "power_grid",
       "7631": "semiconductor_ai",
+      "7642": "auto_machinery",
       "7689": "networking_optical",
+      "7703": "semiconductor_ai",
+      "7704": "semiconductor_ai",
       "7705": "consumer_domestic",
+      "7708": "consumer_domestic",
+      "7709": "auto_machinery",
       "7710": "odm_server",
       "7711": "odm_server",
+      "7712": "semiconductor_ai",
+      "7713": "biotech",
+      "7714": "semiconductor_ai",
+      "7715": "power_grid",
+      "7716": "shipping_aviation",
+      "7717": "networking_optical",
+      "7718": "auto_machinery",
       "7721": "semiconductor_ai",
       "7722": "semiconductor_ai",
+      "7723": "consumer_domestic",
+      "7728": "semiconductor_ai",
       "7730": "semiconductor_ai",
       "7732": "auto_machinery",
+      "7734": "semiconductor_ai",
       "7736": "auto_machinery",
+      "7738": "semiconductor_ai",
       "7740": "power_grid",
+      "7743": "consumer_domestic",
+      "7744": "passive_comp",
+      "7747": "semiconductor_ai",
       "7749": "semiconductor_ai",
       "7750": "auto_machinery",
+      "7751": "semiconductor_ai",
+      "7753": "panel_opto",
+      "7757": "consumer_domestic",
       "7760": "consumer_domestic",
       "7765": "semiconductor_ai",
+      "7767": "semiconductor_ai",
       "7768": "semiconductor_ai",
       "7769": "semiconductor_ai",
+      "7770": "semiconductor_ai",
+      "7772": "semiconductor_ai",
+      "7777": "consumer_domestic",
       "7780": "consumer_domestic",
+      "7782": "consumer_domestic",
       "7786": "power_grid",
       "7788": "passive_comp",
       "7791": "consumer_domestic",
+      "7792": "semiconductor_ai",
+      "7794": "consumer_domestic",
       "7795": "passive_comp",
       "7799": "biotech",
+      "7801": "semiconductor_ai",
       "7803": "biotech",
+      "7805": "semiconductor_ai",
+      "7806": "consumer_domestic",
+      "7810": "semiconductor_ai",
+      "7811": "consumer_domestic",
       "7812": "networking_optical",
+      "7814": "biotech",
       "7818": "power_grid",
+      "7819": "semiconductor_ai",
+      "7820": "power_grid",
       "7821": "auto_machinery",
       "7822": "semiconductor_ai",
       "7823": "semiconductor_ai",
+      "7825": "semiconductor_ai",
       "7827": "biotech",
+      "7828": "semiconductor_ai",
       "7835": "semiconductor_ai",
+      "7839": "semiconductor_ai",
+      "7842": "power_grid",
       "7843": "semiconductor_ai",
+      "7848": "semiconductor_ai",
       "7855": "consumer_domestic",
+      "7856": "semiconductor_ai",
       "7861": "passive_comp",
       "7867": "consumer_domestic",
+      "7869": "auto_machinery",
+      "7872": "semiconductor_ai",
+      "7889": "consumer_domestic",
       "7901": "networking_optical",
       "8011": "networking_optical",
       "8016": "semiconductor_ai",
       "8021": "semiconductor_ai",
+      "8024": "semiconductor_ai",
+      "8027": "auto_machinery",
       "8028": "semiconductor_ai",
+      "8032": "semiconductor_ai",
       "8033": "consumer_domestic",
+      "8034": "networking_optical",
+      "8038": "passive_comp",
       "8039": "passive_comp",
+      "8040": "semiconductor_ai",
+      "8042": "passive_comp",
+      "8043": "passive_comp",
+      "8044": "semiconductor_ai",
       "8046": "pcb_ccl",
+      "8047": "semiconductor_ai",
+      "8048": "networking_optical",
+      "8049": "panel_opto",
+      "8050": "odm_server",
+      "8054": "semiconductor_ai",
       "8058": "semiconductor_ai",
+      "8059": "networking_optical",
+      "8064": "panel_opto",
+      "8066": "consumer_domestic",
+      "8067": "semiconductor_ai",
+      "8068": "semiconductor_ai",
       "8069": "panel_opto",
       "8070": "semiconductor_ai",
+      "8071": "passive_comp",
       "8072": "semiconductor_ai",
+      "8074": "passive_comp",
+      "8076": "odm_server",
+      "8077": "consumer_domestic",
+      "8080": "consumer_domestic",
       "8081": "semiconductor_ai",
+      "8083": "auto_machinery",
+      "8084": "semiconductor_ai",
+      "8085": "semiconductor_ai",
+      "8086": "semiconductor_ai",
+      "8087": "power_grid",
+      "8088": "semiconductor_ai",
+      "8089": "networking_optical",
+      "8091": "semiconductor_ai",
+      "8092": "semiconductor_ai",
+      "8093": "passive_comp",
+      "8096": "semiconductor_ai",
+      "8097": "networking_optical",
+      "8099": "semiconductor_ai",
       "8101": "networking_optical",
+      "8102": "semiconductor_ai",
       "8103": "passive_comp",
       "8104": "panel_opto",
       "8105": "panel_opto",
+      "8107": "auto_machinery",
+      "8109": "passive_comp",
       "8110": "semiconductor_ai",
+      "8111": "panel_opto",
       "8112": "semiconductor_ai",
       "8114": "odm_server",
+      "8121": "passive_comp",
       "8131": "semiconductor_ai",
+      "8147": "passive_comp",
       "8150": "semiconductor_ai",
+      "8155": "passive_comp",
       "8162": "semiconductor_ai",
       "8163": "odm_server",
+      "8171": "power_grid",
+      "8176": "networking_optical",
+      "8182": "passive_comp",
       "8201": "semiconductor_ai",
       "8210": "odm_server",
       "8213": "passive_comp",
       "8215": "panel_opto",
       "8222": "auto_machinery",
+      "8227": "semiconductor_ai",
+      "8234": "odm_server",
+      "8240": "panel_opto",
       "8249": "passive_comp",
+      "8255": "auto_machinery",
       "8261": "semiconductor_ai",
       "8271": "memory",
+      "8272": "semiconductor_ai",
+      "8277": "semiconductor_ai",
+      "8279": "biotech",
+      "8284": "semiconductor_ai",
+      "8289": "passive_comp",
+      "8291": "passive_comp",
       "8299": "memory",
       "8341": "power_grid",
+      "8342": "consumer_domestic",
+      "8349": "materials_trad",
+      "8354": "consumer_domestic",
       "8358": "pcb_ccl",
       "8367": "shipping_aviation",
       "8374": "auto_machinery",
+      "8383": "semiconductor_ai",
+      "8390": "power_grid",
+      "8401": "consumer_domestic",
+      "8403": "biotech",
       "8404": "consumer_domestic",
+      "8409": "biotech",
+      "8410": "odm_server",
       "8411": "consumer_domestic",
+      "8415": "materials_trad",
+      "8416": "semiconductor_ai",
+      "8421": "consumer_domestic",
       "8422": "power_grid",
+      "8423": "power_grid",
+      "8424": "consumer_domestic",
+      "8426": "consumer_domestic",
       "8429": "consumer_domestic",
+      "8431": "semiconductor_ai",
+      "8432": "biotech",
+      "8433": "consumer_domestic",
+      "8435": "consumer_domestic",
+      "8436": "biotech",
+      "8437": "consumer_domestic",
       "8438": "power_grid",
+      "8440": "power_grid",
       "8442": "consumer_domestic",
       "8443": "consumer_domestic",
+      "8444": "consumer_domestic",
+      "8446": "consumer_domestic",
+      "8450": "consumer_domestic",
       "8454": "semiconductor_ai",
+      "8455": "semiconductor_ai",
       "8462": "consumer_domestic",
       "8463": "consumer_domestic",
       "8464": "consumer_domestic",
       "8466": "consumer_domestic",
       "8467": "consumer_domestic",
+      "8472": "semiconductor_ai",
       "8473": "power_grid",
       "8476": "power_grid",
+      "8477": "semiconductor_ai",
       "8478": "consumer_domestic",
       "8481": "consumer_domestic",
       "8482": "consumer_domestic",
       "8487": "semiconductor_ai",
       "8488": "consumer_domestic",
+      "8489": "consumer_domestic",
       "8499": "semiconductor_ai",
+      "8905": "consumer_domestic",
+      "8906": "consumer_domestic",
       "8908": "materials_trad",
+      "8916": "consumer_domestic",
+      "8917": "materials_trad",
+      "8921": "consumer_domestic",
+      "8923": "consumer_domestic",
+      "8924": "consumer_domestic",
       "8926": "materials_trad",
+      "8927": "materials_trad",
+      "8928": "consumer_domestic",
+      "8929": "consumer_domestic",
+      "8930": "materials_trad",
+      "8931": "materials_trad",
+      "8932": "semiconductor_ai",
+      "8933": "consumer_domestic",
+      "8935": "consumer_domestic",
+      "8936": "consumer_domestic",
+      "8937": "consumer_domestic",
+      "8938": "consumer_domestic",
       "8940": "consumer_domestic",
+      "8941": "consumer_domestic",
+      "8942": "consumer_domestic",
       "8996": "cooling",
       "9802": "consumer_domestic",
       "9902": "consumer_domestic",
@@ -1295,224 +2174,399 @@
       "9944": "consumer_domestic",
       "9945": "consumer_domestic",
       "9946": "consumer_domestic",
+      "9949": "consumer_domestic",
+      "9950": "materials_trad",
+      "9951": "auto_machinery",
       "9955": "power_grid",
       "9958": "power_grid",
+      "9960": "consumer_domestic",
+      "9962": "materials_trad",
       "0050": "semiconductor_ai",
       "006208": "semiconductor_ai",
       "00922": "semiconductor_ai"
     }
   },
   "hot_sectors": {
-    "summaryText": "今日資金聚焦熱門產業：通信網路業（平均 +2.01%）、半導體業（平均 +0.07%）",
+    "summaryText": "今日資金聚焦熱門產業：數位雲端（平均 +2.02%）、資訊服務業（平均 +1.20%）",
     "topSectors": [
       {
-        "industryName": "通信網路業",
-        "avgChangePct": 2.01,
-        "totalTradeValueBillion": 601.04,
-        "stockCount": 46,
-        "upRatio": 58.7
+        "industryName": "數位雲端",
+        "avgChangePct": 2.02,
+        "totalTradeValueBillion": 168.56,
+        "stockCount": 37,
+        "upRatio": 54.1
       },
       {
-        "industryName": "半導體業",
-        "avgChangePct": 0.07,
-        "totalTradeValueBillion": 2189.36,
-        "stockCount": 97,
-        "upRatio": 43.3
+        "industryName": "資訊服務業",
+        "avgChangePct": 1.2,
+        "totalTradeValueBillion": 196.15,
+        "stockCount": 48,
+        "upRatio": 41.7
       }
     ],
     "leaders": [
       {
-        "category": "熱門產業｜通信網路業",
-        "hotIndustryName": "通信網路業",
-        "symbol": "6285",
-        "name": "啟碁",
-        "current": 282,
+        "category": "熱門產業｜數位雲端",
+        "hotIndustryName": "數位雲端",
+        "symbol": "7765",
+        "name": "中華資安",
+        "current": 675,
         "marketType": "tse",
         "type": "熱門產業領頭股",
         "tags": [
-          "長期現金分紅",
-          "外資最近常常買",
-          "投信近期布局",
-          "短中期均線多頭"
+          "短中期均線多頭",
+          "股癌看好產業"
         ],
-        "peRatio": 23.14,
-        "dividendYield": 1.54,
-        "entryRange": "218.56 ~ 227.49",
-        "invalidationPrice": 218.56,
-        "targetPrice": 301,
-        "rrRatio": 0.3,
+        "peRatio": 52.52,
+        "dividendYield": 1.57,
+        "entryRange": "421.23 ~ 438.42",
+        "invalidationPrice": 421.23,
+        "targetPrice": 675,
+        "rrRatio": "N/A",
         "weeklyTrend": "偏多",
         "metrics": {
-          "pe": 23.14,
-          "pb": 3.49,
-          "roe": 15.08,
-          "grossMargin": 12.23,
-          "fcfBillion": null,
-          "fcfDate": null,
-          "yield": 1.54,
-          "ma20": 223.03,
-          "ma60": 219.67,
-          "weeklyMa20": 226.07,
-          "weeklyBias20": 24.74,
-          "weeklyTrend": "偏多",
-          "bias20": 26.44,
-          "bias60": 28.38,
-          "volMultiplier": 1.44,
-          "latestEps": 4.35,
-          "prevEps": 3.39,
-          "revYoYLatest": 98.2,
-          "revYoYAvg3m": 80,
-          "revYoY3m": [
-            {
-              "month": "2026-09",
-              "yoy": 64
-            },
-            {
-              "month": "2026-10",
-              "yoy": 77.8
-            },
-            {
-              "month": "2026-11",
-              "yoy": 98.2
-            }
-          ],
-          "revTrend": "accelerating",
-          "foreignNet5d": 16564,
-          "foreignNet10d": 14570,
-          "foreignLatestNet": -272,
-          "trustLatestNet": 3923,
-          "trustNet5d": 21877,
-          "trustNet10d": 33384,
-          "instiAligned": "buy",
-          "peBand": "high",
-          "pe5yLow": 15.1,
-          "pe5yMid": 18.3,
-          "pe5yHigh": 22,
-          "industryTheme": "networking_optical",
-          "industryName": "通信網路業",
-          "windVane": null,
-          "newsWindVane": {
-            "sentiment": "positive",
-            "sources": [
-              "鉅亨網",
-              "經濟日報"
-            ],
-            "matchedKeywords": [
-              "光通訊",
-              "CPO"
-            ],
-            "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
-          },
-          "divYears": 5
-        },
-        "analysis": {
-          "reason": "技術面依據：參考價 282.00 站上月線 223.03（乖離 26.44%），成交量為 5 日均量 1.44 倍；最新季毛利率 12.23%；近5日外資 +16564張 / 近日投信 +3923張；具備【長期現金分紅、外資最近常常買、投信近期布局、短中期均線多頭】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
-          "entry_zone": "240.35 ~ 269.20（貼近月線/短均回測觀察區間）",
-          "stop_loss": "223.03（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 26.44% 偏大，切忌追高，須防獲利了結回吐"
-        },
-        "timestamp": "2026-12-23T14:09:15.701Z"
-      },
-      {
-        "category": "熱門產業｜通信網路業",
-        "hotIndustryName": "通信網路業",
-        "symbol": "3704",
-        "name": "合勤控",
-        "current": 55.9,
-        "marketType": "tse",
-        "type": "熱門產業領頭股",
-        "tags": [
-          "長期現金分紅",
-          "短中期均線多頭"
-        ],
-        "peRatio": 17.83,
-        "dividendYield": 0.72,
-        "entryRange": "41.05 ~ 42.73",
-        "invalidationPrice": 41.05,
-        "targetPrice": 57.7,
-        "rrRatio": 0.12,
-        "weeklyTrend": "偏多",
-        "metrics": {
-          "pe": 17.83,
-          "pb": 1.8,
-          "roe": 10.1,
+          "pe": 52.52,
+          "pb": 12.36,
+          "roe": 23.53,
           "grossMargin": null,
           "fcfBillion": null,
           "fcfDate": null,
-          "yield": 0.72,
-          "ma20": 41.89,
-          "ma60": 39.08,
-          "weeklyMa20": 40.17,
-          "weeklyBias20": 39.14,
+          "yield": 1.57,
+          "ma20": 429.82,
+          "ma60": 307.76,
+          "weeklyMa20": 294.1,
+          "weeklyBias20": 129.51,
           "weeklyTrend": "偏多",
-          "bias20": 33.44,
-          "bias60": 43.03,
-          "volMultiplier": 2.2,
+          "bias20": 57.04,
+          "bias60": 119.33,
+          "volMultiplier": 1.08,
           "latestEps": null,
           "prevEps": null,
           "revYoYLatest": null,
           "revYoYAvg3m": null,
           "revYoY3m": null,
           "revTrend": null,
-          "foreignNet5d": -6695,
-          "foreignLatestNet": -6695,
+          "foreignNet5d": -314,
+          "foreignLatestNet": -314,
           "trustLatestNet": 0,
           "trustNet5d": 0,
           "peBand": null,
           "pe5yLow": null,
           "pe5yMid": null,
           "pe5yHigh": null,
-          "industryTheme": "networking_optical",
-          "industryName": "通信網路業",
-          "windVane": null,
+          "industryTheme": "semiconductor_ai",
+          "industryName": "數位雲端",
+          "windVane": {
+            "matchedEpisodes": [
+              "EP709"
+            ],
+            "matchedKeywords": [
+              "算力"
+            ],
+            "scoreBonus": 5,
+            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          },
           "newsWindVane": {
             "sentiment": "positive",
             "sources": [
               "鉅亨網",
-              "經濟日報"
+              "Yahoo財經"
             ],
             "matchedKeywords": [
-              "光通訊",
-              "CPO"
+              "半導體",
+              "AI晶片"
             ],
-            "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+          },
+          "divYears": 2
+        },
+        "analysis": {
+          "reason": "技術面依據：參考價 675.00 站上月線 429.82（乖離 57.04%），成交量為 5 日均量 1.08 倍；近5日外資 -314張 / 近日投信 +0張；具備【短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。",
+          "entry_zone": "510.90 ~ 575.80（貼近月線/短均回測觀察區間）",
+          "stop_loss": "429.82（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 57.04% 偏大，切忌追高，須防獲利了結回吐"
+        },
+        "timestamp": "2026-12-23T15:05:21.137Z"
+      },
+      {
+        "category": "熱門產業｜數位雲端",
+        "hotIndustryName": "數位雲端",
+        "symbol": "6690",
+        "name": "安碁資訊",
+        "current": 396,
+        "marketType": "otc",
+        "type": "熱門產業領頭股",
+        "tags": [
+          "長期現金分紅",
+          "短中期均線多頭",
+          "股癌看好產業"
+        ],
+        "peRatio": null,
+        "dividendYield": null,
+        "entryRange": "290.45 ~ 302.30",
+        "invalidationPrice": 290.45,
+        "targetPrice": 407.5,
+        "rrRatio": 0.11,
+        "weeklyTrend": "偏多",
+        "metrics": {
+          "pe": null,
+          "pb": null,
+          "roe": null,
+          "grossMargin": null,
+          "fcfBillion": null,
+          "fcfDate": null,
+          "yield": null,
+          "ma20": 296.38,
+          "ma60": 223.57,
+          "weeklyMa20": 209.47,
+          "weeklyBias20": 89.04,
+          "weeklyTrend": "偏多",
+          "bias20": 33.61,
+          "bias60": 77.13,
+          "volMultiplier": 1.64,
+          "latestEps": null,
+          "prevEps": null,
+          "revYoYLatest": null,
+          "revYoYAvg3m": null,
+          "revYoY3m": null,
+          "revTrend": null,
+          "foreignNet5d": -120,
+          "foreignLatestNet": -120,
+          "trustLatestNet": 0,
+          "trustNet5d": 0,
+          "peBand": null,
+          "pe5yLow": null,
+          "pe5yMid": null,
+          "pe5yHigh": null,
+          "industryTheme": "semiconductor_ai",
+          "industryName": "數位雲端",
+          "windVane": {
+            "matchedEpisodes": [
+              "EP709"
+            ],
+            "matchedKeywords": [
+              "算力"
+            ],
+            "scoreBonus": 5,
+            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          },
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "鉅亨網",
+              "Yahoo財經"
+            ],
+            "matchedKeywords": [
+              "半導體",
+              "AI晶片"
+            ],
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
           },
           "divYears": 5
         },
         "analysis": {
-          "reason": "技術面依據：參考價 55.90 站上月線 41.89（乖離 33.44%），成交量為 5 日均量 2.2 倍；近5日外資 -6695張 / 近日投信 +0張；具備【長期現金分紅、短中期均線多頭】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。",
-          "entry_zone": "46.93 ~ 51.27（貼近月線/短均回測觀察區間）",
-          "stop_loss": "41.89（跌破 20 日月線嚴格停損）",
-          "risk_warning": "月線正乖離達 33.44% 偏大，切忌追高，須防獲利了結回吐"
+          "reason": "技術面依據：參考價 396.00 站上月線 296.38（乖離 33.61%），成交量為 5 日均量 1.64 倍；近5日外資 -120張 / 近日投信 +0張；具備【長期現金分紅、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。",
+          "entry_zone": "342.80 ~ 363.40（貼近月線/短均回測觀察區間）",
+          "stop_loss": "296.38（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 33.61% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-23T14:09:15.760Z"
+        "timestamp": "2026-12-23T15:05:21.200Z"
+      },
+      {
+        "category": "熱門產業｜資訊服務業",
+        "hotIndustryName": "資訊服務業",
+        "symbol": "2471",
+        "name": "資通",
+        "current": 102,
+        "marketType": "tse",
+        "type": "熱門產業領頭股",
+        "tags": [
+          "長期現金分紅",
+          "短中期均線多頭",
+          "股癌看好產業"
+        ],
+        "peRatio": 20.2,
+        "dividendYield": 3.28,
+        "entryRange": "81.90 ~ 85.24",
+        "invalidationPrice": 81.9,
+        "targetPrice": 108,
+        "rrRatio": 0.3,
+        "weeklyTrend": "偏多",
+        "metrics": {
+          "pe": 20.2,
+          "pb": 5.11,
+          "roe": 25.3,
+          "grossMargin": null,
+          "fcfBillion": null,
+          "fcfDate": null,
+          "yield": 3.28,
+          "ma20": 83.57,
+          "ma60": 64.48,
+          "weeklyMa20": 60.85,
+          "weeklyBias20": 67.63,
+          "weeklyTrend": "偏多",
+          "bias20": 22.05,
+          "bias60": 58.2,
+          "volMultiplier": 0.83,
+          "latestEps": null,
+          "prevEps": null,
+          "revYoYLatest": null,
+          "revYoYAvg3m": null,
+          "revYoY3m": null,
+          "revTrend": null,
+          "foreignNet5d": -90,
+          "foreignLatestNet": -90,
+          "trustLatestNet": 0,
+          "trustNet5d": 0,
+          "peBand": null,
+          "pe5yLow": null,
+          "pe5yMid": null,
+          "pe5yHigh": null,
+          "industryTheme": "semiconductor_ai",
+          "industryName": "資訊服務業",
+          "windVane": {
+            "matchedEpisodes": [
+              "EP709"
+            ],
+            "matchedKeywords": [
+              "算力"
+            ],
+            "scoreBonus": 5,
+            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          },
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "鉅亨網",
+              "Yahoo財經"
+            ],
+            "matchedKeywords": [
+              "半導體",
+              "AI晶片"
+            ],
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+          },
+          "divYears": 5
+        },
+        "analysis": {
+          "reason": "技術面依據：參考價 102.00 站上月線 83.57（乖離 22.05%），成交量為 5 日均量 0.83 倍；近5日外資 -90張 / 近日投信 +0張；具備【長期現金分紅、短中期均線多頭、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。",
+          "entry_zone": "92.82 ~ 99.14（貼近月線/短均回測觀察區間）",
+          "stop_loss": "83.57（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 22.05% 偏大，切忌追高，須防獲利了結回吐"
+        },
+        "timestamp": "2026-12-23T15:05:21.255Z"
+      },
+      {
+        "category": "熱門產業｜資訊服務業",
+        "hotIndustryName": "資訊服務業",
+        "symbol": "3029",
+        "name": "零壹",
+        "current": 164.5,
+        "marketType": "tse",
+        "type": "熱門產業領頭股",
+        "tags": [
+          "長期現金分紅",
+          "外資最近常常買",
+          "投信近期布局",
+          "股癌看好產業"
+        ],
+        "peRatio": 23.06,
+        "dividendYield": 3.19,
+        "entryRange": "143.20 ~ 149.05",
+        "invalidationPrice": 143.2,
+        "targetPrice": 179.5,
+        "rrRatio": 0.7,
+        "weeklyTrend": "偏多",
+        "metrics": {
+          "pe": 23.06,
+          "pb": 5.1,
+          "roe": 22.12,
+          "grossMargin": null,
+          "fcfBillion": null,
+          "fcfDate": null,
+          "yield": 3.19,
+          "ma20": 146.13,
+          "ma60": 128.72,
+          "weeklyMa20": 125,
+          "weeklyBias20": 31.6,
+          "weeklyTrend": "偏多",
+          "bias20": 12.57,
+          "bias60": 27.79,
+          "volMultiplier": 0.96,
+          "latestEps": null,
+          "prevEps": null,
+          "revYoYLatest": null,
+          "revYoYAvg3m": null,
+          "revYoY3m": null,
+          "revTrend": null,
+          "foreignNet5d": 97,
+          "foreignLatestNet": 97,
+          "trustLatestNet": 92,
+          "trustNet5d": 92,
+          "peBand": null,
+          "pe5yLow": null,
+          "pe5yMid": null,
+          "pe5yHigh": null,
+          "industryTheme": "semiconductor_ai",
+          "industryName": "資訊服務業",
+          "windVane": {
+            "matchedEpisodes": [
+              "EP709"
+            ],
+            "matchedKeywords": [
+              "算力"
+            ],
+            "scoreBonus": 5,
+            "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+          },
+          "newsWindVane": {
+            "sentiment": "positive",
+            "sources": [
+              "鉅亨網",
+              "Yahoo財經"
+            ],
+            "matchedKeywords": [
+              "半導體",
+              "AI晶片"
+            ],
+            "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+          },
+          "divYears": 5
+        },
+        "analysis": {
+          "reason": "技術面依據：參考價 164.50 站上月線 146.13（乖離 12.57%），成交量為 5 日均量 0.96 倍；近5日外資 +97張 / 近日投信 +92張；具備【長期現金分紅、外資最近常常買、投信近期布局、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。",
+          "entry_zone": "157.25 ~ 165.90（貼近月線/短均回測觀察區間）",
+          "stop_loss": "146.13（跌破 20 日月線嚴格停損）",
+          "risk_warning": "月線正乖離達 12.57% 偏大，切忌追高，須防獲利了結回吐"
+        },
+        "timestamp": "2026-12-23T15:05:21.313Z"
       }
     ]
   },
   "availableTags": [
     {
       "tag": "長期現金分紅",
-      "count": 76
+      "count": 79
     },
     {
       "tag": "外資最近常常買",
-      "count": 53
+      "count": 58
     },
     {
       "tag": "投信近期布局",
-      "count": 35
-    },
-    {
-      "tag": "高獲利護城河",
-      "count": 27
+      "count": 36
     },
     {
       "tag": "股癌看好產業",
-      "count": 21
+      "count": 27
+    },
+    {
+      "tag": "高獲利護城河",
+      "count": 24
     },
     {
       "tag": "短中期均線多頭",
-      "count": 15
+      "count": 18
     },
     {
       "tag": "穩健配息標竿",
@@ -1528,7 +2582,7 @@
     },
     {
       "tag": "近一季由虧轉盈",
-      "count": 4
+      "count": 6
     },
     {
       "tag": "多頭趨勢中",
@@ -1611,7 +2665,7 @@
         "stop_loss": "273.07（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.92 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:14.868Z"
+      "timestamp": "2026-12-23T15:05:20.347Z"
     },
     {
       "category": "權值與AI",
@@ -1620,25 +2674,23 @@
       "type": "趨勢多頭",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
-        "外資最近常常買",
-        "股癌看好產業"
+        "外資最近常常買"
       ],
-      "peRatio": 17.71,
-      "dividendYield": 4.43,
+      "peRatio": null,
+      "dividendYield": null,
       "entryRange": "791.99 ~ 824.31",
       "invalidationPrice": 791.99,
       "targetPrice": 872.8,
       "rrRatio": 3.04,
       "weeklyTrend": "偏多",
       "metrics": {
-        "pe": 17.71,
-        "pb": 12.27,
-        "roe": 69.28,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 97.6,
         "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
-        "yield": 4.43,
+        "yield": null,
         "ma20": 808.15,
         "ma60": 792.35,
         "weeklyMa20": 766.85,
@@ -1673,45 +2725,34 @@
         "trustNet5d": -5632,
         "trustNet10d": -10523,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 13.7,
-        "pe5yMid": 17.7,
-        "pe5yHigh": 21.8,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "consumer_domestic",
+        "industryName": "文化創意業",
+        "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報",
+            "MoneyDJ",
             "Yahoo財經"
           ],
           "matchedKeywords": [
-            "半導體",
-            "算力",
-            "先進製程"
+            "內需",
+            "房市"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 812.00 站上月線 808.15（乖離 0.48%），成交量為 5 日均量 0.77 倍；最新季毛利率 97.6%；近5日外資 +6055張 / 近日投信 -1272張；具備【長期現金分紅、高獲利護城河、外資最近常常買、股癌看好產業】特徵；產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 812.00 站上月線 808.15（乖離 0.48%），成交量為 5 日均量 0.77 倍；最新季毛利率 97.6%；近5日外資 +6055張 / 近日投信 -1272張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。",
         "entry_zone": "809.90 ~ 823.00（貼近月線/短均回測觀察區間）",
         "stop_loss": "808.15（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.77 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:14.938Z"
+      "timestamp": "2026-12-23T15:05:20.407Z"
     },
     {
       "category": "權值與AI",
@@ -1787,7 +2828,7 @@
         "stop_loss": "25.52（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.9 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:15.004Z"
+      "timestamp": "2026-12-23T15:05:20.481Z"
     },
     {
       "category": "重電傳產",
@@ -1857,24 +2898,22 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 139.00 站上月線 137.90（乖離 0.8%），成交量為 5 日均量 0.98 倍；最新季毛利率 27.6%；近5日外資 +1828張 / 近日投信 -221張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 139.00 站上月線 137.90（乖離 0.8%），成交量為 5 日均量 0.98 倍；最新季毛利率 27.6%；近5日外資 +1828張 / 近日投信 -221張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。",
         "entry_zone": "137.90 ~ 138.80（貼近月線/短均回測觀察區間）",
         "stop_loss": "137.90（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.98 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:15.076Z"
+      "timestamp": "2026-12-23T15:05:20.539Z"
     },
     {
       "category": "重電傳產",
@@ -1944,24 +2983,22 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 168.00 站上月線 163.43（乖離 2.8%），成交量為 5 日均量 0.57 倍；最新季毛利率 21.68%；近5日外資 +1727張 / 近日投信 -5張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 168.00 站上月線 163.43（乖離 2.8%），成交量為 5 日均量 0.57 倍；最新季毛利率 21.68%；近5日外資 +1727張 / 近日投信 -5張；具備【長期現金分紅、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。",
         "entry_zone": "163.43 ~ 167.40（貼近月線/短均回測觀察區間）",
         "stop_loss": "163.43（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.57 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:15.134Z"
+      "timestamp": "2026-12-23T15:05:20.595Z"
     },
     {
       "category": "重電傳產",
@@ -2032,24 +3069,22 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 590.00 站上月線 534.38（乖離 10.41%），成交量為 5 日均量 0.65 倍；最新季毛利率 45%；近5日外資 +231張 / 近日投信 -1張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。",
+        "reason": "技術面依據：參考價 590.00 站上月線 534.38（乖離 10.41%），成交量為 5 日均量 0.65 倍；最新季毛利率 45%；近5日外資 +231張 / 近日投信 -1張；具備【長期現金分紅、高獲利護城河、外資最近常常買】特徵；產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。",
         "entry_zone": "549.00 ~ 602.60（貼近月線/短均回測觀察區間）",
         "stop_loss": "534.38（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 10.41% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.193Z"
+      "timestamp": "2026-12-23T15:05:20.657Z"
     },
     {
       "category": "熱門ETF",
@@ -2123,7 +3158,7 @@
         "stop_loss": "22.86（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.89 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:15.262Z"
+      "timestamp": "2026-12-23T15:05:20.715Z"
     },
     {
       "category": "設備強勢",
@@ -2137,7 +3172,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-23T14:09:15.262Z"
+      "timestamp": "2026-12-23T15:05:20.715Z"
     },
     {
       "category": "記憶體面板",
@@ -2146,25 +3181,24 @@
       "type": "趨勢多頭",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "投信近期布局",
         "短中期均線多頭"
       ],
-      "peRatio": 3.1,
-      "dividendYield": 5.03,
+      "peRatio": null,
+      "dividendYield": null,
       "entryRange": "280.62 ~ 292.08",
       "invalidationPrice": 280.62,
       "targetPrice": 385.5,
       "rrRatio": 0.83,
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 3.1,
-        "pb": 2.29,
-        "roe": 73.87,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 35.93,
-        "fcfBillion": -58.02,
-        "fcfDate": "2026-09-30",
-        "yield": 5.03,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 286.35,
         "ma60": 312.58,
         "weeklyMa20": 344.73,
@@ -2199,23 +3233,23 @@
         "trustNet5d": 25393,
         "trustNet10d": 30248,
         "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 8.7,
-        "pe5yMid": 14.2,
-        "pe5yHigh": 25.8,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "memory",
-        "industryName": "記憶體（DRAM／NAND／HBM）",
+        "industryName": "半導體業",
         "windVane": null,
         "newsWindVane": null,
         "divYears": 5
       },
       "analysis": {
-        "reason": "技術面依據：參考價 338.00 站上月線 286.35（乖離 18.04%），成交量為 5 日均量 0.78 倍；最新季毛利率 35.93%；近5日外資 -7654張 / 近日投信 +3560張；具備【長期現金分紅、高獲利護城河、投信近期布局、短中期均線多頭】特徵。",
+        "reason": "技術面依據：參考價 338.00 站上月線 286.35（乖離 18.04%），成交量為 5 日均量 0.78 倍；最新季毛利率 35.93%；近5日外資 -7654張 / 近日投信 +3560張；具備【長期現金分紅、投信近期布局、短中期均線多頭】特徵。",
         "entry_zone": "297.85 ~ 328.10（貼近月線/短均回測觀察區間）",
         "stop_loss": "286.35（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 18.04% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.323Z"
+      "timestamp": "2026-12-23T15:05:20.781Z"
     },
     {
       "category": "散熱PCB",
@@ -2229,7 +3263,7 @@
         "stop_loss": "N/A",
         "risk_warning": "趨勢偏弱，切勿逆勢接刀"
       },
-      "timestamp": "2026-12-23T14:09:15.323Z"
+      "timestamp": "2026-12-23T15:05:20.781Z"
     },
     {
       "category": "網通光通訊",
@@ -2318,7 +3352,7 @@
         "stop_loss": "223.03（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 26.44% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.383Z"
+      "timestamp": "2026-12-23T15:05:20.841Z"
     },
     {
       "category": "網通光通訊",
@@ -2406,7 +3440,7 @@
         "stop_loss": "167.45（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.71 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-23T14:09:15.446Z"
+      "timestamp": "2026-12-23T15:05:20.885Z"
     },
     {
       "category": "網通光通訊",
@@ -2495,7 +3529,7 @@
         "stop_loss": "74.05（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 37.74% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.507Z"
+      "timestamp": "2026-12-23T15:05:20.946Z"
     },
     {
       "category": "金融生技",
@@ -2573,7 +3607,7 @@
         "stop_loss": "1261.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 14.59% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.584Z"
+      "timestamp": "2026-12-23T15:05:21.013Z"
     },
     {
       "category": "金融生技",
@@ -2651,7 +3685,7 @@
         "stop_loss": "305.98（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 21.58% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-23T14:09:15.643Z"
+      "timestamp": "2026-12-23T15:05:21.081Z"
     }
   ],
   "quotes": {
@@ -2665,6 +3699,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買"
       ],
       "peRatio": 18.29,
@@ -2679,9 +3714,9 @@
         "pe": 18.29,
         "pb": 3.03,
         "roe": 16.57,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 32.63,
+        "fcfBillion": 379.99,
+        "fcfDate": "2026-09-30",
         "yield": 3.89,
         "ma20": 77.4,
         "ma60": 77.53,
@@ -2691,20 +3726,36 @@
         "bias20": -0.52,
         "bias60": -0.68,
         "volMultiplier": 0.68,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 4093,
+        "latestEps": 1.14,
+        "prevEps": 1.41,
+        "revYoYLatest": 6.4,
+        "revYoYAvg3m": 5.8,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 5.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 5.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 6.4
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 22571,
+        "foreignNet10d": 26197,
         "foreignLatestNet": 4093,
         "trustLatestNet": -2578,
-        "trustNet5d": -2578,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -23177,
+        "trustNet10d": -26569,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 20.4,
+        "pe5yMid": 21.4,
+        "pe5yHigh": 23.5,
         "industryTheme": "consumer_domestic",
         "industryName": "食品工業",
         "windVane": null,
@@ -2727,7 +3778,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "回測季線支撐（季線乖離 -0.7%）且基本面維持穩健，可採零股分批觀察切入。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
+        "summary": "回測季線支撐（季線乖離 -0.7%）且近月營收年增 +6.4%，可採零股分批觀察切入。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
       }
     },
     "1303": {
@@ -2740,6 +3791,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "近一季由虧轉盈",
         "外資最近常常買"
       ],
       "peRatio": 17.87,
@@ -2754,9 +3806,9 @@
         "pe": 17.87,
         "pb": 2.84,
         "roe": 15.89,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 24.48,
+        "fcfBillion": 121.61,
+        "fcfDate": "2026-09-30",
         "yield": 0.42,
         "ma20": 227.68,
         "ma60": 263.94,
@@ -2766,20 +3818,36 @@
         "bias20": -19.4,
         "bias60": -30.48,
         "volMultiplier": 0.92,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 27223,
+        "latestEps": 4.9,
+        "prevEps": 3.37,
+        "revYoYLatest": 80.5,
+        "revYoYAvg3m": 66.8,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 55.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 64.6
+          },
+          {
+            "month": "2026-11",
+            "yoy": 80.5
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 95636,
+        "foreignNet10d": 92445,
         "foreignLatestNet": 27223,
         "trustLatestNet": -24195,
-        "trustNet5d": -24195,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -106413,
+        "trustNet10d": -125261,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 11.9,
+        "pe5yMid": 47.3,
+        "pe5yHigh": 83.6,
         "industryTheme": "materials_trad",
         "industryName": "塑膠工業",
         "windVane": null,
@@ -2791,7 +3859,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "目前在月線下方 19.4% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。"
+        "summary": "目前在月線下方 19.4% 整理，近月營收年增 +80.5%，建議等待量縮止穩或站回月線再動作。"
       }
     },
     "1503": {
@@ -2866,14 +3934,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -2882,7 +3948,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +2.8%），近月營收年增 +22.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.8%），近月營收年增 +22.6%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "1504": {
@@ -2957,14 +4023,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -2973,7 +4037,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +1.8%），近月營收年增 +28.1%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +1.8%），近月營收年增 +28.1%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "1513": {
@@ -3048,14 +4112,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -3064,7 +4126,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "站穩月線（月線乖離 +0.8%），近月營收年增 +8.4%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.8%），近月營收年增 +8.4%，趨勢健康可依紀律續抱。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "1514": {
@@ -3139,14 +4201,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -3155,7 +4215,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 0.3% 整理，近月營收年增 +2.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 0.3% 整理，近月營收年增 +2.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "1519": {
@@ -3231,14 +4291,12 @@
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "儲能",
-            "綠能"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -3247,7 +4305,7 @@
         "light": "yellow",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "現價高於月線 10.4% 乖離偏大，近月營收年增 +33.4%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 儲能／綠能 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 10.4% 乖離偏大，近月營收年增 +33.4%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "2027": {
@@ -3399,15 +4457,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -3416,7 +4472,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 6.1% 整理，近月營收年增 +17.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 6.1% 整理，近月營收年增 +17.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "2308": {
@@ -3744,15 +4800,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4180,15 +5234,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4197,7 +5249,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 20.2% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 20.2% 整理，近月營收年增 +108.6%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "2368": {
@@ -4858,15 +5910,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -4875,7 +5925,177 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +52.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +52.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
+    "2468": {
+      "current": 70,
+      "prevClose": 70.7,
+      "name": "華經",
+      "category": "資訊服務業",
+      "industryName": "資訊服務業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "股癌看好產業"
+      ],
+      "peRatio": 51.99,
+      "dividendYield": 1.41,
+      "entry_zone": "71.56 ~ 71.80",
+      "entryRange": "69.12 ~ 71.95",
+      "invalidationPrice": 69.12,
+      "targetPrice": 83.2,
+      "rrRatio": 15,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 51.99,
+        "pb": 3.9,
+        "roe": 7.5,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 1.41,
+        "ma20": 70.54,
+        "ma60": 60.77,
+        "weeklyMa20": 53.19,
+        "weeklyBias20": 31.59,
+        "weeklyTrend": "偏多",
+        "bias20": -0.76,
+        "bias60": 15.19,
+        "volMultiplier": 0.81,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 84,
+        "foreignLatestNet": 84,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "資訊服務業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "回測支撐／耐心觀察",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "目前在月線下方 0.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
+    "2471": {
+      "current": 102,
+      "prevClose": 101,
+      "name": "資通",
+      "category": "資訊服務業",
+      "industryName": "資訊服務業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "短中期均線多頭",
+        "股癌看好產業"
+      ],
+      "peRatio": 20.2,
+      "dividendYield": 3.28,
+      "entry_zone": "92.82 ~ 99.14",
+      "entryRange": "81.90 ~ 85.24",
+      "invalidationPrice": 81.9,
+      "targetPrice": 108,
+      "rrRatio": 0.3,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 20.2,
+        "pb": 5.11,
+        "roe": 25.3,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 3.28,
+        "ma20": 83.57,
+        "ma60": 64.48,
+        "weeklyMa20": 60.85,
+        "weeklyBias20": 67.63,
+        "weeklyTrend": "偏多",
+        "bias20": 22.05,
+        "bias60": 58.2,
+        "volMultiplier": 0.83,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -90,
+        "foreignLatestNet": -90,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "資訊服務業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 22.1% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "2548": {
@@ -4904,9 +6124,9 @@
         "pe": 9.37,
         "pb": 1.75,
         "roe": 18.68,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 27.46,
+        "fcfBillion": -50.98,
+        "fcfDate": "2026-09-30",
         "yield": 7.69,
         "ma20": 100.03,
         "ma60": 94.68,
@@ -4916,20 +6136,36 @@
         "bias20": 14.97,
         "bias60": 21.46,
         "volMultiplier": 0.92,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -776,
+        "latestEps": 1.05,
+        "prevEps": 0.64,
+        "revYoYLatest": -90.3,
+        "revYoYAvg3m": -39.9,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": -21.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": -7.9
+          },
+          {
+            "month": "2026-11",
+            "yoy": -90.3
+          }
+        ],
+        "revTrend": "declining",
+        "foreignNet5d": -7853,
+        "foreignNet10d": -7825,
         "foreignLatestNet": -776,
         "trustLatestNet": 4118,
-        "trustNet5d": 4118,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 19138,
+        "trustNet10d": 22969,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 7.7,
+        "pe5yMid": 11.4,
+        "pe5yHigh": 18.4,
         "industryTheme": "consumer_domestic",
         "industryName": "建材營造業",
         "windVane": null,
@@ -4952,7 +6188,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "現價高於月線 15.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 15.0% 乖離偏大，近月營收年增 -90.3%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
       }
     },
     "2597": {
@@ -5832,8 +7068,8 @@
         "pb": 1.72,
         "roe": 15.34,
         "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "fcfBillion": 228.91,
+        "fcfDate": "2026-09-30",
         "yield": 4,
         "ma20": 36.03,
         "ma60": 40.94,
@@ -5843,20 +7079,36 @@
         "bias20": -11.33,
         "bias60": -21.96,
         "volMultiplier": 1.2,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 28155,
+        "latestEps": 0.84,
+        "prevEps": 0.91,
+        "revYoYLatest": -7,
+        "revYoYAvg3m": 8.9,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 29.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 4
+          },
+          {
+            "month": "2026-11",
+            "yoy": -7
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": 81090,
+        "foreignNet10d": 36161,
         "foreignLatestNet": 28155,
         "trustLatestNet": -38013,
-        "trustNet5d": -38013,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -162557,
+        "trustNet10d": -134518,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 12.2,
+        "pe5yMid": 13,
+        "pe5yHigh": 14.6,
         "industryTheme": "finance",
         "industryName": "金融保險業",
         "windVane": null,
@@ -5873,11 +7125,11 @@
         "divYears": 5
       },
       "dailyAdvice": {
-        "badge": "回測支撐／耐心觀察",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "目前在月線下方 11.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 壽險 需求、報價或訂單展望回溫。"
+        "badge": "動能轉弱／嚴守紀律",
+        "light": "red",
+        "trendClass": "基本面轉弱／利多出盡",
+        "windVaneBonus": 0,
+        "summary": "跌破季線 22.0%且營收年增 -7%，建議先觀望並檢視部位風險。"
       }
     },
     "2891": {
@@ -6068,6 +7320,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買"
       ],
       "peRatio": 18.01,
@@ -6082,9 +7335,9 @@
         "pe": 18.01,
         "pb": 4.72,
         "roe": 26.21,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 34.35,
+        "fcfBillion": 183.83,
+        "fcfDate": "2026-09-30",
         "yield": 4.48,
         "ma20": 203.63,
         "ma60": 212.04,
@@ -6094,20 +7347,36 @@
         "bias20": -1.78,
         "bias60": -5.68,
         "volMultiplier": 0.58,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 446,
+        "latestEps": 2.91,
+        "prevEps": 3.06,
+        "revYoYLatest": 5.9,
+        "revYoYAvg3m": 7,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 7.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 7.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 5.9
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 2155,
+        "foreignNet10d": 3541,
         "foreignLatestNet": 446,
         "trustLatestNet": -661,
-        "trustNet5d": -661,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -4486,
+        "trustNet10d": -5205,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 22.9,
+        "pe5yMid": 26.4,
+        "pe5yHigh": 29.6,
         "industryTheme": "consumer_domestic",
         "industryName": "貿易百貨業",
         "windVane": null,
@@ -6130,7 +7399,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
-        "summary": "目前在月線下方 1.8% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 1.8% 整理，近月營收年增 +5.9%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
       }
     },
     "3005": {
@@ -6159,9 +7428,9 @@
         "pe": 14.58,
         "pb": 2.82,
         "roe": 19.34,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 29.45,
+        "fcfBillion": 18.35,
+        "fcfDate": "2026-09-30",
         "yield": 5.57,
         "ma20": 105.12,
         "ma60": 111.61,
@@ -6171,20 +7440,36 @@
         "bias20": 17,
         "bias60": 10.21,
         "volMultiplier": 0.87,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -961,
+        "latestEps": 2.06,
+        "prevEps": 2.52,
+        "revYoYLatest": 15,
+        "revYoYAvg3m": 12.3,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 16.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 5.5
+          },
+          {
+            "month": "2026-11",
+            "yoy": 15
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -2515,
+        "foreignNet10d": -3629,
         "foreignLatestNet": -961,
         "trustLatestNet": 2182,
-        "trustNet5d": 2182,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 11140,
+        "trustNet10d": 13360,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 12.2,
+        "pe5yMid": 14.3,
+        "pe5yHigh": 16.2,
         "industryTheme": "odm_server",
         "industryName": "電腦及週邊設備業",
         "windVane": null,
@@ -6194,9 +7479,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 17.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 17.0% 乖離偏大，近月營收年增 +15%，建議避免追高並評估分批鎖利。"
       }
     },
     "3017": {
@@ -6287,6 +7572,92 @@
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 3,
         "summary": "目前在月線下方 18.2% 整理，近月營收年增 +38.8%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 散熱 需求、報價或訂單展望回溫。"
+      }
+    },
+    "3029": {
+      "current": 164.5,
+      "prevClose": 172.5,
+      "name": "零壹",
+      "category": "資訊服務業",
+      "industryName": "資訊服務業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "投信近期布局",
+        "股癌看好產業"
+      ],
+      "peRatio": 23.06,
+      "dividendYield": 3.19,
+      "entry_zone": "157.25 ~ 165.90",
+      "entryRange": "143.20 ~ 149.05",
+      "invalidationPrice": 143.2,
+      "targetPrice": 179.5,
+      "rrRatio": 0.7,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 23.06,
+        "pb": 5.1,
+        "roe": 22.12,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 3.19,
+        "ma20": 146.13,
+        "ma60": 128.72,
+        "weeklyMa20": 125,
+        "weeklyBias20": 31.6,
+        "weeklyTrend": "偏多",
+        "bias20": 12.57,
+        "bias60": 27.79,
+        "volMultiplier": 0.96,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 97,
+        "foreignLatestNet": 97,
+        "trustLatestNet": 92,
+        "trustNet5d": 92,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "資訊服務業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 12.6% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3034": {
@@ -6456,15 +7827,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6473,7 +7842,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 13.7% 乖離偏大，近月營收年增 +101.4%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 13.7% 乖離偏大，近月營收年增 +101.4%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3037": {
@@ -6561,17 +7930,16 @@
       "prevClose": 1180,
       "name": "弘塑",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "peRatio": 18.64,
-      "dividendYield": 4.25,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "1397.25 ~ 1397.25",
       "entryRange": "1369.31 ~ 1425.19",
       "invalidationPrice": 1369.31,
@@ -6579,13 +7947,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 18.64,
-        "pb": 7.06,
-        "roe": 37.88,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 36.59,
-        "fcfBillion": 8.21,
-        "fcfDate": "2026-09-30",
-        "yield": 4.25,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 1397.25,
         "ma60": 1767.25,
         "weeklyMa20": 1949,
@@ -6620,12 +7988,12 @@
         "trustNet5d": -247,
         "trustNet10d": -476,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 17.9,
-        "pe5yMid": 37,
-        "pe5yHigh": 50.6,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -6640,15 +8008,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -6657,7 +8023,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 22.4% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 22.4% 整理，近月營收年增 +48.3%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3189": {
@@ -6824,17 +8190,16 @@
       "prevClose": 342,
       "name": "威剛",
       "category": "記憶體面板",
-      "industryName": "記憶體（DRAM／NAND／HBM）",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "投信近期布局",
         "短中期均線多頭"
       ],
-      "peRatio": 3.1,
-      "dividendYield": 5.03,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "297.85 ~ 328.10",
       "entryRange": "280.62 ~ 292.08",
       "invalidationPrice": 280.62,
@@ -6842,13 +8207,13 @@
       "rrRatio": 0.83,
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 3.1,
-        "pb": 2.29,
-        "roe": 73.87,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 35.93,
-        "fcfBillion": -58.02,
-        "fcfDate": "2026-09-30",
-        "yield": 5.03,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 286.35,
         "ma60": 312.58,
         "weeklyMa20": 344.73,
@@ -6883,12 +8248,12 @@
         "trustNet5d": 25393,
         "trustNet10d": 30248,
         "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 8.7,
-        "pe5yMid": 14.2,
-        "pe5yHigh": 25.8,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "memory",
-        "industryName": "記憶體（DRAM／NAND／HBM）",
+        "industryName": "半導體業",
         "windVane": null,
         "newsWindVane": null,
         "divYears": 5
@@ -6906,17 +8271,15 @@
       "prevClose": 828,
       "name": "鈊象",
       "category": "權值與AI",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "文化創意業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
-        "外資最近常常買",
-        "股癌看好產業"
+        "外資最近常常買"
       ],
-      "peRatio": 17.71,
-      "dividendYield": 4.43,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "809.90 ~ 823.00",
       "entryRange": "791.99 ~ 824.31",
       "invalidationPrice": 791.99,
@@ -6924,13 +8287,13 @@
       "rrRatio": 3.04,
       "weeklyTrend": "偏多",
       "metrics": {
-        "pe": 17.71,
-        "pb": 12.27,
-        "roe": 69.28,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 97.6,
         "fcfBillion": 87.55,
         "fcfDate": "2026-09-30",
-        "yield": 4.43,
+        "yield": null,
         "ma20": 808.15,
         "ma60": 792.35,
         "weeklyMa20": 766.85,
@@ -6965,35 +8328,24 @@
         "trustNet5d": -5632,
         "trustNet10d": -10523,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 13.7,
-        "pe5yMid": 17.7,
-        "pe5yHigh": 21.8,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "consumer_domestic",
+        "industryName": "文化創意業",
+        "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報",
+            "MoneyDJ",
             "Yahoo財經"
           ],
           "matchedKeywords": [
-            "半導體",
-            "算力",
-            "先進製程"
+            "內需",
+            "房市"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7001,8 +8353,8 @@
         "badge": "低檔觀察／可分批加碼",
         "light": "green",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 8,
-        "summary": "回測季線支撐（季線乖離 +2.5%）且近月營收年增 +20.4%，可採零股分批觀察切入。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 3,
+        "summary": "回測季線支撐（季線乖離 +2.5%）且近月營收年增 +20.4%，可採零股分批觀察切入。 產業報導參考：近期財經報導（MoneyDJ、Yahoo財經）指出 內需／房市 需求、報價或訂單展望回溫。"
       }
     },
     "3324": {
@@ -7010,14 +8362,14 @@
       "prevClose": 842,
       "name": "雙鴻",
       "category": "散熱PCB",
-      "industryName": "散熱與液冷",
+      "industryName": "其他電子業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅"
       ],
-      "peRatio": 17.06,
-      "dividendYield": 1.57,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "859.90 ~ 859.90",
       "entryRange": "842.70 ~ 877.10",
       "invalidationPrice": 842.7,
@@ -7025,13 +8377,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 17.06,
-        "pb": 4.75,
-        "roe": 27.84,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 25.65,
-        "fcfBillion": -19.03,
-        "fcfDate": "2026-09-30",
-        "yield": 1.57,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 859.9,
         "ma60": 1142.73,
         "weeklyMa20": 1173.25,
@@ -7066,12 +8418,12 @@
         "trustNet5d": 0,
         "trustNet10d": 1,
         "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 17.8,
-        "pe5yMid": 26.9,
-        "pe5yHigh": 36.9,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "cooling",
-        "industryName": "散熱與液冷",
+        "industryName": "其他電子業",
         "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
@@ -7098,12 +8450,12 @@
       "prevClose": 239,
       "name": "上詮",
       "category": "網通光通訊",
-      "industryName": "網通與光通訊",
+      "industryName": "通信網路業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [],
       "peRatio": null,
-      "dividendYield": 0,
+      "dividendYield": null,
       "entry_zone": "261.52 ~ 261.52",
       "entryRange": "256.29 ~ 266.76",
       "invalidationPrice": 256.29,
@@ -7112,12 +8464,12 @@
       "weeklyTrend": "偏空",
       "metrics": {
         "pe": null,
-        "pb": 4.28,
+        "pb": null,
         "roe": null,
         "grossMargin": 10.65,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 0,
+        "yield": null,
         "ma20": 261.52,
         "ma60": 402.65,
         "weeklyMa20": 486.98,
@@ -7157,7 +8509,7 @@
         "pe5yMid": null,
         "pe5yHigh": null,
         "industryTheme": "networking_optical",
-        "industryName": "網通與光通訊",
+        "industryName": "通信網路業",
         "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
@@ -7264,15 +8616,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7281,7 +8631,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.1% 整理，近月營收年增 +118.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.1% 整理，近月營收年增 +118.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3450": {
@@ -7540,16 +8890,15 @@
       "prevClose": 160,
       "name": "世禾",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "綠能環保",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "外資最近常常買",
-        "股癌看好產業"
+        "外資最近常常買"
       ],
-      "peRatio": 14.11,
-      "dividendYield": 3.09,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "159.70 ~ 159.70",
       "entryRange": "156.51 ~ 162.89",
       "invalidationPrice": 156.51,
@@ -7557,13 +8906,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 14.11,
-        "pb": 1.83,
-        "roe": 12.97,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 42.14,
-        "fcfBillion": 7.97,
-        "fcfDate": "2026-09-30",
-        "yield": 3.09,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 159.7,
         "ma60": 170.97,
         "weeklyMa20": 172.3,
@@ -7598,35 +8947,22 @@
         "trustNet5d": 0,
         "trustNet10d": 0,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 9.9,
-        "pe5yMid": 17.4,
-        "pe5yHigh": 21.2,
-        "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
-        "windVane": {
-          "matchedEpisodes": [
-            "EP709"
-          ],
-          "matchedKeywords": [
-            "算力"
-          ],
-          "scoreBonus": 5,
-          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
-        },
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "power_grid",
+        "industryName": "綠能環保",
+        "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
           "sources": [
-            "鉅亨網",
-            "經濟日報",
-            "Yahoo財經"
+            "鉅亨網"
           ],
           "matchedKeywords": [
-            "半導體",
-            "算力",
-            "先進製程"
+            "儲能"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7634,8 +8970,8 @@
         "badge": "回測支撐／耐心觀察",
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.6% 整理，近月營收年增 +14.8%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "windVaneBonus": 3,
+        "summary": "目前在月線下方 2.6% 整理，近月營收年增 +14.8%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 儲能 需求、報價或訂單展望回溫。"
       }
     },
     "3583": {
@@ -7720,15 +9056,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -7737,7 +9071,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 16.3% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 16.3% 整理，近月營收年增 +13.2%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3596": {
@@ -7767,9 +9101,9 @@
         "pe": 14.53,
         "pb": 2.43,
         "roe": 16.72,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 14.94,
+        "fcfBillion": -141.1,
+        "fcfDate": "2026-09-30",
         "yield": 4.75,
         "ma20": 148.72,
         "ma60": 147.94,
@@ -7779,20 +9113,36 @@
         "bias20": 39.86,
         "bias60": 40.6,
         "volMultiplier": 4.4,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 2040,
+        "latestEps": 3.46,
+        "prevEps": 3.38,
+        "revYoYLatest": 8.7,
+        "revYoYAvg3m": 9.2,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 8.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 10.5
+          },
+          {
+            "month": "2026-11",
+            "yoy": 8.7
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": 2465,
+        "foreignNet10d": 1819,
         "foreignLatestNet": 2040,
         "trustLatestNet": 3073,
-        "trustNet5d": 3073,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 6736,
+        "trustNet10d": 7868,
+        "instiAligned": "buy",
+        "peBand": "fair",
+        "pe5yLow": 12.7,
+        "pe5yMid": 14.5,
+        "pe5yHigh": 15.8,
         "industryTheme": "networking_optical",
         "industryName": "通信網路業",
         "windVane": null,
@@ -7813,9 +9163,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 3,
-        "summary": "現價高於月線 39.9% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 39.9% 乖離偏大，近月營收年增 +8.7%，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
       }
     },
     "3653": {
@@ -7991,15 +9341,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8008,7 +9356,7 @@
         "light": "green",
         "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +0.8%），近月營收年增 +520.9%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.8%），近月營收年增 +520.9%且外資與投信同步偏多，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "3680": {
@@ -8016,15 +9364,15 @@
       "prevClose": 378.5,
       "name": "家登",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
         "股癌看好產業"
       ],
-      "peRatio": 20.39,
-      "dividendYield": 1.91,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "371.32 ~ 374.40",
       "entryRange": "363.90 ~ 378.75",
       "invalidationPrice": 363.9,
@@ -8032,13 +9380,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 20.39,
-        "pb": 2.77,
-        "roe": 13.59,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 45.99,
-        "fcfBillion": -1.18,
-        "fcfDate": "2026-09-30",
-        "yield": 1.91,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 371.32,
         "ma60": 436.11,
         "weeklyMa20": 454.57,
@@ -8073,12 +9421,12 @@
         "trustNet5d": 0,
         "trustNet10d": 1,
         "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 30.5,
-        "pe5yMid": 36.4,
-        "pe5yHigh": 49.2,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -8093,15 +9441,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8110,157 +9456,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.5% 整理，近月營收年增 +35.8%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
-      }
-    },
-    "3704": {
-      "current": 55.9,
-      "prevClose": 55.8,
-      "name": "合勤控",
-      "category": "通信網路業",
-      "industryName": "通信網路業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "短中期均線多頭"
-      ],
-      "peRatio": 17.83,
-      "dividendYield": 0.72,
-      "entry_zone": "46.93 ~ 51.27",
-      "entryRange": "41.05 ~ 42.73",
-      "invalidationPrice": 41.05,
-      "targetPrice": 57.7,
-      "rrRatio": 0.12,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 17.83,
-        "pb": 1.8,
-        "roe": 10.1,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 0.72,
-        "ma20": 41.89,
-        "ma60": 39.08,
-        "weeklyMa20": 40.17,
-        "weeklyBias20": 39.14,
-        "weeklyTrend": "偏多",
-        "bias20": 33.44,
-        "bias60": 43.03,
-        "volMultiplier": 2.2,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -6695,
-        "foreignLatestNet": -6695,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "networking_optical",
-        "industryName": "通信網路業",
-        "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網",
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光通訊",
-            "CPO"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "現價高於月線 33.4% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
-      }
-    },
-    "4906": {
-      "current": 36.55,
-      "prevClose": 37.95,
-      "name": "正文",
-      "category": "通信網路業",
-      "industryName": "通信網路業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "短中期均線多頭"
-      ],
-      "peRatio": 1265,
-      "dividendYield": 1.24,
-      "entry_zone": "33.31 ~ 35.35",
-      "entryRange": "31.65 ~ 32.95",
-      "invalidationPrice": 31.65,
-      "targetPrice": 45.45,
-      "rrRatio": 1.82,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 1265,
-        "pb": 1.53,
-        "roe": 0.12,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 1.24,
-        "ma20": 32.3,
-        "ma60": 35.77,
-        "weeklyMa20": 35.84,
-        "weeklyBias20": 1.99,
-        "weeklyTrend": "偏多",
-        "bias20": 13.16,
-        "bias60": 2.19,
-        "volMultiplier": 1.71,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -530,
-        "foreignLatestNet": -530,
-        "trustLatestNet": 0,
-        "trustNet5d": 0,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "networking_optical",
-        "industryName": "通信網路業",
-        "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網",
-            "經濟日報"
-          ],
-          "matchedKeywords": [
-            "光通訊",
-            "CPO"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "現價高於月線 13.2% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網、經濟日報）指出 光通訊／CPO 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.5% 整理，近月營收年增 +35.8%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "4979": {
@@ -8268,14 +9464,14 @@
       "prevClose": 309,
       "name": "華星光",
       "category": "網通光通訊",
-      "industryName": "網通與光通訊",
+      "industryName": "通信網路業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "投信近期布局"
       ],
-      "peRatio": 40.66,
-      "dividendYield": 0.77,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "295.40 ~ 295.40",
       "entryRange": "289.49 ~ 301.31",
       "invalidationPrice": 289.49,
@@ -8283,13 +9479,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 40.66,
-        "pb": 8.31,
-        "roe": 20.44,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 27.22,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 0.77,
+        "yield": null,
         "ma20": 295.4,
         "ma60": 392.67,
         "weeklyMa20": 451.27,
@@ -8324,12 +9520,12 @@
         "trustNet5d": -504,
         "trustNet10d": -1611,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 39.1,
-        "pe5yMid": 50.9,
-        "pe5yHigh": 68.5,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "networking_optical",
-        "industryName": "網通與光通訊",
+        "industryName": "通信網路業",
         "windVane": null,
         "newsWindVane": {
           "sentiment": "positive",
@@ -8358,16 +9554,15 @@
       "prevClose": 11800,
       "name": "信驊",
       "category": "潛力候選池",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "股癌看好產業"
       ],
-      "peRatio": 68.42,
-      "dividendYield": 0.76,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "11549.50 ~ 11914.00",
       "entryRange": "11008.09 ~ 11457.41",
       "invalidationPrice": 11008.09,
@@ -8375,13 +9570,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 68.42,
-        "pb": 44.63,
-        "roe": 65.23,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 69.48,
         "fcfBillion": 51.08,
         "fcfDate": "2026-09-30",
-        "yield": 0.76,
+        "yield": null,
         "ma20": 11232.75,
         "ma60": 13463.67,
         "weeklyMa20": 14734.5,
@@ -8416,12 +9611,12 @@
         "trustNet5d": 86,
         "trustNet10d": 187,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 51.5,
-        "pe5yMid": 69.3,
-        "pe5yHigh": 100.4,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -8436,15 +9631,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8453,7 +9646,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +150.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.5% 整理，近月營收年增 +150.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "5388": {
@@ -8554,15 +9747,15 @@
       "prevClose": 75.5,
       "name": "均豪",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
         "股癌看好產業"
       ],
-      "peRatio": 22.65,
-      "dividendYield": 3.1,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "74.75 ~ 74.86",
       "entryRange": "73.26 ~ 76.25",
       "invalidationPrice": 73.26,
@@ -8570,13 +9763,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 22.65,
-        "pb": 0.64,
-        "roe": 2.83,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 37.99,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 3.1,
+        "yield": null,
         "ma20": 74.75,
         "ma60": 88.21,
         "weeklyMa20": 93.9,
@@ -8611,12 +9804,12 @@
         "trustNet5d": 0,
         "trustNet10d": 0,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 16.5,
-        "pe5yMid": 40,
-        "pe5yHigh": 46.3,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -8631,15 +9824,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8648,7 +9839,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 5.2% 整理，近月營收年增 +83.4%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.2% 整理，近月營收年增 +83.4%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "6139": {
@@ -8734,15 +9925,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8751,7 +9940,92 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +22.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 0.4% 整理，近月營收年增 +22.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
+    "6148": {
+      "current": 46.8,
+      "prevClose": 43,
+      "name": "驊宏資",
+      "category": "資訊服務業",
+      "industryName": "資訊服務業",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "長期現金分紅",
+        "外資最近常常買",
+        "股癌看好產業"
+      ],
+      "peRatio": null,
+      "dividendYield": null,
+      "entry_zone": "47.81 ~ 47.81",
+      "entryRange": "46.85 ~ 48.76",
+      "invalidationPrice": 46.85,
+      "targetPrice": 51.63,
+      "rrRatio": "N/A",
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": null,
+        "pb": null,
+        "roe": null,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
+        "ma20": 47.81,
+        "ma60": 45.22,
+        "weeklyMa20": 40.75,
+        "weeklyBias20": 14.83,
+        "weeklyTrend": "偏多",
+        "bias20": -2.1,
+        "bias60": 3.48,
+        "volMultiplier": 1.57,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 1611,
+        "foreignLatestNet": 1611,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "資訊服務業",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "低檔觀察／可分批加碼",
+        "light": "green",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "回測季線支撐（季線乖離 +3.5%）且基本面維持穩健，可採零股分批觀察切入。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "6187": {
@@ -8759,16 +10033,15 @@
       "prevClose": 681,
       "name": "萬潤",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "股癌看好產業"
       ],
-      "peRatio": 26.2,
-      "dividendYield": 1.9,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "734.45 ~ 734.45",
       "entryRange": "719.76 ~ 749.14",
       "invalidationPrice": 719.76,
@@ -8776,13 +10049,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 26.2,
-        "pb": 5.54,
-        "roe": 21.15,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 48.46,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 1.9,
+        "yield": null,
         "ma20": 734.45,
         "ma60": 1019.5,
         "weeklyMa20": 1077.5,
@@ -8817,12 +10090,12 @@
         "trustNet5d": -671,
         "trustNet10d": -682,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 17.7,
-        "pe5yMid": 25.3,
-        "pe5yHigh": 64.5,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -8837,15 +10110,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -8854,7 +10125,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 16.5% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 16.5% 整理，近月營收年增 +234.7%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "6274": {
@@ -8862,15 +10133,14 @@
       "prevClose": 565,
       "name": "台燿",
       "category": "散熱PCB",
-      "industryName": "PCB／銅箔基板／載板",
+      "industryName": "電子零組件業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
-        "長期現金分紅",
-        "高獲利護城河"
+        "長期現金分紅"
       ],
-      "peRatio": 17.85,
-      "dividendYield": 1.47,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "677.65 ~ 677.65",
       "entryRange": "664.10 ~ 691.20",
       "invalidationPrice": 664.1,
@@ -8878,13 +10148,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 17.85,
-        "pb": 5.42,
-        "roe": 30.36,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 36.93,
         "fcfBillion": -11.04,
         "fcfDate": "2026-09-30",
-        "yield": 1.47,
+        "yield": null,
         "ma20": 677.65,
         "ma60": 1068.17,
         "weeklyMa20": 1184.35,
@@ -8919,12 +10189,12 @@
         "trustNet5d": -395,
         "trustNet10d": -2005,
         "instiAligned": "mixed",
-        "peBand": "fair",
-        "pe5yLow": 14.3,
-        "pe5yMid": 27.7,
-        "pe5yHigh": 47.4,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "pcb_ccl",
-        "industryName": "PCB／銅箔基板／載板",
+        "industryName": "電子零組件業",
         "windVane": null,
         "newsWindVane": null,
         "divYears": 5
@@ -9285,12 +10555,97 @@
         "summary": "現價高於月線 21.6% 乖離偏大，近月營收年增 +38%，建議避免追高並評估分批鎖利。"
       }
     },
+    "6614": {
+      "current": 85.4,
+      "prevClose": 83.5,
+      "name": "資拓宏宇",
+      "category": "數位雲端",
+      "industryName": "數位雲端",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "外資最近常常買",
+        "短中期均線多頭",
+        "股癌看好產業"
+      ],
+      "peRatio": 57.59,
+      "dividendYield": 1.98,
+      "entry_zone": "72.24 ~ 82.50",
+      "entryRange": "60.35 ~ 62.82",
+      "invalidationPrice": 60.35,
+      "targetPrice": 89.7,
+      "rrRatio": 0.17,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 57.59,
+        "pb": 4.46,
+        "roe": 7.74,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 1.98,
+        "ma20": 61.58,
+        "ma60": 44.54,
+        "weeklyMa20": 42.94,
+        "weeklyBias20": 98.89,
+        "weeklyTrend": "偏多",
+        "bias20": 38.67,
+        "bias60": 91.73,
+        "volMultiplier": 0.14,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 101,
+        "foreignLatestNet": 101,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "數位雲端",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 2
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 38.7% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
     "6643": {
       "current": 317,
       "prevClose": 346,
       "name": "M31",
       "category": "設備強勢",
-      "industryName": "半導體／AI 晶片與先進封裝",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
@@ -9299,8 +10654,8 @@
         "外資最近常常買",
         "股癌看好產業"
       ],
-      "peRatio": 217.12,
-      "dividendYield": 0.38,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "328.95 ~ 333.50",
       "entryRange": "322.37 ~ 335.53",
       "invalidationPrice": 322.37,
@@ -9308,13 +10663,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 217.12,
-        "pb": 6.48,
-        "roe": 2.98,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 100,
         "fcfBillion": null,
         "fcfDate": null,
-        "yield": 0.38,
+        "yield": null,
         "ma20": 328.95,
         "ma60": 393.04,
         "weeklyMa20": 404.07,
@@ -9349,12 +10704,12 @@
         "trustNet5d": 7,
         "trustNet10d": 7,
         "instiAligned": "buy",
-        "peBand": "high",
-        "pe5yLow": 44.3,
-        "pe5yMid": 65.4,
-        "pe5yHigh": 89.4,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "semiconductor_ai",
-        "industryName": "半導體／AI 晶片與先進封裝",
+        "industryName": "半導體業",
         "windVane": {
           "matchedEpisodes": [
             "EP709"
@@ -9369,15 +10724,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -9469,6 +10822,91 @@
         "summary": "目前在月線下方 0.2% 整理，近月營收年增 +77.1%，建議等待量縮止穩或站回月線再動作。"
       }
     },
+    "6690": {
+      "current": 396,
+      "prevClose": 375,
+      "name": "安碁資訊",
+      "category": "數位雲端",
+      "industryName": "數位雲端",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "長期現金分紅",
+        "短中期均線多頭",
+        "股癌看好產業"
+      ],
+      "peRatio": null,
+      "dividendYield": null,
+      "entry_zone": "342.80 ~ 363.40",
+      "entryRange": "290.45 ~ 302.30",
+      "invalidationPrice": 290.45,
+      "targetPrice": 407.5,
+      "rrRatio": 0.11,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": null,
+        "pb": null,
+        "roe": null,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
+        "ma20": 296.38,
+        "ma60": 223.57,
+        "weeklyMa20": 209.47,
+        "weeklyBias20": 89.04,
+        "weeklyTrend": "偏多",
+        "bias20": 33.61,
+        "bias60": 77.13,
+        "volMultiplier": 1.64,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -120,
+        "foreignLatestNet": -120,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "數位雲端",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 33.6% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
     "6753": {
       "current": 122,
       "prevClose": 125,
@@ -9479,6 +10917,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買",
         "投信近期布局",
         "短中期均線多頭",
@@ -9496,9 +10935,9 @@
         "pe": 11.02,
         "pb": 2.6,
         "roe": 23.59,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 33.69,
+        "fcfBillion": -7.15,
+        "fcfDate": "2026-09-30",
         "yield": 1,
         "ma20": 110.55,
         "ma60": 115.25,
@@ -9508,20 +10947,36 @@
         "bias20": 10.36,
         "bias60": 5.86,
         "volMultiplier": 1.17,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 3,
+        "latestEps": 2.58,
+        "prevEps": 3.84,
+        "revYoYLatest": -41.6,
+        "revYoYAvg3m": -33,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": -16.4
+          },
+          {
+            "month": "2026-10",
+            "yoy": -40.9
+          },
+          {
+            "month": "2026-11",
+            "yoy": -41.6
+          }
+        ],
+        "revTrend": "declining",
+        "foreignNet5d": 86,
+        "foreignNet10d": -460,
         "foreignLatestNet": 3,
         "trustLatestNet": 650,
         "trustNet5d": 650,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet10d": 650,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 16.7,
+        "pe5yMid": 20,
+        "pe5yHigh": 27.3,
         "industryTheme": "shipping_aviation",
         "industryName": "航運業",
         "windVane": null,
@@ -9533,7 +10988,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 10.4% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 10.4% 乖離偏大，近月營收年增 -41.6%，建議避免追高並評估分批鎖利。"
       }
     },
     "6770": {
@@ -9545,6 +11000,8 @@
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "tse",
       "tags": [
+        "近一季由虧轉盈",
+        "高獲利護城河",
         "外資最近常常買",
         "投信近期布局",
         "股癌看好產業"
@@ -9561,9 +11018,9 @@
         "pe": 9.66,
         "pb": 1.68,
         "roe": 17.39,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 47.55,
+        "fcfBillion": 192.77,
+        "fcfDate": "2026-09-30",
         "yield": null,
         "ma20": 49.92,
         "ma60": 58.7,
@@ -9573,20 +11030,36 @@
         "bias20": -5.34,
         "bias60": -19.5,
         "volMultiplier": 1.18,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 3819,
+        "latestEps": 1.38,
+        "prevEps": 0.76,
+        "revYoYLatest": 103.1,
+        "revYoYAvg3m": 97.1,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 94
+          },
+          {
+            "month": "2026-10",
+            "yoy": 94.2
+          },
+          {
+            "month": "2026-11",
+            "yoy": 103.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 11178,
+        "foreignNet10d": 12568,
         "foreignLatestNet": 3819,
         "trustLatestNet": 93,
-        "trustNet5d": 93,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 349,
+        "trustNet10d": -1899,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 6.2,
+        "pe5yMid": 11.9,
+        "pe5yHigh": 25.1,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -9603,15 +11076,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 3
       },
@@ -9620,7 +11091,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 5.3% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 5.3% 整理，近月營收年增 +103.1%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "6805": {
@@ -9713,12 +11184,181 @@
         "summary": "目前在月線下方 27.3% 整理，近月營收年增 +16.5%，建議等待量縮止穩或站回月線再動作。 產業報導參考：近期財經報導（鉅亨網）指出 散熱 需求、報價或訂單展望回溫。"
       }
     },
+    "7714": {
+      "current": 272,
+      "prevClose": 253,
+      "name": "創泓科技",
+      "category": "數位雲端",
+      "industryName": "數位雲端",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "外資最近常常買",
+        "短中期均線多頭",
+        "股癌看好產業"
+      ],
+      "peRatio": null,
+      "dividendYield": null,
+      "entry_zone": "221.60 ~ 236.50",
+      "entryRange": "184.41 ~ 191.94",
+      "invalidationPrice": 184.41,
+      "targetPrice": 278,
+      "rrRatio": 0.07,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": null,
+        "pb": null,
+        "roe": null,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
+        "ma20": 188.18,
+        "ma60": 165.2,
+        "weeklyMa20": 171,
+        "weeklyBias20": 59.06,
+        "weeklyTrend": "偏多",
+        "bias20": 44.55,
+        "bias60": 64.65,
+        "volMultiplier": 1.63,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": 91,
+        "foreignLatestNet": 91,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "數位雲端",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 3
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 44.5% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
+    "7765": {
+      "current": 675,
+      "prevClose": 614,
+      "name": "中華資安",
+      "category": "數位雲端",
+      "industryName": "數位雲端",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "tse",
+      "tags": [
+        "短中期均線多頭",
+        "股癌看好產業"
+      ],
+      "peRatio": 52.52,
+      "dividendYield": 1.57,
+      "entry_zone": "510.90 ~ 575.80",
+      "entryRange": "421.23 ~ 438.42",
+      "invalidationPrice": 421.23,
+      "targetPrice": 675,
+      "rrRatio": "N/A",
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 52.52,
+        "pb": 12.36,
+        "roe": 23.53,
+        "grossMargin": null,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": 1.57,
+        "ma20": 429.82,
+        "ma60": 307.76,
+        "weeklyMa20": 294.1,
+        "weeklyBias20": 129.51,
+        "weeklyTrend": "偏多",
+        "bias20": 57.04,
+        "bias60": 119.33,
+        "volMultiplier": 1.08,
+        "latestEps": null,
+        "prevEps": null,
+        "revYoYLatest": null,
+        "revYoYAvg3m": null,
+        "revYoY3m": null,
+        "revTrend": null,
+        "foreignNet5d": -314,
+        "foreignLatestNet": -314,
+        "trustLatestNet": 0,
+        "trustNet5d": 0,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
+        "industryTheme": "semiconductor_ai",
+        "industryName": "數位雲端",
+        "windVane": {
+          "matchedEpisodes": [
+            "EP709"
+          ],
+          "matchedKeywords": [
+            "算力"
+          ],
+          "scoreBonus": 5,
+          "note": "產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。"
+        },
+        "newsWindVane": {
+          "sentiment": "positive",
+          "sources": [
+            "鉅亨網",
+            "Yahoo財經"
+          ],
+          "matchedKeywords": [
+            "半導體",
+            "AI晶片"
+          ],
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+        },
+        "divYears": 2
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "漲多修正找支撐",
+        "windVaneBonus": 8,
+        "summary": "現價高於月線 57.0% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
+      }
+    },
     "8069": {
       "current": 143,
       "prevClose": 148,
       "name": "元太",
       "category": "潛力候選池",
-      "industryName": "面板與光電",
+      "industryName": "光電業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
@@ -9726,8 +11366,8 @@
         "投信近期布局",
         "短中期均線多頭"
       ],
-      "peRatio": 16.05,
-      "dividendYield": 4.12,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "137.80 ~ 141.80",
       "entryRange": "129.38 ~ 134.67",
       "invalidationPrice": 129.38,
@@ -9735,13 +11375,13 @@
       "rrRatio": 1.4,
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 16.05,
-        "pb": 2.01,
-        "roe": 12.52,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 52.24,
         "fcfBillion": 43.89,
         "fcfDate": "2026-09-30",
-        "yield": 4.12,
+        "yield": null,
         "ma20": 132.03,
         "ma60": 140.41,
         "weeklyMa20": 144.88,
@@ -9776,12 +11416,12 @@
         "trustNet5d": 2478,
         "trustNet10d": 4598,
         "instiAligned": "buy",
-        "peBand": "low",
-        "pe5yLow": 20.2,
-        "pe5yMid": 25.5,
-        "pe5yHigh": 37.7,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "panel_opto",
-        "industryName": "面板與光電",
+        "industryName": "光電業",
         "windVane": null,
         "newsWindVane": null,
         "divYears": 5
@@ -9799,17 +11439,16 @@
       "prevClose": 1600,
       "name": "群聯",
       "category": "記憶體面板",
-      "industryName": "記憶體（DRAM／NAND／HBM）",
+      "industryName": "半導體業",
       "confidence": "HIGH (TWSE/TPEX 官方即時)",
       "type": "otc",
       "tags": [
         "長期現金分紅",
-        "高獲利護城河",
         "外資最近常常買",
         "投信近期布局"
       ],
-      "peRatio": 4.51,
-      "dividendYield": 1.49,
+      "peRatio": null,
+      "dividendYield": null,
       "entry_zone": "1631.50 ~ 1631.50",
       "entryRange": "1598.87 ~ 1664.13",
       "invalidationPrice": 1598.87,
@@ -9817,13 +11456,13 @@
       "rrRatio": "N/A",
       "weeklyTrend": "偏空",
       "metrics": {
-        "pe": 4.51,
-        "pb": 2.89,
-        "roe": 64.08,
+        "pe": null,
+        "pb": null,
+        "roe": null,
         "grossMargin": 59.85,
-        "fcfBillion": -150.57,
-        "fcfDate": "2026-09-30",
-        "yield": 1.49,
+        "fcfBillion": null,
+        "fcfDate": null,
+        "yield": null,
         "ma20": 1631.5,
         "ma60": 1749.42,
         "weeklyMa20": 1841.75,
@@ -9858,12 +11497,12 @@
         "trustNet5d": 1179,
         "trustNet10d": 1886,
         "instiAligned": "mixed",
-        "peBand": "low",
-        "pe5yLow": 9.9,
-        "pe5yMid": 15.3,
-        "pe5yHigh": 34.3,
+        "peBand": null,
+        "pe5yLow": null,
+        "pe5yMid": null,
+        "pe5yHigh": null,
         "industryTheme": "memory",
-        "industryName": "記憶體（DRAM／NAND／HBM）",
+        "industryName": "半導體業",
         "windVane": null,
         "newsWindVane": null,
         "divYears": 5
@@ -9902,9 +11541,9 @@
         "pe": 14.21,
         "pb": 2.29,
         "roe": 16.12,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 6.67,
+        "fcfBillion": -9.37,
+        "fcfDate": "2026-09-30",
         "yield": 3.79,
         "ma20": 49.25,
         "ma60": 52.55,
@@ -9914,20 +11553,36 @@
         "bias20": 14.33,
         "bias60": 7.13,
         "volMultiplier": 0.69,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -1810,
+        "latestEps": 0.47,
+        "prevEps": 1.18,
+        "revYoYLatest": 695.4,
+        "revYoYAvg3m": 798.1,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 1112.1
+          },
+          {
+            "month": "2026-10",
+            "yoy": 586.7
+          },
+          {
+            "month": "2026-11",
+            "yoy": 695.4
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -10154,
+        "foreignNet10d": -11509,
         "foreignLatestNet": -1810,
         "trustLatestNet": 3269,
-        "trustNet5d": 3269,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 18447,
+        "trustNet10d": 22240,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 17.8,
+        "pe5yMid": 23.8,
+        "pe5yHigh": 27.8,
         "industryTheme": "materials_trad",
         "industryName": "油電燃氣業",
         "windVane": null,
@@ -9937,9 +11592,9 @@
       "dailyAdvice": {
         "badge": "短線過熱／留意分批停利",
         "light": "yellow",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "現價高於月線 14.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。"
+        "summary": "現價高於月線 14.3% 乖離偏大，近月營收年增 +695.4%，建議避免追高並評估分批鎖利。"
       }
     },
     "0050": {
@@ -10012,15 +11667,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10029,7 +11682,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     },
     "0056": {
@@ -10639,15 +12292,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 5
       },
@@ -10729,15 +12380,13 @@
           "sentiment": "positive",
           "sources": [
             "鉅亨網",
-            "經濟日報",
             "Yahoo財經"
           ],
           "matchedKeywords": [
             "半導體",
-            "算力",
-            "先進製程"
+            "AI晶片"
           ],
-          "note": "產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+          "note": "產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
         },
         "divYears": 4
       },
@@ -10746,7 +12395,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 4.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、經濟日報、Yahoo財經）指出 半導體／算力／先進製程 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 4.7% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（鉅亨網、Yahoo財經）指出 半導體／AI晶片 需求、報價或訂單展望回溫。"
       }
     }
   }
