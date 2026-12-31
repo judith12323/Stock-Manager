@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026/12/31 下午10:47:58",
+  "timestamp": "2026/12/31 下午11:38:34",
   "podcast_wind_vane": {
     "source": "https://whatmkreallysaid.com/",
     "checkedEpisodes": [
@@ -1403,7 +1403,7 @@
           "stop_loss": "159.45（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 21.67% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-31T14:47:58.479Z"
+        "timestamp": "2026-12-31T15:38:33.956Z"
       },
       {
         "category": "熱門產業｜資訊服務業",
@@ -1489,7 +1489,7 @@
           "stop_loss": "90.51（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 22.09% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-31T14:47:58.539Z"
+        "timestamp": "2026-12-31T15:38:34.032Z"
       },
       {
         "category": "熱門產業｜數位雲端",
@@ -1574,7 +1574,7 @@
           "stop_loss": "211.95（跌破 20 日月線嚴格停損）",
           "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
         },
-        "timestamp": "2026-12-31T14:47:58.591Z"
+        "timestamp": "2026-12-31T15:38:34.089Z"
       },
       {
         "category": "熱門產業｜數位雲端",
@@ -1660,7 +1660,7 @@
           "stop_loss": "63.98（跌破 20 日月線嚴格停損）",
           "risk_warning": "月線正乖離達 19.41% 偏大，切忌追高，須防獲利了結回吐"
         },
-        "timestamp": "2026-12-31T14:47:58.635Z"
+        "timestamp": "2026-12-31T15:38:34.138Z"
       }
     ]
   },
@@ -1671,7 +1671,7 @@
     },
     {
       "tag": "外資最近常常買",
-      "count": 55
+      "count": 56
     },
     {
       "tag": "投信近期布局",
@@ -1687,7 +1687,7 @@
     },
     {
       "tag": "高獲利護城河",
-      "count": 26
+      "count": 29
     },
     {
       "tag": "其他產業黑馬",
@@ -1821,7 +1821,7 @@
         "stop_loss": "153.19 ~ 154.77（嚴格設在 20 日月線 157.93 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（153.19）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-31T14:47:58.305Z"
+      "timestamp": "2026-12-31T15:38:33.726Z"
     },
     {
       "category": "低基期潛力股觀察",
@@ -1908,7 +1908,7 @@
         "stop_loss": "99.21 ~ 100.23（嚴格設在 20 日月線 102.28 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（99.21）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-31T14:47:58.370Z"
+      "timestamp": "2026-12-31T15:38:33.791Z"
     },
     {
       "category": "低基期潛力股觀察",
@@ -1978,7 +1978,7 @@
         "stop_loss": "44.89 ~ 45.35（嚴格設在 20 日月線 46.28 下方 2%~3%）",
         "risk_warning": "低基期放量轉強仍須防假突破，若有效跌破月線下方 2%~3%（44.89）或量能急縮，必須果斷執行停損"
       },
-      "timestamp": "2026-12-31T14:47:58.426Z"
+      "timestamp": "2026-12-31T15:38:33.849Z"
     }
   ],
   "signals": [
@@ -2081,7 +2081,7 @@
         "stop_loss": "2124.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:56.945Z"
+      "timestamp": "2026-12-31T15:38:31.643Z"
     },
     {
       "category": "權值與AI",
@@ -2168,7 +2168,7 @@
         "stop_loss": "773.60（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.88 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.015Z"
+      "timestamp": "2026-12-31T15:38:31.743Z"
     },
     {
       "category": "權值與AI",
@@ -2268,7 +2268,7 @@
         "stop_loss": "3649.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.74 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.080Z"
+      "timestamp": "2026-12-31T15:38:31.827Z"
     },
     {
       "category": "重電傳產",
@@ -2345,7 +2345,7 @@
         "stop_loss": "166.18（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 8.92% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-31T14:47:57.140Z"
+      "timestamp": "2026-12-31T15:38:31.933Z"
     },
     {
       "category": "重電傳產",
@@ -2422,7 +2422,7 @@
         "stop_loss": "58.58（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:57.200Z"
+      "timestamp": "2026-12-31T15:38:32.009Z"
     },
     {
       "category": "重電傳產",
@@ -2499,7 +2499,7 @@
         "stop_loss": "138.78（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:57.268Z"
+      "timestamp": "2026-12-31T15:38:32.134Z"
     },
     {
       "category": "熱門ETF",
@@ -2586,7 +2586,7 @@
         "stop_loss": "90.34（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.56 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.321Z"
+      "timestamp": "2026-12-31T15:38:32.206Z"
     },
     {
       "category": "熱門ETF",
@@ -2673,7 +2673,7 @@
         "stop_loss": "203.30（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.45 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.376Z"
+      "timestamp": "2026-12-31T15:38:32.288Z"
     },
     {
       "category": "熱門ETF",
@@ -2759,7 +2759,7 @@
         "stop_loss": "32.81（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.51 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.430Z"
+      "timestamp": "2026-12-31T15:38:32.355Z"
     },
     {
       "category": "設備強勢",
@@ -2858,7 +2858,7 @@
         "stop_loss": "157.93（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:57.487Z"
+      "timestamp": "2026-12-31T15:38:32.422Z"
     },
     {
       "category": "設備強勢",
@@ -2956,7 +2956,7 @@
         "stop_loss": "6496.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.71 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.544Z"
+      "timestamp": "2026-12-31T15:38:32.531Z"
     },
     {
       "category": "設備強勢",
@@ -3055,7 +3055,7 @@
         "stop_loss": "378.23（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.71 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.606Z"
+      "timestamp": "2026-12-31T15:38:32.611Z"
     },
     {
       "category": "記憶體面板",
@@ -3144,7 +3144,7 @@
         "stop_loss": "1639.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 12.57% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-31T14:47:57.664Z"
+      "timestamp": "2026-12-31T15:38:32.714Z"
     },
     {
       "category": "記憶體面板",
@@ -3220,7 +3220,7 @@
         "stop_loss": "440.30（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:57.718Z"
+      "timestamp": "2026-12-31T15:38:32.785Z"
     },
     {
       "category": "散熱PCB",
@@ -3307,7 +3307,7 @@
         "stop_loss": "5072.00（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.72 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.775Z"
+      "timestamp": "2026-12-31T15:38:32.941Z"
     },
     {
       "category": "散熱PCB",
@@ -3393,7 +3393,7 @@
         "stop_loss": "2473.75（跌破 20 日月線嚴格停損）",
         "risk_warning": "量能僅為5日均量 0.87 倍，動能偏弱須防假突破"
       },
-      "timestamp": "2026-12-31T14:47:57.836Z"
+      "timestamp": "2026-12-31T15:38:32.999Z"
     },
     {
       "category": "散熱PCB",
@@ -3469,7 +3469,7 @@
         "stop_loss": "637.50（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:57.889Z"
+      "timestamp": "2026-12-31T15:38:33.122Z"
     },
     {
       "category": "網通光通訊",
@@ -3555,7 +3555,7 @@
         "stop_loss": "1662.17（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 12.8% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-31T14:47:57.938Z"
+      "timestamp": "2026-12-31T15:38:33.175Z"
     },
     {
       "category": "網通光通訊",
@@ -3641,7 +3641,7 @@
         "stop_loss": "169.45（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:58.004Z"
+      "timestamp": "2026-12-31T15:38:33.301Z"
     },
     {
       "category": "網通光通訊",
@@ -3725,7 +3725,7 @@
         "stop_loss": "272.93（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:58.065Z"
+      "timestamp": "2026-12-31T15:38:33.363Z"
     },
     {
       "category": "金融生技",
@@ -3811,7 +3811,7 @@
         "stop_loss": "125.65（跌破 20 日月線嚴格停損）",
         "risk_warning": "請嚴守月線防守紀律，切忌於乖離擴大時追高"
       },
-      "timestamp": "2026-12-31T14:47:58.122Z"
+      "timestamp": "2026-12-31T15:38:33.491Z"
     },
     {
       "category": "金融生技",
@@ -3888,7 +3888,7 @@
         "stop_loss": "330.10（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 17.99% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-31T14:47:58.177Z"
+      "timestamp": "2026-12-31T15:38:33.547Z"
     },
     {
       "category": "金融生技",
@@ -3964,7 +3964,7 @@
         "stop_loss": "1319.25（跌破 20 日月線嚴格停損）",
         "risk_warning": "月線正乖離達 9.53% 偏大，切忌追高，須防獲利了結回吐"
       },
-      "timestamp": "2026-12-31T14:47:58.230Z"
+      "timestamp": "2026-12-31T15:38:33.607Z"
     }
   ],
   "quotes": {
@@ -4513,6 +4513,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "投信近期布局",
         "股癌看好產業"
       ],
@@ -4528,9 +4529,9 @@
         "pe": 12.41,
         "pb": 2.24,
         "roe": 18.05,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 33.95,
+        "fcfBillion": 530.86,
+        "fcfDate": "2026-09-30",
         "yield": 3.11,
         "ma20": 85.47,
         "ma60": 102.56,
@@ -4540,20 +4541,36 @@
         "bias20": -2.89,
         "bias60": -19.07,
         "volMultiplier": 1.18,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -26264,
+        "latestEps": 1.32,
+        "prevEps": 3.39,
+        "revYoYLatest": 17.5,
+        "revYoYAvg3m": 21,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 27.2
+          },
+          {
+            "month": "2026-10",
+            "yoy": 18.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 17.5
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": -23407,
+        "foreignNet10d": -119040,
         "foreignLatestNet": -26264,
         "trustLatestNet": 25430,
-        "trustNet5d": 25430,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 29895,
+        "trustNet10d": 116939,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 7.8,
+        "pe5yMid": 11.7,
+        "pe5yHigh": 13.6,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -4587,7 +4604,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "目前在月線下方 2.9% 整理，基本面維持穩健，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
+        "summary": "目前在月線下方 2.9% 整理，近月營收年增 +17.5%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "2308": {
@@ -7279,8 +7296,8 @@
         "bias20": -2.01,
         "bias60": -11.25,
         "volMultiplier": 4.84,
-        "latestEps": null,
-        "prevEps": null,
+        "latestEps": 1.32,
+        "prevEps": 1.6,
         "revYoYLatest": null,
         "revYoYAvg3m": null,
         "revYoY3m": null,
@@ -7289,10 +7306,10 @@
         "foreignLatestNet": -29522,
         "trustLatestNet": 30478,
         "trustNet5d": 30478,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "peBand": "fair",
+        "pe5yLow": 11.2,
+        "pe5yMid": 13.3,
+        "pe5yHigh": 14.7,
         "industryTheme": "finance",
         "industryName": "金融保險業",
         "windVane": null,
@@ -7671,6 +7688,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "投信近期布局",
         "其他產業黑馬"
       ],
@@ -7686,9 +7704,9 @@
         "pe": 18.19,
         "pb": 4.76,
         "roe": 26.17,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 34.35,
+        "fcfBillion": 183.83,
+        "fcfDate": "2026-09-30",
         "yield": 4.43,
         "ma20": 202.88,
         "ma60": 211.3,
@@ -7698,20 +7716,36 @@
         "bias20": 2.03,
         "bias60": -2.04,
         "volMultiplier": 4.17,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -3104,
+        "latestEps": 2.91,
+        "prevEps": 3.06,
+        "revYoYLatest": 5.9,
+        "revYoYAvg3m": 7,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 7.8
+          },
+          {
+            "month": "2026-10",
+            "yoy": 7.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 5.9
+          }
+        ],
+        "revTrend": "steady",
+        "foreignNet5d": -381,
+        "foreignNet10d": 1774,
         "foreignLatestNet": -3104,
         "trustLatestNet": 4625,
-        "trustNet5d": 4625,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 2607,
+        "trustNet10d": -1879,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 22.9,
+        "pe5yMid": 26.4,
+        "pe5yHigh": 29.5,
         "industryTheme": "consumer_domestic",
         "industryName": "貿易百貨業",
         "windVane": null,
@@ -7721,85 +7755,9 @@
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 0,
-        "summary": "站穩月線（月線乖離 +2.0%），基本面維持穩健，趨勢健康可依紀律續抱。"
-      }
-    },
-    "3005": {
-      "current": 125,
-      "prevClose": 126,
-      "name": "神基",
-      "category": "電腦及週邊設備業",
-      "industryName": "電腦及週邊設備業",
-      "confidence": "HIGH (TWSE/TPEX 官方即時)",
-      "type": "tse",
-      "tags": [
-        "長期現金分紅",
-        "投信近期布局",
-        "短中期均線多頭",
-        "其他產業黑馬"
-      ],
-      "peRatio": 15.05,
-      "dividendYield": 5.39,
-      "entry_zone": "121.00 ~ 124.80",
-      "entryRange": "109.12 ~ 113.57",
-      "invalidationPrice": 109.12,
-      "targetPrice": 129.5,
-      "rrRatio": 0.28,
-      "weeklyTrend": "偏多",
-      "metrics": {
-        "pe": 15.05,
-        "pb": 2.91,
-        "roe": 19.34,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
-        "yield": 5.39,
-        "ma20": 111.34,
-        "ma60": 112.25,
-        "weeklyMa20": 114.1,
-        "weeklyBias20": 9.55,
-        "weeklyTrend": "偏多",
-        "bias20": 12.26,
-        "bias60": 11.36,
-        "volMultiplier": 0.9,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -176,
-        "foreignLatestNet": -176,
-        "trustLatestNet": 1164,
-        "trustNet5d": 1164,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
-        "industryTheme": "odm_server",
-        "industryName": "電腦及週邊設備業",
-        "windVane": null,
-        "newsWindVane": {
-          "sentiment": "positive",
-          "sources": [
-            "鉅亨網"
-          ],
-          "matchedKeywords": [
-            "AI伺服器",
-            "機櫃"
-          ],
-          "note": "產業報導參考：近期財經報導（鉅亨網）指出 AI伺服器／機櫃 需求、報價或訂單展望回溫。"
-        },
-        "divYears": 5
-      },
-      "dailyAdvice": {
-        "badge": "短線過熱／留意分批停利",
-        "light": "yellow",
-        "trendClass": "漲多修正找支撐",
-        "windVaneBonus": 3,
-        "summary": "現價高於月線 12.3% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業報導參考：近期財經報導（鉅亨網）指出 AI伺服器／機櫃 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +2.0%），近月營收年增 +5.9%，趨勢健康可依紀律續抱。"
       }
     },
     "3014": {
@@ -7812,6 +7770,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "高獲利護城河",
         "外資最近常常買",
         "投信近期布局",
         "短中期均線多頭",
@@ -7830,9 +7789,9 @@
         "pe": 14.63,
         "pb": 3.17,
         "roe": 21.67,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 54.55,
+        "fcfBillion": 4.15,
+        "fcfDate": "2026-09-30",
         "yield": 5.72,
         "ma20": 125,
         "ma60": 131.05,
@@ -7842,20 +7801,36 @@
         "bias20": 26.8,
         "bias60": 20.95,
         "volMultiplier": 10.75,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": 3795,
+        "latestEps": 2.68,
+        "prevEps": 3.03,
+        "revYoYLatest": -13.6,
+        "revYoYAvg3m": -2,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 0.5
+          },
+          {
+            "month": "2026-10",
+            "yoy": 7
+          },
+          {
+            "month": "2026-11",
+            "yoy": -13.6
+          }
+        ],
+        "revTrend": "declining",
+        "foreignNet5d": 3609,
+        "foreignNet10d": 4235,
         "foreignLatestNet": 3795,
         "trustLatestNet": 8,
-        "trustNet5d": 8,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -54,
+        "trustNet10d": -194,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 11.7,
+        "pe5yMid": 13.4,
+        "pe5yHigh": 15.9,
         "industryTheme": "semiconductor_ai",
         "industryName": "半導體業",
         "windVane": {
@@ -7889,7 +7864,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 26.8% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 26.8% 乖離偏大，近月營收年增 -13.6%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3017": {
@@ -8177,9 +8152,9 @@
         "pe": 8.92,
         "pb": 1.87,
         "roe": 20.96,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 3.6,
+        "fcfBillion": -19.75,
+        "fcfDate": "2026-09-30",
         "yield": 3.77,
         "ma20": 184.32,
         "ma60": 190.79,
@@ -8189,20 +8164,36 @@
         "bias20": 8.78,
         "bias60": 5.09,
         "volMultiplier": 0.67,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -4091,
+        "latestEps": 7.97,
+        "prevEps": 7.68,
+        "revYoYLatest": 101.4,
+        "revYoYAvg3m": 91.4,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 60
+          },
+          {
+            "month": "2026-10",
+            "yoy": 112.9
+          },
+          {
+            "month": "2026-11",
+            "yoy": 101.4
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -16416,
+        "foreignNet10d": -61899,
         "foreignLatestNet": -4091,
         "trustLatestNet": 3668,
-        "trustNet5d": 3668,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 34506,
+        "trustNet10d": 94499,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 9.3,
+        "pe5yMid": 15.1,
+        "pe5yHigh": 21.8,
         "industryTheme": "semiconductor_ai",
         "industryName": "電子通路業",
         "windVane": {
@@ -8236,7 +8227,7 @@
         "light": "green",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +8.8%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +8.8%），近月營收年增 +101.4%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "3037": {
@@ -10286,6 +10277,88 @@
         "summary": "目前在月線下方 0.1% 整理，近月營收年增 +83.4%，建議等待量縮止穩或站回月線再動作。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
+    "5536": {
+      "current": 807,
+      "prevClose": 785,
+      "name": "聖暉*",
+      "category": "其他產業黑馬",
+      "industryName": "其他產業黑馬",
+      "confidence": "HIGH (TWSE/TPEX 官方即時)",
+      "type": "otc",
+      "tags": [
+        "長期現金分紅",
+        "投信近期布局",
+        "短中期均線多頭",
+        "其他產業黑馬"
+      ],
+      "peRatio": 18.07,
+      "dividendYield": 2.48,
+      "entry_zone": "731.10 ~ 764.80",
+      "entryRange": "688.06 ~ 716.14",
+      "invalidationPrice": 688.06,
+      "targetPrice": 1085,
+      "rrRatio": 2.34,
+      "weeklyTrend": "偏多",
+      "metrics": {
+        "pe": 18.07,
+        "pb": 5.6,
+        "roe": 30.99,
+        "grossMargin": 24.25,
+        "fcfBillion": 40.38,
+        "fcfDate": "2026-09-30",
+        "yield": 2.48,
+        "ma20": 702.1,
+        "ma60": 737.6,
+        "weeklyMa20": 789.1,
+        "weeklyBias20": 2.27,
+        "weeklyTrend": "偏多",
+        "bias20": 14.94,
+        "bias60": 9.41,
+        "volMultiplier": 2.51,
+        "latestEps": 12.86,
+        "prevEps": 10.97,
+        "revYoYLatest": 134.1,
+        "revYoYAvg3m": 78.3,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 41.1
+          },
+          {
+            "month": "2026-10",
+            "yoy": 59.6
+          },
+          {
+            "month": "2026-11",
+            "yoy": 134.1
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": -1834,
+        "foreignNet10d": -2229,
+        "foreignLatestNet": -846,
+        "trustLatestNet": 1185,
+        "trustNet5d": 2349,
+        "trustNet10d": 2898,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 8.8,
+        "pe5yMid": 15.5,
+        "pe5yHigh": 22.1,
+        "industryTheme": null,
+        "industryName": null,
+        "windVane": null,
+        "newsWindVane": null,
+        "divYears": 5
+      },
+      "dailyAdvice": {
+        "badge": "短線過熱／留意分批停利",
+        "light": "yellow",
+        "trendClass": "基本面轉強的起漲期",
+        "windVaneBonus": 0,
+        "summary": "現價高於月線 14.9% 乖離偏大，近月營收年增 +134.1%，建議避免追高並評估分批鎖利。"
+      }
+    },
     "6139": {
       "current": 659,
       "prevClose": 620,
@@ -10313,9 +10386,9 @@
         "pe": 11.4,
         "pb": 6.04,
         "roe": 52.98,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 19.53,
+        "fcfBillion": 281.28,
+        "fcfDate": "2026-09-30",
         "yield": 3.71,
         "ma20": 582.3,
         "ma60": 616.27,
@@ -10325,20 +10398,36 @@
         "bias20": 13.17,
         "bias60": 6.93,
         "volMultiplier": 4.49,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -1811,
+        "latestEps": 15.33,
+        "prevEps": 16.46,
+        "revYoYLatest": 22.5,
+        "revYoYAvg3m": 30.4,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 6
+          },
+          {
+            "month": "2026-10",
+            "yoy": 62.6
+          },
+          {
+            "month": "2026-11",
+            "yoy": 22.5
+          }
+        ],
+        "revTrend": "slowing",
+        "foreignNet5d": -1423,
+        "foreignNet10d": -1523,
         "foreignLatestNet": -1811,
         "trustLatestNet": 2894,
-        "trustNet5d": 2894,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": 3557,
+        "trustNet10d": 4669,
+        "instiAligned": "mixed",
+        "peBand": "low",
+        "pe5yLow": 12.6,
+        "pe5yMid": 15,
+        "pe5yHigh": 20.5,
         "industryTheme": "semiconductor_ai",
         "industryName": "其他電子業",
         "windVane": {
@@ -10372,7 +10461,7 @@
         "light": "yellow",
         "trendClass": "漲多修正找支撐",
         "windVaneBonus": 8,
-        "summary": "現價高於月線 13.2% 乖離偏大，基本面維持穩健，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
+        "summary": "現價高於月線 13.2% 乖離偏大，近月營收年增 +22.5%，建議避免追高並評估分批鎖利。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6187": {
@@ -11279,6 +11368,7 @@
       "type": "tse",
       "tags": [
         "長期現金分紅",
+        "外資最近常常買",
         "投信近期布局",
         "低基期帶量轉強",
         "股癌看好產業",
@@ -11296,9 +11386,9 @@
         "pe": 14.92,
         "pb": 8.2,
         "roe": 54.96,
-        "grossMargin": null,
-        "fcfBillion": null,
-        "fcfDate": null,
+        "grossMargin": 16.86,
+        "fcfBillion": 37.81,
+        "fcfDate": "2026-09-30",
         "yield": 3.88,
         "ma20": 560.2,
         "ma60": 593.65,
@@ -11308,20 +11398,36 @@
         "bias20": 0.68,
         "bias60": -4.99,
         "volMultiplier": 2.48,
-        "latestEps": null,
-        "prevEps": null,
-        "revYoYLatest": null,
-        "revYoYAvg3m": null,
-        "revYoY3m": null,
-        "revTrend": null,
-        "foreignNet5d": -509,
+        "latestEps": 13.16,
+        "prevEps": 10.93,
+        "revYoYLatest": 151,
+        "revYoYAvg3m": 133.9,
+        "revYoY3m": [
+          {
+            "month": "2026-09",
+            "yoy": 114.3
+          },
+          {
+            "month": "2026-10",
+            "yoy": 136.3
+          },
+          {
+            "month": "2026-11",
+            "yoy": 151
+          }
+        ],
+        "revTrend": "accelerating",
+        "foreignNet5d": 596,
+        "foreignNet10d": 678,
         "foreignLatestNet": -509,
         "trustLatestNet": 409,
-        "trustNet5d": 409,
-        "peBand": null,
-        "pe5yLow": null,
-        "pe5yMid": null,
-        "pe5yHigh": null,
+        "trustNet5d": -1150,
+        "trustNet10d": -1046,
+        "instiAligned": "mixed",
+        "peBand": "fair",
+        "pe5yLow": 11.1,
+        "pe5yMid": 17.4,
+        "pe5yHigh": 20.9,
         "industryTheme": "semiconductor_ai",
         "industryName": "其他電子業",
         "windVane": {
@@ -11353,9 +11459,9 @@
       "dailyAdvice": {
         "badge": "趨勢偏多／建議續抱",
         "light": "green",
-        "trendClass": "漲多修正找支撐",
+        "trendClass": "基本面轉強的起漲期",
         "windVaneBonus": 8,
-        "summary": "站穩月線（月線乖離 +0.7%），基本面維持穩健，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
+        "summary": "站穩月線（月線乖離 +0.7%），近月營收年增 +151%，趨勢健康可依紀律續抱。 產業風向參考：近期股癌節目（EP709）提及 算力 需求回溫或庫存／訂單具順風支撐。 產業報導參考：近期財經報導（MoneyDJ、鉅亨網、Yahoo財經）指出 半導體／ASIC／AI伺服器 需求、報價或訂單展望回溫。"
       }
     },
     "6805": {
